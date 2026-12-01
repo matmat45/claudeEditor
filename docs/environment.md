@@ -157,6 +157,16 @@ set up without the user; the user then switched the permission mode and approved
   `studio_bridge.py`, then `python3 "$BRIDGE" restart` (detached; it matches the loop by exact argv). Never
   `pkill -f 'studio_bridge.py run'` from a bridge command: the command's own shell matches and dies first (that took
   the bridge down once; the user had to open a terminal).
+- Lightning's terminal is **zsh**: the bridge's start hook goes into `.zshrc` too (`python3 "$BRIDGE" hooks`). Opening a
+  terminal before that fix did not start it; a Studio stop/start always does (on_start.sh), and the agent can do that
+  itself: `Studio(name='claudeArm', teamspace='training-optimization-project', org=<user>-org)` (the teamspace belongs
+  to the user's organisation) → `.stop()`, `.start()` (~4 min). Status/start/stop work during the API lockdown;
+  `.run()` does not.
+- **YouTube on the Studio**: the Studio is pinned to Lightning's GCP cloud (`gcp-lightning-public-prod`); some of its
+  addresses get "Sign in to confirm you're not a bot" on every player client. A Studio stop/start gives a new address
+  (2026-12-01: the second one worked). Subtitles hit 429 quickly: fetch videos and subtitles in separate runs.
+- **Antigravity CLI** installed on the Studio (`~/.local/bin/agy`, self-updating). Its sign-in waits only 60 s for the
+  code, too short to relay through chat: the user runs `~/.local/bin/agy` in a Studio terminal once.
 
 ## Local storage (the working set)
 Drive (≈5 TB) is the store; the machine holds only what the current step needs. Cloud machines have limited disk

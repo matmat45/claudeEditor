@@ -259,10 +259,11 @@ def install():
     if 'studio_bridge.py' not in text:
         open(hook, 'w').write(text.rstrip('\n') + f'\n# studio bridge (agent access through Google Drive)\n{start}\n')
         os.chmod(hook, 0o755)
-    rc = os.path.join(HOME, '.bashrc')
-    text = open(rc).read() if os.path.exists(rc) else ''
-    if 'studio_bridge.py' not in text:
-        open(rc, 'a').write(f'\n# studio bridge (agent access through Google Drive)\n{start}\n')
+    for rc in ('.bashrc', '.zshrc'):  # Lightning's terminal is zsh
+        rc = os.path.join(HOME, rc)
+        text = open(rc).read() if os.path.exists(rc) else ''
+        if 'studio_bridge.py' not in text:
+            open(rc, 'a').write(f'\n# studio bridge (agent access through Google Drive)\n{start}\n')
     ensure()
     ok = running()
     print('\n  Bridge is running. You can close this terminal; tell the agent "ready".\n' if ok else
@@ -286,6 +287,13 @@ if __name__ == '__main__':
         print('restarting in a few seconds')
     elif a[0] == '_restart':
         time.sleep(5); log('restart: stopped', stop()); print(ensure())
+    elif a[0] == 'hooks':  # (re)write the start hooks only
+        me = os.path.abspath(__file__); start = f'python3 {me} ensure >/dev/null 2>&1'
+        for rc in ('.bashrc', '.zshrc'):
+            rc = os.path.join(HOME, rc); text = open(rc).read() if os.path.exists(rc) else ''
+            if 'studio_bridge.py' not in text:
+                open(rc, 'a').write(f'\n# studio bridge (agent access through Google Drive)\n{start}\n')
+        print('hooks ok')
     elif a[0] == 'status':
         print('running' if running() else 'not running')
     elif a[0] == 'put':
