@@ -106,3 +106,9 @@ music work. 28 onwards: picture, desks and tooling.
     `<<EOF` lost every backtick-quoted path, which bash tried to execute; all were plain paths, so nothing ran, but two
     docs were written without them). Seen in the command output at once; restored from git and redone. → Quote heredocs
     that carry code or Markdown (`<<'EOF'`) and pass values through environment variables.
+34. **A retry loop that could not see failures, and tags the proxy refuses** (2026-12-01). `git push … | tail -1 && break`
+    took `tail`'s exit status, so a failed push looked like success and the follow-up steps ran on nothing (a pull
+    request with no commits, HTTP 422; nothing changed on GitHub). The failing push carried a tag: in Claude cloud the
+    proxy cuts off tag pushes ("unexpected disconnect") and refuses the API's tag endpoints (HTTP 403). → Test the
+    command's own exit status (`if git push …; then …`); restore points are commit ids in `project.json →
+    restore_points`, not tags.
