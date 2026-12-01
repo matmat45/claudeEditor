@@ -11,6 +11,9 @@
   cut <p> --ver vN [--scale 0.6667] [--frames a-b] [--still 12.5,40]   render a picture cut (motion engine + sound + mux)
   kit <p>                              fonts, map data, textures, assets and voice for the picture stage (fresh machine)
   checkmarks <p> --ver vN              draw every highlight/circle box on its crop, before rendering
+
+The user's Lightning Studio (unblocked network, extra machine): python -m editor.bridge status | run "<cmd>" | put | get
+(editor/bridge.py; the Studio side is bridge/studio_bridge.py; docs/environment.md → Studio bridge).
 """
 import argparse, json
 from . import Project
