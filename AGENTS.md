@@ -119,8 +119,8 @@ collects notes in chat, then records them in `projects/<p>/rounds/` the same way
   voice knowledge, Ma-Indar's record. Its score engine was not carried over (six sketches rejected; the user: "maybe it
   was a mistake ... without having anything to look at"): sound is now designed with the picture. The old repo is the
   archive.
-- `projects/ma-indar` — voice done (v9 session, no score). Picture not started. It is the natural first real project
-  for the picture stage, if the user wants it.
+- Channel **Tarik Dante** (`channels/tarik-dante/`), the user's first, named 2026-12-01.
+- `projects/ma-indar` (Tarik Dante) — voice done (v9 session, no score). Picture stage starting (the user chose it).
 - `projects/desk-test` — the video desk test (rounds 0–1): done; the user: "its fine now, the only way to improve is
   when its put to real work".
-- Waiting on the user: which video and channel come first; visual sources for it; the first references.
+- Next: Ma-Indar's visual direction (references for it, if the user has any), then the shot plan.

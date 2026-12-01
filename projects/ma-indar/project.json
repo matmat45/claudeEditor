@@ -2,7 +2,7 @@
  "title": "ما-إنذار",
  "title_latin": "Ma-Indar",
  "description": "Faceless investigative explainer (Moroccan Darija) about Morocco's cell-broadcast emergency alert system.",
- "channel": null,
+ "channel": "tarik-dante",
  "script": "script/m-indar_directed.md",
  "transcript": "(Drive) sources.transcript_export -> data/words.tsv via `python -m pacer transcript` (raw export not committed: it carries account profile data)",
  "sources": {
