@@ -13,10 +13,20 @@ provisional until a Tarik Dante video confirms it.
    REJECTED (Ma-Indar v1, video r1, "amateurish, no premium taste at all"): night desk with printed clippings, amber/red accents taken from the alert
    tiers, moving maps from the Morocco point-of-view borders, numbers as events, cuts on the word (`docs/picture.md`).
    The user's current lean: Johnny Harris, "but thats what the video will dictate" (2026-12-01).
+   Reference set 1 studied (`references/picture/2026-12-01_set-1.md`): look made for the subject, real material
+   carries the film, one idea followed through, fast/slow contrast, sound cut with picture.
+   r2 stills (2026-12-01) "feel cheap": default-looking Arabic type (IBM Plex Sans Arabic), flat compositions, no
+   texture, flat photos. Kept (not criticised): real headlines, the official alert, real epicentre photos, the beat ideas.
+   3D place shots parked for a later video (too slow to iterate: ~13 min/frame on the Studio CPU).
+3b. **Viewing (the user's brief, 2026-12-01)**: edit for the viewer's attention map (where the eye is at the cut, where
+   it must go next) and for small phone screens (big, few elements; text readable at phone size); low eye fatigue;
+   immersive transitions; no frantic cuts; pacing that makes understanding effortless. Footage gets the same care as
+   stills. Custom assets may be generated (Antigravity image generation, reference-guided) when real material is missing.
 4. **Sound**: designed with the picture. Premium and modern; thinking music under information, feeling music only where
    earned; no constant bed, no drone, no frantic stops, not orchestral; sound candy at turns
    (`docs/sound/score-attempts-2026.md`, `music/BRIEF.md` in each voice session).
 5. **Structure**: from the script (the user writes it with a listener map).
-6. **References**: none filed yet; named: James Jani, Johnny Harris, Sam Ellis.
-7. **Don'ts**: anything that looks templated; the v1 look (code-drawn screenshots on a desk, flat vector maps, big plain numbers, a TV drawn in CSS) — amateurish; music synthesised from scratch; music that stops abruptly.
+6. **References**: set 1 (7 videos, 2026-12-01): Long Haul, Johnny Harris ×3, Moon, Sam Ellis, Hoog (`references/picture/`).
+7. **Don'ts**: anything that looks templated; a UI sans as the Arabic display face (r2: "the font of arabic feels cheap, its just default"); flat layers on a flat matte with no surface or light (r2); the v1 look (code-drawn screenshots on a desk, flat vector maps, big plain numbers, a TV drawn in CSS) — amateurish; music synthesised from scratch; music that stops abruptly.
 8. **Evidence log**: 2026-12-01 channel named by the user; bible started from the studio defaults; Ma-Indar is its first video.
+   2026-12-01 picture r2 stills: "feel cheap" (type, texture, flat images); 3D parked (lesson 40).

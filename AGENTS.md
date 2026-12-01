@@ -100,6 +100,7 @@ reuses it in minutes.
 | `docs/sound/` | what six score attempts taught (2026) and the music brief method |
 | `docs/inbox.md` | the user's drop point: what they do, how the agent classifies (reference / example / asset / input), files and clears it |
 | `docs/picture.md` | the picture engine's shot kinds and the visual direction per video |
+| `docs/picture-craft.md` | rules every cut is checked against: attention, pace, transitions, text on a phone, surface, sound with the cut |
 | `docs/desks.md` | both Review Desks: publishing, reading notes and marks, replying |
 | `docs/environment.md` | setup on any machine, credentials, Drive, asset sources, screenshots, rendering (local / Colab) |
 

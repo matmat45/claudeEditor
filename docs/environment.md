@@ -123,6 +123,19 @@ When the session *is* Antigravity, do the same work directly; nothing in this re
 - Cost of a look: a 40 s 480p clip ≈ 27k input tokens, ~90 s wall time. 5-minute pieces stay far below the context.
 - Use: `editor/hydro_refs.py` (reference shot logs + moments to study), copied to the Studio's `~/work/`.
 
+- Tools in headless `agy` (1.5.21): web search/read, a browser, `view_file` (images and video), `run_command`,
+  subagents, and **`generate_image`** (via the built-in `image-generator` subagent: Nano Banana; 1376×768 JPEG for
+  16:9, ~8 s; up to 14 reference images through `ImagePaths`; saved under `~/.gemini/antigravity-cli/brain/<conv>/`;
+  no output-path option). 2K/4K needs the Gemini API directly (a key through `request_credential`). Commercial use on
+  monetised YouTube is allowed; SynthID is embedded; realistic synthetic scenes need YouTube's disclosure box.
+- **Permissions in headless mode**: shell commands are refused unless allowed. Pass exact allow-rules per job:
+  `--settings '{"permissions":{"allow":["command(yt-dlp)","command(ffmpeg)",...]}}'` (verified 2026-12-01) and tell the
+  job in its prompt which commands it may use, one per call (no `&&`, pipes, `cd`, scripts). Never
+  `--dangerously-skip-permissions` (refused here as removing oversight). `editor/agy_research.py` runs jobs in parallel.
+- YouTube through Antigravity (2026-12-01): its yt-dlp downloads went through where the agent's own had been refused
+  (10 clips for Ma-Indar in ~4 min), told to use no cookies, tokens or bot-check workarounds. The user: "antigravity can
+  do the job and does not get blocked ... leave youtube and any tedious work for it".
+
 ## Lightning Studio (the user's extra machine; its network is not blocked like Claude cloud's)
 - Studio **claudeArm** (CPU, free tier) in teamspace `training-optimization-project`. The user's own account.
 - Agent access from a cloud session: `pip install lightning-sdk`, then `lightning login --no-browser --no-keychain`

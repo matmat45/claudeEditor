@@ -73,5 +73,14 @@
   "terrain": "Studio ~/work/terrain1 (kit.json credits); night grade done in post from the lit render (atlas_*_g.jpg)",
   "blocked": "YouTube refuses the Studio's address for new downloads; TV bulletins + Safi/Ksar flood clips must come from the user (Drive inbox)"
  },
- "feedback": null
+ "feedback": {
+  "date": "2026-12-01",
+  "verdict": "feels cheap",
+  "quotes": [
+   "the 3D one took too long, its hard to iterate that currently, we will work with 3d later in another video maybe, but its good to know that you can handle blender.",
+   "a side note about youtube blocks, for some reason antigravity can do the job and does not get blocked, utilize it to research and get what needed, leave youtube and any tedious work for it as I mentioned earlier.",
+   "about the rest, it does actually feel cheap, the font of arabic feels cheap, its just default, the overall composition does not have texture or feel alive, images are flat and boring, you can broaden the taste and research how editors make visuals interesting and get inspired.",
+   "the 3d part, its better to leave it for now, figure out another approach"
+  ]
+ }
 }

@@ -1,0 +1,17 @@
+[
+ {
+  "name": "agy_imagegen",
+  "prompt": "Research the image (and video, if any) generation capabilities available to you in this Antigravity CLI session with a Google AI Pro account, and to Antigravity in general (December 2026): which model(s) (e.g. Nano Banana / Gemini image models, Imagen, Veo), how they are invoked from the CLI (tool names, flags, slash commands, headless -p use), whether reference images can be given (style references, subject references, image editing/inpainting, multiple references), output resolution and aspect ratios (16:9 1920x1080 or larger?), text rendering quality in Arabic script, quotas on Google AI Pro, and the licence/terms for commercial use of generated images in monetised YouTube videos (and any SynthID/watermark). Check official Google documentation and recent sources on the web and cite URLs. Then TEST it with your generate_image tool: generate one 16:9 image into ./gen/test_paper_texture.png: 'a macro photograph of aged off-white cotton paper with subtle fibres and a faint fold, soft raking light from the left, no text', and report exactly how you did it, what tool you called, the resolution you got and how long it took. If you cannot generate images headlessly, say so and explain what would be needed. Answer in Markdown.\nOnly these shell commands are permitted, each on its own (no '&&', pipes or scripts): ls, mkdir, file, ffprobe.",
+  "allow": [
+   "command(ls)",
+   "command(mkdir)",
+   "command(file)",
+   "command(ffprobe)"
+  ],
+  "cwd": "~/work/research/gen_test"
+ },
+ {
+  "name": "attention_mobile",
+  "prompt": "You are a research assistant for a documentary editor whose videos are watched mostly on phones. Research what professional editors and motion designers do to manage the viewer's attention and reduce eye fatigue, and how to optimise documentary frames for small mobile screens. Cover: eye-trace / attention mapping across cuts (Walter Murch's rule of six, keeping the point of interest where the eye already is, crossing the eye on purpose), how far the focus point may jump between consecutive shots, motivated transitions (match cuts, whip, push, light-wipes, morph/match on shape or colour) vs frantic cutting, average shot length and how it changes with information density, how long a viewer needs to read on-screen text (words per second) and minimum text sizes for a phone (as a share of frame height), safe areas for YouTube on mobile (player UI, captions, the YouTube Shorts vs long-form layout), number of elements per frame, contrast and luminance jumps between cuts (flash fatigue), camera motion speeds that feel calm vs nauseating, and how sound eases transitions (J and L cuts, risers, room tone). Find sources: books, articles, interviews and YouTube talks or breakdowns (WATCH them; give URLs and timestamps), especially from channels like Johnny Harris, Vox, Kurzgesagt, Fern, NEO. Give concrete numbers wherever sources give them and mark guidance as 'measured' vs 'rule of thumb'. Answer in Markdown with headings. Do not run shell commands."
+ }
+]

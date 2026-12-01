@@ -197,3 +197,18 @@ Who you work for and what they have decided. Quotes are verbatim. Update this fi
 - Infrastructure: the user has a lightning.ai account; its Studios are not blocked by YouTube or Wikimedia ("you got
   blocked because lot of people use claude for stuff like this"); "you can install in lightning studio antigravity or
   anything you need. an extra arm basically."
+- Picture r2 stills verdict (2026-12-01): "it does actually feel cheap, the font of arabic feels cheap, its just default,
+  the overall composition does not have texture or feel alive, images are flat and boring, you can broaden the taste and
+  research how editors make visuals interesting and get inspired." 3D: "took too long, its hard to iterate that
+  currently, we will work with 3d later in another video maybe, but its good to know that you can handle blender"; "figure
+  out another approach". → Sensitive to: Arabic typography (notices a default face at once), texture and life in a frame,
+  flat photo presentation. Values iteration speed.
+- Delegation (2026-12-01): "antigravity can do the job and does not get blocked, utilize it to research and get what
+  needed, leave youtube and any tedious work for it as I mentioned earlier." Hydrogen (Gemini 4, Google AI Pro quota) is
+  the workhorse for YouTube, research and labour; the orchestrating agent keeps the taste calls and checks its work.
+- Craft brief (2026-12-01, verbatim): "think as a pro editor with creative eye that takes the viewers attention map into
+  consideration and optimize for small mobile screens, thats what pro editors do. they reduce eye fatigue, and immerse
+  viewers with good transitions, no frantic cuts...etc with good pacing so watching and understanding feels
+  effortless." Also: "you can create custom assets, antigravity can generate images, it can take references to generate
+  images also"; "not just images but also videos need to be made interesting".
+

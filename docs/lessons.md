@@ -137,3 +137,15 @@ music work. 28 onwards: picture, desks and tooling.
     direction without references the user supplied, studied frame by frame (`add-reference`); before rendering a
     sequence, show the direction as a few stills or a 5–10 s test next to the reference frames and get a yes; premium
     material (real footage, real 3D/compositing, licensed or generated imagery) over code-drawn stand-ins.
+40. **Direction stills with real material still read as cheap** (Ma-Indar picture r2, 2026-12-01). Six stills used the
+    real headlines, the official alert, Wikimedia epicentre photos and a real-terrain 3D render, each beside its
+    reference frame. The user: "it does actually feel cheap, the font of arabic feels cheap, its just default, the overall
+    composition does not have texture or feel alive, images are flat and boring". What I copied from the references was
+    their *layout logic* (rebuilt headline, archive frame, home timeline) and not their *surface*: the references all
+    carry texture (paper grain, halation, film gate, depth of field, light, shadow, layered cut-outs) and a typeface with
+    character; mine were flat vector layers on a flat matte in a UI sans (IBM Plex Sans Arabic) that reads as a default.
+    And the 3D place shot cost ~13 min per frame on the 4-core Studio: too slow to iterate on. → Before stills: choose
+    the Arabic typeface deliberately (researched, compared side by side, not the first free UI face); every frame gets
+    surface (texture, light, depth, a camera that moves) and every photo gets a treatment (cut-out and parallax, print,
+    duotone, lit object on a surface), compared against the reference *at full size*, not as a thumbnail. Iteration
+    speed is part of the choice of tool: a look we cannot iterate in minutes is not for this round.
