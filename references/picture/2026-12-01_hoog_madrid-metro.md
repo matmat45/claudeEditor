@@ -1,0 +1,13 @@
+# Hoog — How Madrid Built the World's Best Metro
+- source: https://www.youtube.com/watch?v=utt-KnIMB3o  (copies on claudeArm `~/work/refs/utt-KnIMB3o.mp4` 1080p, `~/work/refs480/` 480p)   channel(s): Tarik Dante, likely all
+- given: 2026-12-01, by the user, while working on ma-indar (after picture v1 was rejected). Set 1: `2026-12-01_set-1.md` has the user's words.
+- the user's words: see the set ("I like how the animations communicate the idea or explain something, their pacing, and how footage, images..etc is handled and sound is used together, they feel expensive and premium")
+- moments: none named by the user; Hydrogen's moment list is in `~/work/hydro/utt-KnIMB3o_moments_*.json` (priority 1 = study frame by frame), shot log of the opening in `utt-KnIMB3o_shots_0.json`
+- measured: 24:21; 36 shots in the first minute (median 1.0 s), 50 in the second; whole film median 0.7 s (animation steps counted as cuts). (PySceneDetect adaptive; dissolves, zoom-throughs and cuts inside animations are under-counted)
+- frames: contact sheets of 0–150 s `~/work/study/utt-KnIMB3o_sheet_NN.jpg` (one cell per shot, +2 s cells inside long shots)
+- learned:
+- **Data as an event:** on black, a red monospace year counter runs 1919 → 2019 while colour-coded metro lines branch out year by year on mechanical ticks.
+- **Archive voices with typed quotes:** a small amber-framed portrait centred on black, the quote typing out in amber monospace with a cursor while the real archive voice plays.
+- **Diagrams as physical cards in 3D space** (an MTA station cross-section on a lit grey surface, the camera pushing in).
+- Strong cool/warm grades on real transit footage; train rumble as the music.
+- library: recipe.counter-with-growth, recipe.typed-quote-archive-voice (trial; see `library/catalog.json`)

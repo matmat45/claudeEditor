@@ -1,0 +1,15 @@
+# Johnny Harris — Your Olive Oil is (probably) a Lie
+- source: https://www.youtube.com/watch?v=cOjhqfld3X8  (copies on claudeArm `~/work/refs/cOjhqfld3X8.mp4` 1080p, `~/work/refs480/` 480p)   channel(s): Tarik Dante, likely all
+- given: 2026-12-01, by the user, while working on ma-indar (after picture v1 was rejected). Set 1: `2026-12-01_set-1.md` has the user's words.
+- the user's words: see the set ("I like how the animations communicate the idea or explain something, their pacing, and how footage, images..etc is handled and sound is used together, they feel expensive and premium")
+- moments: none named by the user; Hydrogen's moment list is in `~/work/hydro/cOjhqfld3X8_moments_*.json` (priority 1 = study frame by frame), shot log of the opening in `cOjhqfld3X8_shots_0.json`
+- measured: 21:52; 33 shots in the first minute (median 1.3 s); whole film median 2.0 s, 17 cuts/min. (PySceneDetect adaptive; dissolves, zoom-throughs and cuts inside animations are under-counted)
+- frames: contact sheets of 0–150 s `~/work/study/cOjhqfld3X8_sheet_NN.jpg` (one cell per shot, +2 s cells inside long shots)
+- learned:
+- **The hook is evidence slapped on a desk** (printed reports on wood on frame 0, paper impact + low boom), then 1 s cuts of olives, a lab, pouring oil, a drone grove, a datamosh smear into a TV anchor whose last words echo.
+- **A map styled to the subject:** warm ruled paper, watercolour seas, a serif label, a red pin, an exponential dive from the globe into Puglia; a dashed red GPS line drawn north with the camera riding its tip into Germany; a small botanical olive plate in the corner.
+- **Real police surveillance footage and wiretap audio** (muffled Italian over static) carry the crime; graphics only connect the places.
+- Official press release slides up in 2.5D, white callout bars pop over the lines that matter.
+- Archive changes aspect and texture (rounded 4:3 film gate) when the story goes back in time.
+- Music drops out on Johnny's sigh: silence as a reaction.
+- library: recipe.styled-map-route, recipe.archive-frame-4x3, recipe.cold-open-evidence-slam (trial; see `library/catalog.json`)

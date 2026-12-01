@@ -1,0 +1,14 @@
+# Johnny Harris — Nukes are way scarier than you think
+- source: https://youtu.be/1U51yx3FwAY  (copies on claudeArm `~/work/refs/1U51yx3FwAY.mp4` 1080p, `~/work/refs480/` 480p)   channel(s): Tarik Dante, likely all
+- given: 2026-12-01, by the user, while working on ma-indar (after picture v1 was rejected). Set 1: `2026-12-01_set-1.md` has the user's words.
+- the user's words: see the set ("I like how the animations communicate the idea or explain something, their pacing, and how footage, images..etc is handled and sound is used together, they feel expensive and premium")
+- moments: none named by the user; Hydrogen's moment list is in `~/work/hydro/1U51yx3FwAY_moments_*.json` (priority 1 = study frame by frame), shot log of the opening in `1U51yx3FwAY_shots_0.json`
+- measured: 44:37; 12 shots in the first minute (median 4.6 s); whole film median 3.3 s, 11.7 cuts/min; loudness median −14.7 LUFS momentary. (PySceneDetect adaptive; dissolves, zoom-throughs and cuts inside animations are under-counted)
+- frames: contact sheets of 0–150 s `~/work/study/1U51yx3FwAY_sheet_NN.jpg` (one cell per shot, +2 s cells inside long shots)
+- learned:
+- **Cold open in sound:** 3 s of B&W underwater test with a rattling roar that cuts dead into clean park ambience; a huge outlined "WASHINGTON D.C." stands *behind* the presenter (depth matte).
+- **Photoreal 3D for what cannot be filmed:** an ICBM, the bus releasing warheads over Earth, a warhead dropping past the Washington Monument, a fireball dome over a real 3D city, the mushroom cloud from the horizon.
+- **One archive frame for the whole film:** rounded 4:3 matte on charcoal with a tiny caption ("• A IS FOR ATOM (1953)", "• 60 MINUTES, CBS").
+- **Maps change material by chapter:** halftone/stippled, textured paper, ochre highlights, octagonal badges; terracotta chapter cards with a sketched outline drawing on.
+- **Sound:** sonar pings on radar rings, a chime + sub on chapter cards, music drops at "total destruction" under a boom.
+- library: recipe.archive-frame-4x3, recipe.real-3d-place, recipe.place-title-behind-subject (trial; see `library/catalog.json`)

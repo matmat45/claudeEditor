@@ -1,0 +1,15 @@
+# Johnny Harris — Why Hacking is the Future of War
+- source: https://youtu.be/15MaSayc28c  (copies on claudeArm `~/work/refs/15MaSayc28c.mp4` 1080p, `~/work/refs480/` 480p)   channel(s): Tarik Dante, likely all
+- given: 2026-12-01, by the user, while working on ma-indar (after picture v1 was rejected). Set 1: `2026-12-01_set-1.md` has the user's words.
+- the user's words: see the set ("I like how the animations communicate the idea or explain something, their pacing, and how footage, images..etc is handled and sound is used together, they feel expensive and premium")
+- moments: none named by the user; Hydrogen's moment list is in `~/work/hydro/15MaSayc28c_moments_*.json` (priority 1 = study frame by frame), shot log of the opening in `15MaSayc28c_shots_0.json`
+- measured: 31:45; 12 shots in the first minute (median 3.1 s); 42 in the first 2.5 min; whole film median 2.2 s, p10 0.6 s, p90 8.9 s. (PySceneDetect adaptive; dissolves, zoom-throughs and cuts inside animations are under-counted)
+- frames: contact sheets of 0–150 s `~/work/study/15MaSayc28c_sheet_NN.jpg` (one cell per shot, +2 s cells inside long shots)
+- learned:
+- **One symbol carries the explanation:** the virus is a glowing red sphere in a dark-blue 3D grid world; it passes a glass box, flies into rings of centrifuges, extrudes from a red square into a USB stick. Red = infected, everywhere, the whole film.
+- **Archive left honest:** 4:3 news clips keep pillarbox bars and channel bugs; one small date tag ("Nov 10, 2008") sits in the scene.
+- **Map = the story's state:** a neon-green Iran outline fills with file icons on soft pops; some turn red; a light sweep "turns off the power" and the icons dim on an exact-frame power-down sound.
+- **Chapters** are CRT cards that type themselves with key clicks while a synth arpeggio enters.
+- **Rhythm:** bursts of 0.3–0.6 s cuts, then 14–17 s animated holds while the voice explains.
+- Music: retro analog synth; swells on reveals, drops out completely on dry cuts to Johnny.
+- library: recipe.symbol-protagonist, recipe.state-map, recipe.archive-frame-4x3 (trial; see `library/catalog.json`)
