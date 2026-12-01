@@ -211,4 +211,10 @@ Who you work for and what they have decided. Quotes are verbatim. Update this fi
   viewers with good transitions, no frantic cuts...etc with good pacing so watching and understanding feels
   effortless." Also: "you can create custom assets, antigravity can generate images, it can take references to generate
   images also"; "not just images but also videos need to be made interesting".
+- Picture r3 verdict (2026-12-01): "close, but not quite, maybe using real texture than generated one is the best, image
+  generation is not ideal for this, its ideal for other creative stuff, also light leaks, you wont have control to
+  create good effects, stuff that can be done with code, do not generate images for it or find it only, if its ideal in
+  code, so do it in code and dont be lazy. the brown wooden desk, its cliche, other stuff too. Alexandria font looks
+  nice, for now at least." → Real scanned textures for surfaces; effects in code (controllable, animated); image
+  generation for other creative work; avoid stock-documentary clichés. Display face: Alexandria (provisional).
 

@@ -71,12 +71,12 @@
   },
   "video": {
    "url": "https://claude.ai/artifact/GMdftcNEwT1hqabwQDzHHv",
-   "rounds": 1
+   "rounds": 2
   }
  },
  "status": {
-  "stage": "picture r3: three re-treated stills + Arabic type comparison published; waiting for the user's verdict",
-  "next": "Read the user's reaction to https://claude.ai/artifact/U8BBftjuGrzKeUK9fieG3K (rounds/video/round3_stills.json); pick the display face; then a 10-15 s moving test of one beat (motion, transitions, sound) before the full minute.",
+  "stage": "picture r4: 15 s moving test (0:37.6-0:52.6) on the video desk round 2: real footage, finish in code, depth parallax, Alexandria, real clip sound",
+  "next": "Read the desk notes/marks for round 2 (video-review-round skill → process feedback); if the direction holds, build the first minute in this pipeline (editor/plates.py).",
   "updated": "2026-12-01"
  },
  "archive": {
@@ -172,6 +172,12 @@
    "drive_folder": "1MyChfrKhSI7yteER3PkUBST4HULezFsS",
    "drive_id": "1GffSUGpwjCzl-dFalJwBvqV_tZrrE63q",
    "what": "0:00-1:22 picture v1, 1280x720, voice v9 + alert tone, no music/sfx"
+  },
+  "test_r4": {
+   "master_drive_id": "1OyiKz3Yk3efrUSoq_-Vv8xLl9pIn2xQq",
+   "folder": "11yw968zbCMSsPlK-t2BtSChKgfwdzclm",
+   "spec": "picture/test_r4.json",
+   "desk_round": 2
   }
  }
 }

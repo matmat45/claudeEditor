@@ -1,0 +1,156 @@
+"""Build a picture test from a plates spec: footage plates cut and finished in code, type on top (Remotion "Plates"),
+a final finish pass over everything, and the sound (voice + each plate's real sound, J/L offsets).
+
+    python -m editor.plates projects/<p>/picture/<spec>.json [--only-plates] [--skip-plates]
+
+Spec (times in the test's own seconds; `t0` = where the test starts on the voice timeline):
+  {"t0": 37.6, "duration": 15.0, "fps": 25, "voice": ".cache/voice/voice_v9.wav",
+   "plates": [{"id": "cctv", "src": ".cache/clips/x.mp4", "start": 0, "end": 4.13, "from": 4.0,
+               "crop": {"scale": 1.12, "x": 0.5, "y": 1.0},          # cover-fit zoom and anchor (0..1)
+               "finish": {"preset": "cctv", "set": {...}},           # editor/finish.py
+               "sound": {"gain_db": -12, "lead": 0.0, "tail": 0.3}},  # the plate's own audio, J/L in seconds
+              {"id": "talat", "photo": "...jpg", "depth": "...png", "parallax": {...}, "start": 4.13, "end": 7.97}],
+   "texts": [...], "counters": [...],                                # motion/src/plates.tsx
+   "final": {"preset": "graphic", "set": {...}},
+   "room": [{"start": 4.13, "end": 7.97, "gain_db": -42}]}           # quiet air (pink noise, low-passed) in code
+Outputs in projects/<p>/.cache/<spec name>/.
+"""
+import argparse, json, os, subprocess, sys
+from pathlib import Path
+import numpy as np
+import cv2
+from . import finish as F
+from . import parallax as PX
+
+REPO = Path(__file__).resolve().parents[1]
+MOTION = REPO / 'motion'
+
+
+def sh(cmd, **k):
+    subprocess.run(cmd, check=True, **k)
+
+
+def plate_video(pl, pdir, out, fps, W=1920, H=1080):
+    """cut, cover-fit with zoom/anchor, finish every frame in code"""
+    src = str(pdir / pl['src']); dur = pl['end'] - pl['start'] + pl.get('handle', 0.2)
+    c = pl.get('crop', {}); z = c.get('scale', 1.0); ax, ay = c.get('x', 0.5), c.get('y', 0.5)
+    vf = (f"scale=w='max({W}/iw,{H}/ih)*{z}*iw':h=-2,"
+          f"crop={W}:{H}:x='(iw-{W})*{ax}':y='(ih-{H})*{ay}',fps={fps},format=rgb24")
+    rd = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(pl.get('from', 0)), '-t', str(dur), '-i', src, '-vf', vf,
+                           '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    wr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(fps), '-i', '-',
+                           '-c:v', 'libx264', '-crf', '14', '-preset', 'medium', '-pix_fmt', 'yuv420p', str(out)], stdin=subprocess.PIPE)
+    fin = pl.get('finish', {}); P = F.params_from(fin.get('preset', 'photo'), None, fin.get('set'))
+    i = 0
+    while True:
+        b = rd.stdout.read(W * H * 3)
+        if len(b) < W * H * 3:
+            break
+        fr = np.frombuffer(b, np.uint8).reshape(H, W, 3)
+        wr.stdin.write(F.finish(fr, P, t=i / fps, frame=i, seed=fin.get('seed', 7)).tobytes()); i += 1
+    wr.stdin.close(); wr.wait(); rd.wait()
+    return i
+
+
+def plate_photo(pl, pdir, out, fps):
+    px = pl.get('parallax', {}); fin = pl.get('finish', {})
+    return PX.render(str(pdir / pl['photo']), str(pdir / pl['depth']), str(out), dur=pl['end'] - pl['start'] + pl.get('handle', 0.2), fps=fps,
+                     zoom=px.get('zoom', [1.03, 1.10]), shift=px.get('shift', [-8, 2]), focus=px.get('focus', 0.5), dof=px.get('dof', 7),
+                     center=px.get('center', [0.5, 0.6]), zc=px.get('zc', [0.5, 0.5]), preset=fin.get('preset', 'photo'), finish_over=fin.get('set'))
+
+
+def wind(dur, sr=48000, seed=9):
+    """mountain wind in code: band-limited noise with slow gusts, stereo decorrelated"""
+    r = np.random.default_rng(seed); out = []
+    t = np.arange(int(dur * sr)) / sr
+    for ch in range(2):
+        n = r.standard_normal(len(t)).astype(np.float32)
+        b = np.cumsum(n); b -= np.convolve(b, np.ones(2400) / 2400, mode='same')   # remove rumble below ~20 Hz
+        hp = n - np.convolve(n, np.ones(6) / 6, mode='same')                       # a little air on top
+        g = 0.55 + 0.45 * np.sin(2 * np.pi * 0.13 * t + r.uniform(0, 6)) * np.sin(2 * np.pi * 0.047 * t + r.uniform(0, 6))
+        x = (b / (np.abs(b).max() + 1e-9) + 0.04 * hp) * g
+        out.append(x)
+    x = np.stack(out, 1); x /= np.abs(x).max() + 1e-9
+    env = np.clip(t / 0.8, 0, 1) * np.clip((dur - t) / 0.6, 0, 1)
+    return x * env[:, None]
+
+
+def room_tone(dur, sr=48000, seed=5):
+    """quiet air in code: pink-ish noise, low-passed, slow swell"""
+    r = np.random.default_rng(seed); n = r.standard_normal(int(dur * sr)).astype(np.float32)
+    b = np.cumsum(n); b -= np.convolve(b, np.ones(4800) / 4800, mode='same')          # brown-ish, DC removed
+    b /= np.abs(b).max() + 1e-9
+    k = np.exp(-np.arange(2000) / 400.0); b = np.convolve(b, k / k.sum(), mode='same')  # soften the top
+    env = np.clip(np.arange(len(b)) / (0.6 * sr), 0, 1) * np.clip((len(b) - np.arange(len(b))) / (0.6 * sr), 0, 1)
+    return np.stack([b * env, np.roll(b, 37) * env], 1)
+
+
+def build(spec_path, only_plates=False, skip_plates=False):
+    sp = Path(spec_path).resolve(); spec = json.load(open(sp))
+    pdir = sp.parent.parent                       # projects/<p>
+    name = sp.stem; out = pdir / '.cache' / name; out.mkdir(parents=True, exist_ok=True)
+    fps = spec.get('fps', 25); dur = spec['duration']
+    # 1. plates
+    plates = []
+    for pl in spec['plates']:
+        f = out / f"plate_{pl['id']}.mp4"
+        if not skip_plates or not f.exists():
+            (plate_photo if 'photo' in pl else plate_video)(pl, pdir, f, fps)
+            print('plate', pl['id'])
+        plates.append({'src': f'{name}/plate_{pl["id"]}.mp4', 'start': pl['start'], 'end': pl['end'], 'from': 0})
+    if only_plates:
+        return
+    # 2. type on top (Remotion), public dir = .cache
+    props = {'fps': fps, 'width': 1920, 'height': 1080, 'duration': dur, 'plates': plates, 'texts': spec.get('texts', []),
+             'counters': spec.get('counters', []), 'fonts': spec.get('fonts', [['Alexandria', 'fonts/Alexandria[wght].ttf', '100 900']])}
+    pj = out / 'props.json'; json.dump(props, open(pj, 'w'), ensure_ascii=False)
+    comp = out / 'comp.mp4'
+    from .cut import _chromium
+    sh(['npx', 'remotion', 'render', 'src/index.ts', 'Plates', str(comp), '--props', str(pj), '--public-dir', str(pdir / '.cache'),
+        '--browser-executable', _chromium(), '--codec', 'h264', '--crf', '12', '--log', 'warn'], cwd=MOTION)
+    # 3. final finish over everything (type included)
+    fin = spec.get('final', {'preset': 'graphic'})
+    finished = out / 'finished.mp4'
+    F.video(str(comp), str(finished), F.params_from(fin.get('preset', 'graphic'), None, fin.get('set')), fps=fps, seed=3)
+    # 4. sound: voice + plate sound (J/L) + room tone in code
+    t0 = spec['t0']; sr = 48000
+    mix = out / 'mix.wav'
+    inputs = ['-ss', str(t0), '-t', str(dur), '-i', str(pdir / spec['voice'])]
+    filt = ['[0:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=1.0[v]']; labels = ['[v]']; k = 1
+    for pl in spec['plates']:
+        s = pl.get('sound')
+        if not s or s.get('mute') or ('src' not in pl and 'audio' not in s):
+            continue
+        lead, tail = s.get('lead', 0), s.get('tail', 0.3)
+        length = pl['end'] - pl['start'] + lead + tail
+        if 'audio' in s:     # a cleaned stem (e.g. Demucs voices without the channel's music), from `audio_from` seconds
+            inputs += ['-ss', str(max(0, s.get('audio_from', 0) - lead)), '-t', str(length), '-i', str(pdir / s['audio'])]
+        else:
+            inputs += ['-ss', str(max(0, pl.get('from', 0) - lead)), '-t', str(length), '-i', str(pdir / pl['src'])]
+        delay = int(max(0, pl['start'] - lead) * 1000)
+        filt.append(f"[{k}:a]aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d={max(0.05, lead)},"
+                    f"afade=t=out:st={max(0, length - tail - 0.05)}:d={tail + 0.05},volume={s.get('gain_db', -14)}dB,adelay={delay}|{delay}[a{k}]")
+        labels.append(f'[a{k}]'); k += 1
+    for j, rm in enumerate(spec.get('room', [])):
+        import soundfile as sf
+        gen = wind if rm.get('kind') == 'wind' else room_tone
+        f = out / f'room_{j}.wav'; sf.write(str(f), gen(rm['end'] - rm['start'], sr, 5 + j), sr)
+        inputs += ['-i', str(f)]; delay = int(rm['start'] * 1000)
+        filt.append(f"[{k}:a]volume={rm.get('gain_db', -40)}dB,adelay={delay}|{delay}[a{k}]"); labels.append(f'[a{k}]'); k += 1
+    filt.append(''.join(labels) + f'amix=inputs={len(labels)}:normalize=0:duration=first,alimiter=limit=0.95[m]')
+    raw = out / 'mix_raw.wav'
+    sh(['ffmpeg', '-v', 'error', '-y'] + inputs + ['-filter_complex', ';'.join(filt), '-map', '[m]', '-t', str(dur), str(raw)])
+    # loudness: YouTube plays at about -14 LUFS; a preview goes to -15 with -1.5 dBTP headroom
+    sh(['ffmpeg', '-v', 'error', '-y', '-i', str(raw), '-af', f"loudnorm=I={spec.get('lufs', -15)}:TP=-1.5:LRA=11", '-ar', '48000', str(mix)])
+    final = out / f'{name}.mp4'
+    sh(['ffmpeg', '-v', 'error', '-y', '-i', str(finished), '-i', str(mix), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac',
+        '-b:a', '256k', '-shortest', str(final)])
+    print(final)
+    return final
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser()
+    ap.add_argument('spec'); ap.add_argument('--only-plates', action='store_true'); ap.add_argument('--skip-plates', action='store_true')
+    a = ap.parse_args()
+    build(a.spec, a.only_plates, a.skip_plates)

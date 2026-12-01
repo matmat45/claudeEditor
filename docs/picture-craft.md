@@ -45,6 +45,11 @@ Sources: Hydrogen research r3 (`projects/ma-indar/research/r3/attention_mobile.m
   `projects/ma-indar/research/r3/arabic_type.md`.
 
 ## Surface (why frames feel alive, set 1 + r3)
+- **Source of each layer** (the user, r3): what code can do is done in code — grain, halation, bloom, light leaks,
+  gate weave, vignette, chromatic aberration, scanlines — procedural, seeded per frame, every parameter controllable
+  and animatable. Surfaces (paper, fibre, print) come from **real scans** with a commercial licence. Image generation
+  is for other creative work (illustration, missing scenes), not for textures or light effects.
+- No stock-documentary clichés: wooden desk, print-on-desk, polaroids, cork board and red string, generic dust packs.
 - Every frame has a material: paper/print texture on Multiply/Soft Light 15–30%, film grain (20–40% on Overlay),
   subtle vignette, optional halation on highlights (15–35%), gate weave on archive. Textures move (stepped, 8–12 fps)
   so they never read as frozen wallpaper.

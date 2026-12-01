@@ -18,6 +18,9 @@ provisional until a Tarik Dante video confirms it.
    r2 stills (2026-12-01) "feel cheap": default-looking Arabic type (IBM Plex Sans Arabic), flat compositions, no
    texture, flat photos. Kept (not criticised): real headlines, the official alert, real epicentre photos, the beat ideas.
    3D place shots parked for a later video (too slow to iterate: ~13 min/frame on the Studio CPU).
+   r3 stills (2026-12-01) "close, but not quite": real footage + surface + one focus point is the right road. Display
+   face: **Alexandria** (OFL, provisional, the user: "looks nice, for now at least"). Surfaces from real scanned
+   textures; grain, halation, leaks, weave, vignette built in code.
 3b. **Viewing (the user's brief, 2026-12-01)**: edit for the viewer's attention map (where the eye is at the cut, where
    it must go next) and for small phone screens (big, few elements; text readable at phone size); low eye fatigue;
    immersive transitions; no frantic cuts; pacing that makes understanding effortless. Footage gets the same care as
@@ -27,6 +30,6 @@ provisional until a Tarik Dante video confirms it.
    (`docs/sound/score-attempts-2026.md`, `music/BRIEF.md` in each voice session).
 5. **Structure**: from the script (the user writes it with a listener map).
 6. **References**: set 1 (7 videos, 2026-12-01): Long Haul, Johnny Harris ×3, Moon, Sam Ellis, Hoog (`references/picture/`).
-7. **Don'ts**: anything that looks templated; a UI sans as the Arabic display face (r2: "the font of arabic feels cheap, its just default"); flat layers on a flat matte with no surface or light (r2); the v1 look (code-drawn screenshots on a desk, flat vector maps, big plain numbers, a TV drawn in CSS) — amateurish; music synthesised from scratch; music that stops abruptly.
+7. **Don'ts**: anything that looks templated; a UI sans as the Arabic display face (r2: "the font of arabic feels cheap, its just default"); generated images for textures or light effects, and stock overlay packs for effects code can do (r3); the brown wooden desk and other stock-doc clichés (photo-print-on-desk, polaroids, generic dust-and-scratches, cork boards with string) (r3); flat layers on a flat matte with no surface or light (r2); the v1 look (code-drawn screenshots on a desk, flat vector maps, big plain numbers, a TV drawn in CSS) — amateurish; music synthesised from scratch; music that stops abruptly.
 8. **Evidence log**: 2026-12-01 channel named by the user; bible started from the studio defaults; Ma-Indar is its first video.
    2026-12-01 picture r2 stills: "feel cheap" (type, texture, flat images); 3D parked (lesson 40).

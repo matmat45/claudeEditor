@@ -153,6 +153,20 @@
     "moving footage must be made interesting too, not only stills",
     "edit for the viewer's attention map and for small mobile screens; low eye fatigue; good transitions; no frantic cuts; pacing that makes watching and understanding effortless"
    ]
+  },
+  {
+   "date": "2026-12-01",
+   "context": "picture r3 stills (https://claude.ai/artifact/U8BBftjuGrzKeUK9fieG3K)",
+   "user": [
+    "close, but not quite, maybe using real texture than generated one is the best, image generation is not ideal for this, its ideal for other creative stuff, also light leaks, you wont have control to create good effects, stuff that can be done with code, do not generate images for it or find it only, if its ideal in code, so do it in code and dont be lazy. the brown wooden desk, its cliche, other stuff too. Alexandria font looks nice, for now at least."
+   ],
+   "read_as": [
+    "closer, not there yet",
+    "surfaces from real scanned textures, not generated",
+    "effects that code can do (light leaks, grain, halation...) are built in code, controllable and animated: no generated or stock overlays for them",
+    "brown wooden desk is a cliche, and other stock-doc tropes too",
+    "display face: Alexandria (for now)"
+   ]
   }
  ]
 }

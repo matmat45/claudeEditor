@@ -1,0 +1,297 @@
+{
+ "about": "picture r4 moving test, voice 0:37.6-0:52.6 (block 2.2: Al Haouz). Real footage, finish in code, Alexandria type, sound from each plate. Rules: docs/picture-craft.md.",
+ "t0": 37.6,
+ "duration": 15.0,
+ "fps": 25,
+ "voice": ".cache/voice/voice_v9.wav",
+ "plates": [
+  {
+   "id": "cctv",
+   "src": ".cache/clips/03_b_haouz_cctv_bbc_XpFQLS99cFQ.mp4",
+   "from": 4.0,
+   "start": 0,
+   "end": 4.13,
+   "crop": {
+    "scale": 1.35,
+    "x": 0.45,
+    "y": 0.5
+   },
+   "finish": {
+    "preset": "cctv",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     }
+    }
+   },
+   "sound": {
+    "gain_db": -4,
+    "lead": 0.0,
+    "tail": 0.8
+   },
+   "credit": "CCTV · VIA BBC NEWS ARABIC"
+  },
+  {
+   "id": "talat",
+   "photo": ".cache/photos/talat.jpg",
+   "depth": ".cache/photos/talat_depth.png",
+   "start": 4.13,
+   "end": 7.97,
+   "parallax": {
+    "zoom": [
+     1.02,
+     1.09
+    ],
+    "shift": [
+     -9,
+     2
+    ],
+    "focus": 0.31,
+    "dof": 7,
+    "center": [
+     0.3,
+     0.6
+    ],
+    "zc": [
+     0.12,
+     0.62
+    ]
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     }
+    }
+   },
+   "credit": "TALAT N'YAAQOUB · PHOTO LUCYIN · CC BY-SA 4.0"
+  },
+  {
+   "id": "rescue",
+   "src": ".cache/clips/04_b_haouz_rubble_rescue_2w5bpQJpawM.mp4",
+   "from": 14.0,
+   "start": 7.97,
+   "end": 11.22,
+   "crop": {
+    "scale": 1.36,
+    "x": 0.55,
+    "y": 0.5
+   },
+   "finish": {
+    "preset": "archive",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "weave": {
+      "amp": 0
+     },
+     "tone": {
+      "sat": 0.82
+     }
+    }
+   },
+   "sound": {
+    "audio": ".cache/clips/rescue_13_voices.wav",
+    "audio_from": 1.0,
+    "gain_db": -20,
+    "lead": 0.45,
+    "tail": 0.7,
+    "note": "Demucs voices stem of 13.0-18.0 s: the rescuers' Darija, without Al Jazeera's music bed"
+   },
+   "credit": "AL JAZEERA"
+  },
+  {
+   "id": "aerial",
+   "src": ".cache/clips/10_b_moulay_brahim_f24_xmarTgk-8XM.mp4",
+   "from": 43.6,
+   "start": 11.22,
+   "end": 15.0,
+   "crop": {
+    "scale": 1.36,
+    "x": 0.8,
+    "y": 0.15
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85,
+      "warm": 0.025
+     }
+    }
+   },
+   "sound": {
+    "mute": true,
+    "note": "France 24 reporter voice-over in the clip: replaced by wind in code"
+   },
+   "credit": "FRANCE 24"
+  }
+ ],
+ "texts": [
+  {
+   "text": "زلزال الحوز",
+   "at": 1.35,
+   "out": 3.75,
+   "size": 150,
+   "weight": 800,
+   "left": 120,
+   "bottom": 200,
+   "align": "left"
+  },
+  {
+   "text": "08 · 09 · 2023",
+   "mono": true,
+   "at": 1.75,
+   "out": 3.75,
+   "size": 52,
+   "color": "#f5b301",
+   "tracking": 0.18,
+   "left": 126,
+   "bottom": 140,
+   "align": "left",
+   "rise": 8,
+   "shadow": true,
+   "weight": 700
+  },
+  {
+   "text": "CCTV · VIA BBC NEWS ARABIC",
+   "mono": true,
+   "at": 0.2,
+   "out": 3.8,
+   "size": 19,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "right": 64,
+   "top": 56,
+   "rise": 0,
+   "shadow": true
+  },
+  {
+   "text": "TALAT N'YAAQOUB · PHOTO LUCYIN · CC BY-SA 4.0",
+   "mono": true,
+   "at": 4.4,
+   "out": 7.65,
+   "size": 19,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "right": 64,
+   "bottom": 52,
+   "rise": 0,
+   "shadow": true
+  },
+  {
+   "text": "AL JAZEERA",
+   "mono": true,
+   "at": 8.1,
+   "out": 10.95,
+   "size": 19,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "right": 64,
+   "bottom": 52,
+   "rise": 0,
+   "shadow": true
+  },
+  {
+   "text": "FRANCE 24",
+   "mono": true,
+   "at": 11.35,
+   "out": 14.6,
+   "size": 19,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "right": 64,
+   "bottom": 52,
+   "rise": 0,
+   "shadow": true
+  }
+ ],
+ "counters": [
+  {
+   "value": 2960,
+   "from": 5.35,
+   "to": 6.85,
+   "out": 7.6,
+   "size": 230,
+   "weight": 800,
+   "label": {
+    "text": "شهيد",
+    "at": 6.85,
+    "size": 92
+   },
+   "left": 170,
+   "top": 120
+  }
+ ],
+ "final": {
+  "preset": "graphic",
+  "set": {
+   "grain": {
+    "amount": 0.045,
+    "size": 1.3,
+    "chroma": 0.15
+   },
+   "vignette": {
+    "amount": 0.38,
+    "inner": 0.5,
+    "outer": 1.2
+   },
+   "halation": {
+    "amount": 0.12,
+    "threshold": 0.72,
+    "radius": 0.015,
+    "tint": [
+     1.0,
+     0.5,
+     0.22
+    ]
+   }
+  }
+ },
+ "room": [
+  {
+   "start": 4.0,
+   "end": 8.2,
+   "gain_db": -34
+  },
+  {
+   "kind": "wind",
+   "start": 10.7,
+   "end": 15.0,
+   "gain_db": -30
+  }
+ ],
+ "lufs": -15,
+ "qa": [
+  {
+   "by": "Hydrogen (watch+listen, 720p copy)",
+   "date": "2026-12-01",
+   "found": [
+    "CCTV rumble/shouts too quiet",
+    "abrupt room-tone shift at 4.1 s",
+    "rescue voices cut off at 11.2 s",
+    "date small/low contrast on phone",
+    "'Camera 04' overlay visible",
+    "credits tiny"
+   ],
+   "fixed": "gain -10->-4 dB, tails 0.8/0.7 s, date 52 px + shadow, crop 1.35, credits 19 px"
+  }
+ ]
+}

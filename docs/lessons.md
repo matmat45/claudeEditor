@@ -149,3 +149,10 @@ music work. 28 onwards: picture, desks and tooling.
     surface (texture, light, depth, a camera that moves) and every photo gets a treatment (cut-out and parallax, print,
     duotone, lit object on a surface), compared against the reference *at full size*, not as a thumbnail. Iteration
     speed is part of the choice of tool: a look we cannot iterate in minutes is not for this round.
+41. **Generated textures and a stock set-up read as cheap shortcuts** (Ma-Indar picture r3, 2026-12-01). I generated
+    the paper, grain, dust, light leak and a walnut desk with Antigravity and laid them on as overlays, and staged the
+    photo as a print on that desk. The user: "close, but not quite ... image generation is not ideal for this ... light
+    leaks, you wont have control to create good effects, stuff that can be done with code ... do it in code and dont be
+    lazy. the brown wooden desk, its cliche, other stuff too." → Effects that code can do are built in code
+    (procedural, seeded, animatable: `docs/picture-craft.md` → Surface); surfaces come from real scans; avoid stock
+    staging. Ask before reaching for a ready-made: is this the lazy version of something I can build?
