@@ -47,8 +47,8 @@ m = bpy.data.materials.new('ground'); m.use_nodes = True; nt = m.node_tree; N = 
 bsdf = N['Principled BSDF']; bsdf.inputs['Roughness'].default_value = 0.95
 im = N.new('ShaderNodeTexImage'); im.image = bpy.data.images.load(os.path.abspath(os.path.join(KIT, 'colour.jpg'))); im.extension = 'EXTEND'
 hs = N.new('ShaderNodeHueSaturation')
-hs.inputs['Saturation'].default_value = 0.45 if LOOK == 'night' else 0.8
-hs.inputs['Value'].default_value = 0.75
+hs.inputs['Saturation'].default_value = 0.8 if LOOK == 'night' else 0.9
+hs.inputs['Value'].default_value = 0.6
 L.new(im.outputs['Color'], hs.inputs['Color']); L.new(hs.outputs['Color'], bsdf.inputs['Base Color'])
 t.data.materials.append(m)
 
@@ -63,7 +63,7 @@ def emissive(name, color, strength):
 import bmesh
 bm = bmesh.new()
 for p in kit['places']:
-    r = {'town': 0.05, 'village': 0.03}.get(p['place'], 0.018)
+    r = {'town': 0.03, 'village': 0.018}.get(p['place'], 0.011)
     geom = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r)
     bmesh.ops.translate(bm, verts=geom['verts'], vec=(p['x'], p['y'], p['h'] * EXAG + 0.03))
 me = bpy.data.meshes.new('villages'); bm.to_mesh(me); bm.free()
@@ -92,10 +92,11 @@ bg.inputs['Color'].default_value = (0.012, 0.02, 0.045, 1) if LOOK == 'night' el
 bg.inputs['Strength'].default_value = 1.0
 # sky: brighter, cooler band at the horizon fading to near black at the top of frame (window coordinates: stills)
 wn = w.node_tree.nodes; tc = wn.new('ShaderNodeTexCoord'); sxyz = wn.new('ShaderNodeSeparateXYZ'); ramp = wn.new('ShaderNodeValToRGB')
-w.node_tree.links.new(tc.outputs['Window'], sxyz.inputs[0]); w.node_tree.links.new(sxyz.outputs['Y'], ramp.inputs['Fac'])
+# world 'Generated' = the ray direction: Z is 0 at the horizon, 1 straight up
+w.node_tree.links.new(tc.outputs['Generated'], sxyz.inputs[0]); w.node_tree.links.new(sxyz.outputs['Z'], ramp.inputs['Fac'])
 e0, e1 = ramp.color_ramp.elements
 if LOOK == 'night':
-    e0.position = 0.45; e0.color = (0.06, 0.09, 0.17, 1); e1.position = 1.0; e1.color = (0.004, 0.006, 0.014, 1)
+    e0.position = 0.0; e0.color = (0.05, 0.075, 0.14, 1); e1.position = 0.35; e1.color = (0.003, 0.005, 0.012, 1)
 else:
     e0.position = 0.45; e0.color = (0.55, 0.6, 0.72, 1); e1.position = 1.0; e1.color = (0.2, 0.28, 0.45, 1)
 w.node_tree.links.new(ramp.outputs['Color'], bg.inputs['Color'])
@@ -118,20 +119,20 @@ c = co.constraints.new('TRACK_TO'); c.target = tg; c.track_axis = 'TRACK_NEGATIV
 # bloom on the lights
 sc.use_nodes = True; ct = sc.node_tree; cn = ct.nodes
 rl = cn['Render Layers']; comp = cn['Composite']
-gl = cn.new('CompositorNodeGlare'); gl.glare_type = 'FOG_GLOW'; gl.quality = 'HIGH'; gl.threshold = 1.2; gl.size = 7
+gl = cn.new('CompositorNodeGlare'); gl.glare_type = 'FOG_GLOW'; gl.quality = 'HIGH'; gl.threshold = 1.5; gl.size = 6
 src = rl.outputs['Image']
 # aerial perspective from the mist pass
 bpy.context.view_layer.use_pass_mist = True
-sc.world.mist_settings.start = 4; sc.world.mist_settings.depth = 70; sc.world.mist_settings.falloff = 'QUADRATIC'
+sc.world.mist_settings.start = 3; sc.world.mist_settings.depth = 50; sc.world.mist_settings.falloff = 'LINEAR'
 mx = cn.new('CompositorNodeMixRGB'); mx.blend_type = 'MIX'
-mx.inputs[2].default_value = (0.05, 0.08, 0.16, 1) if LOOK == 'night' else (0.6, 0.65, 0.75, 1)
-mm2 = cn.new('CompositorNodeMath'); mm2.operation = 'MULTIPLY'; mm2.inputs[1].default_value = 0.75
+mx.inputs[2].default_value = (0.03, 0.045, 0.09, 1) if LOOK == 'night' else (0.6, 0.65, 0.75, 1)
+mm2 = cn.new('CompositorNodeMath'); mm2.operation = 'MULTIPLY'; mm2.inputs[1].default_value = 0.85
 ct.links.new(rl.outputs['Mist'], mm2.inputs[0]); ct.links.new(mm2.outputs[0], mx.inputs['Fac'])
 ct.links.new(src, mx.inputs[1]); src = mx.outputs['Image']
 if LOOK == 'night' and GRADE > 0:
     # day-for-night: lit like a low moon, then pulled down and cooled; lights keep their warmth (they are far above 1)
     cb = cn.new('CompositorNodeColorBalance'); cb.correction_method = 'LIFT_GAMMA_GAIN'
-    cb.lift = (0.96, 0.98, 1.04); cb.gamma = (0.82, 0.9, 1.08); cb.gain = (0.42, 0.52, 0.78)
+    cb.lift = (0.97, 0.98, 1.02); cb.gamma = (0.88, 0.93, 1.04); cb.gain = (0.26, 0.31, 0.46)
     mix = cn.new('CompositorNodeMixRGB'); mix.inputs['Fac'].default_value = GRADE
     ct.links.new(src, mix.inputs[1]); ct.links.new(src, cb.inputs['Image']); ct.links.new(cb.outputs['Image'], mix.inputs[2])
     src = mix.outputs['Image']
