@@ -1,4 +1,6 @@
-# Default style bible (until the user starts a channel)
+# Default style bible (for projects with no channel yet)
+
+The first channel, Tarik Dante, started from this file (2026-12-01).
 
 No channel is set yet. Use the global knowledge and the user's stated references, and copy this file to
 `channels/<slug>/bible.md` when the user names the channel.
