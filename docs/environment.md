@@ -98,12 +98,27 @@ Playwright with Chromium (preinstalled in Claude cloud: `require('playwright')`,
 screenshot (references, layouts, a creator's page). Pages that refuse automated access (403) are noted, not forced.
 
 ## Colab (GPU work, driven by the agent)
-The official **Google Colab CLI** (Apache 2.0, June 2026) lets an agent open a Colab runtime with a GPU, run scripts on it
-and fetch the results from the terminal (`colab new --gpu …`, `colab exec …`); it ships a `COLAB_SKILL.md` for agents.
-The user signs in once per machine (above) and is not otherwise involved. Use it for heavy renders and for open-source
-models (image to 3D, depth, relighting, upscaling, interpolation, stem separation, voice and sound models). Each tool
-that proves useful gets a script under `colab/` and a library entry (`AGENTS.md` → extending the toolbox). Install and
-sign in the first time a step needs it; follow its skill file and its GitHub README for the current commands.
+The user (2026-12-01): "utilize what we have to the fullest, for a fast workflow ... make sure when you finish a job that
+requires to shut it down, because it consumes compute units when idle ... you can run up to 3 instances at once ... a
+certain gpu might not be available, but you need to keep trying if waiting for is worth it more than taking the lesser".
+
+- **Tool**: Google's official Colab CLI (`colab`, PyPI `google-colab-cli`, Apache-2.0; v0.8.0 tested). `bash setup.sh`
+  installs it with `keyrings.alt` (a file keyring: containers have no system keyring; `editor/colab_gpu.py` sets
+  `PYTHON_KEYRING_BACKEND=keyrings.alt.file.PlaintextKeyring`).
+- **Sign-in** (once per machine): run `colab usage`; it prints a Google link and waits for a code. Give the user the
+  link, they paste the code in chat, feed it to the waiting process (a fifo works). Scopes: Colab, Drive (files it
+  creates), Cloud. The token stays in `~/.local/share/python_keyring/` on that machine only.
+- **Driver**: `editor/colab_gpu.py`. `with gpu('draft') as (name, kind)` asks for GPUs in a policy order and **always
+  stops the machine** when the block ends, also on failure; at most 3 machines at once; `run_job` packs a folder,
+  uploads it, runs a script on the GPU and fetches `out/`. `python -m editor.colab_gpu usage | sessions | sweep` —
+  `sweep` stops anything left running; the doctor lists running machines.
+- **GPU choice** (`POLICIES`, measured 2026-12-01): an L4 was ready in 44 s and costs 2.33 units/h; once it was refused
+  ("Service Unavailable") after a 3-minute wait. A T4 was ready in 4 s and did the 15 s finish job in 11.5 s against
+  the L4's 8.9 s. So drafts and finishes take a T4 first (an L4 adds nothing there); open-source models wait up to 10
+  min for an L4 (24 GB, faster), then an A100. Balance on 2026-12-01: 651 units.
+- **Machine**: L4 runtime = 12 vCPUs, 52 GB RAM, NVENC (h264/hevc/av1), torch 2.14 (CUDA), OpenCV 4.14 preinstalled.
+- **Picture builds**: `python -m editor.plates <spec> --draft --gpu` (below, Rendering). Each new open-source tool gets
+  a script under `colab/` and a library entry (`AGENTS.md` → extending the toolbox).
 
 ## Antigravity CLI (delegation, when the session is not Antigravity itself)
 The user's Antigravity CLI (Google sign-in) gives access to Gemini models: image generation, and fast models such as
@@ -204,14 +219,20 @@ Drive (≈5 TB) is the store; the machine holds only what the current step needs
 ## Rendering
 - **Here** (4 CPU cores in a cloud session): voice stage and 480p previews are fast (below). Measure the first real
   picture render before moving it.
-- **Colab** through the Colab CLI (above; the user named an L4 GPU): scripts in `colab/` run one step and write to
-  Drive. Remotion draws each frame in headless Chrome: a GPU mostly helps
-  WebGL/3D-heavy compositions and hardware encoding, while plain 2D motion graphics scale with CPU cores. Decide per
-  project with a timed test, then record the numbers here.
-
+- **Previews are drafts: 960×540**, never 1080p (the user, 2026-12-01: "you should not render 1080p for preview").
+  1080p only once the direction is liked. Pixel amounts in the finish (grain, weave, parallax) are defined for a
+  1920-wide frame and scale with it, so a draft shows the master's look.
+- **Footage + finish builds go to a Colab GPU**: `python -m editor.plates <spec> --draft --gpu`. Here: cut and
+  cover-fit each clip (ffmpeg), draw the type layer alone (Remotion PNGs with alpha, only frames that carry type are
+  sent), mix the sound. There (`colab/render_job.py`): finish every plate and the photo depth moves on the GPU
+  (`editor/gpu_finish.py`, a PyTorch port of `finish.py`/`parallax.py`: 66–70 dB PSNR against them, same grain
+  strength), lay the type over, final finish, NVENC. The GPU is requested at the start and is ready while we prepare.
+  **Measured, Ma-Indar test_r4 (15 s)**: CPU 1080p 3–6 min a build; GPU draft 1 min 43 s total (L4: GPU work 9 s,
+  upload 21 MB) and ~50 s of local work (type layer 18–22 s, clip cuts 3–4 s, sound 2.5 s). The machine is stopped
+  after every build.
 - **Measured (Ma-Indar picture v1, 4 cores here)**: 81.7 s at 0.5 scale (960×540) in 158–185 s; at 2/3 scale
-  (1280×720) in 234 s; a single still in ~15 s (each still re-bundles). Plenty for minute-long rounds; Colab only if a
-  composition gets heavy (3D, many layers) or for long final renders.
+  (1280×720) in 234 s; a single still in ~15 s (each still re-bundles). Remotion-only cuts stay
+  here; anything with a per-frame finish or footage goes to Colab (above).
 - **Picture kit** (`python -m editor kit <p>`): Arabic fonts (Noto Kufi/Naskh Arabic, IBM Plex Sans Arabic, Aref Ruqaa;
   SIL OFL) from github.com/google/fonts, Natural Earth borders (public domain; point-of-view edition per channel), seeded
   textures, the cut's assets from Drive. Wikimedia downloads fail from cloud sessions (lesson 35).

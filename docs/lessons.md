@@ -156,3 +156,11 @@ music work. 28 onwards: picture, desks and tooling.
     lazy. the brown wooden desk, its cliche, other stuff too." → Effects that code can do are built in code
     (procedural, seeded, animatable: `docs/picture-craft.md` → Surface); surfaces come from real scans; avoid stock
     staging. Ask before reaching for a ready-made: is this the lazy version of something I can build?
+42. **Iterating at 1080p on a CPU made a 15-second test take ~38 minutes** (Ma-Indar picture r4, 2026-12-01). The film
+    finish ran per frame in numpy on the Studio's processor (~0.8 s a 1080p frame, two passes), every fix meant a full
+    3–6 minute rebuild, and the desk preview was made twice. The user: "what took so long to create only these few
+    seconds ?" then "you should not render 1080p for preview ... utilize what we have to the fullest, for a fast
+    workflow ... we cant continue like this, it will take days at this pace". → Previews are 960×540 drafts; heavy
+    per-frame work runs on a Colab GPU (`editor/plates.py --draft --gpu`, `editor/colab_gpu.py`), measured at 1 min 43 s
+    for the same test with 9 s of GPU work; machines are stopped after every job. Before a new pipeline, ask how long
+    one iteration will take and make that number small first.

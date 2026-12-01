@@ -16,6 +16,13 @@ python3 -c "import numpy, scipy, soundfile, librosa, pyloudnorm, parselmouth, ur
   && ok "voice + picture python deps" || miss "python deps (see the pip output above)"
 echo "== picture engine (motion/: Remotion)"
 if command -v npm >/dev/null; then (cd motion && { [ -d node_modules ] || npm ci --no-audit --no-fund 2>&1 | tail -1; }) && ok "motion/node_modules"; else miss "npm (picture engine)"; fi
+echo "== Colab GPUs (google-colab-cli; sign-in: docs/environment.md -> Colab)"
+export PATH="$HOME/.local/bin:$PATH"
+if ! command -v colab >/dev/null; then
+  if command -v uv >/dev/null; then uv tool install -q google-colab-cli --with keyrings.alt 2>&1 | tail -1
+  else pip3 install -q google-colab-cli keyrings.alt 2>&1 | tail -1; fi
+fi
+command -v colab >/dev/null && ok "colab CLI" || miss "colab CLI (pip install google-colab-cli keyrings.alt)"
 echo "== skills visible to every agent"
 [ -e .agents/skills ] || ln -s ../.claude/skills .agents/skills 2>/dev/null || true
 [ -d .agents/skills ] && ok ".agents/skills -> .claude/skills (Antigravity, other agents)" || miss ".agents/skills link (copy .claude/skills there)"

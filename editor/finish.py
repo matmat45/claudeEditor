@@ -153,7 +153,7 @@ def grain(x, p, t, seed, frame):
     a = val(p.get('amount', 0), t)
     if a <= 0:
         return x
-    h, w = x.shape[:2]; size = val(p.get('size', 1.3), t); chroma = val(p.get('chroma', 0.2), t)
+    h, w = x.shape[:2]; size = val(p.get('size', 1.3), t) * w / 1920; chroma = val(p.get('chroma', 0.2), t)
     r = np.random.default_rng(seed * 100003 + frame)
     gh, gw = int(h / size), int(w / size)
     n = r.standard_normal((gh, gw, 3)).astype(np.float32)
@@ -180,7 +180,8 @@ def finish(img, params, t=0.0, frame=0, seed=7):
         wv = P['weave']; amp = val(wv.get('amp', 0), t); jit = val(wv.get('jitter', 0), t); fq = val(wv.get('freq', 0.7), t)
         r = np.random.default_rng(seed * 7919 + frame)
         dx = amp * smooth_noise(t, seed + 1, fq) + r.normal(0, jit); dy = 0.5 * amp * smooth_noise(t, seed + 2, fq * 0.8) + r.normal(0, jit * 0.6)
-        x = warp(x, dx, dy, 1.006)
+        s = x.shape[1] / 1920                  # pixel amounts are for a 1920-wide frame
+        x = warp(x, dx * s, dy * s, 1.006)
     if 'flicker' in P:
         x = x * (1 + val(P['flicker'].get('amp', 0), t) * smooth_noise(t * 9, seed + 3, 1.3))
     if 'grain' in P: x = grain(x, P['grain'], t, seed, frame)

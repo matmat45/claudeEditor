@@ -112,6 +112,20 @@ def doctor(online=False):
         drive, _ = _run(['gcloud', 'auth', 'print-access-token'], env)
     have['drive'] = drive
     line(drive, 'Google Drive (gcloud sign-in)', '' if drive else 'sign in once per machine: docs/environment.md → Google Drive')
+    # Colab GPUs (google-colab-cli): signed in when `colab usage` answers; also stop machines left running (they cost units idle)
+    try:
+        from . import colab_gpu as CG
+        if CG.installed():
+            ok, out = _run(['colab', 'usage'], CG.env())
+            have['colab'] = ok and 'balance' in out.lower()
+            bal = next((l.strip() for l in out.splitlines() if 'balance' in l.lower()), '')
+            live = CG.sessions() if have['colab'] else []
+            line(have['colab'], 'Colab GPUs (colab CLI)', (bal + (f'; RUNNING: {live} → python -m editor.colab_gpu sweep' if live else '')) if have['colab']
+                 else 'sign in: run `colab usage` and give the user the link (docs/environment.md → Colab)')
+        else:
+            have['colab'] = False; line(False, 'Colab GPUs (colab CLI)', 'bash setup.sh installs it')
+    except Exception as e:
+        have['colab'] = False; line(False, 'Colab GPUs (colab CLI)', str(e)[:120])
     for k, what, how, url in CREDS:
         v = os.environ.get(k); st = None
         if online and url:
@@ -130,6 +144,7 @@ def doctor(online=False):
         ('  … stock footage and photos', have['PEXELS_API_KEY'] or have['PIXABAY_API_KEY']),
         ('  … public-domain / CC archives (Wikimedia, Internet Archive, NASA, LoC)', True),
         ('sound: CC sound effects', have['FREESOUND_API_KEY'] or have['PIXABAY_API_KEY']),
+        ('GPU renders and open models on Colab (editor/colab_gpu.py)', have['colab']),
         ('review desks (claude.ai artifacts)', True),
     ]
     for name, ok in stages:
