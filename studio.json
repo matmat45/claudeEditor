@@ -3,7 +3,6 @@
  "studio": "1DJTEcZwYS4sKXao0TWvn14ic3UKjUOpM",
  "inbox": "1O0rF5EIwAoNdIvl_alX4rqijbel4MpKE",
  "references": "1QCjaTjjTWkZVrOpulZlrrzT0dGYIAbSG",
- "projects": "1XIHllkJ0okzeSzk5WWwxMZ5bq9HbgA6t",
  "library": {
   "footage": "1VgANWz89h_YWil3nSxnm3XJxRwUvutVE",
   "photos": "1QpihU2W5u5XjghK-GUSTRkUBEdjvW61S",
@@ -14,5 +13,9 @@
   "luts": "1dwAylNL9gVzbMZF3jE17jtauDn7UW_FC",
   "models": "1z1YgA70jR6frnsxnnMfTL5JqYFTlkZ5M",
   "_root": "1zSFgQdFtNA9rztDV9Tq8BjDsVhgGtEDc"
+ },
+ "channels": "1XIHllkJ0okzeSzk5WWwxMZ5bq9HbgA6t",
+ "channel_folders": {
+  "tarik-dante": "1FAp4p0Mw44l1zXIqG1DYBzk5vMLRsO95"
  }
 }
