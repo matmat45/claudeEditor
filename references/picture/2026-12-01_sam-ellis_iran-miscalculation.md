@@ -1,0 +1,15 @@
+# Sam Ellis — America's deadly miscalculation in Iran
+- source: https://youtu.be/YQlcK2EhoQA  (copies on claudeArm `~/work/refs/YQlcK2EhoQA.mp4` 1080p, `~/work/refs480/` 480p)   channel(s): Tarik Dante, likely all
+- given: 2026-12-01, by the user, while working on ma-indar (after picture v1 was rejected). Set 1: `2026-12-01_set-1.md` has the user's words.
+- the user's words: see the set ("I like how the animations communicate the idea or explain something, their pacing, and how footage, images..etc is handled and sound is used together, they feel expensive and premium")
+- moments: none named by the user; Hydrogen's moment list is in `~/work/hydro/YQlcK2EhoQA_moments_*.json` (priority 1 = study frame by frame), shot log of the opening in `YQlcK2EhoQA_shots_0.json`
+- measured: 13:09; 23 shots in the first minute (median 2.5 s), 20 in the second; whole film median 2.2 s, 15.4 cuts/min; loudness median −17.2 LUFS momentary. (PySceneDetect adaptive; dissolves, zoom-throughs and cuts inside animations are under-counted)
+- frames: contact sheets of 0–150 s `~/work/study/YQlcK2EhoQA_sheet_NN.jpg` (one cell per shot, +2 s cells inside long shots)
+- learned:
+- **Newsroom-restrained:** flat charcoal matte (#141818-ish); vertical witness clips centred with no blurred side bars; a tiny monospace source credit bottom-left ("VAHID ONLINE, VIA TELEGRAM").
+- **One accent colour, red:** crosshair on the missile, red pill labels with a dot-and-line leader ("INTERCEPTOR", "PATRIOT"), red bars in charts.
+- **Date as a title:** "JULY 17, 2026" types over night footage on percussive ticks.
+- **Charts that focus:** the bars that matter stay lit, the rest dim; source line in mono under the title.
+- **Headlines rebuilt, not screenshotted:** NYT/WSJ lines reveal letter by letter on dark slate, a coloured bar wipes behind the key word, a thin line with a glowing dot draws the connection.
+- Maps: dark vector, icon tokens that change state (green → red missiles), curved arcs, range contours.
+- library: recipe.witness-clip-on-matte, recipe.leader-label, recipe.headline-rebuilt (trial; see `library/catalog.json`)

@@ -1,0 +1,14 @@
+# Long Haul — The Insane History of Flying Aircraft Carriers
+- source: https://www.youtube.com/watch?v=wtDSmDOgWAM  (copies on claudeArm `~/work/refs/wtDSmDOgWAM.mp4` 1080p, `~/work/refs480/` 480p)   channel(s): Tarik Dante, likely all
+- given: 2026-12-01, by the user, while working on ma-indar (after picture v1 was rejected). Set 1: `2026-12-01_set-1.md` has the user's words.
+- the user's words: see the set ("I like how the animations communicate the idea or explain something, their pacing, and how footage, images..etc is handled and sound is used together, they feel expensive and premium")
+- moments: none named by the user; Hydrogen's moment list is in `~/work/hydro/wtDSmDOgWAM_moments_*.json` (priority 1 = study frame by frame), shot log of the opening in `wtDSmDOgWAM_shots_0.json`
+- measured: 49:54; 17 shots in the first minute (median 2.4 s), 26 in the second; whole film median 3.4 s, 5.4 cuts/min (long 3D and desk moves inside one detected shot). (PySceneDetect adaptive; dissolves, zoom-throughs and cuts inside animations are under-counted)
+- frames: contact sheets of 0–150 s `~/work/study/wtDSmDOgWAM_sheet_NN.jpg` (one cell per shot, +2 s cells inside long shots)
+- learned:
+- **The archive is the spine.** 1930s newsreel sits in a rounded 4:3 frame on a dark teal-grey matte, never stretched to 16:9.
+- **A desk of evidence in 2.5D:** manila folders, typed logs, a leather ID booklet, deckle-edged prints and topo maps, shot overhead with shallow depth of field. A yellow highlighter sweeps the line the narrator reads, a red stamp slams, red ink strikes out a number and writes the new one.
+- **Technical plates explain.** Blueprints on aged paper ("ZRS-4") are cut away to show where the hangar is, with red callout labels; the camera tracks along the hull.
+- **Real 3D for the impossible shots:** the airship in storm clouds, the Sparrowhawk hooking on, a top-down ocean that a 2D map dissolves into.
+- **Sound carries the cuts:** a thunderclap cut onto a newspaper headline lit by a sweep of light, a projector clunk with all music cut out, a Doppler prop-by, tinny band-limited archive radio bleeding across a hard cut.
+- library: recipe.evidence-desk-2p5d, recipe.archive-frame-4x3, recipe.highlighter-on-the-word, recipe.technical-plate (trial; see `library/catalog.json`)

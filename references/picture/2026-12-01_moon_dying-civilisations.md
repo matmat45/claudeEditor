@@ -1,0 +1,14 @@
+# Moon — Why Dying Civilisations Always Turn To Degeneracy
+- source: https://youtu.be/0fC1uf1vYuA  (copies on claudeArm `~/work/refs/0fC1uf1vYuA.mp4` 1080p, `~/work/refs480/` 480p)   channel(s): Tarik Dante, likely all
+- given: 2026-12-01, by the user, while working on ma-indar (after picture v1 was rejected). Set 1: `2026-12-01_set-1.md` has the user's words.
+- the user's words: see the set ("I like how the animations communicate the idea or explain something, their pacing, and how footage, images..etc is handled and sound is used together, they feel expensive and premium")
+- moments: none named by the user; Hydrogen's moment list is in `~/work/hydro/0fC1uf1vYuA_moments_*.json` (priority 1 = study frame by frame), shot log of the opening in `0fC1uf1vYuA_shots_0.json`
+- measured: 18:28; 67 shots in the first minute (median 0.17 s: a montage barrage), 14 in the second; whole film median 0.5 s, 24.8 cuts/min. (PySceneDetect adaptive; dissolves, zoom-throughs and cuts inside animations are under-counted)
+- frames: contact sheets of 0–150 s `~/work/study/0fC1uf1vYuA_sheet_NN.jpg` (one cell per shot, +2 s cells inside long shots)
+- learned:
+- **A home diagram:** "THE CYCLE OF CIVILIZATION", a bell curve on a dark grid with Polaroid paintings; a red dot "You are Here!" that the film keeps returning to and pushing into (skull at the end of the line).
+- **Hook barrage:** 0.1–0.4 s cuts of modern clips (TikTok, slots, livestreams) with CRT scanlines, each cut on a crisp hit, contrasted with history paintings.
+- **Book pages highlighted line by line** while the narrator reads the quote; surrounding text out of focus.
+- **Music ducks under a real soundbite** and surges back on the next section with an impact.
+- Paper-collage chapters (cutout badges popping on a ribbon) change the texture between acts.
+- library: recipe.home-diagram, recipe.highlighter-on-the-word (trial; see `library/catalog.json`)

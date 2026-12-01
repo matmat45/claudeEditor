@@ -409,5 +409,258 @@
     "how it was adapted": "-"
    }
   ]
+ },
+ {
+  "id": "recipe.archive-frame-4x3",
+  "name": "Archive in its own frame",
+  "kind": "example",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "what": "Real archive footage kept at its native aspect inside a rounded 4:3 matte on a dark plain background, with a tiny source caption; the frame is the film's constant, the matte colour belongs to the channel",
+  "where": "references/picture/ (set 1)",
+  "evidence": [
+   {
+    "reference": "references/picture/2026-12-01_johnny-harris_nukes.md",
+    "result": "seen in a reference the user picked (set 1), not yet tried by us"
+   },
+   {
+    "reference": "references/picture/2026-12-01_long-haul_flying-aircraft-carriers.md",
+    "result": "seen in a reference the user picked (set 1), not yet tried by us"
+   },
+   {
+    "reference": "references/picture/2026-12-01_johnny-harris_olive-oil.md",
+    "result": "seen in a reference the user picked (set 1), not yet tried by us"
+   },
+   {
+    "reference": "references/picture/2026-12-01_johnny-harris_hacking-war.md",
+    "result": "seen in a reference the user picked (set 1), not yet tried by us"
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "recipe.evidence-desk-2p5d",
+  "name": "Evidence desk in 2.5D",
+  "kind": "example",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "what": "Scanned documents, prints, folders and maps laid on a surface and filmed by a virtual camera with shallow depth of field; highlighter on the read line, stamps and red-ink corrections timed to foley",
+  "where": "references/picture/ (set 1)",
+  "evidence": [
+   {
+    "reference": "references/picture/2026-12-01_long-haul_flying-aircraft-carriers.md",
+    "result": "seen in a reference the user picked (set 1), not yet tried by us"
+   },
+   {
+    "reference": "references/picture/2026-12-01_moon_dying-civilisations.md",
+    "result": "seen in a reference the user picked (set 1), not yet tried by us"
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "recipe.highlighter-on-the-word",
+  "name": "Highlighter on the spoken line",
+  "kind": "example",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "what": "A translucent marker sweep across the exact line the narrator reads, surrounding text dimmed/out of focus, a marker sound under it",
+  "where": "references/picture/ (set 1)",
+  "evidence": [
+   {
+    "reference": "references/picture/2026-12-01_long-haul_flying-aircraft-carriers.md",
+    "result": "seen in a reference the user picked (set 1), not yet tried by us"
+   },
+   {
+    "reference": "references/picture/2026-12-01_moon_dying-civilisations.md",
+    "result": "seen in a reference the user picked (set 1), not yet tried by us"
+   },
+   {
+    "reference": "references/picture/2026-12-01_johnny-harris_hacking-war.md",
+    "result": "seen in a reference the user picked (set 1), not yet tried by us"
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "recipe.symbol-protagonist",
+  "name": "One symbol carries the explanation",
+  "kind": "example",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "what": "A single object (red orb = the virus) that the viewer follows through every explanatory shot; its colour means one thing for the whole film",
+  "where": "references/picture/ (set 1)",
+  "evidence": [
+   {
+    "reference": "references/picture/2026-12-01_johnny-harris_hacking-war.md",
+    "result": "seen in a reference the user picked (set 1), not yet tried by us"
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "recipe.state-map",
+  "name": "Map that shows the story's state",
+  "kind": "example",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "what": "A map is not a location card: it fills, changes colour, dims, lights up as the story changes (infected computers, power cut), each change on a sound",
+  "where": "references/picture/ (set 1)",
+  "evidence": [
+   {
+    "reference": "references/picture/2026-12-01_johnny-harris_hacking-war.md",
+    "result": "seen in a reference the user picked (set 1), not yet tried by us"
+   },
+   {
+    "reference": "references/picture/2026-12-01_sam-ellis_iran-miscalculation.md",
+    "result": "seen in a reference the user picked (set 1), not yet tried by us"
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "recipe.styled-map-route",
+  "name": "Map styled to the subject",
+  "kind": "example",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "what": "The map's material comes from the topic (Italian watercolour paper + botanical plate for olive oil); route drawn as a dashed line with the camera riding its tip",
+  "where": "references/picture/ (set 1)",
+  "evidence": [
+   {
+    "reference": "references/picture/2026-12-01_johnny-harris_olive-oil.md",
+    "result": "seen in a reference the user picked (set 1), not yet tried by us"
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "recipe.home-diagram",
+  "name": "Home diagram",
+  "kind": "example",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "what": "One diagram the film returns to (cycle curve with a 'You are here' dot); every return pushes deeper",
+  "where": "references/picture/ (set 1)",
+  "evidence": [
+   {
+    "reference": "references/picture/2026-12-01_moon_dying-civilisations.md",
+    "result": "seen in a reference the user picked (set 1), not yet tried by us"
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "recipe.witness-clip-on-matte",
+  "name": "Witness clips on a matte",
+  "kind": "example",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "what": "Vertical phone footage centred on a flat charcoal matte, no blurred side bars, tiny monospace 'VIA TELEGRAM' credit; one accent colour for marks",
+  "where": "references/picture/ (set 1)",
+  "evidence": [
+   {
+    "reference": "references/picture/2026-12-01_sam-ellis_iran-miscalculation.md",
+    "result": "seen in a reference the user picked (set 1), not yet tried by us"
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "recipe.leader-label",
+  "name": "Label with a leader line",
+  "kind": "example",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "what": "A circle drawn on the subject, a dot-and-line leader to a coloured pill whose text wipes in",
+  "where": "references/picture/ (set 1)",
+  "evidence": [
+   {
+    "reference": "references/picture/2026-12-01_sam-ellis_iran-miscalculation.md",
+    "result": "seen in a reference the user picked (set 1), not yet tried by us"
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "recipe.headline-rebuilt",
+  "name": "Headlines rebuilt, not screenshotted",
+  "kind": "example",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "what": "News headline typed letter by letter on a dark slate in the channel's type, a bar wipes behind the key word, source in mono",
+  "where": "references/picture/ (set 1)",
+  "evidence": [
+   {
+    "reference": "references/picture/2026-12-01_sam-ellis_iran-miscalculation.md",
+    "result": "seen in a reference the user picked (set 1), not yet tried by us"
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "recipe.real-3d-place",
+  "name": "Real 3D place",
+  "kind": "example",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "what": "Photoreal 3D terrain/city (photogrammetry tiles or similar) for shots that cannot be filmed: arrivals from orbit, an event over a real place",
+  "where": "references/picture/ (set 1)",
+  "evidence": [
+   {
+    "reference": "references/picture/2026-12-01_johnny-harris_nukes.md",
+    "result": "seen in a reference the user picked (set 1), not yet tried by us"
+   },
+   {
+    "reference": "references/picture/2026-12-01_long-haul_flying-aircraft-carriers.md",
+    "result": "seen in a reference the user picked (set 1), not yet tried by us"
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "recipe.typed-quote-archive-voice",
+  "name": "Typed quote with the archive voice",
+  "kind": "example",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "what": "Small framed portrait centred on black, the quote types out in mono while the person's real recorded voice plays",
+  "where": "references/picture/ (set 1)",
+  "evidence": [
+   {
+    "reference": "references/picture/2026-12-01_hoog_madrid-metro.md",
+    "result": "seen in a reference the user picked (set 1), not yet tried by us"
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "recipe.counter-with-growth",
+  "name": "Counter with growth",
+  "kind": "example",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "what": "A year/number counter runs while the thing it measures grows on screen in step, on mechanical ticks",
+  "where": "references/picture/ (set 1)",
+  "evidence": [
+   {
+    "reference": "references/picture/2026-12-01_hoog_madrid-metro.md",
+    "result": "seen in a reference the user picked (set 1), not yet tried by us"
+   }
+  ],
+  "used_in": []
  }
 ]
