@@ -34,7 +34,8 @@
   "versions": "1wo9ofWPNMtr90LoXVeXG6amL7yZ7wC6d",
   "work": "1L3l0Bh_-kzQgA17VWU-EXM7oD7ll3jD0",
   "output_folder": "1wo9ofWPNMtr90LoXVeXG6amL7yZ7wC6d",
-  "note": "Studio/projects/ma-indar: input holds links to the originals in rvc_project (input_folder, unchanged); new outputs go to versions/ (output_folder), the finished video to final/. legacy_* = the re-pacer folders, linked from versions/ and work/."
+  "note": "Studio/channels/Tarik Dante/ma-indar: input holds links to the originals in rvc_project (input_folder, unchanged); new outputs go to versions/ (output_folder), the finished video to final/. legacy_* = the re-pacer folders, linked from versions/ and work/.",
+  "channel_folder": "1FAp4p0Mw44l1zXIqG1DYBzk5vMLRsO95"
  },
  "previews": {
   "voice_v5.wav": {

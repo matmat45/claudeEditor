@@ -65,14 +65,16 @@ Inputs, archive, assets and deliverables live in the user's Drive; `project.json
 Studio/
   READ ME                                 the user's guide to this layout (a Google Doc; keep it in sync with this section)
   inbox/                                  USER: drops anything (references, examples, assets, takes); the agent files it
-  projects/<project>/input/               USER: script, take, transcript (Ma-Indar: links to the originals in rvc_project)
-  projects/<project>/final/               USER: the finished video, ready to upload
-  projects/<project>/versions/            agent: every round's previews, versioned, never overwritten
-  projects/<project>/work/                agent: working files during the project; cleaned when it is done
+  channels/<Channel Name>/<project>/input/     USER: script, take, transcript (Ma-Indar: links to the originals in rvc_project)
+  channels/<Channel Name>/<project>/final/     USER: the finished video, ready to upload
+  channels/<Channel Name>/<project>/versions/  agent: every round's previews, versioned, never overwritten
+  channels/<Channel Name>/<project>/work/      agent: working files during the project; cleaned when it is done
   library/{footage,photos,textures,sounds,music,fonts,luts,models}/   agent: curated assets (catalogued in library/catalog.json)
   references/                             agent: reference material the user sent, filed
 ```
-Projects sit flat under `projects/`; the channel is metadata in `project.json` (no folder moves when a channel is named).
+Projects sit under their channel's folder so the user sees the same grouping as the repo (`channels/`); a project
+without a channel yet sits in `channels/_unassigned/` and is moved (`drive.move`, ids stay valid) when the channel is
+named. Channel folder ids: `studio.json → channel_folders`.
 The user's one rule (in the READ ME): never delete or rename inside Studio; ask in chat instead. Existing folders outside
 Studio are linked with Drive shortcuts, never moved. Helpers: `pacer/drive.py` (`mkpath`, `shortcut`, `write_doc`,
 `upload`, `ls`).

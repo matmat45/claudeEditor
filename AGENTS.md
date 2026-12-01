@@ -90,7 +90,7 @@ reuses it in minutes.
 | `channels/` | one style bible per YouTube channel; `_default/` until the user starts one |
 | `references/` | what the user admires (pacing transcripts, edits, sound), measured, with their words |
 | `library/` | curated reusables (methods, code pieces, assets in Drive) with status proven / trial / retired |
-| `studio.json` | the Google Drive layout (`Studio/`: inbox, projects, library, references): folder ids |
+| `studio.json` | the Google Drive layout (`Studio/`: inbox, channels/<channel>/<project>, library, references): folder ids |
 | `docs/workflow.md` | the stages, commands, checkpoints, what to show the user |
 | `docs/user-profile.md` | who you work for: decisions, words, sensitivities, vision |
 | `docs/learning-loop.md` | how feedback, references and reusables become knowledge |

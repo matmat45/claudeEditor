@@ -114,3 +114,18 @@ def write_doc(name, parent, text):
     req = urllib.request.Request(url, data=body, method=method, headers={'Authorization': 'Bearer ' + token(),
                                  'Content-Type': f'multipart/related; boundary={b}'})
     return json.load(urllib.request.urlopen(req))['id']
+
+
+def _patch(file_id, meta, params=''):
+    req = urllib.request.Request(f'{API}/{file_id}?fields=id,name,parents{params}', data=json.dumps(meta).encode(), method='PATCH',
+                                 headers={'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json'})
+    return json.load(urllib.request.urlopen(req))
+
+
+def rename(file_id, name):
+    return _patch(file_id, {'name': name})
+
+
+def move(file_id, new_parent, old_parent):
+    """move a file or folder (its id, contents and any links to it stay valid)"""
+    return _patch(file_id, {}, f'&addParents={new_parent}&removeParents={old_parent}')
