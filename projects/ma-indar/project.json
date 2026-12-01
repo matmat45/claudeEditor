@@ -75,8 +75,8 @@
   }
  },
  "status": {
-  "stage": "picture: round 1 (0:00-1:22) on the video desk, waiting for notes",
-  "next": "Read video desk round 1 notes (video-review-round skill), revise the cut, then the sound pass (music spotting + atmos/SFX) on the approved picture. Then continue the picture from 1:22.",
+  "stage": "picture v1 rejected whole (\"amateurish, no premium taste\"); waiting for the user's references",
+  "next": "Learn from the references the user will bring (add-reference skill), then propose a new direction in words and stills before rendering anything. Set up the Lightning Studio as an extra machine (Remote Control) for downloads that the cloud session gets blocked on.",
   "updated": "2026-12-01"
  },
  "archive": {

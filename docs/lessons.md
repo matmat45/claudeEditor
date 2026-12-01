@@ -128,3 +128,12 @@ music work. 28 onwards: picture, desks and tooling.
 38. **Dashed outlines from a non-scaling stroke** (picture v1 draft): `vector-effect: non-scaling-stroke` makes Chrome
     read `stroke-dasharray` in screen pixels, so a `pathLength`-based draw-on rendered as dashes. → Draw-on paths use a
     stroke width in map units (`motion/src/map.tsx`).
+39. **A whole picture direction built without a reference was rejected as amateurish** (Ma-Indar video r1, 2026-12-01).
+    The user: "the entire thing is bad, looks amateurish, no premium taste at all, i couldn't leave any note". I built a
+    look from my reading of "Johnny Harris" plus the research screenshots, with every element drawn in code (flat
+    clippings, vector maps, plain type on a dark board, a CSS TV), and showed it as 82 finished seconds. Nothing in it had
+    been measured against a real premium edit, and the user had approved no direction. Same failure shape as the six
+    score sketches (lessons 26–27): synthesising what professionals craft, and judging it by my own checks. → No picture
+    direction without references the user supplied, studied frame by frame (`add-reference`); before rendering a
+    sequence, show the direction as a few stills or a 5–10 s test next to the reference frames and get a yes; premium
+    material (real footage, real 3D/compositing, licensed or generated imagery) over code-drawn stand-ins.

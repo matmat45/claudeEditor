@@ -46,7 +46,7 @@ Audio Review Desk: https://claude.ai/artifact/4gdXJD8e6a27nzUsp7vqHm (private to
 ## Picture rounds (video desk: rounds/video/)
 | round | version | what changed | the user's verdict |
 |---|---|---|---|
-| r1 | picture v1, 0:00–1:22 | first pass: 22 shots from the research folder (clippings, Ministry demo, maps, counters); voice v9 + the real alert tone; no music or effects yet | waiting |
+| r1 | picture v1, 0:00–1:22 | first pass: 22 shots from the research folder (clippings, Ministry demo, maps, counters); voice v9 + the real alert tone; no music or effects yet | rejected whole, no notes: "looks amateurish, no premium taste at all ... just scrap this try" |
 
 ## Decision-list format history
 - v1: `gaps` as `[after, before, target, kind, why]` pairs + `stretch` list (old renderer, not runnable with `pacer`).

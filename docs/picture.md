@@ -23,7 +23,10 @@ Any shot can take `fadeIn`, `fadeOut`, `caption` (name tag) and `counter` (a num
 takes `flashes` (2-frame white hits) and `fadeOut`. Camera: `cam {from:[scale, cx, cy], to:[...], ease}` with (cx, cy) the
 point of the 1920×1080 content brought to the frame centre; every shot drifts slightly (deterministic "handheld").
 
-## Ma-Indar picture v1 (round 1, 0:00–1:22): the direction proposed
+## Ma-Indar picture v1 (round 1, 0:00–1:22): REJECTED whole
+The user: "the entire thing is bad, looks amateurish, no premium taste at all, i couldn't leave any note because the entire thing was that bad, just scrap this try". Kept below as a record of what not to repeat; do not reuse this direction.
+
+The direction that was proposed:
 The user's lean: Johnny Harris ("thats what the video will dictate"). Taken from it: evidence on a desk, marker work on
 documents, maps that move, numbers as events, cuts on the word. Made for this story rather than copied:
 - **The alert as the visual system.** Amber (#f5b301) and red (#e0322b), the two alert tiers, are the only accents; the

@@ -10,7 +10,7 @@ provisional until a Tarik Dante video confirms it.
 3. **Picture language**: not decided. Topic-specific choices every time (anti-template rule, `library/README.md`).
    Provisional, test clip only: a fade-in from black opened better than a hard cut with a slide (desk-test r0, blind);
    a long hold worked when something kept moving in it, a slow abstract drift did not.
-   Ma-Indar v1 proposes (not yet judged): night desk with printed clippings, amber/red accents taken from the alert
+   REJECTED (Ma-Indar v1, video r1, "amateurish, no premium taste at all"): night desk with printed clippings, amber/red accents taken from the alert
    tiers, moving maps from the Morocco point-of-view borders, numbers as events, cuts on the word (`docs/picture.md`).
    The user's current lean: Johnny Harris, "but thats what the video will dictate" (2026-12-01).
 4. **Sound**: designed with the picture. Premium and modern; thinking music under information, feeling music only where
@@ -18,5 +18,5 @@ provisional until a Tarik Dante video confirms it.
    (`docs/sound/score-attempts-2026.md`, `music/BRIEF.md` in each voice session).
 5. **Structure**: from the script (the user writes it with a listener map).
 6. **References**: none filed yet; named: James Jani, Johnny Harris, Sam Ellis.
-7. **Don'ts**: anything that looks templated; music synthesised from scratch; music that stops abruptly.
+7. **Don'ts**: anything that looks templated; the v1 look (code-drawn screenshots on a desk, flat vector maps, big plain numbers, a TV drawn in CSS) — amateurish; music synthesised from scratch; music that stops abruptly.
 8. **Evidence log**: 2026-12-01 channel named by the user; bible started from the studio defaults; Ma-Indar is its first video.
