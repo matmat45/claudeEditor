@@ -112,6 +112,21 @@ describing footage, transcribing, sorting asset searches, drafting shot lists to
 keeps the creative calls (taste, pacing, choreography) and checks everything delegated before it reaches the user.
 When the session *is* Antigravity, do the same work directly; nothing in this repo requires a particular agent.
 
+## Lightning Studio (the user's extra machine; its network is not blocked like Claude cloud's)
+- Studio **claudeArm** (CPU, free tier) in teamspace `training-optimization-project`. The user's own account.
+- Agent access from a cloud session: `pip install lightning-sdk`, then `lightning login --no-browser --no-keychain`
+  run in the background with its stdin on a fifo; the user approves the printed URL and sends the one-time code, which
+  goes into the fifo (same pattern as the Drive sign-in). The login lasts 7 days on that machine.
+- Then `lightning_sdk.Studio(name='claudeArm', teamspace=..., org=...)`: `.start()`, `.stop()`, `.run(cmd)`,
+  `upload_file` / `download_file`.
+- Not usable: an API key saved as a proxy network secret (Lightning wants it exchanged for a token first; sent as a
+  header it gets 401). SSH (port 22 is not proxied).
+- 2026-12-01: Lightning's platform was in an **API lockdown** (`/v1/config` → `apiLockdown: true`). Studio commands
+  were refused ("Studio command access refused", 403); sandboxes, jobs, SSH and file transfer were closed. Status and
+  start/stop still answered. Check `~/.lightning/lockdown_flags.json` after any CLI call before debugging further.
+- Claude Code on the Studio plus `claude remote-control` is the other route. It is independent of Lightning's API, but
+  the user's sign-in there failed twice (the localhost callback, then the paste prompt).
+
 ## Local storage (the working set)
 Drive (≈5 TB) is the store; the machine holds only what the current step needs. Cloud machines have limited disk
 (Claude cloud ≈ 60 GB free here; lightning.ai and others can be smaller).
