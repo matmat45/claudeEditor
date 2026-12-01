@@ -41,11 +41,19 @@ The `session-start` skill does all of this.
 The user wants to create, not administer: "I just want to make sure that this can be taken care off without me worrying
 about it".
 - **The user**: scripts and voice takes; watching and listening on the desks and saying what they feel (vague is fine);
-  references with a line on why; decisions at forks (blind tests, a channel's identity); access when asked (Drive
-  sign-in, an API key, pressing Run on a Colab notebook); merging the working branch into `main` when asked.
-- **You**: everything else. Folders, code, data, Drive organisation, asset licences, research, new tools and models,
-  recording what was learned. Never ask the user to manage files or the repo's structure; ask only what needs their
+  references and examples of any kind (videos, pictures, code, transcripts; a link in chat or a file in the Drive
+  inbox) with a line on why; decisions at forks (blind tests, a channel's identity); sign-ins when asked (Drive,
+  Colab, Antigravity, an API key form); merging the working branch into `main` when asked.
+- **You**: everything else. Folders, code, data, Drive organisation, local disk (`docs/environment.md` → local storage),
+  asset licences, research, Colab, new tools and models, recording what was learned. Never ask the user to manage files or the repo's structure; ask only what needs their
   taste, their decision or their account, and explain choices in plain words.
+
+## The services the agent drives
+Google Drive (`gcloud`), Google Colab (the official Colab CLI: GPU runtimes), APIs with free material (Pexels, Pixabay,
+Freesound …), sources without APIs (public-domain archives, the web through Playwright), and the user's Antigravity CLI
+(image generation; fast Gemini models such as Hydrogen for bulk labour). The user only signs in when asked; how and how
+long each sign-in lasts: `docs/environment.md`. The orchestrating agent keeps the creative calls and checks delegated
+work before the user sees it. When you *are* Antigravity, do directly what this repo would delegate to its CLI.
 
 ## Extending the toolbox
 Production will need tools that are not here yet: open-source models on a Colab GPU (image to 3D, depth, relighting,

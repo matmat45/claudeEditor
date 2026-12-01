@@ -33,6 +33,20 @@ Never in git, chat or commit messages. Two ways to provide them:
 | `FREESOUND_API_KEY` | CC sound effects and ambiences | freesound.org/apiv2/apply |
 | `ELEVENLABS_API_KEY` | optional: generated music / SFX | elevenlabs.io → API keys |
 
+## Sign-ins and how long they last
+The agent handles the services; the user only signs in when asked (the user, 2026-12-01: "you handle my google drive
+using gcloud, google colab, any sites that need api ... I can authenticate you signing in").
+- **API keys** (Pexels, Pixabay, Freesound, ElevenLabs …): saved once and kept. In Claude cloud, a network secret on the
+  environment (`request_credential`; every future session of that environment has it); elsewhere, `.env`.
+- **Google sign-ins** (Drive through `gcloud`, the Colab CLI, the Antigravity CLI) are OAuth logins stored on the
+  machine. They last as long as the machine: on the user's computer or a persistent cloud machine (lightning.ai),
+  for good; in a Claude cloud session, while its container lives (a resumed session often keeps it), and a new
+  container asks again (a link and a code, ~30 s per service). Making them survive new containers means saving the
+  login's refresh credential as an environment variable that the session restores at start; it is then stored in plain
+  text in the user's personal environment and readable by any code those sessions run, so it is the user's call
+  (not set up as of 2026-12-01). Service accounts are not an option for a personal Drive (they have no storage quota for
+  uploads).
+
 ## Google Drive
 Inputs, archive, assets and deliverables live in the user's Drive; `project.json → drive` holds the folder ids.
 - **Cloud container** (signed in once per container, by the user):
@@ -49,6 +63,7 @@ Inputs, archive, assets and deliverables live in the user's Drive; `project.json
 ## Drive layout (set up by the agent at the first Drive sign-in; the user does not need to maintain it)
 ```
 Studio/
+  inbox/                                  the user drops anything here (references, assets, takes); the agent files it
   channels/<channel>/<project>/input/     the user drops script, take, transcript export here
   channels/<channel>/<project>/output/    renders, previews, deliveries (versioned subfolders)
   library/{footage,photos,textures,sounds,music,fonts,luts,models}/   curated assets, catalogued in library/catalog.json
@@ -75,11 +90,35 @@ Playwright with Chromium (preinstalled in Claude cloud: `require('playwright')`,
 `npm i -g playwright && npx playwright install chromium`. `python -m editor shot <url> <out.png>` takes a full-page
 screenshot (references, layouts, a creator's page). Pages that refuse automated access (403) are noted, not forced.
 
+## Colab (GPU work, driven by the agent)
+The official **Google Colab CLI** (Apache 2.0, June 2026) lets an agent open a Colab runtime with a GPU, run scripts on it
+and fetch the results from the terminal (`colab new --gpu …`, `colab exec …`); it ships a `COLAB_SKILL.md` for agents.
+The user signs in once per machine (above) and is not otherwise involved. Use it for heavy renders and for open-source
+models (image to 3D, depth, relighting, upscaling, interpolation, stem separation, voice and sound models). Each tool
+that proves useful gets a script under `colab/` and a library entry (`AGENTS.md` → extending the toolbox). Install and
+sign in the first time a step needs it; follow its skill file and its GitHub README for the current commands.
+
+## Antigravity CLI (delegation, when the session is not Antigravity itself)
+The user's Antigravity CLI (Google sign-in) gives access to Gemini models: image generation, and fast models such as
+Gemini 4 Hydrogen (confirmed in the Antigravity app, Nov 2026; check `/model` in the CLI) for bulk labour: tagging and
+describing footage, transcribing, sorting asset searches, drafting shot lists to be refined. The orchestrating agent
+keeps the creative calls (taste, pacing, choreography) and checks everything delegated before it reaches the user.
+When the session *is* Antigravity, do the same work directly; nothing in this repo requires a particular agent.
+
+## Local storage (the working set)
+Drive (≈5 TB) is the store; the machine holds only what the current step needs. Cloud machines have limited disk
+(Claude cloud ≈ 60 GB free here; lightning.ai and others can be smaller).
+- Download per step, not per project: the shots being edited, not the whole library. Work at 480p proxies where the
+  step allows; full resolution only for the final render.
+- Upload results to the project's output folder, list the folder to confirm (lesson 23), then free the local copy.
+- `python -m editor cache` shows each project's local files; `--clean <p>` frees its regenerable cache. The doctor warns
+  under 20 GB free. Never delete anything that exists only locally.
+
 ## Rendering
 - **Here** (4 CPU cores in a cloud session): voice stage and 480p previews are fast (below). Measure the first real
   picture render before moving it.
-- **Colab** (planned with the first real project; the user named an L4 GPU): notebooks in `colab/` that mount Drive,
-  clone this repo, run one step and write to Drive. Remotion draws each frame in headless Chrome: a GPU mostly helps
+- **Colab** through the Colab CLI (above; the user named an L4 GPU): scripts in `colab/` run one step and write to
+  Drive. Remotion draws each frame in headless Chrome: a GPU mostly helps
   WebGL/3D-heavy compositions and hardware encoding, while plain 2D motion graphics scale with CPU cores. Decide per
   project with a timed test, then record the numbers here.
 

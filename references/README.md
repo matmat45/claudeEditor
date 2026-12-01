@@ -1,7 +1,10 @@
 # References: what the user admires, measured
 
 The user brings examples of what they like ("me adding examples i saw other creators doing that I liked") for every
-domain: pacing ("transcripts from videos I like their pacing"), picture, scoring, sound design. A reference is evidence,
+domain: pacing ("transcripts from videos I like their pacing"), picture, scoring, sound design, and in any form: "can
+be a video or even code or pictures", often found while browsing social media. The user's only job is to hand it over
+(a link in chat, or the file dropped in the Drive inbox, `Studio/inbox/`) with a line on what they like; the agent
+analyses, measures, files and learns from it. A reference is evidence,
 like a rating: it changes rules only through `docs/learning-loop.md`, provisional until a second one agrees.
 Skill: `add-reference`.
 
@@ -10,7 +13,16 @@ references/
   pacing/<yyyy-mm-dd>_<slug>.md     a timed transcript or a video whose pacing the user likes
   picture/<yyyy-mm-dd>_<slug>.md    an edit, a shot, a motion-graphics move, a look, a title sequence
   sound/<yyyy-mm-dd>_<slug>.md      a score, sound design, an atmosphere, a mix
+  code/<yyyy-mm-dd>_<slug>.md       a snippet, repo, shader, Remotion/After Effects technique, a tool
 ```
+Pictures (stills, posters, thumbnails, screenshots of a look) go under `picture/`.
+
+## Getting the material
+- Links to public pages: screenshots with `python -m editor shot`; text and code read directly.
+- Social platforms (Instagram, TikTok, X, Facebook) usually block automated downloads or need a login: ask the user to
+  drop the file (or a screen recording) in `Studio/inbox/`, never to fight the site. YouTube: ask for the file or the
+  timestamps of interest rather than scraping.
+- The file is moved from the inbox to `Studio/references/` and logged here; the inbox stays empty.
 A reference about several domains goes in the first one that matters and links the others.
 
 ## Entry format

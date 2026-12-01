@@ -52,6 +52,31 @@ def _probe(url, key):
         return None
 
 
+def _size(path):
+    tot = 0
+    for d, _, fs in os.walk(path):
+        for f in fs:
+            try:
+                tot += os.path.getsize(os.path.join(d, f))
+            except OSError:
+                pass
+    return tot
+
+
+def cache(project=None, clean=False):
+    """Report local working files per project; with clean, delete a project's .cache (regenerable: Drive downloads,
+    previews, desk builds, marks). renders/ is never touched here: delete a render only after its Drive upload is listed."""
+    for pd in sorted(glob.glob(os.path.join(REPO, 'projects', '*'))):
+        name = os.path.basename(pd)
+        if project and name != project:
+            continue
+        c, r = _size(os.path.join(pd, '.cache')), _size(os.path.join(pd, 'renders'))
+        print(f'{name:20s} cache {c / 1e9:6.2f} GB   renders {r / 1e9:6.2f} GB')
+        if clean and project == name and os.path.isdir(os.path.join(pd, '.cache')):
+            shutil.rmtree(os.path.join(pd, '.cache')); print(f'  removed {name}/.cache ({c / 1e9:.2f} GB)')
+    print(f'free: {shutil.disk_usage(REPO).free / 1e9:.0f} GB')
+
+
 def doctor(online=False):
     load_env(); have = {}
     line = lambda ok, name, note='': print(f"  {'ok  ' if ok else 'MISS'} {name}" + (f"  — {note}" if note else ''))
@@ -75,6 +100,11 @@ def doctor(online=False):
     line(bool(mms), 'MMS aligner model', '' if mms else 'downloads by itself on the first `pacer align` (1.2 GB)')
     sk = os.path.isdir(os.path.join(REPO, '.agents', 'skills'))
     line(sk, '.agents/skills → .claude/skills', '' if sk else 'run bash setup.sh (other agents find the skills there)')
+    print('== disk (Drive is the store; this machine only holds the working set)')
+    free = shutil.disk_usage(REPO).free / 1e9
+    caches = sum(_size(d) for d in glob.glob(os.path.join(REPO, 'projects', '*', '.cache'))) / 1e9
+    line(free > 20, f'{free:.0f} GB free, project caches {caches:.1f} GB',
+         '' if free > 20 else 'low: `python -m editor cache --clean <p>` for finished steps (docs/environment.md → storage)')
     print('== credentials (values never shown)')
     drive = False
     if have['gcloud']:

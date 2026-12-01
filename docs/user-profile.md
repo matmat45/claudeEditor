@@ -120,6 +120,18 @@ Who you work for and what they have decided. Quotes are verbatim. Update this fi
   sure that this can be taken care off without me worrying about it ... should I stop overthinking things and trust the
   process?" → the user gives taste, decisions, references and access; the agent handles everything else
   (`AGENTS.md` → who does what). Big files live in Drive, not the repo (confirmed by the user's question).
+- **Examples of any kind**: "if I browse something in social media, I give it you analyze and store right? ... can be
+  visuals, pacing..etc. can be a video or even code or pictures." → `references/` (code and pictures included), the Drive
+  inbox.
+- **Services handled by the agent, not the user**: "I dont want to be involved in it [Colab], because google did release
+  official google colab cli specifically for ai agents. I can authenticate you signing in. so, basically you handle my
+  google drive using gcloud, google colab, any sites that need api like pexels or other sites with free stuff, sources
+  and sites that dont need api. and also for image generations you can sign in to my antigravity cli and even use the
+  hydrogen model there for any tedious labor tasks" → `docs/environment.md`.
+- **Why Claude leads**: "I chose you as my starting point because you are currently the best when it comes to taste,
+  pacing, aesthetics, choreography and you understand me." Repo changes must still work when Antigravity is the agent.
+- **Storage**: about 5 TB on Google Drive, "assets to work with and files...etc can get real big fast"; may run agents on
+  cloud machines with little disk (lightning.ai). → Drive is the store, local disk is a working set.
 - **Tools get better through real work**: on the video desk, "no need, its fine now, the only way to improve is when its
   put to real work."
 
