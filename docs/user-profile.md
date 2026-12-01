@@ -206,3 +206,9 @@ Who you work for and what they have decided. Quotes are verbatim. Update this fi
 - Delegation (2026-12-01): "antigravity can do the job and does not get blocked, utilize it to research and get what
   needed, leave youtube and any tedious work for it as I mentioned earlier." Hydrogen (Gemini 4, Google AI Pro quota) is
   the workhorse for YouTube, research and labour; the orchestrating agent keeps the taste calls and checks its work.
+- Craft brief (2026-12-01, verbatim): "think as a pro editor with creative eye that takes the viewers attention map into
+  consideration and optimize for small mobile screens, thats what pro editors do. they reduce eye fatigue, and immerse
+  viewers with good transitions, no frantic cuts...etc with good pacing so watching and understanding feels
+  effortless." Also: "you can create custom assets, antigravity can generate images, it can take references to generate
+  images also"; "not just images but also videos need to be made interesting".
+

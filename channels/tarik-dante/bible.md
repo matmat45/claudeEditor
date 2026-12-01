@@ -18,6 +18,10 @@ provisional until a Tarik Dante video confirms it.
    r2 stills (2026-12-01) "feel cheap": default-looking Arabic type (IBM Plex Sans Arabic), flat compositions, no
    texture, flat photos. Kept (not criticised): real headlines, the official alert, real epicentre photos, the beat ideas.
    3D place shots parked for a later video (too slow to iterate: ~13 min/frame on the Studio CPU).
+3b. **Viewing (the user's brief, 2026-12-01)**: edit for the viewer's attention map (where the eye is at the cut, where
+   it must go next) and for small phone screens (big, few elements; text readable at phone size); low eye fatigue;
+   immersive transitions; no frantic cuts; pacing that makes understanding effortless. Footage gets the same care as
+   stills. Custom assets may be generated (Antigravity image generation, reference-guided) when real material is missing.
 4. **Sound**: designed with the picture. Premium and modern; thinking music under information, feeling music only where
    earned; no constant bed, no drone, no frantic stops, not orchestral; sound candy at turns
    (`docs/sound/score-attempts-2026.md`, `music/BRIEF.md` in each voice session).
