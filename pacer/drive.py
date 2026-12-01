@@ -76,3 +76,41 @@ def upload(path, parent, name=None, mime='application/octet-stream'):
     with open(path, 'rb') as f:
         req = urllib.request.Request(loc, data=f.read(), method='PUT', headers={'Content-Type': mime})
         return json.load(urllib.request.urlopen(req))
+
+
+def _post_json(url, meta):
+    req = urllib.request.Request(url, data=json.dumps(meta).encode(), method='POST',
+                                 headers={'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json'})
+    return json.load(urllib.request.urlopen(req))
+
+
+def mkpath(path, parent='root'):
+    """'Studio/projects/x/input' -> id of the last folder, creating any missing ones"""
+    for part in [p for p in path.split('/') if p]:
+        parent = mkdir(part, parent)
+    return parent
+
+
+def shortcut(target_id, parent, name):
+    """a Drive shortcut (a link, not a copy: nothing moves, nothing is duplicated); returns its id"""
+    ex = find(name, parent)
+    if ex:
+        return ex['id']
+    return _post_json(API + '?fields=id', {'name': name, 'mimeType': 'application/vnd.google-apps.shortcut', 'parents': [parent],
+                                           'shortcutDetails': {'targetId': target_id}})['id']
+
+
+def write_doc(name, parent, text):
+    """create or replace a Google Doc from plain text; returns its id"""
+    ex = find(name, parent)
+    meta = {'name': name, 'mimeType': 'application/vnd.google-apps.document'}
+    if ex:
+        url, method = f'{UP}/{ex["id"]}?uploadType=multipart&fields=id', 'PATCH'
+    else:
+        url, method = UP + '?uploadType=multipart&fields=id', 'POST'; meta['parents'] = [parent]
+    b = 'studio-boundary'
+    body = (f'--{b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{json.dumps(meta)}\r\n'
+            f'--{b}\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n{text}\r\n--{b}--').encode('utf-8')
+    req = urllib.request.Request(url, data=body, method=method, headers={'Authorization': 'Bearer ' + token(),
+                                 'Content-Type': f'multipart/related; boundary={b}'})
+    return json.load(urllib.request.urlopen(req))['id']

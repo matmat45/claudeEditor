@@ -134,6 +134,9 @@ Who you work for and what they have decided. Quotes are verbatim. Update this fi
   cloud machines with little disk (lightning.ai). → Drive is the store, local disk is a working set.
 - **GitHub**: "I dont want to be involved in this github technicalities, I am no coder, so please, onwards handle it for
   me" (2026-12-01) → the agent commits, opens pull requests and merges into `main` itself at every checkpoint.
+- **Drive layout** (2026-12-01): asked for things to be "neat for this project and next projects" and to know "what folder
+  i should never touch or delete" → `Studio/` with three user places (inbox, input, final) and a READ ME; everything else is
+  the agent's.
 - **Tools get better through real work**: on the video desk, "no need, its fine now, the only way to improve is when its
   put to real work."
 
