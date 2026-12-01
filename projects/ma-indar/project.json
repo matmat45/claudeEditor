@@ -24,10 +24,17 @@
  },
  "drive": {
   "input_folder": "1gqnyyNvOXVB-3EKB2w4iFBk5NfqevY4X",
-  "output_folder": "17WMbH6ju_8DNVij_kEQXStuP9EyNNkjQ",
-  "output_path": "rvc_project/output/gemini_20261130_0907/v2/paced",
-  "work_folder": "1W_2Rjkeoky_qYBKtGRljukg76SsxG9aK",
-  "session_folder": "1L72yb-HjgnyUvo3Ay_FWy7pZ_78mT-Fu"
+  "legacy_output_folder": "17WMbH6ju_8DNVij_kEQXStuP9EyNNkjQ",
+  "legacy_output_path": "rvc_project/output/gemini_20261130_0907/v2/paced",
+  "legacy_work_folder": "1W_2Rjkeoky_qYBKtGRljukg76SsxG9aK",
+  "legacy_session_folder": "1L72yb-HjgnyUvo3Ay_FWy7pZ_78mT-Fu",
+  "studio_project": "18AJhplmltnusrdZsEyd-0Td9v3GJXh7D",
+  "input": "1mPBtycFdxPyt3aTbOYwK98-hy5GXCiXN",
+  "final": "1REo3kByxZoU-wEEviBqqYXUHj9mx_jNB",
+  "versions": "1wo9ofWPNMtr90LoXVeXG6amL7yZ7wC6d",
+  "work": "1L3l0Bh_-kzQgA17VWU-EXM7oD7ll3jD0",
+  "output_folder": "1wo9ofWPNMtr90LoXVeXG6amL7yZ7wC6d",
+  "note": "Studio/projects/ma-indar: input holds links to the originals in rvc_project (input_folder, unchanged); new outputs go to versions/ (output_folder), the finished video to final/. legacy_* = the re-pacer folders, linked from versions/ and work/."
  },
  "previews": {
   "voice_v5.wav": {
@@ -64,7 +71,7 @@
  },
  "status": {
   "stage": "voice done: v9 session delivered without a score (music/BRIEF.md). Picture not started.",
-  "next": "Picture stage, when the user picks this video: shot plan from session/timeline (words, markers, music rooms), visual sources, video desk round 1. Sound is designed with the cut (docs/workflow.md stage 3).",
+  "next": "Picture stage: shot plan from session/timeline (words, markers, music rooms), visual sources, video desk round 1. Sound is designed with the cut (docs/workflow.md stage 3). Drive: Studio/projects/ma-indar.",
   "updated": "2026-12-01",
   "voice": {
    "version": "v9",

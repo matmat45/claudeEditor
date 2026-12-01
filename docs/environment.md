@@ -60,17 +60,22 @@ Inputs, archive, assets and deliverables live in the user's Drive; `project.json
 - `--enable-gdrive-access` grants full Drive scope (gcloud has no read-only option): say so to the user; read only the
   project's input folder, write only to its output folder. After an upload, list the target folder (lesson 23).
 
-## Drive layout (set up by the agent at the first Drive sign-in; the user does not need to maintain it)
+## Drive layout (built 2026-12-01; ids in `studio.json`, per project in `project.json → drive`)
 ```
 Studio/
-  inbox/                                  the user drops anything here (references, assets, takes); the agent files it
-  channels/<channel>/<project>/input/     the user drops script, take, transcript export here
-  channels/<channel>/<project>/output/    renders, previews, deliveries (versioned subfolders)
-  library/{footage,photos,textures,sounds,music,fonts,luts,models}/   curated assets, catalogued in library/catalog.json
-  references/                             copies of reference videos or audio the user wants measured
+  READ ME                                 the user's guide to this layout (a Google Doc; keep it in sync with this section)
+  inbox/                                  USER: drops anything (references, examples, assets, takes); the agent files it
+  projects/<project>/input/               USER: script, take, transcript (Ma-Indar: links to the originals in rvc_project)
+  projects/<project>/final/               USER: the finished video, ready to upload
+  projects/<project>/versions/            agent: every round's previews, versioned, never overwritten
+  projects/<project>/work/                agent: working files during the project; cleaned when it is done
+  library/{footage,photos,textures,sounds,music,fonts,luts,models}/   agent: curated assets (catalogued in library/catalog.json)
+  references/                             agent: reference material the user sent, filed
 ```
-Folder ids go into `project.json → drive` and `library/catalog.json`. Existing projects keep their folders (Ma-Indar's
-are under `rvc_project/…`); move nothing without asking.
+Projects sit flat under `projects/`; the channel is metadata in `project.json` (no folder moves when a channel is named).
+The user's one rule (in the READ ME): never delete or rename inside Studio; ask in chat instead. Existing folders outside
+Studio are linked with Drive shortcuts, never moved. Helpers: `pacer/drive.py` (`mkpath`, `shortcut`, `write_doc`,
+`upload`, `ls`).
 
 ## Assets: where to find them, how to log them
 Log every asset when it is downloaded: source URL, author, licence, credit line, Drive id (`library/catalog.json` for
