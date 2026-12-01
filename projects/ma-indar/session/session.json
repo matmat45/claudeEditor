@@ -3,7 +3,7 @@
  "project": "ma-indar",
  "title": "ما-إنذار",
  "version": "v9",
- "exported": "2026-12-01T10:37:00Z",
+ "exported": "2026-12-01T10:43:48Z",
  "duration_s": 681.506,
  "sample_rate": 48000,
  "sources": {
@@ -44,74 +44,6 @@
   "voice_v9.wav": {
    "drive_id": "1nVcrmRSs0EWyVjtd2CNhrDCa-oI9Y9Eq",
    "note": "v8 + round-8 rating (8.3->8.4 2.6->2.0 s); repo render, deterministic"
-  },
-  "score_sketch1/sketch1_A_mix.wav": {
-   "drive_id": "1po5D0WyfnriVO5vR9OqtV-2SQP2v7ogy"
-  },
-  "score_sketch1/sketch1_A_music.wav": {
-   "drive_id": "1k81bJyuyLOZp5uKd8hgaejs37zN1qSDb"
-  },
-  "score_sketch1/sketch1_B_mix.wav": {
-   "drive_id": "10xyxQ1AMP9QdU0J3DPPIeBt3ZzPp2TM3"
-  },
-  "score_sketch1/sketch1_B_music.wav": {
-   "drive_id": "17_X-gS3Ik4-pIGP0o8RQ6xOy_yryaBZd"
-  },
-  "score_sk2_A_mix": {
-   "drive_id": "1twFjG3CuAsDO9XqRsi-734ReoVhroEvs",
-   "file": "score_sketch2/sk2_A_mix.wav"
-  },
-  "score_sk2_B_mix": {
-   "drive_id": "1m0hJrFZfPm7IkVFhhF3N7k6eeb08kxsG",
-   "file": "score_sketch2/sk2_B_mix.wav"
-  },
-  "score_sk2_A_music": {
-   "drive_id": "1sJdm7GdGmqq2uRxRnIDeBKgG-CQp7w61",
-   "file": "score_sketch2/sk2_A_music.wav"
-  },
-  "score_sk2_B_music": {
-   "drive_id": "1ZnDirXhZ6fv9joruwC1omZiWC0ITm-eQ",
-   "file": "score_sketch2/sk2_B_music.wav"
-  },
-  "score_sk3_A_mix": {
-   "drive_id": "17uQxgKpyD_LWXJFkuQfgocs5mwAHKmH0",
-   "file": "score_sketch3/sk3_A_mix.wav"
-  },
-  "score_sk3_B_mix": {
-   "drive_id": "1Rt40cfhNRdWykI96hiZl4VhfqnobFvGv",
-   "file": "score_sketch3/sk3_B_mix.wav"
-  },
-  "score_sk3_A_music": {
-   "drive_id": "1GI6H5Vfr9Zfx3pZxBDmAjz2CrRWbDAC0",
-   "file": "score_sketch3/sk3_A_music.wav"
-  },
-  "score_sk3_B_music": {
-   "drive_id": "1_RHilnehwsssWNpmujbrSL1hlx-mh5Nj",
-   "file": "score_sketch3/sk3_B_music.wav"
-  },
-  "score_sk4_mix": {
-   "drive_id": "1QT0H4ND6u2xG_wKJMVQphO0ODlDyEs4j",
-   "file": "score_sketch4/sk4_mix.wav"
-  },
-  "score_sk4_music": {
-   "drive_id": "1Vo5shVgr0SvAmMcxofGgBavcnet9-4xe",
-   "file": "score_sketch4/sk4_music.wav"
-  },
-  "score_sk5_mix": {
-   "drive_id": "1gIx5Y8BfH6bws8_Tuu0Fr2Ku4Nh1fzam",
-   "file": "score_sketch5/sk5_mix.wav"
-  },
-  "score_sk5_music": {
-   "drive_id": "1KmskUCSwKpnGv4xv-rbiaj_qibIOiAWg",
-   "file": "score_sketch5/sk5_music.wav"
-  },
-  "score_sk6_A_mix": {
-   "drive_id": "1elK1xcmEszSOIG7kSUZColee1WyLO9A2",
-   "file": "score_sketch6/sk6_A_mix.wav"
-  },
-  "score_sk6_B_mix": {
-   "drive_id": "1x0qrh04lcWaIXK-TlRoPsxYDQ6hG2Z7G",
-   "file": "score_sketch6/sk6_B_mix.wav"
   },
   "session_v9/voice_v9.wav": {
    "drive_id": "12H3uxJlS3UzxDOdWGCm9uf8yQmvCVRpd",
