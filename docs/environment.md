@@ -123,9 +123,28 @@ When the session *is* Antigravity, do the same work directly; nothing in this re
   header it gets 401). SSH (port 22 is not proxied).
 - 2026-12-01: Lightning's platform was in an **API lockdown** (`/v1/config` → `apiLockdown: true`). Studio commands
   were refused ("Studio command access refused", 403); sandboxes, jobs, SSH and file transfer were closed. Status and
-  start/stop still answered. Check `~/.lightning/lockdown_flags.json` after any CLI call before debugging further.
-- Claude Code on the Studio plus `claude remote-control` is the other route. It is independent of Lightning's API, but
+  start/stop as API calls were not verified. Check `~/.lightning/lockdown_flags.json` after any CLI call before
+  debugging further.
+- Claude Code on the Studio plus `claude remote-control` is another route. It is independent of Lightning's API, but
   the user's sign-in there failed twice (the localhost callback, then the paste prompt).
+
+### Studio bridge (the route in use; built 2026-12-01, the user approved each step)
+Commands and files travel through the user's own Google Drive (`Studio/bridge/`: to-studio, from-studio, done,
+transfer, status.json, studio_bridge.py; ids in `studio.json → bridge`). No public relay, no open port: only the user's
+Google account can write there. The auto-mode safety check refused a public relay (ntfy) and a background command runner
+set up without the user; the user then switched the permission mode and approved the build step by step.
+- **Studio side** (`bridge/studio_bridge.py`, standard library + gcloud): lives in the persistent studio folder
+  (`/teamspace/studios/this_studio`) with its own gcloud install and sign-in (`.gcloud`), polls to-studio every 3 s, runs
+  each command with `bash -lc` (default timeout 1 h, output tail 30 kB), writes `res-<id>.json`, a heartbeat every
+  minute. Starts itself from `.lightning_studio/on_start.sh` and `~/.bashrc`; a file lock keeps it to one copy.
+- **Agent side** (`editor/bridge.py`): `python -m editor.bridge status | run "<cmd>" [--timeout s] | put <local>
+  [studio path] | get <studio path> <local>`. Long jobs: start with `nohup … &` and read their log in later commands;
+  large outputs: write a file and `get` it.
+- **Setup on a Studio** (the user pastes one line in its terminal, then the code Google shows):
+  `cd /teamspace/studios/this_studio 2>/dev/null || cd ~; export CLOUDSDK_CONFIG=$PWD/.gcloud; [ -x google-cloud-sdk/bin/gcloud ] || (curl -sSL https://sdk.cloud.google.com | bash -s -- --disable-prompts --install-dir=$PWD >/dev/null 2>&1); google-cloud-sdk/bin/gcloud auth login --enable-gdrive-access --no-launch-browser && curl -sfo studio_bridge.py -H "Authorization: Bearer $(google-cloud-sdk/bin/gcloud auth print-access-token)" "https://www.googleapis.com/drive/v3/files/<studio.json → bridge.script>?alt=media" && python3 studio_bridge.py install`
+- After changing `bridge/studio_bridge.py`: upload it over the Drive copy and run `python3 "$BRIDGE" stop` then
+  `python3 "$BRIDGE" ensure` through the bridge (as one command: `… stop; sleep 1; python3 <path> ensure`).
+- Tested 2026-12-01 on a stand-in here: commands, a 300 kB file both ways (identical), restart via on_start.sh.
 
 ## Local storage (the working set)
 Drive (≈5 TB) is the store; the machine holds only what the current step needs. Cloud machines have limited disk

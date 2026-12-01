@@ -1,5 +1,5 @@
 {
- "what": "Google Drive layout of the studio (docs/environment.md \u2192 Drive layout). Folder ids; the user reads Studio/READ ME.",
+ "what": "Google Drive layout of the studio (docs/environment.md → Drive layout). Folder ids; the user reads Studio/READ ME.",
  "studio": "1DJTEcZwYS4sKXao0TWvn14ic3UKjUOpM",
  "inbox": "1O0rF5EIwAoNdIvl_alX4rqijbel4MpKE",
  "references": "1QCjaTjjTWkZVrOpulZlrrzT0dGYIAbSG",
@@ -17,5 +17,13 @@
  "channels": "1XIHllkJ0okzeSzk5WWwxMZ5bq9HbgA6t",
  "channel_folders": {
   "tarik-dante": "1FAp4p0Mw44l1zXIqG1DYBzk5vMLRsO95"
+ },
+ "bridge": {
+  "root": "1sO5vWVrPqYAy709WpSywzUVv6LrVFjdz",
+  "to-studio": "14Oht0DPUEt0Rt69z2ycHafx8Uh6UhVQt",
+  "from-studio": "1PIqBVlZVnSKeEtMh7-tdEcpwWGJ9iV7r",
+  "done": "1_65oYUqkPL14mgszcvvmtoOm4noDiaFR",
+  "transfer": "10xw2eGsbtxoHHyZ2W5HrttxRDqUWdbj3",
+  "script": "1XIR0e8uQpwaVLuB_Ay7TXVABu_sOalXC"
  }
 }
