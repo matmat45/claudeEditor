@@ -1,0 +1,22 @@
+{
+ "desk_title": "Video Review Desk",
+ "round": {
+  "title": "Desk test: try every tool",
+  "asks": [
+   "Play and pause by clicking the picture, step single frames with ‹1f and 1f›, and scrub the zoom strip down to single frames. Does it feel precise and quick enough?",
+   "Precision test (shot 7, from 0:58): circle target 5, box target 9, put an arrow on the orange square, drop a pin or two, and save it as a note. I will draw your marks on the frame myself and tell you which targets I see marked.",
+   "Leave one plain note and one section note (Select mode), rate two or three shots, pick an opening in the blind test, and tell me anything the desk is missing."
+  ],
+  "locked": [
+   ["This clip", "Made in code to test the desk. Nothing about your video is decided here."],
+   ["Preview", "480p, 30 fps. Every frame shows its number in the bottom-right corner, so you can check that the desk and the picture agree."]
+  ]
+ },
+ "tracks": [{"id": "test_v1", "label": "Test clip v1", "short": "v1", "video": "renders/test_v1.mp4"}],
+ "shots": "data/shots_v1.json",
+ "scenes": [{"n": 1, "name": "Opening", "t": 0}, {"n": 2, "name": "Body", "t": 6}, {"n": 3, "name": "Precision", "t": 58}],
+ "tests": [
+  {"id": "t1", "question": "Which opening works better?", "hint": "Both show the same title for 5 seconds. Watch each from the start.",
+   "options": [{"label": "A", "video": "renders/opening_A.mp4"}, {"label": "B", "video": "renders/opening_B.mp4"}]}
+ ]
+}

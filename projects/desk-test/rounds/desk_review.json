@@ -1,0 +1,169 @@
+{
+ "project": "Desk test",
+ "projectLatin": "",
+ "round": {
+  "id": "r0",
+  "n": 0,
+  "title": "Desk test: try every tool",
+  "asks": [
+   "Play and pause by clicking the picture, step single frames with ‹1f and 1f›, and scrub the zoom strip down to single frames. Does it feel precise and quick enough?",
+   "Precision test (shot 7, from 0:58): circle target 5, box target 9, put an arrow on the orange square, drop a pin or two, and save it as a note. I will draw your marks on the frame myself and tell you which targets I see marked.",
+   "Leave one plain note and one section note (Select mode), rate two or three shots, pick an opening in the blind test, and tell me anything the desk is missing."
+  ],
+  "locked": [
+   [
+    "This clip",
+    "Made in code to test the desk. Nothing about your video is decided here."
+   ],
+   [
+    "Preview",
+    "480p, 30 fps. Every frame shows its number in the bottom-right corner, so you can check that the desk and the picture agree."
+   ]
+  ]
+ },
+ "tracks": [
+  {
+   "id": "test_v1",
+   "label": "Test clip v1",
+   "short": "v1",
+   "fps": 30.0,
+   "fps_str": "30/1",
+   "w": 854,
+   "h": 480,
+   "duration": 72.0,
+   "frames": 2160,
+   "video": {
+    "parts": [
+     "video/test_v1.p0.mp4"
+    ],
+    "bytes": 9048589,
+    "type": "video/mp4"
+   },
+   "thumbs": {
+    "src": "thumbs/test_v1.jpg",
+    "everyFrames": 30,
+    "every": 1.0,
+    "tw": 160,
+    "th": 90,
+    "cols": 20,
+    "count": 72
+   },
+   "peaks": "peaks/test_v1.json",
+   "hi": "peaks/test_v1_hi.json",
+   "hiRate": 1000,
+   "master": {
+    "path": "renders/test_v1.mp4",
+    "w": 854,
+    "h": 480,
+    "frames": 2160
+   }
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "n": 1,
+   "t": 0,
+   "t2": 6,
+   "label": "Opening title card",
+   "kind": "title",
+   "source": "code (ffmpeg, test pattern)",
+   "why": "Opens the test. Fade in from black over 0.5 s, then holds."
+  },
+  {
+   "id": "s2",
+   "n": 2,
+   "t": 6,
+   "t2": 16,
+   "label": "Drifting colour field",
+   "kind": "motion",
+   "source": "code (ffmpeg, test pattern)",
+   "why": "Stands in for a slow motion-graphics move."
+  },
+  {
+   "id": "s3",
+   "n": 3,
+   "t": 16,
+   "t2": 26,
+   "label": "Grainy archive look",
+   "kind": "archive",
+   "source": "code (ffmpeg, test pattern)",
+   "why": "Stands in for archive footage: grey, grain, vignette."
+  },
+  {
+   "id": "s4",
+   "n": 4,
+   "t": 26,
+   "t2": 38,
+   "label": "Pattern b-roll",
+   "kind": "broll",
+   "source": "code (ffmpeg, test pattern)",
+   "why": "Stands in for b-roll with constant small movement."
+  },
+  {
+   "id": "s5",
+   "n": 5,
+   "t": 38,
+   "t2": 48,
+   "label": "Lower third over a gradient",
+   "kind": "text",
+   "source": "code (ffmpeg, test pattern)",
+   "why": "A name/role lower third slides in at 1 s."
+  },
+  {
+   "id": "s6",
+   "n": 6,
+   "t": 48,
+   "t2": 58,
+   "label": "Colour bars",
+   "kind": "reference",
+   "source": "code (ffmpeg, test pattern)",
+   "why": "Reference picture for judging colour on your screen."
+  },
+  {
+   "id": "s7",
+   "n": 7,
+   "t": 58,
+   "t2": 72,
+   "label": "Precision targets",
+   "kind": "graphic",
+   "source": "code (ffmpeg, test pattern)",
+   "why": "Nine numbered targets and a moving square: try circling one and see where your mark lands."
+  }
+ ],
+ "scenes": [
+  {
+   "n": 1,
+   "name": "Opening",
+   "t": 0
+  },
+  {
+   "n": 2,
+   "name": "Body",
+   "t": 6
+  },
+  {
+   "n": 3,
+   "name": "Precision",
+   "t": 58
+  }
+ ],
+ "words": [],
+ "tests": [
+  {
+   "id": "t1",
+   "question": "Which opening works better?",
+   "hint": "Both show the same title for 5 seconds. Watch each from the start.",
+   "options": [
+    {
+     "label": "A",
+     "src": "tests/t1_A.mp4"
+    },
+    {
+     "label": "B",
+     "src": "tests/t1_B.mp4"
+    }
+   ]
+  }
+ ]
+}

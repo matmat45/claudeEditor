@@ -1,0 +1,15 @@
+# media and caches live outside git (Google Drive / regenerable)
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.m4s
+*.wav
+*.mp3
+*.flac
+*.npy
+projects/*/.cache/
+projects/*/renders/
+__pycache__/
+*.pyc
+.DS_Store
