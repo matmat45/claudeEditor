@@ -46,6 +46,18 @@ using gcloud, google colab, any sites that need api ... I can authenticate you s
   text in the user's personal environment and readable by any code those sessions run, so it is the user's call
   (not set up as of 2026-12-01). Service accounts are not an option for a personal Drive (they have no storage quota for
   uploads).
+- **Colab in Claude cloud sessions** (the user approved, 2026-12-01: "about the colab sign in, sure, do it"): the sign-in
+  is kept on the user's Studio (`~/.config/claude-colab/`, mode 600; it travels once through the bridge's transfer
+  folder and that copy is deleted). The doctor restores it at session start (`python -m editor.colab_gpu load-token`);
+  after a fresh sign-in, `save-token`. Drive and Antigravity still ask in a new container.
+
+### Which machine am I on (the user, 2026-12-01: "the studio workflow is unique to you")
+- **A Claude cloud session** (fresh container each time, network limited): the Studio bridge, the Studio's Antigravity
+  CLI, and the Colab sign-in copy on the Studio exist for this case only.
+- **A persistent machine** (the user's computer with Antigravity, the Studio itself, any lasting server): no bridge and
+  no sign-in copies. Run everything here: `bash setup.sh`, sign in once per service (it lasts), call Colab, Drive and
+  YouTube directly. When the agent *is* Antigravity, Hydrogen work is done directly, not through `agy -p`. On a desktop
+  the Colab CLI uses the system keyring (`editor/colab_gpu.py → file_keyring()`).
 
 ## Google Drive
 Inputs, archive, assets and deliverables live in the user's Drive; `project.json → drive` holds the folder ids.
@@ -117,6 +129,12 @@ certain gpu might not be available, but you need to keep trying if waiting for i
   the L4's 8.9 s. So drafts and finishes take a T4 first (an L4 adds nothing there); open-source models wait up to 10
   min for an L4 (24 GB, faster), then an A100. Balance on 2026-12-01: 651 units.
 - **Machine**: L4 runtime = 12 vCPUs, 52 GB RAM, NVENC (h264/hevc/av1), torch 2.14 (CUDA), OpenCV 4.14 preinstalled.
+- **Drive on a Colab machine** without a sign-in link: `run_job(..., drive=True)` hands the job a short-lived Drive token
+  (about an hour) from the driving machine and `colab/drive_io.py` (`get`, `put`, `ls`) uses it. Measured 2026-12-01:
+  a 171 MB file came down in 3.6 s (48 MB/s), far faster than `colab upload` from a cloud session, so large inputs go
+  Drive → Colab directly. `colab drivemount` is not used: it asks for the user's consent in a browser on every new
+  machine. Same Drive rules as everywhere (read input, write the output folder).
+- **Plain runtime**: `gpu([('CPU', 2)])` for I/O-only jobs (download, transcode); ready in 4 s.
 - **Picture builds**: `python -m editor.plates <spec> --draft --gpu` (below, Rendering). Each new open-source tool gets
   a script under `colab/` and a library entry (`AGENTS.md` → extending the toolbox).
 

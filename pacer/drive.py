@@ -129,3 +129,9 @@ def rename(file_id, name):
 def move(file_id, new_parent, old_parent):
     """move a file or folder (its id, contents and any links to it stay valid)"""
     return _patch(file_id, {}, f'&addParents={new_parent}&removeParents={old_parent}')
+
+
+def delete(file_id):
+    """permanently remove a file the agent created itself (bridge transfer copies); never the user's files"""
+    req = urllib.request.Request(f'{API}/{file_id}', method='DELETE', headers={'Authorization': 'Bearer ' + token()})
+    urllib.request.urlopen(req).close()

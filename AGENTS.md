@@ -124,8 +124,12 @@ collects notes in chat, then records them in `projects/<p>/rounds/` the same way
   was a mistake ... without having anything to look at"): sound is now designed with the picture. The old repo is the
   archive.
 - Channel **Tarik Dante** (`channels/tarik-dante/`), the user's first, named 2026-12-01.
-- `projects/ma-indar` (Tarik Dante) — voice done (v9 session, no score). Picture v1 (0:00–1:22) rejected whole as
-  amateurish (lesson 39); waiting for the user's references before any new direction.
+- `projects/ma-indar` (Tarik Dante) — voice done (v9 session, no score). Picture v1 rejected (lesson 39); references
+  studied, stills r2–r3, then a 15 s moving test (r4: real footage, finish in code, Alexandria) on the video desk,
+  round 2, waiting for the user's notes.
+- Builds run as 960×540 drafts on a Colab GPU (`editor/plates.py --draft --gpu`, lesson 42); machines are stopped after
+  every job. Claude cloud sessions reach the user's Lightning Studio through a Drive bridge; on a persistent machine
+  (Antigravity on the user's computer) everything runs locally (`docs/environment.md` → which machine am I on).
 - `projects/desk-test` — the video desk test (rounds 0–1): done; the user: "its fine now, the only way to improve is
   when its put to real work".
-- Next: the Lightning Studio as an extra machine (Remote Control); then the user's references → a new direction on stills.
+- Next: the user's notes on the r4 test, then the full first minute with the same pipeline.

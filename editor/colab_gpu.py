@@ -9,10 +9,12 @@ Rules built in:
 - Every machine is stopped when its job ends, also when the job fails (`with gpu(...)`); `sweep` stops strays.
 - At most 3 machines at once (Colab's limit); a new request waits for a free slot.
 - GPU choice per job: a preference list and how long the first choice is worth waiting for (POLICIES), then the next.
-- Sign-in: `colab` keeps its token in a file keyring on this machine (PYTHON_KEYRING_BACKEND below); a new machine
-  signs in again (docs/environment.md → Colab).
+- Sign-in: on a server or container `colab` keeps its token in a file keyring (file_keyring()); Claude cloud sessions
+  keep a copy on the user's Studio (`save-token` once, `load-token` at session start: the doctor does it). A persistent
+  machine (the Studio, the user's computer with Antigravity) signs in once and keeps it.
+- Drive on a Colab machine: `run_job(..., drive=True)` (colab/drive_io.py), no sign-in link.
 
-    python -m editor.colab_gpu usage | sessions | sweep | probe [--gpu L4]
+    python -m editor.colab_gpu usage | sessions | sweep | probe [--gpu L4] | save-token | load-token
 """
 import argparse, contextlib, json, os, shutil, subprocess, sys, tarfile, time, uuid
 from pathlib import Path
@@ -30,11 +32,65 @@ POLICIES = {
 }
 
 
+def file_keyring():
+    """containers and servers have no desktop keyring: `colab` then keeps its token in a file (keyrings.alt). A desktop
+    (macOS, or Linux with a session bus, e.g. the user's own machine running Antigravity) uses its own keyring."""
+    if 'PYTHON_KEYRING_BACKEND' in os.environ:
+        return os.environ['PYTHON_KEYRING_BACKEND'].endswith('PlaintextKeyring')
+    return sys.platform.startswith('linux') and not os.environ.get('DBUS_SESSION_BUS_ADDRESS')
+
+
 def env():
     e = dict(os.environ)
     e['PATH'] = str(Path.home() / '.local/bin') + os.pathsep + e.get('PATH', '')
-    e.setdefault('PYTHON_KEYRING_BACKEND', 'keyrings.alt.file.PlaintextKeyring')
+    if file_keyring():
+        e.setdefault('PYTHON_KEYRING_BACKEND', 'keyrings.alt.file.PlaintextKeyring')
     return e
+
+
+def signed_in():
+    try:
+        return 'balance' in colab('usage', check=False, quiet=True, timeout=60).lower()
+    except Exception:
+        return False
+
+
+# ---- the sign-in kept on the user's Studio, for Claude cloud sessions (each starts on a fresh machine) ----
+# A persistent machine (the Studio itself, the user's computer with Antigravity) just signs in once and keeps it.
+KEYRING = Path.home() / '.local/share/python_keyring/keyring_pass.cfg'
+STUDIO_COPY = '~/.config/claude-colab/keyring_pass.cfg'
+
+
+def save_token():
+    """copy this machine's Colab sign-in to the Studio (through the user's Drive; the transfer copy is deleted)"""
+    from . import bridge
+    from pacer import drive
+    if not KEYRING.exists():
+        raise SystemExit('no file-keyring sign-in here to save')
+    F = bridge.folders(); m = drive.upload(str(KEYRING), F['transfer'], name='colab_signin.cfg')
+    try:
+        r = bridge.run(f'python3 "$BRIDGE" get {m["id"]} {STUDIO_COPY} && chmod 600 {STUDIO_COPY} && echo SAVED', timeout=120)
+    finally:
+        drive.delete(m['id'])
+    if 'SAVED' not in (r.get('out') or ''):
+        raise RuntimeError(r)
+    print('Colab sign-in saved on the Studio')
+
+
+def load_token():
+    """fetch the Colab sign-in from the Studio into this machine's file keyring (a new cloud session)"""
+    from . import bridge
+    from pacer import drive
+    r = bridge.run(f'test -f {STUDIO_COPY} && python3 "$BRIDGE" put {STUDIO_COPY}', timeout=120)
+    if r.get('rc') != 0:
+        raise RuntimeError('no Colab sign-in on the Studio: ' + str(r.get('out'))[-300:])
+    meta = json.loads(r['out'].strip().splitlines()[-1])
+    KEYRING.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        drive.download(meta['id'], str(KEYRING)); os.chmod(KEYRING, 0o600)
+    finally:
+        drive.delete(meta['id'])
+    print('Colab sign-in loaded from the Studio:', 'ok' if signed_in() else 'NOT VALID (sign in again)')
 
 
 def colab(*args, check=True, timeout=None, quiet=False):
@@ -87,7 +143,8 @@ def acquire(name, policy='draft'):
                 print('3 Colab machines busy; waiting for a slot'); time.sleep(30)
             tries += 1
             try:
-                t0 = time.time(); colab('new', '-s', name, '--gpu', gpu, timeout=max(90, deadline - time.time()))
+                t0 = time.time(); acc = [] if gpu == 'CPU' else ['--gpu', gpu]    # 'CPU': a plain runtime (I/O jobs)
+                colab('new', '-s', name, *acc, timeout=max(90, deadline - time.time()))
                 print(f'{gpu} ready in {time.time() - t0:.0f} s (try {tries})')
                 return gpu
             except Exception as e:
@@ -113,9 +170,19 @@ def gpu(policy='draft', name=None):
             print('stopping', name, '(stopped)' if stop(name) else '(STOP FAILED: run python -m editor.colab_gpu sweep)')
 
 
-def run_job(name, jobdir, script, remote='/content/job', timeout_s=1800):
-    """pack jobdir, upload, run `script` (a path inside the pack) on the GPU, fetch jobdir/out back; returns seconds per phase"""
+def run_job(name, jobdir, script, remote='/content/job', timeout_s=1800, drive=False):
+    """pack jobdir, upload, run `script` (a path inside the pack) on the GPU, fetch jobdir/out back; returns seconds per phase.
+    drive=True: the job can read and write the user's Drive (colab/drive_io.py) with a short-lived token from here."""
     jobdir = Path(jobdir); T = {}
+    if drive:
+        shutil.copy(REPO / 'colab' / 'drive_io.py', jobdir / 'drive_io.py')
+        from pacer import drive as D
+        tf_ = jobdir.parent / (jobdir.name + '_dt')
+        tf_.write_text(D.token())
+        try:
+            colab('upload', '-s', name, str(tf_), '/content/.drive_token', timeout=120, quiet=True)
+        finally:
+            tf_.unlink()
     tar = jobdir.with_suffix('.tar'); t0 = time.time()
     with tarfile.open(tar, 'w') as tf:
         for p in sorted(jobdir.rglob('*')):
@@ -145,7 +212,7 @@ def run_job(name, jobdir, script, remote='/content/job', timeout_s=1800):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['usage', 'sessions', 'sweep', 'probe'])
+    ap.add_argument('cmd', choices=['usage', 'sessions', 'sweep', 'probe', 'save-token', 'load-token'])
     ap.add_argument('--gpu', default='L4')
     a = ap.parse_args()
     if a.cmd == 'usage':
@@ -154,6 +221,10 @@ def main():
         print(sessions())
     elif a.cmd == 'sweep':
         sweep()
+    elif a.cmd == 'save-token':
+        save_token()
+    elif a.cmd == 'load-token':
+        load_token()
     elif a.cmd == 'probe':
         with gpu([(a.gpu, 1)]) as (n, k):
             p = REPO / '.cache_probe.py'; p.write_text("import subprocess;print(subprocess.run(['nvidia-smi','-L'],capture_output=True,text=True).stdout)")

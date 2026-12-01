@@ -117,6 +117,11 @@ def doctor(online=False):
         from . import colab_gpu as CG
         if CG.installed():
             ok, out = _run(['colab', 'usage'], CG.env())
+            if not (ok and 'balance' in out.lower()) and CG.file_keyring() and not CG.KEYRING.exists():
+                try:                                   # a new Claude cloud container: the sign-in is kept on the Studio
+                    CG.load_token(); ok, out = _run(['colab', 'usage'], CG.env())
+                except Exception as e:
+                    print('  (no Colab sign-in restored from the Studio:', str(e)[:100] + ')')
             have['colab'] = ok and 'balance' in out.lower()
             bal = next((l.strip() for l in out.splitlines() if 'balance' in l.lower()), '')
             live = CG.sessions() if have['colab'] else []
