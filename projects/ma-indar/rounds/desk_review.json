@@ -1,0 +1,344 @@
+{
+ "project": "ما-إنذار",
+ "projectLatin": "Ma-Indar",
+ "round": {
+  "id": "r14",
+  "n": 14,
+  "title": "Sketch 6: a calmer hook (your note), the rest as sketch 5",
+  "asks": [
+   "Pick the hook in the Blind tests tab: is it still distracting, or does it hold tension without pulling attention from the voice?",
+   "You noted only the hook in sketch 5. Is the rest (backstory, Al Haouz, planning, evidence, verdict) working for you? Mark anything that isn't."
+  ],
+  "locked": [
+   [
+    "Voice",
+    "v9, unchanged"
+   ],
+   [
+    "After 0:17",
+    "identical to sketch 5 (Zabriskie, Kai Engel, Broke For Free; CC BY), except scene 3 now brings back the new hook track"
+   ],
+   [
+    "Mix",
+    "music about 20 dB under the voice while it speaks; -14 LUFS"
+   ]
+  ]
+ },
+ "tracks": [
+  {
+   "id": "sk6_A_mix",
+   "label": "Sketch 6 · hook A with voice",
+   "short": "A + voice",
+   "src": "audio/sk6_A_mix.mp3",
+   "peaks": "peaks/sk6_A_mix.json",
+   "hi": "peaks/sk6_A_mix_hi.json",
+   "hiRate": 1000,
+   "duration": 137.7
+  },
+  {
+   "id": "sk6_B_mix",
+   "label": "Sketch 6 · hook B with voice",
+   "short": "B + voice",
+   "src": "audio/sk6_B_mix.mp3",
+   "peaks": "peaks/sk6_B_mix.json",
+   "hi": "peaks/sk6_B_mix_hi.json",
+   "hiRate": 1000,
+   "duration": 137.7
+  },
+  {
+   "id": "sk6_A_music",
+   "label": "Sketch 6 · hook A, music only",
+   "short": "A music",
+   "src": "audio/sk6_A_music.mp3",
+   "peaks": "peaks/sk6_A_music.json",
+   "hi": "peaks/sk6_A_music_hi.json",
+   "hiRate": 1000,
+   "duration": 137.7
+  },
+  {
+   "id": "sk6_B_music",
+   "label": "Sketch 6 · hook B, music only",
+   "short": "B music",
+   "src": "audio/sk6_B_music.mp3",
+   "peaks": "peaks/sk6_B_music.json",
+   "hi": "peaks/sk6_B_music_hi.json",
+   "hiRate": 1000,
+   "duration": 137.7
+  }
+ ],
+ "scenes": [
+  {
+   "n": 1,
+   "name": "The hook",
+   "t": 0.0
+  },
+  {
+   "n": 2,
+   "name": "Always too late",
+   "t": 20.31
+  },
+  {
+   "n": 3,
+   "name": "War or disasters?",
+   "t": 133.54
+  }
+ ],
+ "decisions": [
+  {
+   "id": "d1",
+   "kind": "beat",
+   "t": 4.91,
+   "block": "1.1",
+   "words": "للحرب، ‖ المغرب",
+   "label": null,
+   "before": 0.48,
+   "after": 0.7,
+   "why": "the 13-days fact gets its hard edge before the reveal"
+  },
+  {
+   "id": "d4",
+   "kind": "beat",
+   "t": 9.88,
+   "block": "1.1",
+   "words": "\"ما-إنذار\". ‖ نظام",
+   "label": null,
+   "before": 0.4,
+   "after": 0.7,
+   "why": "the name lands"
+  },
+  {
+   "id": "d5",
+   "kind": "beat",
+   "t": 13.11,
+   "block": "1.1",
+   "words": "كاملة. ‖ واش صدفة",
+   "label": null,
+   "before": 0.58,
+   "after": 1.1,
+   "why": "setup done, drop into the hook question"
+  },
+  {
+   "id": "d6",
+   "kind": "beat",
+   "t": 14.72,
+   "block": "1.1",
+   "words": "واش صدفة، ‖ ولا",
+   "label": null,
+   "before": 0.45,
+   "after": 0.6,
+   "why": "coincidence... or something hidden"
+  },
+  {
+   "id": "d7",
+   "kind": "scene",
+   "t": 16.81,
+   "block": null,
+   "words": null,
+   "label": "Scene 1→2",
+   "before": 0.74,
+   "after": 3.5,
+   "why": "hook question hangs; title-card breather"
+  },
+  {
+   "id": "d16",
+   "kind": "beat",
+   "t": 36.45,
+   "block": null,
+   "words": null,
+   "label": "2.1 → 2.2",
+   "before": 0.34,
+   "after": 1.1,
+   "why": "tone drops into Al Haouz (was run in at 0.34s) · round 5: too long, 1.6 -> 1.1"
+  },
+  {
+   "id": "d17",
+   "kind": "beat",
+   "t": 40.51,
+   "block": "2.2",
+   "words": "فشتنبر 2023. ‖ ديك",
+   "label": null,
+   "before": 0.45,
+   "after": 0.8,
+   "why": "the earthquake named, beat"
+  },
+  {
+   "id": "d19",
+   "kind": "beat",
+   "t": 44.86,
+   "block": "2.2",
+   "words": "2960 شهيد ‖ كانت",
+   "label": null,
+   "before": 0.46,
+   "after": 0.7,
+   "why": "death toll gets weight · round 7: too long, 1.0 -> 0.7"
+  },
+  {
+   "id": "d20",
+   "kind": "beat",
+   "t": 47.82,
+   "block": "2.2",
+   "words": "واقع مر: ‖ تدبير",
+   "label": null,
+   "before": 0.85,
+   "after": 1.0,
+   "why": "the realization"
+  },
+  {
+   "id": "d22",
+   "kind": "beat",
+   "t": 51.41,
+   "block": null,
+   "words": null,
+   "label": "2.2 → 2.3",
+   "before": 0.85,
+   "after": 1.4,
+   "why": "'ما بقاش كافي' lands; shift to resolve"
+  },
+  {
+   "id": "d24",
+   "kind": "beat",
+   "t": 59.36,
+   "block": null,
+   "words": null,
+   "label": "2.3 → 2.4",
+   "before": 0.43,
+   "after": 0.7,
+   "why": "reset before momentum"
+  },
+  {
+   "id": "d28",
+   "kind": "beat",
+   "t": 77.5,
+   "block": "2.5",
+   "words": "ناقصة: ‖ كيفاش",
+   "label": null,
+   "before": 0.54,
+   "after": 0.8,
+   "why": "setup to the missing-link question"
+  },
+  {
+   "id": "d29",
+   "kind": "beat",
+   "t": 80.77,
+   "block": null,
+   "words": null,
+   "label": "2.5 → 2.6",
+   "before": 0.86,
+   "after": 1.4,
+   "why": "question left open so the viewer wants the answer"
+  },
+  {
+   "id": "d33",
+   "kind": "beat",
+   "t": 103.37,
+   "block": null,
+   "words": null,
+   "label": "2.7 → 2.8",
+   "before": 0.57,
+   "after": 0.9,
+   "why": "hint that something more telling is coming"
+  },
+  {
+   "id": "d35",
+   "kind": "beat",
+   "t": 106.18,
+   "block": "2.8",
+   "words": "كيسد الهضرة. ‖ هسبريس",
+   "label": null,
+   "before": 0.49,
+   "after": 0.8,
+   "why": "slide the evidence across the table"
+  },
+  {
+   "id": "d38",
+   "kind": "beat",
+   "t": 112.9,
+   "block": "2.9",
+   "words": "فوقهم؟ ‖ 16 و23",
+   "label": null,
+   "before": 0.83,
+   "after": 1.1,
+   "why": "rhetorical question, beat, the dates as punchline"
+  },
+  {
+   "id": "d40",
+   "kind": "beat",
+   "t": 116.61,
+   "block": null,
+   "words": null,
+   "label": "2.9 → 2.10",
+   "before": 0.96,
+   "after": 1.2,
+   "why": "dates click into place"
+  },
+  {
+   "id": "d43",
+   "kind": "beat",
+   "t": 125.72,
+   "block": null,
+   "words": null,
+   "label": "2.10 → 2.11",
+   "before": 0.86,
+   "after": 1.3,
+   "why": "case solved out loud, then the verdict"
+  },
+  {
+   "id": "s2_11",
+   "kind": "stretch",
+   "t": 127.01,
+   "block": "2.11",
+   "label": "Block 2.11 slowed 1.08×",
+   "why": "verdict was rushed (directed measured)"
+  },
+  {
+   "id": "d44",
+   "kind": "beat",
+   "t": 128.4,
+   "block": "2.11",
+   "words": "صدفة، ‖ ماشي",
+   "label": null,
+   "before": 0.4,
+   "after": 0.6,
+   "why": "verdict measured (replaces the dropped stretch)"
+  },
+  {
+   "id": "d45",
+   "kind": "scene",
+   "t": 130.6,
+   "block": null,
+   "words": null,
+   "label": "Scene 2→3",
+   "before": 0.46,
+   "after": 3.0,
+   "why": "verdict lands; chapter turn"
+  },
+  {
+   "id": "d46",
+   "kind": "beat",
+   "t": 135.66,
+   "block": "3.1",
+   "words": "فالحرب؟ ‖ هاد النظام",
+   "label": null,
+   "before": 0.48,
+   "after": 0.8,
+   "why": "fair challenge, then the candid answer"
+  }
+ ],
+ "tests": [
+  {
+   "id": "hook",
+   "question": "Which hook (0:00-0:20) works better under the voice?",
+   "hint": "Your note on sketch 5: 'the music here is too distracting'. Two calmer replacements; everything after 0:17 is the same as sketch 5 (scene 3 brings the hook's track back). Pick one and say why.",
+   "options": [
+    {
+     "label": "A",
+     "src": "audio/sk6_A_mix.mp3"
+    },
+    {
+     "label": "B",
+     "src": "audio/sk6_B_mix.mp3"
+    }
+   ]
+  }
+ ]
+}

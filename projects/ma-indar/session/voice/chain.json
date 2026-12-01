@@ -1,0 +1,19 @@
+{
+ "ffmpeg": "highpass=f=75:poles=2,equalizer=f=4500:t=q:w=0.8:g=1,highshelf=f=12000:g=-3,deesser=i=0.35:m=0.5:f=0.5,acompressor=threshold=-24dB:ratio=2:attack=12:release=160:makeup=1.6",
+ "saturation": {
+  "k": 0.6,
+  "bias": 0.05,
+  "oversample": 2
+ },
+ "booth": null,
+ "room_tone": {
+  "level_dbfs": -66,
+  "seed": 11,
+  "shape": "1/sqrt(f) * (1 + 1.5/(1+(f/120)^2)) * 1/(1+(f/9000)^4)"
+ },
+ "out": {
+  "sr": 48000,
+  "subtype": "PCM_24",
+  "loudness": "match input"
+ }
+}

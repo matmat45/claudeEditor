@@ -1,0 +1,1722 @@
+[
+{
+"s": 4.945,
+"e": 5.305,
+"kind": "release",
+"before": "للحرب",
+"after": "المغرب",
+"guard": 0.07
+},
+{
+"s": 9.515,
+"e": 10.025,
+"kind": "consonant",
+"before": "انذار",
+"after": "نظام",
+"guard": 0.07
+},
+{
+"s": 12.615,
+"e": 13.115,
+"kind": "consonant",
+"before": "كاملة",
+"after": "واش",
+"guard": 0.07
+},
+{
+"s": 13.705,
+"e": 14.095,
+"kind": "inhale/decay",
+"before": "صدفة",
+"after": "ولا",
+"guard": 0.07
+},
+{
+"s": 15.695,
+"e": 16.3,
+"kind": "consonant",
+"before": "علينا",
+"after": "المغرب",
+"guard": 0.07
+},
+{
+"s": 18.855,
+"e": 18.955,
+"kind": "consonant",
+"before": "للكوارث",
+"after": "العقود",
+"guard": 0.07
+},
+{
+"s": 22.065,
+"e": 22.24,
+"kind": "inhale/decay",
+"before": "الفعل",
+"after": "الكارثة",
+"guard": 0.07
+},
+{
+"s": 23.265,
+"e": 23.465,
+"kind": "consonant",
+"before": "كاتوقع",
+"after": "الناس",
+"guard": 0.07
+},
+{
+"s": 26.17,
+"e": 26.57,
+"kind": "inhale/decay",
+"before": "موراها",
+"after": "وحتى",
+"guard": 0.18
+},
+{
+"s": 28.255,
+"e": 28.415,
+"kind": "consonant",
+"before": "كاتحضر",
+"after": "المعلومة",
+"guard": 0.07
+},
+{
+"s": 30.385,
+"e": 30.535,
+"kind": "consonant",
+"before": "التلفزية",
+"after": "ماكاتوصلش",
+"guard": 0.07
+},
+{
+"s": 32.555,
+"e": 32.805,
+"kind": "consonant",
+"before": "الدواور",
+"after": "جزيل",
+"guard": 0.18
+},
+{
+"s": 39.83,
+"e": 40.19,
+"kind": "release",
+"before": "شهيد",
+"after": "كانت",
+"guard": 0.07
+},
+{
+"s": 42.63,
+"e": 43.295,
+"kind": "inhale/decay",
+"before": "مر",
+"after": "تدبير",
+"guard": 0.07
+},
+{
+"s": 44.915,
+"e": 45.275,
+"kind": "inhale/decay",
+"before": "توقع",
+"after": "مابقاش",
+"guard": 0.07
+},
+{
+"s": 46.075,
+"e": 46.76,
+"kind": "consonant",
+"before": "كافي",
+"after": "وكيف",
+"guard": 0.07
+},
+{
+"s": 50.025,
+"e": 50.41,
+"kind": "consonant",
+"before": "ناصيف",
+"after": "المغرب",
+"guard": 0.07
+},
+{
+"s": 53.435,
+"e": 54.0,
+"kind": "consonant",
+"before": "توقع",
+"after": "من",
+"guard": 0.07
+},
+{
+"s": 55.985,
+"e": 56.35,
+"kind": "inhale/decay",
+"before": "الحقيقي",
+"after": "في",
+"guard": 0.18
+},
+{
+"s": 60.55,
+"e": 60.795,
+"kind": "inhale/decay",
+"before": "درهم",
+"after": "لـ",
+"guard": 0.07
+},
+{
+"s": 62.775,
+"e": 63.23,
+"kind": "inhale/decay",
+"before": "جهوية",
+"after": "ومن",
+"guard": 0.07
+},
+{
+"s": 71.29,
+"e": 71.715,
+"kind": "consonant",
+"before": "ناقصة",
+"after": "كيفاش",
+"guard": 0.07
+},
+{
+"s": 74.315,
+"e": 75.02,
+"kind": "inhale/decay",
+"before": "ثواني",
+"after": "باش",
+"guard": 0.07
+},
+{
+"s": 78.435,
+"e": 78.66,
+"kind": "inhale/decay",
+"before": "كازا",
+"after": "خطة",
+"guard": 0.18
+},
+{
+"s": 81.01,
+"e": 81.21,
+"kind": "inhale/decay",
+"before": "درهم",
+"after": "وكتبو",
+"guard": 0.07
+},
+{
+"s": 85.015,
+"e": 85.595,
+"kind": "consonant",
+"before": "للتليفونات",
+"after": "وشهر",
+"guard": 0.18
+},
+{
+"s": 91.83,
+"e": 92.05,
+"kind": "inhale/decay",
+"before": "جماعة",
+"after": "قبل",
+"guard": 0.07
+},
+{
+"s": 93.35,
+"e": 93.65,
+"kind": "inhale/decay",
+"before": "ساعة",
+"after": "واكد",
+"guard": 0.07
+},
+{
+"s": 96.355,
+"e": 96.8,
+"kind": "consonant",
+"before": "عليه",
+"after": "وزيد",
+"guard": 0.18
+},
+{
+"s": 98.805,
+"e": 99.215,
+"kind": "inhale/decay",
+"before": "الهضرة",
+"after": "هيسبريس",
+"guard": 0.18
+},
+{
+"s": 101.19,
+"e": 101.43,
+"kind": "inhale/decay",
+"before": "حقيقية",
+"after": "لتجارب",
+"guard": 0.07
+},
+{
+"s": 102.775,
+"e": 102.88,
+"kind": "inhale/decay",
+"before": "ديال",
+"after": "ما",
+"guard": 0.07
+},
+{
+"s": 103.615,
+"e": 104.44,
+"kind": "inhale/decay",
+"before": "انذار",
+"after": "فوقهم",
+"guard": 0.18
+},
+{
+"s": 105.3,
+"e": 105.98,
+"kind": "inhale/decay",
+"before": "فوقهم",
+"after": "و",
+"guard": 0.07
+},
+{
+"s": 108.7,
+"e": 109.52,
+"kind": "consonant",
+"before": "",
+"after": "يعني",
+"guard": 0.07
+},
+{
+"s": 111.785,
+"e": 111.945,
+"kind": "inhale/decay",
+"before": "وتجرب",
+"after": "",
+"guard": 0.07
+},
+{
+"s": 115.17,
+"e": 115.57,
+"kind": "consonant",
+"before": "اكتوبر",
+"after": "وقبل",
+"guard": 0.07
+},
+{
+"s": 117.575,
+"e": 118.29,
+"kind": "consonant",
+"before": "نونبر",
+"after": "التوقيت",
+"guard": 0.07
+},
+{
+"s": 119.685,
+"e": 119.995,
+"kind": "consonant",
+"before": "صدفة",
+"after": "ماشي",
+"guard": 0.07
+},
+{
+"s": 121.615,
+"e": 121.97,
+"kind": "consonant",
+"before": "بالزربة",
+"after": "دابا",
+"guard": 0.07
+},
+{
+"s": 124.125,
+"e": 124.525,
+"kind": "release",
+"before": "الحرب",
+"after": "هاد",
+"guard": 0.18
+},
+{
+"s": 125.785,
+"e": 125.865,
+"kind": "consonant",
+"before": "اداة",
+"after": "وكاي",
+"guard": 0.07
+},
+{
+"s": 128.275,
+"e": 128.98,
+"kind": "inhale/decay",
+"before": "حالة",
+"after": "الداخلية",
+"guard": 0.07
+},
+{
+"s": 132.91,
+"e": 133.15,
+"kind": "inhale/decay",
+"before": "امني",
+"after": "بحال",
+"guard": 0.07
+},
+{
+"s": 135.515,
+"e": 136.33,
+"kind": "consonant",
+"before": "حتى",
+"after": "هاد",
+"guard": 0.18
+},
+{
+"s": 140.985,
+"e": 141.42,
+"kind": "consonant",
+"before": "والمسيرات",
+"after": "غير",
+"guard": 0.18
+},
+{
+"s": 143.69,
+"e": 144.01,
+"kind": "consonant",
+"before": "الصواريخ",
+"after": "باش",
+"guard": 0.07
+},
+{
+"s": 147.995,
+"e": 148.98,
+"kind": "consonant",
+"before": "للناس",
+"after": "الاساسي",
+"guard": 0.07
+},
+{
+"s": 151.475,
+"e": 151.565,
+"kind": "consonant",
+"before": "الطبيعية",
+"after": "ماشي",
+"guard": 0.07
+},
+{
+"s": 152.23,
+"e": 152.41,
+"kind": "consonant",
+"before": "الحرب",
+"after": "واخا",
+"guard": 0.07
+},
+{
+"s": 154.415,
+"e": 154.62,
+"kind": "consonant",
+"before": "لاقدر",
+"after": "ولكن",
+"guard": 0.07
+},
+{
+"s": 156.425,
+"e": 156.7,
+"kind": "inhale/decay",
+"before": "كامل",
+"after": "الميساجات",
+"guard": 0.07
+},
+{
+"s": 159.36,
+"e": 160.0,
+"kind": "inhale/decay",
+"before": "لا",
+"after": "ليلة",
+"guard": 0.07
+},
+{
+"s": 162.0,
+"e": 162.14,
+"kind": "consonant",
+"before": "الحوز",
+"after": "كلشي",
+"guard": 0.07
+},
+{
+"s": 163.945,
+"e": 164.355,
+"kind": "consonant",
+"before": "وحدة",
+"after": "في",
+"guard": 0.18
+},
+{
+"s": 169.69,
+"e": 169.93,
+"kind": "consonant",
+"before": "لواحد",
+"after": "الريزو",
+"guard": 0.07
+},
+{
+"s": 173.295,
+"e": 173.98,
+"kind": "consonant",
+"before": "النمرات",
+"after": "وهاد",
+"guard": 0.18
+},
+{
+"s": 179.975,
+"e": 180.405,
+"kind": "consonant",
+"before": "الفوت",
+"after": "هنا",
+"guard": 0.18
+},
+{
+"s": 184.605,
+"e": 185.025,
+"kind": "consonant",
+"before": "بالعربية",
+"after": "كاتخدم",
+"guard": 0.07
+},
+{
+"s": 186.885,
+"e": 187.11,
+"kind": "inhale/decay",
+"before": "عادي",
+"after": "غير",
+"guard": 0.18
+},
+{
+"s": 190.375,
+"e": 190.94,
+"kind": "inhale/decay",
+"before": "وانوي",
+"after": "السلطات",
+"guard": 0.07
+},
+{
+"s": 193.705,
+"e": 193.935,
+"kind": "inhale/decay",
+"before": "الخ",
+"after": "حي",
+"guard": 0.18
+},
+{
+"s": 194.845,
+"e": 195.31,
+"kind": "inhale/decay",
+"before": "والعمالة",
+"after": "ومن",
+"guard": 0.07
+},
+{
+"s": 198.915,
+"e": 199.52,
+"kind": "inhale/decay",
+"before": "وحدة",
+"after": "كل",
+"guard": 0.07
+},
+{
+"s": 201.22,
+"e": 201.42,
+"kind": "inhale/decay",
+"before": "المنطقة",
+"after": "كيستقبل",
+"guard": 0.07
+},
+{
+"s": 203.065,
+"e": 203.265,
+"kind": "inhale/decay",
+"before": "ثواني",
+"after": "بلا",
+"guard": 0.07
+},
+{
+"s": 205.905,
+"e": 206.13,
+"kind": "consonant",
+"before": "اس",
+"after": "واخا",
+"guard": 0.07
+},
+{
+"s": 207.43,
+"e": 207.91,
+"kind": "consonant",
+"before": "مخنوقة",
+"after": "بحال",
+"guard": 0.07
+},
+{
+"s": 208.67,
+"e": 208.91,
+"kind": "consonant",
+"before": "براح",
+"after": "انت",
+"guard": 0.07
+},
+{
+"s": 209.735,
+"e": 209.895,
+"kind": "consonant",
+"before": "عليه",
+"after": "وكاتسمع",
+"guard": 0.07
+},
+{
+"s": 211.035,
+"e": 211.19,
+"kind": "inhale/decay",
+"before": "كيقول",
+"after": "بلا",
+"guard": 0.07
+},
+{
+"s": 212.545,
+"e": 213.0,
+"kind": "consonant",
+"before": "شكون",
+"after": "وكيفاش",
+"guard": 0.07
+},
+{
+"s": 214.98,
+"e": 215.46,
+"kind": "inhale/decay",
+"before": "التليفون",
+"after": "كاتطلع",
+"guard": 0.07
+},
+{
+"s": 218.595,
+"e": 218.685,
+"kind": "consonant",
+"before": "احمر",
+"after": "وسمية",
+"guard": 0.18
+},
+{
+"s": 220.125,
+"e": 220.625,
+"kind": "consonant",
+"before": "انذار",
+"after": "الرسالة",
+"guard": 0.07
+},
+{
+"s": 223.51,
+"e": 223.66,
+"kind": "consonant",
+"before": "الانجليزية",
+"after": "على",
+"guard": 0.18
+},
+{
+"s": 225.03,
+"e": 225.315,
+"kind": "inhale/decay",
+"before": "تليفونك",
+"after": "بـ",
+"guard": 0.07
+},
+{
+"s": 226.415,
+"e": 226.71,
+"kind": "consonant",
+"before": "درجات",
+"after": "من",
+"guard": 0.07
+},
+{
+"s": 229.335,
+"e": 230.0,
+"kind": "consonant",
+"before": "بزاف",
+"after": "والصوت",
+"guard": 0.07
+},
+{
+"s": 233.225,
+"e": 233.59,
+"kind": "release",
+"before": "تفيقك",
+"after": "وكاتغوت",
+"guard": 0.07
+},
+{
+"s": 236.935,
+"e": 237.68,
+"kind": "consonant",
+"before": "الازعاج",
+"after": "والناس",
+"guard": 0.07
+},
+{
+"s": 239.31,
+"e": 239.415,
+"kind": "inhale/decay",
+"before": "بيل",
+"after": "ماغيوصلهمش",
+"guard": 0.07
+},
+{
+"s": 240.845,
+"e": 241.335,
+"kind": "consonant",
+"before": "الميساج",
+"after": "هنا",
+"guard": 0.18
+},
+{
+"s": 246.475,
+"e": 246.795,
+"kind": "inhale/decay",
+"before": "العاديين",
+"after": "في",
+"guard": 0.18
+},
+{
+"s": 249.085,
+"e": 249.42,
+"kind": "consonant",
+"before": "طرق",
+"after": "كيدير",
+"guard": 0.07
+},
+{
+"s": 251.545,
+"e": 251.805,
+"kind": "consonant",
+"before": "الجداد",
+"after": "ومعاه",
+"guard": 0.07
+},
+{
+"s": 254.35,
+"e": 254.61,
+"kind": "inhale/decay",
+"before": "انذار",
+"after": "كيوصلو",
+"guard": 0.07
+},
+{
+"s": 256.655,
+"e": 256.97,
+"kind": "inhale/decay",
+"before": "الساعة",
+"after": "باش",
+"guard": 0.07
+},
+{
+"s": 259.335,
+"e": 260.205,
+"kind": "inhale/decay",
+"before": "الخبر",
+"after": "غير",
+"guard": 0.18
+},
+{
+"s": 261.78,
+"e": 262.085,
+"kind": "inhale/decay",
+"before": "وحدة",
+"after": "كيف",
+"guard": 0.07
+},
+{
+"s": 267.315,
+"e": 268.0,
+"kind": "inhale/decay",
+"before": "عاديين",
+"after": "الانذار",
+"guard": 0.07
+},
+{
+"s": 269.135,
+"e": 269.28,
+"kind": "inhale/decay",
+"before": "الحقيقي",
+"after": "عمرو",
+"guard": 0.18
+},
+{
+"s": 272.975,
+"e": 273.56,
+"kind": "consonant",
+"before": "رابط",
+"after": "واكبر",
+"guard": 0.07
+},
+{
+"s": 274.495,
+"e": 274.72,
+"kind": "inhale/decay",
+"before": "اشاعة",
+"after": "تفرج",
+"guard": 0.07
+},
+{
+"s": 276.825,
+"e": 277.22,
+"kind": "inhale/decay",
+"before": "مغربي",
+"after": "هي",
+"guard": 0.18
+},
+{
+"s": 280.295,
+"e": 280.54,
+"kind": "inhale/decay",
+"before": "ريزو",
+"after": "هاد",
+"guard": 0.18
+},
+{
+"s": 281.505,
+"e": 281.62,
+"kind": "consonant",
+"before": "غالطة",
+"after": "ولا",
+"guard": 0.07
+},
+{
+"s": 282.815,
+"e": 283.42,
+"kind": "inhale/decay",
+"before": "الصحة",
+"after": "الى",
+"guard": 0.07
+},
+{
+"s": 287.115,
+"e": 287.835,
+"kind": "inhale/decay",
+"before": "والو",
+"after": "وهاد",
+"guard": 0.18
+},
+{
+"s": 291.385,
+"e": 291.885,
+"kind": "consonant",
+"before": "مزيان",
+"after": "وزيد",
+"guard": 0.18
+},
+{
+"s": 294.23,
+"e": 294.34,
+"kind": "consonant",
+"before": "حيت",
+"after": "التليفونات",
+"guard": 0.07
+},
+{
+"s": 296.995,
+"e": 297.72,
+"kind": "inhale/decay",
+"before": "نظام",
+"after": "ومنين",
+"guard": 0.07
+},
+{
+"s": 299.345,
+"e": 299.42,
+"kind": "inhale/decay",
+"before": "تليفون",
+"after": "واش",
+"guard": 0.07
+},
+{
+"s": 301.405,
+"e": 301.96,
+"kind": "inhale/decay",
+"before": "سيم",
+"after": "في",
+"guard": 0.18
+},
+{
+"s": 305.725,
+"e": 305.89,
+"kind": "release",
+"before": "كارط",
+"after": "ولكن",
+"guard": 0.07
+},
+{
+"s": 306.97,
+"e": 307.29,
+"kind": "inhale/decay",
+"before": "لا",
+"after": "ابل",
+"guard": 0.07
+},
+{
+"s": 310.575,
+"e": 311.055,
+"kind": "inhale/decay",
+"before": "خدامة",
+"after": "اما",
+"guard": 0.07
+},
+{
+"s": 313.895,
+"e": 314.32,
+"kind": "inhale/decay",
+"before": "بلا",
+"after": "واش",
+"guard": 0.07
+},
+{
+"s": 316.545,
+"e": 316.685,
+"kind": "consonant",
+"before": "يوصلكش",
+"after": "اه",
+"guard": 0.07
+},
+{
+"s": 319.135,
+"e": 319.52,
+"kind": "consonant",
+"before": "الخفيفة",
+"after": "ولكن",
+"guard": 0.07
+},
+{
+"s": 321.525,
+"e": 321.745,
+"kind": "consonant",
+"before": "بزاف",
+"after": "الدولة",
+"guard": 0.07
+},
+{
+"s": 324.395,
+"e": 324.84,
+"kind": "inhale/decay",
+"before": "تطفيه",
+"after": "التكنولوجيا",
+"guard": 0.07
+},
+{
+"s": 325.98,
+"e": 326.045,
+"kind": "consonant",
+"before": "مفهومة",
+"after": "ولكن",
+"guard": 0.07
+},
+{
+"s": 327.015,
+"e": 327.305,
+"kind": "inhale/decay",
+"before": "الاخر",
+"after": "واش",
+"guard": 0.07
+},
+{
+"s": 330.02,
+"e": 330.42,
+"kind": "consonant",
+"before": "الارواح",
+"after": "الامم",
+"guard": 0.07
+},
+{
+"s": 333.175,
+"e": 333.365,
+"kind": "inhale/decay",
+"before": "",
+"after": "فيه",
+"guard": 0.18
+},
+{
+"s": 337.785,
+"e": 338.025,
+"kind": "inhale/decay",
+"before": "شاملة",
+"after": "كيموتو",
+"guard": 0.07
+},
+{
+"s": 340.875,
+"e": 341.36,
+"kind": "consonant",
+"before": "المرات",
+"after": "وغير",
+"guard": 0.18
+},
+{
+"s": 345.955,
+"e": 346.52,
+"kind": "consonant",
+"before": "بالثلث",
+"after": "وكل",
+"guard": 0.07
+},
+{
+"s": 349.725,
+"e": 349.945,
+"kind": "inhale/decay",
+"before": "المبكر",
+"after": "كاتعتق",
+"guard": 0.07
+},
+{
+"s": 353.735,
+"e": 354.34,
+"kind": "consonant",
+"before": "كل",
+"after": "ولكن",
+"guard": 0.07
+},
+{
+"s": 358.185,
+"e": 358.63,
+"kind": "inhale/decay",
+"before": "من",
+"after": "الى",
+"guard": 0.07
+},
+{
+"s": 360.875,
+"e": 361.07,
+"kind": "inhale/decay",
+"before": "بوحدة",
+"after": "غادي",
+"guard": 0.18
+},
+{
+"s": 362.595,
+"e": 363.265,
+"kind": "consonant",
+"before": "بعينيك",
+"after": "فيضانات",
+"guard": 0.18
+},
+{
+"s": 369.21,
+"e": 369.45,
+"kind": "consonant",
+"before": "المخازن",
+"after": "الدولة",
+"guard": 0.07
+},
+{
+"s": 372.975,
+"e": 373.615,
+"kind": "inhale/decay",
+"before": "ديورهم",
+"after": "هنا",
+"guard": 0.18
+},
+{
+"s": 375.14,
+"e": 375.52,
+"kind": "inhale/decay",
+"before": "خدمتو",
+"after": "قبل",
+"guard": 0.07
+},
+{
+"s": 377.245,
+"e": 377.365,
+"kind": "consonant",
+"before": "طويلة",
+"after": "كيوصل",
+"guard": 0.07
+},
+{
+"s": 379.225,
+"e": 379.625,
+"kind": "inhale/decay",
+"before": "حي",
+"after": "كيعطي",
+"guard": 0.07
+},
+{
+"s": 381.195,
+"e": 381.47,
+"kind": "inhale/decay",
+"before": "يمشيو",
+"after": "واش",
+"guard": 0.07
+},
+{
+"s": 382.65,
+"e": 383.25,
+"kind": "consonant",
+"before": "مسدودة",
+"after": "وهاد",
+"guard": 0.18
+},
+{
+"s": 387.495,
+"e": 388.375,
+"kind": "consonant",
+"before": "الناس",
+"after": "نفس",
+"guard": 0.07
+},
+{
+"s": 390.79,
+"e": 391.265,
+"kind": "consonant",
+"before": "",
+"after": "فين",
+"guard": 0.18
+},
+{
+"s": 393.75,
+"e": 394.05,
+"kind": "consonant",
+"before": "هكتار",
+"after": "وخرجات",
+"guard": 0.18
+},
+{
+"s": 396.135,
+"e": 396.935,
+"kind": "inhale/decay",
+"before": "عائلة",
+"after": "انذار",
+"guard": 0.07
+},
+{
+"s": 400.09,
+"e": 400.34,
+"kind": "inhale/decay",
+"before": "اضافية",
+"after": "اللي",
+"guard": 0.07
+},
+{
+"s": 402.895,
+"e": 403.84,
+"kind": "consonant",
+"before": "والموت",
+"after": "هاد",
+"guard": 0.18
+},
+{
+"s": 405.465,
+"e": 405.985,
+"kind": "consonant",
+"before": "ساعات",
+"after": "ولكن",
+"guard": 0.07
+},
+{
+"s": 408.345,
+"e": 408.555,
+"kind": "inhale/decay",
+"before": "قليلة",
+"after": "الفرق",
+"guard": 0.07
+},
+{
+"s": 409.435,
+"e": 409.86,
+"kind": "inhale/decay",
+"before": "كيبان",
+"after": "في",
+"guard": 0.18
+},
+{
+"s": 415.865,
+"e": 416.345,
+"kind": "consonant",
+"before": "",
+"after": "ولا",
+"guard": 0.07
+},
+{
+"s": 420.495,
+"e": 421.08,
+"kind": "consonant",
+"before": "الشخص",
+"after": "بزاف",
+"guard": 0.07
+},
+{
+"s": 423.455,
+"e": 424.02,
+"kind": "inhale/decay",
+"before": "النشرة",
+"after": "انذار",
+"guard": 0.07
+},
+{
+"s": 426.925,
+"e": 427.35,
+"kind": "release",
+"before": "الواد",
+"after": "يقدر",
+"guard": 0.07
+},
+{
+"s": 428.535,
+"e": 429.135,
+"kind": "consonant",
+"before": "ارواح",
+"after": "وفي",
+"guard": 0.18
+},
+{
+"s": 435.35,
+"e": 435.67,
+"kind": "consonant",
+"before": "ساعة",
+"after": "وفاض",
+"guard": 0.18
+},
+{
+"s": 436.985,
+"e": 437.76,
+"kind": "consonant",
+"before": "شعبه",
+"after": "الوقت",
+"guard": 0.07
+},
+{
+"s": 443.935,
+"e": 444.48,
+"kind": "consonant",
+"before": "يطلعو",
+"after": "ولكن",
+"guard": 0.07
+},
+{
+"s": 446.82,
+"e": 447.58,
+"kind": "consonant",
+"before": "الكوارث",
+"after": "لا",
+"guard": 0.07
+},
+{
+"s": 447.895,
+"e": 448.62,
+"kind": "consonant",
+"before": "لا",
+"after": "الزلازل",
+"guard": 0.07
+},
+{
+"s": 451.025,
+"e": 451.465,
+"kind": "consonant",
+"before": "يوقعو",
+"after": "وحتى",
+"guard": 0.18
+},
+{
+"s": 455.215,
+"e": 455.435,
+"kind": "inhale/decay",
+"before": "الزلازل",
+"after": "كاتربح",
+"guard": 0.07
+},
+{
+"s": 456.735,
+"e": 457.34,
+"kind": "inhale/decay",
+"before": "قلال",
+"after": "في",
+"guard": 0.18
+},
+{
+"s": 457.975,
+"e": 458.185,
+"kind": "inhale/decay",
+"before": "المغرب",
+"after": "دور",
+"guard": 0.07
+},
+{
+"s": 461.005,
+"e": 461.385,
+"kind": "consonant",
+"before": "الاولى",
+"after": "كينبه",
+"guard": 0.07
+},
+{
+"s": 463.315,
+"e": 463.38,
+"kind": "inhale/decay",
+"before": "وراءها",
+"after": "ويوري",
+"guard": 0.07
+},
+{
+"s": 464.69,
+"e": 464.95,
+"kind": "inhale/decay",
+"before": "يمشيو",
+"after": "ويحارب",
+"guard": 0.07
+},
+{
+"s": 467.415,
+"e": 467.88,
+"kind": "consonant",
+"before": "الكوارث",
+"after": "يعني",
+"guard": 0.07
+},
+{
+"s": 470.125,
+"e": 470.43,
+"kind": "consonant",
+"before": "والعواصف",
+"after": "هاد",
+"guard": 0.18
+},
+{
+"s": 472.93,
+"e": 473.33,
+"kind": "consonant",
+"before": "الارواح",
+"after": "ولكن",
+"guard": 0.07
+},
+{
+"s": 476.295,
+"e": 476.895,
+"kind": "inhale/decay",
+"before": "الامان",
+"after": "",
+"guard": 0.07
+},
+{
+"s": 478.195,
+"e": 478.44,
+"kind": "inhale/decay",
+"before": "متقدمة",
+"after": "عندهم",
+"guard": 0.18
+},
+{
+"s": 480.015,
+"e": 480.25,
+"kind": "consonant",
+"before": "بالضبط",
+"after": "عاشو",
+"guard": 0.18
+},
+{
+"s": 482.915,
+"e": 483.46,
+"kind": "release",
+"before": "يفيق",
+"after": "الدولة",
+"guard": 0.07
+},
+{
+"s": 484.24,
+"e": 484.38,
+"kind": "inhale/decay",
+"before": "الاولى",
+"after": "هي",
+"guard": 0.18
+},
+{
+"s": 485.125,
+"e": 485.525,
+"kind": "inhale/decay",
+"before": "امريكا",
+"after": "السبت",
+"guard": 0.07
+},
+{
+"s": 486.005,
+"e": 486.2,
+"kind": "consonant",
+"before": "السبت",
+"after": "",
+"guard": 0.07
+},
+{
+"s": 490.395,
+"e": 491.08,
+"kind": "inhale/decay",
+"before": "هاواي",
+"after": "كل",
+"guard": 0.07
+},
+{
+"s": 493.465,
+"e": 494.065,
+"kind": "consonant",
+"before": "بميساج",
+"after": "تهديد",
+"guard": 0.07
+},
+{
+"s": 496.17,
+"e": 496.43,
+"kind": "inhale/decay",
+"before": "لهاواي",
+"after": "قلب",
+"guard": 0.07
+},
+{
+"s": 497.55,
+"e": 498.415,
+"kind": "consonant",
+"before": "دابا",
+"after": "هادي",
+"guard": 0.18
+},
+{
+"s": 499.455,
+"e": 499.9,
+"kind": "consonant",
+"before": "ماشي",
+"after": "الناس",
+"guard": 0.07
+},
+{
+"s": 501.675,
+"e": 501.865,
+"kind": "consonant",
+"before": "للطورت",
+"after": "والوالدين",
+"guard": 0.07
+},
+{
+"s": 503.51,
+"e": 503.65,
+"kind": "consonant",
+"before": "القوادس",
+"after": "والناس",
+"guard": 0.07
+},
+{
+"s": 505.405,
+"e": 507.315,
+"kind": "consonant",
+"before": "عائلاتهم",
+"after": "غير",
+"guard": 0.18
+},
+{
+"s": 508.075,
+"e": 509.635,
+"kind": "inhale/decay",
+"before": "هو",
+"after": "ماكان",
+"guard": 0.07
+},
+{
+"s": 511.015,
+"e": 511.71,
+"kind": "consonant",
+"before": "والو",
+"after": "موظف",
+"guard": 0.07
+},
+{
+"s": 514.485,
+"e": 514.625,
+"kind": "consonant",
+"before": "الواقع",
+"after": "واختار",
+"guard": 0.07
+},
+{
+"s": 517.295,
+"e": 517.555,
+"kind": "release",
+"before": "الحاسوب",
+"after": "وضغط",
+"guard": 0.07
+},
+{
+"s": 518.435,
+"e": 519.32,
+"kind": "consonant",
+"before": "على",
+"after": "وماكانوش",
+"guard": 0.07
+},
+{
+"s": 521.38,
+"e": 521.6,
+"kind": "consonant",
+"before": "تصحيح",
+"after": "والريزوات",
+"guard": 0.07
+},
+{
+"s": 524.545,
+"e": 524.97,
+"kind": "consonant",
+"before": "الخطا",
+"after": "هاد",
+"guard": 0.18
+},
+{
+"s": 528.115,
+"e": 528.31,
+"kind": "inhale/decay",
+"before": "كاملة",
+"after": "عاد",
+"guard": 0.18
+},
+{
+"s": 529.395,
+"e": 529.79,
+"kind": "consonant",
+"before": "وصلهم",
+"after": "هاد",
+"guard": 0.18
+},
+{
+"s": 531.29,
+"e": 531.595,
+"kind": "inhale/decay",
+"before": "هاواي",
+"after": "نفس",
+"guard": 0.07
+},
+{
+"s": 535.97,
+"e": 536.47,
+"kind": "consonant",
+"before": "نووية",
+"after": "وفي",
+"guard": 0.18
+},
+{
+"s": 538.475,
+"e": 538.655,
+"kind": "inhale/decay",
+"before": "",
+"after": "تجربة",
+"guard": 0.07
+},
+{
+"s": 541.055,
+"e": 542.04,
+"kind": "consonant",
+"before": "الناس",
+"after": "ولكن",
+"guard": 0.07
+},
+{
+"s": 543.975,
+"e": 544.78,
+"kind": "consonant",
+"before": "كانت",
+"after": "نهار",
+"guard": 0.07
+},
+{
+"s": 548.605,
+"e": 549.05,
+"kind": "inhale/decay",
+"before": "باسبانيا",
+"after": "غير",
+"guard": 0.18
+},
+{
+"s": 549.685,
+"e": 550.245,
+"kind": "consonant",
+"before": "حدانا",
+"after": "نظام",
+"guard": 0.07
+},
+{
+"s": 552.59,
+"e": 552.795,
+"kind": "inhale/decay",
+"before": "وخدام",
+"after": "ونشرات",
+"guard": 0.07
+},
+{
+"s": 555.135,
+"e": 555.485,
+"kind": "consonant",
+"before": "الصباح",
+"after": "ولكن",
+"guard": 0.07
+},
+{
+"s": 558.465,
+"e": 558.785,
+"kind": "inhale/decay",
+"before": "وكايترددو",
+"after": "وماضغطوش",
+"guard": 0.07
+},
+{
+"s": 561.23,
+"e": 561.75,
+"kind": "consonant",
+"before": "الليل",
+"after": "الماء",
+"guard": 0.07
+},
+{
+"s": 564.035,
+"e": 564.395,
+"kind": "consonant",
+"before": "والكاراجات",
+"after": "وماتو",
+"guard": 0.07
+},
+{
+"s": 566.435,
+"e": 567.0,
+"kind": "consonant",
+"before": "واحد",
+"after": "هاد",
+"guard": 0.18
+},
+{
+"s": 571.875,
+"e": 572.52,
+"kind": "consonant",
+"before": "ديالو",
+"after": "هاد",
+"guard": 0.18
+},
+{
+"s": 575.775,
+"e": 576.36,
+"kind": "consonant",
+"before": "بالشفافية",
+"after": "ولكن",
+"guard": 0.07
+},
+{
+"s": 579.61,
+"e": 579.735,
+"kind": "consonant",
+"before": "انذار",
+"after": "وكيفاش",
+"guard": 0.07
+},
+{
+"s": 580.855,
+"e": 581.37,
+"kind": "consonant",
+"before": "الصفقة",
+"after": "نهار",
+"guard": 0.07
+},
+{
+"s": 587.525,
+"e": 587.745,
+"kind": "consonant",
+"before": "النظام",
+"after": "حتى",
+"guard": 0.18
+},
+{
+"s": 592.715,
+"e": 592.9,
+"kind": "inhale/decay",
+"before": "فرنسا",
+"after": "خرجات",
+"guard": 0.18
+},
+{
+"s": 594.995,
+"e": 595.355,
+"kind": "consonant",
+"before": "للمغرب",
+"after": "والى",
+"guard": 0.07
+},
+{
+"s": 599.25,
+"e": 599.685,
+"kind": "inhale/decay",
+"before": "برلمان",
+"after": "مازال",
+"guard": 0.07
+},
+{
+"s": 601.83,
+"e": 602.01,
+"kind": "consonant",
+"before": "تقامت",
+"after": "ولا",
+"guard": 0.07
+},
+{
+"s": 603.17,
+"e": 603.58,
+"kind": "consonant",
+"before": "تسنات",
+"after": "ومازال",
+"guard": 0.07
+},
+{
+"s": 607.815,
+"e": 608.5,
+"kind": "consonant",
+"before": "نونبر",
+"after": "والسؤال",
+"guard": 0.07
+},
+{
+"s": 609.575,
+"e": 609.95,
+"kind": "inhale/decay",
+"before": "الاهم",
+"after": "شكون",
+"guard": 0.18
+},
+{
+"s": 611.885,
+"e": 612.345,
+"kind": "consonant",
+"before": "البوطونة",
+"after": "واش",
+"guard": 0.07
+},
+{
+"s": 615.73,
+"e": 616.58,
+"kind": "consonant",
+"before": "وفالنسيا",
+"after": "المهم",
+"guard": 0.07
+},
+{
+"s": 619.125,
+"e": 619.385,
+"kind": "consonant",
+"before": "الحرب",
+"after": "هو",
+"guard": 0.18
+},
+{
+"s": 622.45,
+"e": 622.63,
+"kind": "consonant",
+"before": "الكوارث",
+"after": "واخا",
+"guard": 0.07
+},
+{
+"s": 624.635,
+"e": 625.06,
+"kind": "consonant",
+"before": "لاقدر",
+"after": "قول",
+"guard": 0.07
+},
+{
+"s": 629.87,
+"e": 630.09,
+"kind": "consonant",
+"before": "المهمشة",
+"after": "واخا",
+"guard": 0.07
+}
+]

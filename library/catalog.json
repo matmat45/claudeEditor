@@ -1,0 +1,291 @@
+[
+ {
+  "id": "method.voice-chain-c",
+  "name": "Voice chain C (dry recording chain)",
+  "kind": "method",
+  "domain": "voice",
+  "status": "proven",
+  "channels": [],
+  "what": "HPF 75 Hz, +1 dB at 4.5 kHz, -3 dB shelf at 12 kHz, de-ess, 2:1 compression, light even-harmonic saturation, room tone -66 dBFS, 48 kHz/24-bit; no gate, no booth reflections",
+  "where": "pacer/chain.py; docs/voice/treatment.md",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "r4",
+    "result": "won the blind test (A/B/C)",
+    "words": "maybe C sounds better, didn't notice much"
+   }
+  ],
+  "used_in": [
+   {
+    "project": "ma-indar",
+    "channel": null,
+    "date": "2026-11",
+    "how it was adapted": "default settings"
+   }
+  ]
+ },
+ {
+  "id": "method.inhale-removal",
+  "name": "Remove inhales entirely, clean whole pauses",
+  "kind": "method",
+  "domain": "voice",
+  "status": "proven",
+  "channels": [],
+  "what": "every non-word sound between words faded to silence under one room tone; guarded by forced alignment",
+  "where": "pacer/clean.py; docs/voice/treatment.md",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "r3",
+    "result": "removed won the blind test over as-is, -6, -12 dB",
+    "words": "B sounds good to me"
+   },
+   {
+    "project": "ma-indar",
+    "round": "r7",
+    "result": "a few leftovers accepted",
+    "words": "if none, I am happy with few inhales remaining"
+   }
+  ],
+  "used_in": [
+   {
+    "project": "ma-indar",
+    "channel": null,
+    "date": "2026-11",
+    "how it was adapted": "calibrated on the user's inhale marks"
+   }
+  ]
+ },
+ {
+  "id": "method.psola-stretch",
+  "name": "PSOLA stretch for directed slowdowns",
+  "kind": "method",
+  "domain": "voice",
+  "status": "proven",
+  "channels": [],
+  "what": "Praat overlap-add per phrase, 1.05-1.08, seeded; only when the user accepts stretching for this voice",
+  "where": "pacer/render.py",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "r2",
+    "result": "PSOLA >= WSOLA >> Rubber Band R3 (blind)",
+    "words": "C was clearly the worst, A and B are good ... maybe B is slightly better"
+   }
+  ],
+  "used_in": [
+   {
+    "project": "ma-indar",
+    "channel": null,
+    "date": "2026-11",
+    "how it was adapted": "4 blocks"
+   }
+  ]
+ },
+ {
+  "id": "method.contrast-paceout",
+  "name": "Contrast paceout",
+  "kind": "method",
+  "domain": "voice",
+  "status": "proven",
+  "channels": [],
+  "what": "brisk baseline, deliberate beats at turns, scene turns 2.5-4 s, setup-beat-punch; small tweaks go unnoticed",
+  "where": "docs/voice/pacing.md",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "r1-r8",
+    "result": "r1 tweaks unnoticed; v2 contrast design kept to sign-off",
+    "words": "Ok it feels right, currently, well see."
+   }
+  ],
+  "used_in": [
+   {
+    "project": "ma-indar",
+    "channel": null,
+    "date": "2026-11",
+    "how it was adapted": "104 decisions"
+   }
+  ]
+ },
+ {
+  "id": "code.audio-desk",
+  "name": "Audio Review Desk",
+  "kind": "code",
+  "domain": "workflow",
+  "status": "proven",
+  "channels": [],
+  "what": "waveform scrub, deep zoom, notes, pause ratings, blind tests, replies",
+  "where": "review-desk/audio.html; pacer/review.py",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "r5-r14",
+    "result": "used for ten rounds",
+    "words": "UI is great"
+   }
+  ],
+  "used_in": [
+   {
+    "project": "ma-indar",
+    "channel": null,
+    "date": "2026-11",
+    "how it was adapted": ""
+   }
+  ]
+ },
+ {
+  "id": "code.video-desk",
+  "name": "Video Review Desk",
+  "kind": "code",
+  "domain": "workflow",
+  "status": "proven",
+  "channels": [],
+  "what": "frame-accurate playback, filmstrip, notes and sections with draggable edges, marks on several frames per note, shot ratings, blind tests",
+  "where": "review-desk/video.html; editor/desk.py; editor/marks.py",
+  "evidence": [
+   {
+    "project": "desk-test",
+    "round": "r0-r1",
+    "result": "marks landed on the intended targets; two asks built",
+    "words": "no need, its fine now, the only way to improve is when its put to real work"
+   }
+  ],
+  "used_in": [
+   {
+    "project": "desk-test",
+    "channel": null,
+    "date": "2026-12-01",
+    "how it was adapted": ""
+   }
+  ]
+ },
+ {
+  "id": "preset.opening-fade-in",
+  "name": "Opening title fades in from black (1 s)",
+  "kind": "preset",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "what": "title card fades in from black over 1.0 s",
+  "where": "editor/testclip.py (opening A)",
+  "evidence": [
+   {
+    "project": "desk-test",
+    "round": "r0",
+    "result": "picked over a hard cut with a quick slide-up (blind), test clip only",
+    "words": ""
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "method.synthesised-score",
+  "name": "Score synthesised note by note in code",
+  "kind": "method",
+  "domain": "sound",
+  "status": "retired",
+  "channels": [],
+  "what": "oscillator/sampler/Faust score built from scratch (sketches 1-3)",
+  "where": "archived repo: pacer/score/",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "r9",
+    "result": "rejected",
+    "words": "it does sound cheap"
+   },
+   {
+    "project": "ma-indar",
+    "round": "r11",
+    "result": "rejected",
+    "words": "it still does not feel premium at all"
+   }
+  ],
+  "used_in": [],
+  "retired_because": "three sketches, none premium (lessons 21, 26): do not compete with professional producers note by note"
+ },
+ {
+  "id": "method.music-dropouts",
+  "name": "Cue-based score with hard stops and dry stretches",
+  "kind": "method",
+  "domain": "sound",
+  "status": "retired",
+  "channels": [],
+  "what": "music cut to silence at turns",
+  "where": "archived repo",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "r10",
+    "result": "rejected",
+    "words": "full of awkward frantic cuts ... top creators never completely cut the music so much"
+   }
+  ],
+  "used_in": [],
+  "retired_because": "lesson 25: stops are rare, motivated and designed"
+ },
+ {
+  "id": "method.drone-bed",
+  "name": "Continuous drone or pedal under a passage",
+  "kind": "method",
+  "domain": "sound",
+  "status": "retired",
+  "channels": [],
+  "what": "a held layer under most of the narration",
+  "where": "archived repo",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "r11",
+    "result": "rejected",
+    "words": "that drone becomes annoying the longer it goes"
+   }
+  ],
+  "used_in": [],
+  "retired_because": "fatigue; keep air above 2 kHz and change inside the music instead"
+ },
+ {
+  "id": "asset.orchestral-cinematic-tracks",
+  "name": "Orchestral cinematic library music",
+  "kind": "asset",
+  "domain": "sound",
+  "status": "retired",
+  "channels": [],
+  "what": "Scott Buckley's CC BY tracks retargeted to the story (sketch 4)",
+  "where": "archived repo",
+  "licence": "CC BY 4.0",
+  "credit": "Scott Buckley",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "r12",
+    "result": "rejected",
+    "words": "try something else, other than this orchestra stuff, it feels too classic for me"
+   }
+  ],
+  "used_in": [],
+  "retired_because": "too classic for this user; modern sound world first"
+ },
+ {
+  "id": "method.stock-retarget-before-picture",
+  "name": "Stock tracks retargeted to the voice before the picture exists",
+  "kind": "method",
+  "domain": "sound",
+  "status": "retired",
+  "channels": [],
+  "what": "licensed tracks spliced and ridden to the voice timeline (sketches 4-6)",
+  "where": "archived repo: pacer/score/retarget.py",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "r14",
+    "result": "score moved to the editing phase",
+    "words": "these are stock tracks, it wont be easy to seamlessly adjust when the visuals dictate it"
+   }
+  ],
+  "used_in": [],
+  "retired_because": "lesson 27: score with the picture. Retargeting itself may return as a tool once a cut exists"
+ }
+]

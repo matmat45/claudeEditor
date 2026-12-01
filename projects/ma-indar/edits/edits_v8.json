@@ -1,0 +1,662 @@
+{
+ "version": "paced_v8",
+ "principles": [
+  "Contrast is what gets felt: keep the brisk baseline, make deliberate moments clearly different.",
+  "Scene turns 2.5-4.0s: music-led breathers (title card / transition). Biggest after hook, before Hawaii, before conclusion.",
+  "Setup -> beat -> punch: ~0.8-1.1s before a punchline/blunt answer/key number; 1.2-1.8s after it.",
+  "Questions meant to hang: >=1.2s (scene-ending ones 3.5-4s). Rhetorical Q answered at once: 0.6-0.8s.",
+  "Grief: death tolls get ~1.0s inside a block, 1.4-1.6s at the block end.",
+  "Momentum passages (lists, rapid-fire, panic): leave tight or tighten; never open them.",
+  "Natural micro-phrasing under ~0.35s is left alone."
+ ],
+ "edits": [
+  {
+   "gap": 1,
+   "target": 0.7,
+   "where": "1.1 للحرب، ‖ المغرب",
+   "why": "the 13-days fact gets its hard edge before the reveal"
+  },
+  {
+   "gap": 4,
+   "target": 0.7,
+   "where": "1.1 \"ما-إنذار\". ‖ نظام",
+   "why": "the name lands"
+  },
+  {
+   "gap": 5,
+   "target": 1.1,
+   "where": "1.1 كاملة. ‖ واش صدفة",
+   "why": "setup done, drop into the hook question"
+  },
+  {
+   "gap": 6,
+   "target": 0.6,
+   "where": "1.1 واش صدفة، ‖ ولا",
+   "why": "coincidence... or something hidden"
+  },
+  {
+   "gap": 7,
+   "target": 3.5,
+   "where": "SCENE 1→2",
+   "why": "hook question hangs; title-card breather"
+  },
+  {
+   "gap": 16,
+   "target": 1.1,
+   "where": "2.1 → 2.2",
+   "why": "tone drops into Al Haouz (was run in at 0.34s) · round 5: too long, 1.6 -> 1.1"
+  },
+  {
+   "gap": 17,
+   "target": 0.8,
+   "where": "2.2 فشتنبر 2023. ‖ ديك",
+   "why": "the earthquake named, beat"
+  },
+  {
+   "gap": 19,
+   "target": 0.7,
+   "where": "2.2 2960 شهيد ‖ كانت",
+   "why": "death toll gets weight · round 7: too long, 1.0 -> 0.7"
+  },
+  {
+   "gap": 20,
+   "target": 1.0,
+   "where": "2.2 واقع مر: ‖ تدبير",
+   "why": "the realization"
+  },
+  {
+   "gap": 22,
+   "target": 1.4,
+   "where": "2.2 → 2.3",
+   "why": "'ما بقاش كافي' lands; shift to resolve"
+  },
+  {
+   "gap": 24,
+   "target": 0.7,
+   "where": "2.3 → 2.4",
+   "why": "reset before momentum"
+  },
+  {
+   "gap": 28,
+   "target": 0.8,
+   "where": "2.5 ناقصة: ‖ كيفاش",
+   "why": "setup to the missing-link question"
+  },
+  {
+   "gap": 29,
+   "target": 1.4,
+   "where": "2.5 → 2.6",
+   "why": "question left open so the viewer wants the answer"
+  },
+  {
+   "gap": 33,
+   "target": 0.9,
+   "where": "2.7 → 2.8",
+   "why": "hint that something more telling is coming"
+  },
+  {
+   "gap": 35,
+   "target": 0.8,
+   "where": "2.8 كيسد الهضرة. ‖ هسبريس",
+   "why": "slide the evidence across the table"
+  },
+  {
+   "gap": 38,
+   "target": 1.1,
+   "where": "2.9 فوقهم؟ ‖ 16 و23",
+   "why": "rhetorical question, beat, the dates as punchline"
+  },
+  {
+   "gap": 40,
+   "target": 1.2,
+   "where": "2.9 → 2.10",
+   "why": "dates click into place"
+  },
+  {
+   "gap": 43,
+   "target": 1.3,
+   "where": "2.10 → 2.11",
+   "why": "case solved out loud, then the verdict"
+  },
+  {
+   "gap": 44,
+   "target": 0.6,
+   "where": "2.11 صدفة، ‖ ماشي",
+   "why": "verdict measured (replaces the dropped stretch)"
+  },
+  {
+   "gap": 45,
+   "target": 3.0,
+   "where": "SCENE 2→3",
+   "why": "verdict lands; chapter turn"
+  },
+  {
+   "gap": 46,
+   "target": 0.8,
+   "where": "3.1 فالحرب؟ ‖ هاد النظام",
+   "why": "fair challenge, then the candid answer"
+  },
+  {
+   "gap": 48,
+   "target": 1.0,
+   "where": "3.1 → 3.2",
+   "why": "turn serious for the ministry's words"
+  },
+  {
+   "gap": 56,
+   "target": 0.9,
+   "where": "3.4 → 3.5",
+   "why": "switch to the skeptical viewer's voice"
+  },
+  {
+   "gap": 57,
+   "target": 0.5,
+   "where": "3.5 كامل؟ ‖ الميساجات",
+   "why": "raised eyebrow"
+  },
+  {
+   "gap": 58,
+   "target": 2.5,
+   "where": "SCENE 3→4",
+   "why": "question to the explainer chapter"
+  },
+  {
+   "gap": 60,
+   "target": 0.7,
+   "where": "4.1 فدقة وحدة. ‖ فالمغرب",
+   "why": "scene painted, now the explanation"
+  },
+  {
+   "gap": 64,
+   "target": 0.5,
+   "where": "4.2 جوج سوايع، ‖ حتى يفوت",
+   "why": "beat before the door closes"
+  },
+  {
+   "gap": 65,
+   "target": 1.3,
+   "where": "4.2 → 4.3",
+   "why": "'too late' sits, then the hero reveal"
+  },
+  {
+   "gap": 75,
+   "target": 0.9,
+   "where": "4.5 مخنوقة. ‖ بحال شي براح",
+   "why": "rhythmic run ends; ease into the analogy"
+  },
+  {
+   "gap": 79,
+   "target": 1.3,
+   "where": "4.5 → 4.6",
+   "why": "let the smile land · round 7: too short, 0.9 -> 1.3"
+  },
+  {
+   "gap": 88,
+   "target": 2.5,
+   "where": "SCENE 4→5",
+   "why": "chapter turn into myths"
+  },
+  {
+   "gap": 89,
+   "target": 0.8,
+   "where": "5.1 الميساج؟ ‖ هنا كاين غلط",
+   "why": "worry voiced, then corrective"
+  },
+  {
+   "gap": 90,
+   "target": 0.8,
+   "where": "5.1 → 5.2",
+   "why": "then the record set straight"
+  },
+  {
+   "gap": 96,
+   "target": 1.3,
+   "where": "5.2 → 5.3",
+   "why": "step closer: protective friend"
+  },
+  {
+   "gap": 97,
+   "target": 0.6,
+   "where": "5.3 حاجة وحدة: ‖ كيف ما",
+   "why": "one thing to watch out for..."
+  },
+  {
+   "gap": 98,
+   "target": 1.3,
+   "where": "5.3 → 5.4",
+   "why": "lean-in before the golden rule"
+  },
+  {
+   "gap": 99,
+   "target": 0.45,
+   "where": "5.4 الإنذار الحقيقي ‖ عمرو",
+   "why": "only natural gap in the golden rule; give it a beat"
+  },
+  {
+   "gap": 100,
+   "target": 1.8,
+   "where": "5.4 → 5.5",
+   "why": "golden rule sticks (safety line)"
+  },
+  {
+   "gap": 103,
+   "target": 1.0,
+   "where": "5.5 → 5.6",
+   "why": "rumor built up, beat, knock it down"
+  },
+  {
+   "gap": 105,
+   "target": 0.9,
+   "where": "5.6 → 5.7",
+   "why": "debunk lands"
+  },
+  {
+   "gap": 106,
+   "target": 1.3,
+   "where": "5.7 → 5.8",
+   "why": "tone shift to honest self-criticism"
+  },
+  {
+   "gap": 113,
+   "target": 0.45,
+   "where": "5.9 خدامة. ‖ أما الميساج",
+   "why": "rapid-fire: keep it snapping"
+  },
+  {
+   "gap": 114,
+   "target": 1.2,
+   "where": "5.9 → 5.10",
+   "why": "new question · round 7: too short, 0.8 -> 1.2"
+  },
+  {
+   "gap": 115,
+   "target": 0.45,
+   "where": "5.10 ما يوصلكش؟ ‖ آه",
+   "why": "beat before the yes"
+  },
+  {
+   "gap": 117,
+   "target": 0.7,
+   "where": "5.10 → 5.11",
+   "why": "but for extreme danger..."
+  },
+  {
+   "gap": 118,
+   "target": 1.3,
+   "where": "5.11 → 5.12",
+   "why": "gear change: tech to life and death"
+  },
+  {
+   "gap": 120,
+   "target": 3.5,
+   "where": "SCENE 5→6",
+   "why": "'does it save lives?' hangs"
+  },
+  {
+   "gap": 123,
+   "target": 1.6,
+   "where": "6.2 → 6.3",
+   "why": "six times fewer deaths: headline stat sinks in"
+  },
+  {
+   "gap": 125,
+   "target": 1.0,
+   "where": "6.3 → 6.4",
+   "why": "second proof lands"
+  },
+  {
+   "gap": 126,
+   "target": 0.6,
+   "where": "6.4 المبكر ‖ كتعتق",
+   "why": "800M in | 3-16B saved: separate the numbers"
+  },
+  {
+   "gap": 127,
+   "target": 1.3,
+   "where": "6.4 → 6.5",
+   "why": "economics land before the turn to Morocco"
+  },
+  {
+   "gap": 128,
+   "target": 1.0,
+   "where": "6.5 من قبل؟ ‖ إلا رجعنا",
+   "why": "the personal question gets weight"
+  },
+  {
+   "gap": 129,
+   "target": 3.0,
+   "where": "SCENE 6→7",
+   "why": "promise made; case by case begins"
+  },
+  {
+   "gap": 131,
+   "target": 0.5,
+   "where": "7.1 المخازن. ‖ الدولة",
+   "why": "scene, then the scale"
+  },
+  {
+   "gap": 132,
+   "target": 1.1,
+   "where": "7.1 → 7.2",
+   "why": "143 thousand lands"
+  },
+  {
+   "gap": 144,
+   "target": 1.4,
+   "where": "7.4 → 7.5",
+   "why": "difference between life and death"
+  },
+  {
+   "gap": 145,
+   "target": 0.8,
+   "where": "7.5 ساعات. ‖ ولكن حتى",
+   "why": "hinge: hours... but minutes"
+  },
+  {
+   "gap": 147,
+   "target": 1.2,
+   "where": "7.5 → 7.6",
+   "why": "into grave territory"
+  },
+  {
+   "gap": 148,
+   "target": 1.0,
+   "where": "7.6 32 واحد. ‖ ولا طاطا",
+   "why": "each death toll its own weight"
+  },
+  {
+   "gap": 149,
+   "target": 0.9,
+   "where": "7.6 11 و18 شخص. ‖ بزاف منهم",
+   "why": "each death toll its own weight"
+  },
+  {
+   "gap": 150,
+   "target": 1.1,
+   "where": "7.6 → 7.7",
+   "why": "travellers who never saw the bulletin"
+  },
+  {
+   "gap": 152,
+   "target": 1.4,
+   "where": "7.7 → 7.8",
+   "why": "reset into Safi"
+  },
+  {
+   "gap": 153,
+   "target": 0.5,
+   "where": "7.8 2025، ‖ ماتو 37",
+   "why": "date, beat, the toll"
+  },
+  {
+   "gap": 155,
+   "target": 1.6,
+   "where": "7.8 → 7.9",
+   "why": "37 dead sinks in"
+  },
+  {
+   "gap": 156,
+   "target": 1.0,
+   "where": "7.9 → 7.10",
+   "why": "honest pivot"
+  },
+  {
+   "gap": 157,
+   "target": 1.0,
+   "where": "7.10 الكوارث؟ ‖ لا",
+   "why": "fair challenge... blunt no"
+  },
+  {
+   "gap": 158,
+   "target": 1.2,
+   "where": "7.10 → 7.11",
+   "why": "let the no land"
+  },
+  {
+   "gap": 164,
+   "target": 0.8,
+   "where": "7.12 → 7.13",
+   "why": "build to the payoff"
+  },
+  {
+   "gap": 165,
+   "target": 1.0,
+   "where": "7.13 → 7.14",
+   "why": "optimism, then the check"
+  },
+  {
+   "gap": 166,
+   "target": 1.3,
+   "where": "7.14 → 7.15",
+   "why": "maxim lands before the cliffhanger"
+  },
+  {
+   "gap": 168,
+   "target": 0.5,
+   "where": "7.15 بالضبط، ‖ عاشو",
+   "why": "hold the intrigue"
+  },
+  {
+   "gap": 169,
+   "target": 4.0,
+   "where": "SCENE 7→8",
+   "why": "cliffhanger hangs; Hawaii story opens"
+  },
+  {
+   "gap": 171,
+   "target": 0.8,
+   "where": "8.1 أمريكا: ‖ السبت",
+   "why": "true-story opening, each detail placed"
+  },
+  {
+   "gap": 173,
+   "target": 0.5,
+   "where": "8.1 2018، ‖ الثامنة",
+   "why": "date... then the minute"
+  },
+  {
+   "gap": 174,
+   "target": 1.0,
+   "where": "8.1 → 8.2",
+   "why": "calm before the alert"
+  },
+  {
+   "gap": 177,
+   "target": 1.1,
+   "where": "8.2 دابا، ‖ هادي ماشي تجربة",
+   "why": "beat before the hard final words"
+  },
+  {
+   "gap": 178,
+   "target": 0.9,
+   "where": "8.2 → 8.3",
+   "why": "'not a drill' hangs, then panic rushes"
+  },
+  {
+   "gap": 180,
+   "target": 2.6,
+   "where": "8.3 → 8.4",
+   "why": "silence after the panic; deadpan drop"
+  },
+  {
+   "gap": 182,
+   "target": 1.8,
+   "where": "8.4 → 8.5",
+   "why": "the anticlimax sits"
+  },
+  {
+   "gap": 190,
+   "target": 0.3,
+   "where": "8.7 فهاواي، ‖ نفس",
+   "why": "listing pace: tighten"
+  },
+  {
+   "gap": 191,
+   "target": 0.35,
+   "where": "8.7 نووية. ‖ وفبريطانيا",
+   "why": "listing pace: tighten"
+  },
+  {
+   "gap": 193,
+   "target": 3.0,
+   "where": "SCENE 8→9",
+   "why": "pattern established; chapter turn"
+  },
+  {
+   "gap": 194,
+   "target": 1.5,
+   "where": "9.1 → 9.2",
+   "why": "'it was worse' braces the listener"
+  },
+  {
+   "gap": 198,
+   "target": 0.8,
+   "where": "9.2 → 9.3",
+   "why": "setup, then the anger"
+  },
+  {
+   "gap": 200,
+   "target": 0.8,
+   "where": "9.3 الليل. ‖ الما كان",
+   "why": "8 PM... and the water was already there"
+  },
+  {
+   "gap": 201,
+   "target": 0.9,
+   "where": "9.3 والكراجات، ‖ وماتو",
+   "why": "beat before the toll"
+  },
+  {
+   "gap": 202,
+   "target": 1.6,
+   "where": "9.3 → 9.4",
+   "why": "220 dead sinks in"
+  },
+  {
+   "gap": 203,
+   "target": 1.1,
+   "where": "9.4 → 9.5",
+   "why": "consequence, then the lesson"
+  },
+  {
+   "gap": 204,
+   "target": 1.4,
+   "where": "9.5 → 9.6",
+   "why": "turn the question on Morocco"
+  },
+  {
+   "gap": 207,
+   "target": 0.8,
+   "where": "9.6 → 9.7",
+   "why": "open the dossier"
+  },
+  {
+   "gap": 208,
+   "target": 0.7,
+   "where": "9.7 النظام. ‖ حتى لـ 27",
+   "why": "let the omission speak for itself"
+  },
+  {
+   "gap": 211,
+   "target": 0.9,
+   "where": "9.7 → 9.8",
+   "why": "then what we still don't know"
+  },
+  {
+   "gap": 215,
+   "target": 1.3,
+   "where": "9.8 → 9.9",
+   "why": "build to the key question"
+  },
+  {
+   "gap": 216,
+   "target": 0.7,
+   "where": "9.9 الأهم: ‖ شكون",
+   "why": "the most important question:"
+  },
+  {
+   "gap": 217,
+   "target": 1.2,
+   "where": "9.9 البوطونة؟ ‖ وواش",
+   "why": "first question hangs before the second"
+  },
+  {
+   "gap": 218,
+   "target": 4.0,
+   "where": "SCENE 9→10",
+   "why": "the key question hangs; conclusion"
+  },
+  {
+   "gap": 219,
+   "target": 0.5,
+   "where": "10.1 حرب، ‖ هو نظام",
+   "why": "not a war coincidence | a civil system"
+  },
+  {
+   "gap": 221,
+   "target": 1.8,
+   "where": "10.1 → 10.2",
+   "why": "step out of narrator mode"
+  },
+  {
+   "gap": 222,
+   "target": 0.8,
+   "where": "10.2 فهادشي؟ ‖ أنا",
+   "why": "invite, then the personal opinion"
+  },
+  {
+   "at": 335.29,
+   "target": 1.0,
+   "where": "6.1 → 6.2",
+   "why": "'stop and think' - then the stat. Round 5: moved to the real gap after تفكر (v5 cut the word)",
+   "confirmed": true,
+   "confirmed_by": "user note round 5 (v5 364.36)"
+  },
+  {
+   "gap": 69,
+   "target": 0.75,
+   "where": "4.4 فالخريطة، ‖ حي",
+   "why": "round 7: first pause, so 'حي ولا عمالة' comes out clear"
+  },
+  {
+   "gap": 70,
+   "target": 1.0,
+   "where": "4.4 عمالة. ‖ ومن موراها",
+   "why": "round 7: second pause, a little longer than the first (sentence end vs comma)"
+  },
+  {
+   "at": 425.68,
+   "target": 0.25,
+   "fade": 0.03,
+   "confirmed": true,
+   "confirmed_by": "user note round 7 (v7 462.05)",
+   "where": "7.7 فتيليفونهم ‖ غير",
+   "why": "round 7: subtle pause, it felt rushed. No dip between the words: 30 ms fades"
+  }
+ ],
+ "stretch": {
+  "2.11": 1.08,
+  "3.2": 1.06,
+  "5.4": 1.08,
+  "5.8": 1.05
+ },
+ "stretch_why": {
+  "2.11": "verdict was rushed (directed measured)",
+  "3.2": "ministry admission (directed measured)",
+  "5.4": "golden rule (directed slow, came out fastest)",
+  "5.8": "honest self-criticism (directed measured)"
+ },
+ "breaths": "pause cleaning (clean_pauses.py) + de-click (prep_source.py); no inhale relocation",
+ "cut": [
+  {
+   "from_gap": 185,
+   "to_gap": 189,
+   "target": 1.5,
+   "where": "8.5 → 8.7 (block 8.6 removed)",
+   "why": "round 5: remove 8.6, your call. 'وضغط على نعم' lands, then the pattern"
+  }
+ ],
+ "removed_blocks": [
+  "8.6"
+ ]
+}

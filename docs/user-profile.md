@@ -1,0 +1,175 @@
+# User profile: preferences, decisions, words
+
+Who you work for and what they have decided. Quotes are verbatim. Update this file after every round
+(`learn-from-feedback`). Newest decisions win; keep the history. Channel-specific taste goes to the channel bible
+(`channels/`); this file holds what is true across channels.
+
+## Goals
+- Audio-first workflow for faceless documentaries (NEO, Fern, Imperial). Nail the audio (pacing, treatment, score)
+  before the visuals.
+- "a polished radio edit before giving the raw files and results to editor to create the visual part and sfx, atmosphere
+  tracks and finetune audio bed ... to let the visuals dance with the audio experience"
+- The editor is the user's own AI agent, working "with code and my direction and taste". It must receive **raw, adjustable
+  results**: "the raw final results that is not rendered where the editor can work with and adjust anything and finetune
+  when the editing requires it ... files for scores, sounds that might be used from library, the code, the pauses and
+  cuts". → `docs/voice/session-package.md`.
+- The repo must keep improving: "I want this to constantly become better as more voice overs come, pace, score".
+
+## Voice production (upstream, done by the user)
+- Script written by the user → line-by-line direction prompts for Gemini TTS (the direction file, e.g.
+  `projects/ma-indar/script/m-indar_directed.md`) → Gemini TTS → RVC v2 to make the voice unique, "not library default
+  sounding like slop".
+- The direction file is **reference**, "gemini isn't perfect at following directions". Its listener map (energy, pace,
+  "the listener...") is still the attention map for pacing.
+- Gemini transcription (AI Studio export with word timestamps) comes with each take; it has transcription errors (not
+  pronunciation errors).
+
+## Decisions so far (Ma-Indar, rounds 1–8)
+| topic | decision | how | words |
+|---|---|---|---|
+| Time-stretch | **PSOLA** (Praat). WSOLA acceptable. Rubber Band R3 rejected; ffmpeg R2 metallic | blind test r2 | "C was clearly the worst, A and B are good ... maybe B is slightly better" |
+| Inhales | **removed entirely** | blind test r3 (as-is / −6 / −12 / removed) | "B sounds good to me" |
+| A few leftover breaths | acceptable | r7 | "if none, I am happy with few inhales remaining" |
+| Voice realism chain | **chain C** (dry, no booth reflections) | blind test r4 | "maybe C sounds better, didn't notice much" |
+| Pacing contrast | keep the v2 contrast design; some beats "a bit draggy", re-judge with music | r2 | "maybe the music can make it feel and sound natural, we'll see" |
+| Structure edits | the user cuts content on taste (block 8.6 removed) | r5 | "no particular reason of why, just personal taste" |
+| Voice sign-off | v8 | r8 | "Ok it feels right, currently, well see." |
+
+## Sensitivities (what bothers this listener)
+- **Clipped words** — noticed every time (4 whispered endings in r6, a stop closure cut in r5). Highest priority.
+- **Metallic / robotic sound** — R2 stretch, RVC pitched breaths, a "subtle robotic hum" in a pause.
+- **Breaths** — "annoying", feel "uncanny" on a dry voice.
+- **Clicks, blips, small artifacts in pauses** — marked precisely (they listen with zoom).
+- **Rushed phrasing** — asks for small beats where words run together; wants list items ("حي ولا عمالة") clear.
+- Notices small pause changes poorly: +0.1–0.5 s changes went unnoticed (r1). Contrast is needed to be felt.
+
+## Score (step 2) — what the user said
+- Make it in code ("you should make the in code"), "make sure it sounds expensive", "no mickey mousing of course".
+- Has reference tracks in mind but wants to hear what Claude makes first.
+- Scoring should "enforce the pacing and immerse the listener".
+- **Sketch 1 (r9) rejected, no palette pick:** "yeah it does sound cheap, but that is not the only problem ... a constant
+  track might cause fatigue no, it should serve as pacing and attention reset to keep viewer engaged and to serve a
+  polished premium experience".
+- **References named (r9):** James Jani, Johnny Harris, Sam Ellis, "and a bunch of other channels that offer good sound
+  candy". → Music in cues with resets and sound design at turns, not a continuous bed.
+- **Skeptical of stock/library music:** "isn't it just traditional editing? getting ready sounds, and cuttings, fading
+  and stuff? not like a real DAW producer?" → Never cut finished stock tracks to the voice. Recorded *raw material*
+  (single-note instrument samples, field recordings) played and processed by our code is the producer's way and is OK to
+  propose (explained in r9).
+- **References come later:** "I am just learning, testing and getting a feel for this ... later when we work on another
+  audio, I will start giving you real references ... a well paced script from a video i enjoyed, and others with good
+  sound design". → `references/`, `docs/learning-loop.md`. Sketch 2 was made without references, on the user's go.
+- **Sketch 2 (r10) rejected, worse than sketch 1:** "full of awkward frantic cuts, silence no background music, complete
+  cutoff, its weird and not truly contextual and creative. it does not feel natural, top creators never completely cut
+  the music so much, its only done rarely when its truly required, and its not done that frantically." → The music
+  stays; resets come from change inside it. Full stops: rare, motivated, designed. (`docs/sound/score-attempts-2026.md` → Spotting.)
+- How the user's words were misread: "a constant track might cause fatigue ... attention reset" meant *a track that never
+  changes*, not *a track that never stops*. The user confirmed (r10): "by constant track i did mean, a track with no
+  variation, it does not carry the pacing and changes energy and emotion ... it requires creative composing. a constant
+  track becomes boring after a while and paradoxically distracting". → The score is *composed*: themes that develop,
+  sections that change energy and emotion with the story, carried continuously.
+- **Sketch 3 (r11) rejected, both directions:** "that drone becomes annoying the longer it goes, it still does not feel
+  premium at all, please do research, gain insights and taste, maybe you approaching this incorrectly". → Research
+  (`docs/sound/score-attempts-2026.md` → Research r11) and a change of approach proposed.
+
+## Working style
+- Wants to hear and give feedback before moving on; values a clean, fast feedback loop (Review Desk).
+- Wants precise tools: scrubbing, deep zoom, exact note placement.
+- Asks good "why" questions; give the reason with the answer. Plain explanations, no hype.
+- Rating semantics: buttons describe what is heard ("Too long" = the pause drags).
+
+## Score taste (r12)
+- **Not orchestral**: "try something else, other than this orchestra stuff, it feels too classic for me" (sketch 4,
+  Scott Buckley's cinematic orchestra). → Modern sound world first: beats, electronic textures, ambient electronic.
+- Accepted existing professionally produced tracks as raw material, fitted by code, before trying AI generation.
+- **Score moved to the editing phase (r14):** "these are stock tracks, it wont be easy to seamlessly adjust when the
+  visuals dictate it. I will try with the editor ai agent first ... it will compose the scoring it self and atmosphere
+  tracks, sfx ... give me the final without score". → Default deliverable: voice-only session + `music/BRIEF.md`.
+  Whether scoring comes back to this repo depends on how that workflow goes; ask on the next voiceover.
+
+## The vision (2026-12-01, when the two repos became one)
+- **One repo**: "now it makes more sense to have one repo that adapts and evolve, than having it separated. its best to do
+  everything in one place."
+- **Why scoring failed**: "the audio repacer failed the scoring step, so maybe it was a mestake for me to try doing it
+  without having anything to look at or layering atmospheric tracks and sfx." → sound is designed with the picture
+  (lesson 27, `docs/workflow.md` stage 3).
+- **Learning from everything**: "things need to constantly be improved from feedback, mistakes, problems...etc and adding
+  references for visuals i like. reusables that worked, removing reusables that maybe didnt work after all, me adding
+  examples i saw other creators doing that I liked, and example library can serve as inspiration to pull from when
+  creating stuff, or trying to one shot stuff, curated examples library as it gets bigger, updated" → `references/`,
+  `library/`, `docs/learning-loop.md`.
+- **All domains**: "its not only for visuals, but also for improving pacing too, cause I might give transcripts from
+  videos I like their pacing, scoring and the audio side too. everything."
+- **Assets on Drive**: "a library of assets that can be used and will live maybe on my drive, like textures, curated
+  sounds" → `library/catalog.json` points to Drive.
+- **Colab and fast rendering**: "using also google colab for specialized tools that can help creating and speeding up the
+  work, maybe also speeding up the rendering cause remotion supports it, i think l4 is good for this. if rendering in
+  this env is slower." → `docs/environment.md` → rendering.
+- **Not templated**: "really making good stuff that is ideal per topic, because youtube flags stuff that looks templated,
+  so intentional choreography and taste to constantly learn from." → anti-template rule (`library/README.md`).
+- **Per channel**: "maybe all this can be youtube channel based, cause each channel might command different taste and
+  style bible, I will let you know when I will start new channel and videos for it." → `channels/`.
+- **Any agent, any machine, any checkpoint**: "all this needs to be ready to work in chat context is not available, a
+  fresh session or other AI like antigravity cli that have same skill hierarchy like you. so when I open inside it the
+  repo, it sets stuff up, installs whats messing, prompts me to give it auth to my drive, colab, api keys of stock libs
+  like pexels, can know how to get cc assets, archives, can take screenshots when browing, can really know the workflow
+  we developed and learn from, and continue where we left off, at any checkpoint, maybe a project isn't finished, so
+  continue from there, same bussiness as usual, env agnostic." → `AGENTS.md`, `setup.sh`, `python -m editor doctor`,
+  `status`, the `session-start` skill.
+- **Role**: "what is my role and concerns? ... stuff i wont care about and will cause me a headache?"; "I just want to make
+  sure that this can be taken care off without me worrying about it ... should I stop overthinking things and trust the
+  process?" → the user gives taste, decisions, references and access; the agent handles everything else
+  (`AGENTS.md` → who does what). Big files live in Drive, not the repo (confirmed by the user's question).
+- **Examples of any kind**: "if I browse something in social media, I give it you analyze and store right? ... can be
+  visuals, pacing..etc. can be a video or even code or pictures." → `references/` (code and pictures included), the Drive
+  inbox.
+- **Services handled by the agent, not the user**: "I dont want to be involved in it [Colab], because google did release
+  official google colab cli specifically for ai agents. I can authenticate you signing in. so, basically you handle my
+  google drive using gcloud, google colab, any sites that need api like pexels or other sites with free stuff, sources
+  and sites that dont need api. and also for image generations you can sign in to my antigravity cli and even use the
+  hydrogen model there for any tedious labor tasks" → `docs/environment.md`.
+- **Why Claude leads**: "I chose you as my starting point because you are currently the best when it comes to taste,
+  pacing, aesthetics, choreography and you understand me." Repo changes must still work when Antigravity is the agent.
+- **Storage**: about 5 TB on Google Drive, "assets to work with and files...etc can get real big fast"; may run agents on
+  cloud machines with little disk (lightning.ai). → Drive is the store, local disk is a working set.
+- **GitHub**: "I dont want to be involved in this github technicalities, I am no coder, so please, onwards handle it for
+  me" (2026-12-01) → the agent commits, opens pull requests and merges into `main` itself at every checkpoint.
+- **Tools get better through real work**: on the video desk, "no need, its fine now, the only way to improve is when its
+  put to real work."
+
+## Picture side: goals
+- A brain that persists across sessions and agents: "since the env is temporary, I connected a repo so I can continue
+  from any fresh session, new chat or even other agent".
+- "the idea is continuous learning and adaptation, giving you references for editing styles I like, music scoring,
+  visuals...etc a brain that constantly learns, saves reusables, creatively decides, learns from my feedback...etc so
+  some time we arrive at the ultimate goal of finalizing a masterpiece in one shot".
+- From the audio repo: the editor works "with code and my direction and taste" and receives raw, adjustable results
+  (`docs/voice/session-package.md`).
+
+## Picture side: review tool (2026-12-01)
+- Asked for "the UI for preview, the best one, so I can note, select...etc".
+- Previews are "a rendered 480p video".
+- Wants to "annotate on the video or frames themselves with bounding boxes, cycles...etc to communicate with you the
+  feedback effectively", "a similar workflow I had with the audio re pacer". → Video Review Desk, round 0 test
+  (`docs/desks.md`).
+
+## Desk feedback, round 0 (desk test, 2026-12-01)
+- Precision: all four marks (circle, box, arrow, pin) landed on the intended targets of frame 1750. No complaint about
+  stepping or scrubbing speed.
+- Wants **one note to relate several moments**: "what if one note needs to have multiple frames annotated? ... what if
+  there is a relation one second with another one in 7 seconds or even more." → multi-frame marks (round 1).
+- Wants **adjustable sections**: "it have to be a perfect selection on the first try, right now, i cant adjust the ends,
+  I only have the choice to move each end by single frames, which is good for precise stuff of course" → draggable edge
+  handles, picture follows the edge (round 1). Rule: anything the user sets on a timeline stays adjustable afterwards.
+- Light tone in notes ("nice, supposed to be micro organisms? lol"); answer the question, keep it short.
+
+## Taste data points (test clip, provisional: no rule until real footage agrees)
+| round | what | pick / rating | words |
+|---|---|---|---|
+| r0 blind | opening title: A fade in from black 1.0 s vs B hard cut + 36 px slide-up in 0.35 s | **A** | (no reason given) |
+| r0 rating | shot 2, 10 s slow colour-gradient drift | Too long | — |
+| r0 rating | shot 4, 12 s Game-of-Life pattern, constant small movement | Feels right | "nice" |
+→ First hint: a long hold works when something keeps moving in it; a slow abstract drift wears out sooner.
+
+## Open (asked, not answered yet)
+- First video and channel, visual sources for it, first references. Render path: code, Remotion planned (2026-12-01).

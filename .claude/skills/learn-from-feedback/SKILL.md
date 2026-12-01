@@ -1,0 +1,29 @@
+---
+name: learn-from-feedback
+description: Turn the user's feedback into lasting knowledge in this repo - after every review round (audio or video desk), blind test, or chat message where the user decides or reacts to something about pacing, picture, sound or the workflow. Exports raw feedback, updates the user profile, channel bible, pacing values, treatment rules, library status and lessons with evidence, re-validates detection changes, records the project checkpoint, and commits.
+---
+
+# Learn from feedback
+
+Process: `docs/learning-loop.md`. The repo must get better with every video; nothing the user tells us should be lost
+when the container goes away.
+
+1. **Capture raw** (verbatim, no interpretation):
+   - Review Desk: `ArtifactData list` notes + verdicts (+ votes) → `projects/<p>/rounds/feedback_<range>.json`
+     (`{source, notes:[...], verdicts:[...]}`; include ids, round, times, text, replies).
+   - Chat decisions and reactions → append to `projects/<p>/rounds/blind_tests_and_chat_feedback.json` with the user's words.
+2. **Update knowledge** (each change cites project + round + quote):
+   - `docs/user-profile.md`: decisions table, sensitivities, new preferences (newest wins, keep history).
+   - `channels/<c>/bible.md`: style decisions for this channel (evidence log at the bottom).
+   - `docs/voice/pacing.md`: calibration table rows for every rated pause (designed → user → final); adjust principles only
+     when the evidence repeats (mark "provisional" otherwise).
+   - `docs/voice/treatment.md` / `docs/voice/upstream.md`: new source defects, thresholds, upstream advice.
+   - `docs/lessons.md`: a numbered entry for every mistake we made (what happened, how found, rule, where in code).
+   - `library/catalog.json`: promote (`trial` → `proven`) or retire reusables the round judged; log uses in `used_in`.
+   - `docs/desks.md` / `review-desk/*.html`: UX feedback.
+   - `docs/sound/`: anything about music and sound design.
+3. **Re-validate** if detection or rendering code changed: run the regression set (old user marks) and `pacer check`;
+   record the numbers in the commit message.
+4. **Checkpoint**: update `projects/<p>/project.json → status` (`stage`, `next`, `updated`) and `projects/<p>/README.md`
+   (history row), so any session can resume (`python -m editor status`).
+5. **Commit and push** on the working branch with a message that says what was learned.

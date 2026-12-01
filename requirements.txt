@@ -1,0 +1,9 @@
+# Versions verified on Ma-Indar (reproducible voice renders). torch/torchaudio come from the CPU index: see setup.sh
+numpy==2.5.3
+scipy==1.18.1
+soundfile==0.14.0
+librosa==1.0.1
+pyloudnorm==0.2.0
+praat-parselmouth==0.4.7
+uroman==1.3.1.1
+pillow>=11

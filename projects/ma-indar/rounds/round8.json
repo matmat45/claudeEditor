@@ -1,0 +1,9 @@
+{"label":"Voice v8 · your round 7 notes","round":{"title":"Your pauses around حي ولا عمالة, 7.7, hum",
+ "asks":["Listen to the round 7 spots (my replies give the new times), especially 7:43, where there was no gap between the words and I had to fade them.",
+         "Any clipped word, leftover inhale or blip: note it.",
+         "When the voice feels right to you, say so in chat. Then I start the score."],
+ "locked":[["Pacing","Round 7: 'فالخريطة، ‖ حي' 0.40→0.75 s, 'عمالة. ‖ ومن' 0.61→1.00 s, 7.7 +0.25 s (faded), 2.2 'شهيد ‖ كانت' 1.0→0.7, 4.5→4.6 0.9→1.3, 5.9→5.10 0.8→1.2"],
+           ["Cleaning","Onset guard now follows the real start of the next word's sound; the fixed 180 ms guard only when no silence is found (removed the hum)"],
+           ["Word guard","Forced alignment; 1,448 of 1,453 words verified whole (5 known edge cases: 4 alignment edges in silence + غير faded in at 7.7 on request)"],
+           ["Voice chain","Chain C without gate · −19.4 LUFS"],
+           ["Format","48 kHz / 24-bit WAV in Drive: v2/paced/voice_v8.wav · 11:22.1"]]}}

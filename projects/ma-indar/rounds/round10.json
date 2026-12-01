@@ -1,0 +1,30 @@
+{
+ "label": "Score sketch 2",
+ "range": [0, 137.2],
+ "tracks": [
+  {"id": "sk2_A_mix",   "short": "A + voice",  "label": "Score sketch 2 · direction A with voice",  "wav": "renders/score/sk2_A_mix.wav"},
+  {"id": "sk2_B_mix",   "short": "B + voice",  "label": "Score sketch 2 · direction B with voice",  "wav": "renders/score/sk2_B_mix.wav"},
+  {"id": "sk2_A_music", "short": "A music",    "label": "Score sketch 2 · direction A, music only", "wav": "renders/score/sk2_A_music.wav"},
+  {"id": "sk2_B_music", "short": "B music",    "label": "Score sketch 2 · direction B, music only", "wav": "renders/score/sk2_B_music.wav"}
+ ],
+ "tests": [
+  {"id": "direction", "question": "Which production direction should the score take?",
+   "hint": "Same cues, same harmony, same transitions, matched in loudness moment by moment; only the sound sources differ. Pick one and say why. I'll tell you what each one is after you pick.",
+   "options": [{"label": "A", "src": "audio/sk2_A_mix.mp3"}, {"label": "B", "src": "audio/sk2_B_mix.mp3"}]}
+ ],
+ "round": {
+  "title": "Score sketch 2: cues, drop-outs and transitions, two production directions",
+  "asks": [
+   "Structure first: does the music now pace the story and reset your attention, instead of one constant bed? Music plays about two-thirds of the time: is that too much, too little, or about right?",
+   "Pick a direction in the Blind tests tab (A or B) and say why. Does either one sound expensive now? Mark anything that still sounds cheap.",
+   "Mark the transitions you like or dislike: the hit and alert motif after the hook question (0:17), the swell into Al Haouz (0:38), the whoosh into the planning (1:00), the tape stop before the 'how do you reach every citizen' question (1:17) and the low boom after it (1:21), the riser into the evidence (1:44), the drop-out before the dates (1:51), and the resolve into scene 3 (2:10)."
+  ],
+  "locked": [
+   ["Voice", "v9, unchanged from round 9"],
+   ["Spotting", "5 cues with one job each (hook tension · Al Haouz weight · planning momentum · evidence · build and verdict), dry stretches in between (the backstory 0:20–0:37, the plan and the minister 1:22–1:44), music stops before key lines so they land dry, a new tempo and colour at each turn"],
+   ["Contextual motif", "a two-note 'alert' figure (a whole step pulsing, like a phone emergency alert) in the two scene breaks; the second time it resolves"],
+   ["Level rule", "While music and voice play together the music sits 16–17 dB under the voice (perceived loudness), ducked 4 dB more under speech; transitions peak about 5 dB under the voice level. Mix at −14 LUFS"],
+   ["Everything is code + raw material", "Cue plan and palettes are data (projects/ma-indar/score/), rendered deterministically by pacer/score; recorded samples are single notes and hits (CC0 library), never finished music"]
+  ]
+ }
+}

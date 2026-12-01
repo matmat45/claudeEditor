@@ -1,0 +1,61 @@
+# Workflow
+
+The path from a script and a take to a published video. Every step that changes what the user sees or hears ends with a
+review round; every step ends with a **checkpoint**, so any session (any agent, any machine) can continue from it.
+Commands run from the repo root; `<p>` is the project folder.
+
+## Checkpoints (how work survives a lost session)
+After every step: update `projects/<p>/project.json → status` (`stage`, `next`, `updated`), add a row to the history
+table in `projects/<p>/README.md`, commit, push, and merge into `main` through a pull request (the agent does this; the
+user never handles GitHub). Renders and downloads are caches: a new machine rebuilds them from
+the decisions in git plus the sources in Drive (`setup.sh`, then the step's commands). `python -m editor status` reads
+the checkpoints.
+
+## 0. Channel and project
+- The project belongs to a channel (`project.json → channel`; `null` until the user names one, which means
+  `channels/_default/`). Read the channel bible before any creative decision.
+- `projects/<p>/project.json`: title, channel, sources (Drive ids), Drive input/output folders, desks, status.
+  Template: `projects/ma-indar/project.json`.
+
+## 1. Voice (`pacer`; knowledge in `docs/voice/`)
+1. **Intake** (skill `voiceover-intake`): the take (WAV after RVC), the directed TTS script (.md), the Gemini
+   transcription export (.json). `python -m pacer fetch <p>`; `python -m pacer transcript <p>`.
+2. **Analysis**: `pacer analyze` (pause map), `pacer align` (forced alignment, ~3 min per 10 min on CPU; required before
+   any cleaning or cutting). Report pause statistics, scene breaks vs sentence pauses, blocks whose directed slowdown
+   did not happen, places with no gap.
+3. **Cleaning**: `pacer prepare` (clicks, pause cleaning; inhales removed by default). Thresholds: `docs/voice/treatment.md`.
+4. **Paceout**: `pacer inventory`, then `projects/<p>/edits/edits_vN.json` following `docs/voice/pacing.md` and the
+   channel bible (contrast, scene turns 2.5–4 s, setup → beat → punch; every entry with `where` and `why`). Words that
+   run together: ask for the TTS line again with a comma (`docs/voice/upstream.md`).
+5. **Render, treat, check**: `pacer render <p> --edits edits/edits_vN.json --ver vN`, `pacer chain <p> --ver vN`,
+   `pacer check <p> --ver vN`. A guard failure means an edit would cut a word: fix the edit, never bypass.
+6. **Round** (skill `voice-review-round`, audio desk): too long ≈ −0.3 s (−25 % past 2 s), too short ≈ +0.4 s.
+7. **Sign-off → voice session** (skill `session-export`): `pacer session <p> --ver vN` → `projects/<p>/session/`: every
+   word, pause, scene and music room on the output timeline (`docs/voice/session-package.md`). It is the picture
+   stage's input. Without a score it carries `music/BRIEF.md` (spotting map, rejected directions, mix numbers).
+
+## 2. Picture (`editor`; being built with the first real project)
+Planned, to be settled with the user on the first real video and recorded here as it is decided:
+1. **Shot plan from the voice session**: one entry per beat, anchored to words and markers (start/end word, scene,
+   job of the shot), with the visual idea and its source. Read the channel bible, the references and the library
+   first; vary per topic (anti-template rule).
+2. **Sources** (`docs/environment.md` → assets): archive and public domain (Wikimedia Commons, Internet Archive, NASA,
+   Library of Congress), stock (Pexels, Pixabay), code-made graphics, maps and type, AI-generated stills or clips when
+   the user wants them. Every asset logged with source, licence, credit.
+3. **Assembly in code**: an edit timeline as JSON (the decisions) rendered by code (Remotion is the planned engine;
+   heavy renders can move to Colab, `docs/environment.md` → rendering). 480p previews for rounds.
+4. **Rounds** (skill `video-review-round`, video desk): shot ratings, frame-accurate notes and drawn marks.
+
+## 3. Sound, with the picture
+Score, atmospheres and SFX are spotted against the cut, not before it (lesson 27). Start from the project's
+`music/BRIEF.md` and `docs/sound/score-attempts-2026.md` (what was rejected and why: synthesised-from-scratch music,
+constant beds, frantic stops, drones, orchestral library, busy beats under the voice). Professionally produced material,
+edited and mixed in code; rounds on the video desk (the picture plays with the sound).
+
+## 4. Mix and master
+Voice as delivered (−19.4 LUFS) under the picture; music 20–25 dB under the voice while it speaks; final −14 LUFS
+integrated, −1 dBTP (YouTube). Numbers that measured well: `music/BRIEF.md` → mix.
+
+## 5. Delivery and learning
+Final render and project archive to the Drive output folder (ids in `project.json`). Run `learn-from-feedback` over the
+whole project: what became a rule, which reusables were promoted or retired, what the channel bible gained.

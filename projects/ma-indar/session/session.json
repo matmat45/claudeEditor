@@ -1,0 +1,75 @@
+{
+ "format": "pacer-session/1",
+ "project": "ma-indar",
+ "title": "ما-إنذار",
+ "version": "v9",
+ "exported": "2026-12-01T10:43:48Z",
+ "duration_s": 681.506,
+ "sample_rate": 48000,
+ "sources": {
+  "take": {
+   "file": "Gemini_20261130_0907.wav",
+   "drive_id": "1sxBrzkOg2P8FX0yIPOjhxY5IS64hvyD_",
+   "drive_path": "rvc_project/output/gemini_20261130_0907/v2/Gemini_20261130_0907.wav",
+   "format": "mono 40 kHz 16-bit, 10:31.86, Gemini TTS -> RVC v2 (40k model)"
+  },
+  "script": {
+   "file": "m-indar_directed.md",
+   "drive_id": "1YNfXjDciJA4CA96wAHBDA_vJ8s62Yzsx"
+  },
+  "transcript_export": {
+   "file": "ma-indar.json",
+   "drive_id": "1M6OmyweJBjQKoRLsl7TAZjXs9z0Z0mwn",
+   "what": "AI Studio export, gemini transcription with word timestamps"
+  }
+ },
+ "previews": {
+  "voice_v5.wav": {
+   "drive_id": "1Ih1areQF12EuwaVwC2P0tYHV4wEuiBmk"
+  },
+  "voice_v6.wav": {
+   "drive_id": "1W2e3Rf0U6n0nvyQ4BoDZ1dP-j6RD891E"
+  },
+  "voice_v7.wav": {
+   "drive_id": "11Zh-0-UoJ9nHFaNGqABFcMz9MTX08Sze"
+  },
+  "voice_v8.wav": {
+   "drive_id": "1Waz08GryytiSlcMQYMh0A81n367smV0V",
+   "note": "the version the user approved (session render, unseeded PSOLA)"
+  },
+  "voice_v8_repo.wav": {
+   "drive_id": "1Q8ibj4ecksH1JNchFswyFBOrm5bLJnzk",
+   "note": "rendered by the repo (deterministic). Identical to voice_v8.wav outside the 4 PSOLA blocks; inside them Praat's random pitch marks differ (RMS within 0.2 dB, spectrum within ~1 dB)."
+  },
+  "voice_v9.wav": {
+   "drive_id": "1nVcrmRSs0EWyVjtd2CNhrDCa-oI9Y9Eq",
+   "note": "v8 + round-8 rating (8.3->8.4 2.6->2.0 s); repo render, deterministic"
+  },
+  "session_v9/voice_v9.wav": {
+   "drive_id": "12H3uxJlS3UzxDOdWGCm9uf8yQmvCVRpd",
+   "what": "final voice, 48 kHz 24-bit, -19.4 LUFS, no music"
+  }
+ },
+ "rerender": [
+  "python -m pacer fetch ma-indar",
+  "python -m pacer prepare ma-indar",
+  "python -m pacer render ma-indar --edits edits/edits_v9.json --ver <new>",
+  "python -m pacer chain ma-indar --ver <new>",
+  "python -m pacer check ma-indar --ver <new>",
+  "python -m pacer session ma-indar --ver <new>"
+ ],
+ "files": {
+  "voice/edits.json": "pacing decisions (edit and re-render)",
+  "voice/render_log.json": "per-edit log + copy map",
+  "voice/clean_zones.json": "silenced source stretches",
+  "voice/declick.json": "repaired clicks",
+  "voice/chain.json": "voice chain parameters",
+  "timeline/words.json": "words on the output timeline",
+  "timeline/markers.json": "scenes, blocks, sentences, pauses, decisions, music room",
+  "timeline/timemap.json": "source <-> output mapping",
+  "music/BRIEF.md": "no score in this package: spotting map, rejected directions, mix numbers for the editing agent",
+  "sfx/": "step 2+: library sound references"
+ },
+ "music": null,
+ "sfx": []
+}

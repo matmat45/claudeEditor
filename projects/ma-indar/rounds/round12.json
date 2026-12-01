@@ -1,0 +1,22 @@
+{
+ "label": "Score sketch 4",
+ "range": [0, 137.2],
+ "tracks": [
+  {"id": "sk4_mix",   "short": "Mix",        "label": "Score sketch 4 · real tracks retargeted, with voice", "wav": "renders/score/sk4_mix.wav"},
+  {"id": "sk4_music", "short": "Music only", "label": "Score sketch 4 · music only", "wav": "renders/score/sk4_music.wav"}
+ ],
+ "round": {
+  "title": "Score sketch 4: real composer's tracks, fitted to the story by code",
+  "asks": [
+   "Is this closer to premium? Does the music feel like it belongs to the story and carries it, without getting in the way?",
+   "The map: tension under the hook, light and thoughtful under the backstory, emotional only for Al Haouz, momentum under the planning, building through the evidence to the verdict, the tension returning in scene 3. Does each change feel right, and are the hand-offs smooth?",
+   "Level: the music now sits about 20 dB under your voice (it was 16) and rises in the breaks. Too quiet, too loud, or right? Mark any join or moment that sounds edited or wrong."
+  ],
+  "locked": [
+   ["Voice", "v9, unchanged"],
+   ["Music", "Six sections from five tracks by Scott Buckley (CC BY 4.0: Katabasis II, Incredulity, Echoes, Convergence, Uprising); the credit lines go in the video description"],
+   ["Editing by code", "Each track is fitted to its section: a start chosen so an accent lands on the hook's scene break; one beat-aligned splice in Uprising so its final arrival lands on the verdict's scene break (lands 0.2 s from target); crossfades in pauses; nothing stretched or re-pitched"],
+   ["Mix", "Music about 20 dB under the voice while it speaks (rides between 17 and 23), up between lines, thinner under the key questions; mix at -14 LUFS"]
+  ]
+ }
+}

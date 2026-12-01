@@ -1,0 +1,1969 @@
+{
+ "verify": [
+  {
+   "src_samp": 0,
+   "out_samp": 0,
+   "src": 0.0,
+   "out": 0.0,
+   "dur": 5.125,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 205000,
+   "out_samp": 213999,
+   "src": 5.125,
+   "out": 5.35,
+   "dur": 4.615,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 389600,
+   "out_samp": 410798,
+   "src": 9.74,
+   "out": 10.2699,
+   "dur": 3.105,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 513800,
+   "out_samp": 555798,
+   "src": 12.845,
+   "out": 13.8949,
+   "dur": 1.045,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 555600,
+   "out_samp": 603597,
+   "src": 13.89,
+   "out": 15.0899,
+   "dur": 2.08,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 638800,
+   "out_samp": 797196,
+   "src": 15.97,
+   "out": 19.9299,
+   "dur": 16.695,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 1306600,
+   "out_samp": 1495596,
+   "src": 32.665,
+   "out": 37.3899,
+   "dur": 3.54,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 1448200,
+   "out_samp": 1651396,
+   "src": 36.205,
+   "out": 41.2849,
+   "dur": 3.805,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 1600400,
+   "out_samp": 1825196,
+   "src": 40.01,
+   "out": 45.6299,
+   "dur": 2.91,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 1716800,
+   "out_samp": 1947396,
+   "src": 42.92,
+   "out": 48.6849,
+   "dur": 3.46,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 1855200,
+   "out_samp": 2107596,
+   "src": 46.38,
+   "out": 52.6899,
+   "dur": 7.33,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 2148400,
+   "out_samp": 2411595,
+   "src": 53.71,
+   "out": 60.2899,
+   "dur": 17.77,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 2859200,
+   "out_samp": 3132995,
+   "src": 71.48,
+   "out": 78.3249,
+   "dur": 3.16,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 2985600,
+   "out_samp": 3280794,
+   "src": 74.64,
+   "out": 82.0199,
+   "dur": 21.865,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 3860200,
+   "out_samp": 4168794,
+   "src": 96.505,
+   "out": 104.2198,
+   "dur": 2.44,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 3957800,
+   "out_samp": 4278594,
+   "src": 98.945,
+   "out": 106.9648,
+   "dur": 6.655,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 4224000,
+   "out_samp": 4555594,
+   "src": 105.6,
+   "out": 113.8898,
+   "dur": 3.49,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 4363600,
+   "out_samp": 4704794,
+   "src": 109.09,
+   "out": 117.6198,
+   "dur": 8.83,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 4716800,
+   "out_samp": 5075594,
+   "src": 117.92,
+   "out": 126.8898,
+   "dur": 0.4,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 4786800,
+   "out_samp": 5148714,
+   "src": 119.67,
+   "out": 128.7178,
+   "dur": 0.165,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 4793400,
+   "out_samp": 5163313,
+   "src": 119.835,
+   "out": 129.0828,
+   "dur": 0.175,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 4863000,
+   "out_samp": 5236721,
+   "src": 121.575,
+   "out": 130.918,
+   "dur": 0.15,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 4869000,
+   "out_samp": 5344520,
+   "src": 121.725,
+   "out": 133.613,
+   "dur": 2.55,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 4971000,
+   "out_samp": 5459120,
+   "src": 124.275,
+   "out": 136.478,
+   "dur": 4.3,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 5143000,
+   "out_samp": 5638919,
+   "src": 128.575,
+   "out": 140.973,
+   "dur": 0.435,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 5315400,
+   "out_samp": 5819419,
+   "src": 132.885,
+   "out": 145.4855,
+   "dur": 0.33,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 5419600,
+   "out_samp": 5927879,
+   "src": 135.49,
+   "out": 148.197,
+   "dur": 19.0,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 6179600,
+   "out_samp": 6710879,
+   "src": 154.49,
+   "out": 167.772,
+   "dur": 2.03,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 6260800,
+   "out_samp": 6798878,
+   "src": 156.52,
+   "out": 169.9719,
+   "dur": 3.105,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 6385000,
+   "out_samp": 6992078,
+   "src": 159.625,
+   "out": 174.802,
+   "dur": 4.48,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 6564200,
+   "out_samp": 7178877,
+   "src": 164.105,
+   "out": 179.4719,
+   "dur": 14.985,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 7163600,
+   "out_samp": 7788277,
+   "src": 179.09,
+   "out": 194.7069,
+   "dur": 1.025,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 7204600,
+   "out_samp": 7861677,
+   "src": 180.115,
+   "out": 196.5419,
+   "dur": 27.565,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 8307200,
+   "out_samp": 8974277,
+   "src": 207.68,
+   "out": 224.3569,
+   "dur": 5.095,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 8511000,
+   "out_samp": 9191077,
+   "src": 212.775,
+   "out": 229.7769,
+   "dur": 24.52,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 9491800,
+   "out_samp": 10239477,
+   "src": 237.295,
+   "out": 255.9869,
+   "dur": 3.725,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 9640800,
+   "out_samp": 10398677,
+   "src": 241.02,
+   "out": 259.9669,
+   "dur": 5.545,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 9862600,
+   "out_samp": 10633677,
+   "src": 246.565,
+   "out": 265.8419,
+   "dur": 13.08,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 10385800,
+   "out_samp": 11169077,
+   "src": 259.645,
+   "out": 279.2269,
+   "dur": 2.28,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 10477000,
+   "out_samp": 11268076,
+   "src": 261.925,
+   "out": 281.7019,
+   "dur": 5.725,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 10706000,
+   "out_samp": 11518676,
+   "src": 267.65,
+   "out": 287.9669,
+   "dur": 0.37,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 10765400,
+   "out_samp": 11580444,
+   "src": 269.135,
+   "out": 289.5111,
+   "dur": 0.085,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 10768800,
+   "out_samp": 11592644,
+   "src": 269.22,
+   "out": 289.8161,
+   "dur": 0.085,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 10917400,
+   "out_samp": 11751660,
+   "src": 272.935,
+   "out": 293.7915,
+   "dur": 0.32,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 10930200,
+   "out_samp": 11808260,
+   "src": 273.255,
+   "out": 295.2065,
+   "dur": 7.105,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 11214400,
+   "out_samp": 12115860,
+   "src": 280.36,
+   "out": 302.8965,
+   "dur": 2.72,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 11323200,
+   "out_samp": 12233059,
+   "src": 283.08,
+   "out": 305.8265,
+   "dur": 4.28,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 11494400,
+   "out_samp": 12419659,
+   "src": 287.36,
+   "out": 310.4915,
+   "dur": 0.52,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 11653800,
+   "out_samp": 12584789,
+   "src": 291.345,
+   "out": 314.6197,
+   "dur": 0.555,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 11769200,
+   "out_samp": 12703649,
+   "src": 294.23,
+   "out": 317.5912,
+   "dur": 0.145,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 11879200,
+   "out_samp": 12817659,
+   "src": 296.98,
+   "out": 320.4415,
+   "dur": 13.723,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 12433500,
+   "out_samp": 13365960,
+   "src": 310.8375,
+   "out": 334.149,
+   "dur": 3.123,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 12558400,
+   "out_samp": 13501060,
+   "src": 313.96,
+   "out": 337.5265,
+   "dur": 2.64,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 12664000,
+   "out_samp": 13615060,
+   "src": 316.6,
+   "out": 340.3765,
+   "dur": 2.7,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 12772000,
+   "out_samp": 13731259,
+   "src": 319.3,
+   "out": 343.2815,
+   "dur": 5.3,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 12984000,
+   "out_samp": 13968259,
+   "src": 324.6,
+   "out": 349.2065,
+   "dur": 5.615,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 13208600,
+   "out_samp": 14313258,
+   "src": 330.215,
+   "out": 357.8315,
+   "dur": 5.075,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 13411600,
+   "out_samp": 14554258,
+   "src": 335.29,
+   "out": 363.8564,
+   "dur": 5.76,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 13642000,
+   "out_samp": 14825658,
+   "src": 341.05,
+   "out": 370.6415,
+   "dur": 5.17,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 13848800,
+   "out_samp": 15045458,
+   "src": 346.22,
+   "out": 376.1365,
+   "dur": 3.615,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 13993400,
+   "out_samp": 15200257,
+   "src": 349.835,
+   "out": 380.0064,
+   "dur": 4.18,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 14160600,
+   "out_samp": 15390657,
+   "src": 354.015,
+   "out": 384.7664,
+   "dur": 4.295,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 14332400,
+   "out_samp": 15580257,
+   "src": 358.31,
+   "out": 389.5064,
+   "dur": 4.6,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 14516400,
+   "out_samp": 15853056,
+   "src": 362.91,
+   "out": 396.3264,
+   "dur": 6.4,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 14772400,
+   "out_samp": 16114456,
+   "src": 369.31,
+   "out": 402.8614,
+   "dur": 3.9,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 14928400,
+   "out_samp": 16285456,
+   "src": 373.21,
+   "out": 407.1364,
+   "dur": 30.07,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 16131200,
+   "out_samp": 17503256,
+   "src": 403.28,
+   "out": 437.5814,
+   "dur": 2.435,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 16228600,
+   "out_samp": 17608856,
+   "src": 405.715,
+   "out": 440.2214,
+   "dur": 3.925,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 16385600,
+   "out_samp": 17792656,
+   "src": 409.64,
+   "out": 444.8164,
+   "dur": 6.44,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 16643200,
+   "out_samp": 18066656,
+   "src": 416.08,
+   "out": 451.6664,
+   "dur": 4.67,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 16830000,
+   "out_samp": 18269856,
+   "src": 420.75,
+   "out": 456.7464,
+   "dur": 2.985,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 16949400,
+   "out_samp": 18404056,
+   "src": 423.735,
+   "out": 460.1014,
+   "dur": 5.03,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 17150600,
+   "out_samp": 18634855,
+   "src": 428.765,
+   "out": 465.8714,
+   "dur": 3.21,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 17279000,
+   "out_samp": 18771455,
+   "src": 431.975,
+   "out": 469.2864,
+   "dur": 5.385,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 17494400,
+   "out_samp": 19015855,
+   "src": 437.36,
+   "out": 475.3964,
+   "dur": 6.75,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 17764400,
+   "out_samp": 19301255,
+   "src": 444.11,
+   "out": 482.5314,
+   "dur": 3.08,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 17887600,
+   "out_samp": 19431654,
+   "src": 447.19,
+   "out": 485.7914,
+   "dur": 1.025,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 17928600,
+   "out_samp": 19486254,
+   "src": 448.215,
+   "out": 487.1563,
+   "dur": 19.41,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 18705000,
+   "out_samp": 20271254,
+   "src": 467.625,
+   "out": 506.7813,
+   "dur": 5.5,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 18925000,
+   "out_samp": 20510654,
+   "src": 473.125,
+   "out": 512.7663,
+   "dur": 3.395,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 19060800,
+   "out_samp": 20667854,
+   "src": 476.52,
+   "out": 516.6964,
+   "dur": 3.555,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 19203000,
+   "out_samp": 20817454,
+   "src": 480.075,
+   "out": 520.4363,
+   "dur": 3.105,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 19327200,
+   "out_samp": 21075654,
+   "src": 483.18,
+   "out": 526.8913,
+   "dur": 2.16,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 19413600,
+   "out_samp": 21173654,
+   "src": 485.34,
+   "out": 529.3414,
+   "dur": 2.84,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 19527200,
+   "out_samp": 21291854,
+   "src": 488.18,
+   "out": 532.2963,
+   "dur": 2.555,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 19629400,
+   "out_samp": 21401053,
+   "src": 490.735,
+   "out": 535.0263,
+   "dur": 7.19,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 19917000,
+   "out_samp": 21693453,
+   "src": 497.925,
+   "out": 542.3363,
+   "dur": 1.74,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 19986600,
+   "out_samp": 21774453,
+   "src": 499.665,
+   "out": 544.3613,
+   "dur": 6.625,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 20251600,
+   "out_samp": 22064253,
+   "src": 506.29,
+   "out": 551.6063,
+   "dur": 5.055,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 20453800,
+   "out_samp": 22304253,
+   "src": 511.345,
+   "out": 557.6063,
+   "dur": 7.04,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 21186200,
+   "out_samp": 22636452,
+   "src": 529.655,
+   "out": 565.9113,
+   "dur": 1.738,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 21258700,
+   "out_samp": 22705352,
+   "src": 531.4675,
+   "out": 567.6338,
+   "dur": 4.655,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 21447100,
+   "out_samp": 22890952,
+   "src": 536.1775,
+   "out": 572.2738,
+   "dur": 5.357,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 21661400,
+   "out_samp": 23183252,
+   "src": 541.535,
+   "out": 579.5813,
+   "dur": 2.825,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 21774400,
+   "out_samp": 23320852,
+   "src": 544.36,
+   "out": 583.0213,
+   "dur": 10.945,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 22212200,
+   "out_samp": 23772852,
+   "src": 555.305,
+   "out": 594.3213,
+   "dur": 6.17,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 22459000,
+   "out_samp": 24025052,
+   "src": 561.475,
+   "out": 600.6263,
+   "dur": 2.715,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 22567600,
+   "out_samp": 24151652,
+   "src": 564.19,
+   "out": 603.7913,
+   "dur": 2.48,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 22666800,
+   "out_samp": 24288052,
+   "src": 566.67,
+   "out": 607.2013,
+   "dur": 5.455,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 22885000,
+   "out_samp": 24520652,
+   "src": 572.125,
+   "out": 613.0163,
+   "dur": 3.935,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 23042400,
+   "out_samp": 24706451,
+   "src": 576.06,
+   "out": 617.6613,
+   "dur": 5.03,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 23243600,
+   "out_samp": 24916451,
+   "src": 581.09,
+   "out": 622.9113,
+   "dur": 6.54,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 23505200,
+   "out_samp": 25193850,
+   "src": 587.63,
+   "out": 629.8463,
+   "dur": 7.54,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 23806800,
+   "out_samp": 25509050,
+   "src": 595.17,
+   "out": 637.7263,
+   "dur": 12.965,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 24325400,
+   "out_samp": 26046450,
+   "src": 608.135,
+   "out": 651.1612,
+   "dur": 1.63,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 24390600,
+   "out_samp": 26122249,
+   "src": 609.765,
+   "out": 653.0562,
+   "dur": 2.335,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 24484000,
+   "out_samp": 26240648,
+   "src": 612.1,
+   "out": 656.0162,
+   "dur": 4.065,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 24646600,
+   "out_samp": 26523848,
+   "src": 616.165,
+   "out": 663.0962,
+   "dur": 3.03,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 24767800,
+   "out_samp": 26650848,
+   "src": 619.195,
+   "out": 666.2712,
+   "dur": 5.635,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 24993200,
+   "out_samp": 26925048,
+   "src": 624.83,
+   "out": 673.1262,
+   "dur": 2.295,
+   "maxdiff": 0.0
+  },
+  {
+   "src_samp": 25085000,
+   "out_samp": 27035248,
+   "src": 627.125,
+   "out": 675.8812,
+   "dur": 4.735,
+   "maxdiff": 0.0
+  }
+ ],
+ "log": [
+  {
+   "gap": 1,
+   "target": 0.7,
+   "where": "1.1 للحرب، ‖ المغرب",
+   "why": "the 13-days fact gets its hard edge before the reveal",
+   "cur": 0.48,
+   "at": 4.91,
+   "method": "lengthen",
+   "src_pos": 5.125
+  },
+  {
+   "gap": 4,
+   "target": 0.7,
+   "where": "1.1 \"ما-إنذار\". ‖ نظام",
+   "why": "the name lands",
+   "cur": 0.4,
+   "at": 9.655,
+   "method": "lengthen",
+   "src_pos": 9.74
+  },
+  {
+   "gap": 5,
+   "target": 1.1,
+   "where": "1.1 كاملة. ‖ واش صدفة",
+   "why": "setup done, drop into the hook question",
+   "cur": 0.58,
+   "at": 12.575,
+   "method": "lengthen",
+   "src_pos": 12.845
+  },
+  {
+   "gap": 6,
+   "target": 0.6,
+   "where": "1.1 واش صدفة، ‖ ولا",
+   "why": "coincidence... or something hidden",
+   "cur": 0.45,
+   "at": 13.67,
+   "method": "lengthen",
+   "src_pos": 13.89
+  },
+  {
+   "gap": 7,
+   "target": 3.5,
+   "where": "SCENE 1→2",
+   "why": "hook question hangs; title-card breather",
+   "cur": 0.74,
+   "at": 15.615,
+   "method": "lengthen",
+   "src_pos": 15.97
+  },
+  {
+   "gap": 16,
+   "target": 1.1,
+   "where": "2.1 → 2.2",
+   "why": "tone drops into Al Haouz (was run in at 0.34s) · round 5: too long, 1.6 -> 1.1",
+   "cur": 0.34,
+   "at": 32.495,
+   "method": "lengthen",
+   "src_pos": 32.665
+  },
+  {
+   "gap": 17,
+   "target": 0.8,
+   "where": "2.2 فشتنبر 2023. ‖ ديك",
+   "why": "the earthquake named, beat",
+   "cur": 0.45,
+   "at": 35.79,
+   "method": "lengthen",
+   "src_pos": 36.205
+  },
+  {
+   "gap": 19,
+   "target": 1.0,
+   "where": "2.2 2960 شهيد ‖ كانت",
+   "why": "death toll gets weight",
+   "cur": 0.46,
+   "at": 39.785,
+   "method": "lengthen",
+   "src_pos": 40.01
+  },
+  {
+   "gap": 20,
+   "target": 1.0,
+   "where": "2.2 واقع مر: ‖ تدبير",
+   "why": "the realization",
+   "cur": 0.85,
+   "at": 42.505,
+   "method": "lengthen",
+   "src_pos": 42.92
+  },
+  {
+   "gap": 22,
+   "target": 1.4,
+   "where": "2.2 → 2.3",
+   "why": "'ما بقاش كافي' lands; shift to resolve",
+   "cur": 0.85,
+   "at": 45.95,
+   "method": "lengthen",
+   "src_pos": 46.38
+  },
+  {
+   "gap": 24,
+   "target": 0.7,
+   "where": "2.3 → 2.4",
+   "why": "reset before momentum",
+   "cur": 0.43,
+   "at": 53.35,
+   "method": "lengthen",
+   "src_pos": 53.71
+  },
+  {
+   "gap": 28,
+   "target": 0.8,
+   "where": "2.5 ناقصة: ‖ كيفاش",
+   "why": "setup to the missing-link question",
+   "cur": 0.54,
+   "at": 71.225,
+   "method": "lengthen",
+   "src_pos": 71.48
+  },
+  {
+   "gap": 29,
+   "target": 1.4,
+   "where": "2.5 → 2.6",
+   "why": "question left open so the viewer wants the answer",
+   "cur": 0.86,
+   "at": 74.225,
+   "method": "lengthen",
+   "src_pos": 74.64
+  },
+  {
+   "gap": 33,
+   "target": 0.9,
+   "where": "2.7 → 2.8",
+   "why": "hint that something more telling is coming",
+   "cur": 0.57,
+   "at": 96.29,
+   "method": "lengthen",
+   "src_pos": 96.505
+  },
+  {
+   "gap": 35,
+   "target": 0.8,
+   "where": "2.8 كيسد الهضرة. ‖ هسبريس",
+   "why": "slide the evidence across the table",
+   "cur": 0.49,
+   "at": 98.77,
+   "method": "lengthen",
+   "src_pos": 98.945
+  },
+  {
+   "gap": 38,
+   "target": 1.1,
+   "where": "2.9 فوقهم؟ ‖ 16 و23",
+   "why": "rhetorical question, beat, the dates as punchline",
+   "cur": 0.83,
+   "at": 105.185,
+   "method": "lengthen",
+   "src_pos": 105.6
+  },
+  {
+   "gap": 40,
+   "target": 1.2,
+   "where": "2.9 → 2.10",
+   "why": "dates click into place",
+   "cur": 0.96,
+   "at": 108.625,
+   "method": "lengthen",
+   "src_pos": 109.09
+  },
+  {
+   "gap": 43,
+   "target": 1.3,
+   "where": "2.10 → 2.11",
+   "why": "case solved out loud, then the verdict",
+   "cur": 0.86,
+   "at": 117.49,
+   "method": "lengthen",
+   "src_pos": 117.92
+  },
+  {
+   "gap": 44,
+   "target": 0.6,
+   "where": "2.11 صدفة، ‖ ماشي",
+   "why": "verdict measured (replaces the dropped stretch)",
+   "cur": 0.4,
+   "at": 119.64,
+   "method": "lengthen",
+   "src_pos": 119.835
+  },
+  {
+   "gap": 45,
+   "target": 3.0,
+   "where": "SCENE 2→3",
+   "why": "verdict lands; chapter turn",
+   "cur": 0.46,
+   "at": 121.545,
+   "method": "lengthen",
+   "src_pos": 121.725
+  },
+  {
+   "gap": 46,
+   "target": 0.8,
+   "where": "3.1 فالحرب؟ ‖ هاد النظام",
+   "why": "fair challenge, then the candid answer",
+   "cur": 0.48,
+   "at": 124.075,
+   "method": "lengthen",
+   "src_pos": 124.275
+  },
+  {
+   "gap": 48,
+   "target": 1.0,
+   "where": "3.1 → 3.2",
+   "why": "turn serious for the ministry's words",
+   "cur": 0.81,
+   "at": 128.235,
+   "method": "lengthen",
+   "src_pos": 128.575
+  },
+  {
+   "gap": 56,
+   "target": 0.9,
+   "where": "3.4 → 3.5",
+   "why": "switch to the skeptical viewer's voice",
+   "cur": 0.33,
+   "at": 154.34,
+   "method": "lengthen",
+   "src_pos": 154.49
+  },
+  {
+   "gap": 57,
+   "target": 0.5,
+   "where": "3.5 كامل؟ ‖ الميساجات",
+   "why": "raised eyebrow",
+   "cur": 0.33,
+   "at": 156.395,
+   "method": "lengthen",
+   "src_pos": 156.52
+  },
+  {
+   "gap": 58,
+   "target": 2.5,
+   "where": "SCENE 3→4",
+   "why": "question to the explainer chapter",
+   "cur": 0.78,
+   "at": 159.255,
+   "method": "lengthen",
+   "src_pos": 159.625
+  },
+  {
+   "gap": 60,
+   "target": 0.7,
+   "where": "4.1 فدقة وحدة. ‖ فالمغرب",
+   "why": "scene painted, now the explanation",
+   "cur": 0.51,
+   "at": 163.9,
+   "method": "lengthen",
+   "src_pos": 164.105
+  },
+  {
+   "gap": 64,
+   "target": 0.5,
+   "where": "4.2 جوج سوايع، ‖ حتى يفوت",
+   "why": "beat before the door closes",
+   "cur": 0.25,
+   "at": 178.95,
+   "method": "lengthen",
+   "src_pos": 179.09
+  },
+  {
+   "gap": 65,
+   "target": 1.3,
+   "where": "4.2 → 4.3",
+   "why": "'too late' sits, then the hero reveal",
+   "cur": 0.49,
+   "at": 179.94,
+   "method": "lengthen",
+   "src_pos": 180.115
+  },
+  {
+   "gap": 75,
+   "target": 0.9,
+   "where": "4.5 مخنوقة. ‖ بحال شي براح",
+   "why": "rhythmic run ends; ease into the analogy",
+   "cur": 0.65,
+   "at": 207.33,
+   "method": "lengthen",
+   "src_pos": 207.68
+  },
+  {
+   "gap": 79,
+   "target": 0.9,
+   "where": "4.5 → 4.6",
+   "why": "let the smile land",
+   "cur": 0.58,
+   "at": 212.48,
+   "method": "lengthen",
+   "src_pos": 212.775
+  },
+  {
+   "gap": 88,
+   "target": 2.5,
+   "where": "SCENE 4→5",
+   "why": "chapter turn into myths",
+   "cur": 0.81,
+   "at": 236.905,
+   "method": "lengthen",
+   "src_pos": 237.295
+  },
+  {
+   "gap": 89,
+   "target": 0.8,
+   "where": "5.1 الميساج؟ ‖ هنا كاين غلط",
+   "why": "worry voiced, then corrective",
+   "cur": 0.55,
+   "at": 240.815,
+   "method": "lengthen",
+   "src_pos": 241.02
+  },
+  {
+   "gap": 90,
+   "target": 0.8,
+   "where": "5.1 → 5.2",
+   "why": "then the record set straight",
+   "cur": 0.47,
+   "at": 246.385,
+   "method": "lengthen",
+   "src_pos": 246.565
+  },
+  {
+   "gap": 96,
+   "target": 1.3,
+   "where": "5.2 → 5.3",
+   "why": "step closer: protective friend",
+   "cur": 0.99,
+   "at": 259.23,
+   "method": "lengthen",
+   "src_pos": 259.645
+  },
+  {
+   "gap": 97,
+   "target": 0.6,
+   "where": "5.3 حاجة وحدة: ‖ كيف ما",
+   "why": "one thing to watch out for...",
+   "cur": 0.41,
+   "at": 261.745,
+   "method": "lengthen",
+   "src_pos": 261.925
+  },
+  {
+   "gap": 98,
+   "target": 1.3,
+   "where": "5.3 → 5.4",
+   "why": "lean-in before the golden rule",
+   "cur": 0.76,
+   "at": 267.29,
+   "method": "lengthen",
+   "src_pos": 267.65
+  },
+  {
+   "gap": 99,
+   "target": 0.45,
+   "where": "5.4 الإنذار الحقيقي ‖ عمرو",
+   "why": "only natural gap in the golden rule; give it a beat",
+   "cur": 0.23,
+   "at": 269.105,
+   "method": "lengthen",
+   "src_pos": 269.22
+  },
+  {
+   "gap": 100,
+   "target": 1.8,
+   "where": "5.4 → 5.5",
+   "why": "golden rule sticks (safety line)",
+   "cur": 0.7,
+   "at": 272.905,
+   "method": "lengthen",
+   "src_pos": 273.255
+  },
+  {
+   "gap": 103,
+   "target": 1.0,
+   "where": "5.5 → 5.6",
+   "why": "rumor built up, beat, knock it down",
+   "cur": 0.42,
+   "at": 280.215,
+   "method": "lengthen",
+   "src_pos": 280.36
+  },
+  {
+   "gap": 105,
+   "target": 0.9,
+   "where": "5.6 → 5.7",
+   "why": "debunk lands",
+   "cur": 0.69,
+   "at": 282.78,
+   "method": "lengthen",
+   "src_pos": 283.08
+  },
+  {
+   "gap": 106,
+   "target": 1.3,
+   "where": "5.7 → 5.8",
+   "why": "tone shift to honest self-criticism",
+   "cur": 0.92,
+   "at": 286.995,
+   "method": "lengthen",
+   "src_pos": 287.36
+  },
+  {
+   "gap": 113,
+   "target": 0.45,
+   "where": "5.9 خدامة. ‖ أما الميساج",
+   "why": "rapid-fire: keep it snapping",
+   "cur": 0.6,
+   "at": 310.49,
+   "method": "tighten",
+   "src_pos": 310.7025
+  },
+  {
+   "gap": 114,
+   "target": 0.8,
+   "where": "5.9 → 5.10",
+   "why": "new question",
+   "cur": 0.55,
+   "at": 313.84,
+   "method": "lengthen",
+   "src_pos": 313.96
+  },
+  {
+   "gap": 115,
+   "target": 0.45,
+   "where": "5.10 ما يوصلكش؟ ‖ آه",
+   "why": "beat before the yes",
+   "cur": 0.24,
+   "at": 316.485,
+   "method": "lengthen",
+   "src_pos": 316.6
+  },
+  {
+   "gap": 117,
+   "target": 0.7,
+   "where": "5.10 → 5.11",
+   "why": "but for extreme danger...",
+   "cur": 0.49,
+   "at": 319.08,
+   "method": "lengthen",
+   "src_pos": 319.3
+  },
+  {
+   "gap": 118,
+   "target": 1.3,
+   "where": "5.11 → 5.12",
+   "why": "gear change: tech to life and death",
+   "cur": 0.68,
+   "at": 324.27,
+   "method": "lengthen",
+   "src_pos": 324.6
+  },
+  {
+   "gap": 120,
+   "target": 3.5,
+   "where": "SCENE 5→6",
+   "why": "'does it save lives?' hangs",
+   "cur": 0.49,
+   "at": 329.98,
+   "method": "lengthen",
+   "src_pos": 330.215
+  },
+  {
+   "gap": 123,
+   "target": 1.6,
+   "where": "6.2 → 6.3",
+   "why": "six times fewer deaths: headline stat sinks in",
+   "cur": 0.58,
+   "at": 340.835,
+   "method": "lengthen",
+   "src_pos": 341.05
+  },
+  {
+   "gap": 125,
+   "target": 1.0,
+   "where": "6.3 → 6.4",
+   "why": "second proof lands",
+   "cur": 0.68,
+   "at": 345.895,
+   "method": "lengthen",
+   "src_pos": 346.22
+  },
+  {
+   "gap": 126,
+   "target": 0.6,
+   "where": "6.4 المبكر ‖ كتعتق",
+   "why": "800M in | 3-16B saved: separate the numbers",
+   "cur": 0.35,
+   "at": 349.67,
+   "method": "lengthen",
+   "src_pos": 349.835
+  },
+  {
+   "gap": 127,
+   "target": 1.3,
+   "where": "6.4 → 6.5",
+   "why": "economics land before the turn to Morocco",
+   "cur": 0.72,
+   "at": 353.67,
+   "method": "lengthen",
+   "src_pos": 354.015
+  },
+  {
+   "gap": 128,
+   "target": 1.0,
+   "where": "6.5 من قبل؟ ‖ إلا رجعنا",
+   "why": "the personal question gets weight",
+   "cur": 0.56,
+   "at": 358.105,
+   "method": "lengthen",
+   "src_pos": 358.31
+  },
+  {
+   "gap": 129,
+   "target": 3.0,
+   "where": "SCENE 6→7",
+   "why": "promise made; case by case begins",
+   "cur": 0.78,
+   "at": 362.545,
+   "method": "lengthen",
+   "src_pos": 362.91
+  },
+  {
+   "gap": 131,
+   "target": 0.5,
+   "where": "7.1 المخازن. ‖ الدولة",
+   "why": "scene, then the scale",
+   "cur": 0.36,
+   "at": 369.13,
+   "method": "lengthen",
+   "src_pos": 369.31
+  },
+  {
+   "gap": 132,
+   "target": 1.1,
+   "where": "7.1 → 7.2",
+   "why": "143 thousand lands",
+   "cur": 0.72,
+   "at": 372.92,
+   "method": "lengthen",
+   "src_pos": 373.21
+  },
+  {
+   "gap": 144,
+   "target": 1.4,
+   "where": "7.4 → 7.5",
+   "why": "difference between life and death",
+   "cur": 1.02,
+   "at": 402.845,
+   "method": "lengthen",
+   "src_pos": 403.28
+  },
+  {
+   "gap": 145,
+   "target": 0.8,
+   "where": "7.5 ساعات. ‖ ولكن حتى",
+   "why": "hinge: hours... but minutes",
+   "cur": 0.59,
+   "at": 405.435,
+   "method": "lengthen",
+   "src_pos": 405.715
+  },
+  {
+   "gap": 147,
+   "target": 1.2,
+   "where": "7.5 → 7.6",
+   "why": "into grave territory",
+   "cur": 0.53,
+   "at": 409.38,
+   "method": "lengthen",
+   "src_pos": 409.64
+  },
+  {
+   "gap": 148,
+   "target": 1.0,
+   "where": "7.6 32 واحد. ‖ ولا طاطا",
+   "why": "each death toll its own weight",
+   "cur": 0.59,
+   "at": 415.795,
+   "method": "lengthen",
+   "src_pos": 416.08
+  },
+  {
+   "gap": 149,
+   "target": 0.9,
+   "where": "7.6 11 و18 شخص. ‖ بزاف منهم",
+   "why": "each death toll its own weight",
+   "cur": 0.49,
+   "at": 420.615,
+   "method": "lengthen",
+   "src_pos": 420.75
+  },
+  {
+   "gap": 150,
+   "target": 1.1,
+   "where": "7.6 → 7.7",
+   "why": "travellers who never saw the bulletin",
+   "cur": 0.73,
+   "at": 423.39,
+   "method": "lengthen",
+   "src_pos": 423.735
+  },
+  {
+   "gap": 152,
+   "target": 1.4,
+   "where": "7.7 → 7.8",
+   "why": "reset into Safi",
+   "cur": 0.66,
+   "at": 428.495,
+   "method": "lengthen",
+   "src_pos": 428.765
+  },
+  {
+   "gap": 153,
+   "target": 0.5,
+   "where": "7.8 2025، ‖ ماتو 37",
+   "why": "date, beat, the toll",
+   "cur": 0.29,
+   "at": 431.9,
+   "method": "lengthen",
+   "src_pos": 431.975
+  },
+  {
+   "gap": 155,
+   "target": 1.6,
+   "where": "7.8 → 7.9",
+   "why": "37 dead sinks in",
+   "cur": 0.88,
+   "at": 436.915,
+   "method": "lengthen",
+   "src_pos": 437.36
+  },
+  {
+   "gap": 156,
+   "target": 1.0,
+   "where": "7.9 → 7.10",
+   "why": "honest pivot",
+   "cur": 0.61,
+   "at": 443.885,
+   "method": "lengthen",
+   "src_pos": 444.11
+  },
+  {
+   "gap": 157,
+   "target": 1.0,
+   "where": "7.10 الكوارث؟ ‖ لا",
+   "why": "fair challenge... blunt no",
+   "cur": 0.82,
+   "at": 446.79,
+   "method": "lengthen",
+   "src_pos": 447.19
+  },
+  {
+   "gap": 158,
+   "target": 1.2,
+   "where": "7.10 → 7.11",
+   "why": "let the no land",
+   "cur": 0.86,
+   "at": 447.81,
+   "method": "lengthen",
+   "src_pos": 448.215
+  },
+  {
+   "gap": 164,
+   "target": 0.8,
+   "where": "7.12 → 7.13",
+   "why": "build to the payoff",
+   "cur": 0.58,
+   "at": 467.35,
+   "method": "lengthen",
+   "src_pos": 467.625
+  },
+  {
+   "gap": 165,
+   "target": 1.0,
+   "where": "7.13 → 7.14",
+   "why": "optimism, then the check",
+   "cur": 0.52,
+   "at": 472.84,
+   "method": "lengthen",
+   "src_pos": 473.125
+  },
+  {
+   "gap": 166,
+   "target": 1.3,
+   "where": "7.14 → 7.15",
+   "why": "maxim lands before the cliffhanger",
+   "cur": 0.77,
+   "at": 476.16,
+   "method": "lengthen",
+   "src_pos": 476.52
+  },
+  {
+   "gap": 168,
+   "target": 0.5,
+   "where": "7.15 بالضبط، ‖ عاشو",
+   "why": "hold the intrigue",
+   "cur": 0.32,
+   "at": 479.99,
+   "method": "lengthen",
+   "src_pos": 480.075
+  },
+  {
+   "gap": 169,
+   "target": 4.0,
+   "where": "SCENE 7→8",
+   "why": "cliffhanger hangs; Hawaii story opens",
+   "cur": 0.65,
+   "at": 482.87,
+   "method": "lengthen",
+   "src_pos": 483.18
+  },
+  {
+   "gap": 171,
+   "target": 0.8,
+   "where": "8.1 أمريكا: ‖ السبت",
+   "why": "true-story opening, each detail placed",
+   "cur": 0.51,
+   "at": 485.08,
+   "method": "lengthen",
+   "src_pos": 485.34
+  },
+  {
+   "gap": 173,
+   "target": 0.5,
+   "where": "8.1 2018، ‖ الثامنة",
+   "why": "date... then the minute",
+   "cur": 0.39,
+   "at": 487.995,
+   "method": "lengthen",
+   "src_pos": 488.18
+  },
+  {
+   "gap": 174,
+   "target": 1.0,
+   "where": "8.1 → 8.2",
+   "why": "calm before the alert",
+   "cur": 0.83,
+   "at": 490.335,
+   "method": "lengthen",
+   "src_pos": 490.735
+  },
+  {
+   "gap": 177,
+   "target": 1.1,
+   "where": "8.2 دابا، ‖ هادي ماشي تجربة",
+   "why": "beat before the hard final words",
+   "cur": 0.98,
+   "at": 497.495,
+   "method": "lengthen",
+   "src_pos": 497.925
+  },
+  {
+   "gap": 178,
+   "target": 0.9,
+   "where": "8.2 → 8.3",
+   "why": "'not a drill' hangs, then panic rushes",
+   "cur": 0.61,
+   "at": 499.39,
+   "method": "lengthen",
+   "src_pos": 499.665
+  },
+  {
+   "gap": 180,
+   "target": 2.6,
+   "where": "8.3 → 8.4",
+   "why": "silence after the panic; deadpan drop",
+   "cur": 1.98,
+   "at": 505.355,
+   "method": "lengthen",
+   "src_pos": 506.29
+  },
+  {
+   "gap": 182,
+   "target": 1.8,
+   "where": "8.4 → 8.5",
+   "why": "the anticlimax sits",
+   "cur": 0.85,
+   "at": 510.885,
+   "method": "lengthen",
+   "src_pos": 511.345
+  },
+  {
+   "gap": 190,
+   "target": 0.3,
+   "where": "8.7 فهاواي، ‖ نفس",
+   "why": "listing pace: tighten",
+   "cur": 0.39,
+   "at": 531.255,
+   "method": "tighten",
+   "src_pos": 531.3925
+  },
+  {
+   "gap": 191,
+   "target": 0.35,
+   "where": "8.7 نووية. ‖ وفبريطانيا",
+   "why": "listing pace: tighten",
+   "cur": 0.42,
+   "at": 535.92,
+   "method": "tighten",
+   "src_pos": 536.1225
+  },
+  {
+   "gap": 193,
+   "target": 3.0,
+   "where": "SCENE 8→9",
+   "why": "pattern established; chapter turn",
+   "cur": 1.05,
+   "at": 541.035,
+   "method": "lengthen",
+   "src_pos": 541.535
+  },
+  {
+   "gap": 194,
+   "target": 1.5,
+   "where": "9.1 → 9.2",
+   "why": "'it was worse' braces the listener",
+   "cur": 0.89,
+   "at": 543.92,
+   "method": "lengthen",
+   "src_pos": 544.36
+  },
+  {
+   "gap": 198,
+   "target": 0.8,
+   "where": "9.2 → 9.3",
+   "why": "setup, then the anger",
+   "cur": 0.45,
+   "at": 555.105,
+   "method": "lengthen",
+   "src_pos": 555.305
+  },
+  {
+   "gap": 200,
+   "target": 0.8,
+   "where": "9.3 الليل. ‖ الما كان",
+   "why": "8 PM... and the water was already there",
+   "cur": 0.67,
+   "at": 561.13,
+   "method": "lengthen",
+   "src_pos": 561.475
+  },
+  {
+   "gap": 201,
+   "target": 0.9,
+   "where": "9.3 والكراجات، ‖ وماتو",
+   "why": "beat before the toll",
+   "cur": 0.45,
+   "at": 563.98,
+   "method": "lengthen",
+   "src_pos": 564.19
+  },
+  {
+   "gap": 202,
+   "target": 1.6,
+   "where": "9.3 → 9.4",
+   "why": "220 dead sinks in",
+   "cur": 0.67,
+   "at": 566.35,
+   "method": "lengthen",
+   "src_pos": 566.67
+  },
+  {
+   "gap": 203,
+   "target": 1.1,
+   "where": "9.4 → 9.5",
+   "why": "consequence, then the lesson",
+   "cur": 0.74,
+   "at": 571.8,
+   "method": "lengthen",
+   "src_pos": 572.125
+  },
+  {
+   "gap": 204,
+   "target": 1.4,
+   "where": "9.5 → 9.6",
+   "why": "turn the question on Morocco",
+   "cur": 0.69,
+   "at": 575.735,
+   "method": "lengthen",
+   "src_pos": 576.06
+  },
+  {
+   "gap": 207,
+   "target": 0.8,
+   "where": "9.6 → 9.7",
+   "why": "open the dossier",
+   "cur": 0.58,
+   "at": 580.815,
+   "method": "lengthen",
+   "src_pos": 581.09
+  },
+  {
+   "gap": 208,
+   "target": 0.7,
+   "where": "9.7 النظام. ‖ حتى لـ 27",
+   "why": "let the omission speak for itself",
+   "cur": 0.3,
+   "at": 587.485,
+   "method": "lengthen",
+   "src_pos": 587.63
+  },
+  {
+   "gap": 211,
+   "target": 0.9,
+   "where": "9.7 → 9.8",
+   "why": "then what we still don't know",
+   "cur": 0.56,
+   "at": 594.87,
+   "method": "lengthen",
+   "src_pos": 595.17
+  },
+  {
+   "gap": 215,
+   "target": 1.3,
+   "where": "9.8 → 9.9",
+   "why": "build to the key question",
+   "cur": 0.83,
+   "at": 607.73,
+   "method": "lengthen",
+   "src_pos": 608.135
+  },
+  {
+   "gap": 216,
+   "target": 0.7,
+   "where": "9.9 الأهم: ‖ شكون",
+   "why": "the most important question:",
+   "cur": 0.43,
+   "at": 609.545,
+   "method": "lengthen",
+   "src_pos": 609.765
+  },
+  {
+   "gap": 217,
+   "target": 1.2,
+   "where": "9.9 البوطونة؟ ‖ وواش",
+   "why": "first question hangs before the second",
+   "cur": 0.58,
+   "at": 611.825,
+   "method": "lengthen",
+   "src_pos": 612.1
+  },
+  {
+   "gap": 218,
+   "target": 4.0,
+   "where": "SCENE 9→10",
+   "why": "the key question hangs; conclusion",
+   "cur": 0.98,
+   "at": 615.685,
+   "method": "lengthen",
+   "src_pos": 616.165
+  },
+  {
+   "gap": 219,
+   "target": 0.5,
+   "where": "10.1 حرب، ‖ هو نظام",
+   "why": "not a war coincidence | a civil system",
+   "cur": 0.35,
+   "at": 619.085,
+   "method": "lengthen",
+   "src_pos": 619.195
+  },
+  {
+   "gap": 221,
+   "target": 1.8,
+   "where": "10.1 → 10.2",
+   "why": "step out of narrator mode",
+   "cur": 0.58,
+   "at": 624.56,
+   "method": "lengthen",
+   "src_pos": 624.83
+  },
+  {
+   "gap": 222,
+   "target": 0.8,
+   "where": "10.2 فهادشي؟ ‖ أنا",
+   "why": "invite, then the personal opinion",
+   "cur": 0.34,
+   "at": 626.96,
+   "method": "lengthen",
+   "src_pos": 627.125
+  },
+  {
+   "at": 335.265,
+   "target": 1.0,
+   "where": "6.1 → 6.2",
+   "why": "'stop and think' - then the stat. Round 5: moved to the real gap after تفكر (v5 cut the word)",
+   "cur": 0.05,
+   "method": "insert at verified dip",
+   "src_pos": 335.29
+  },
+  {
+   "from_gap": 185,
+   "to_gap": 189,
+   "target": 1.5,
+   "where": "8.5 → 8.7 (block 8.6 removed)",
+   "why": "round 5: remove 8.6, your call. 'وضغط على نعم' lands, then the pattern",
+   "method": "cut",
+   "removed_s": 11.27,
+   "cur": 11.51,
+   "at": 518.31,
+   "src_pos": 518.385
+  },
+  {
+   "where": "block 2.11",
+   "method": "PSOLA x1.08 on 2 phrase(s)",
+   "cur": 0,
+   "target": 0,
+   "at": 118.35,
+   "src_pos": 118.35,
+   "why": "verdict was rushed (directed measured)"
+  },
+  {
+   "where": "block 3.2",
+   "method": "PSOLA x1.06 on 2 phrase(s)",
+   "cur": 0,
+   "target": 0,
+   "at": 129.04,
+   "src_pos": 129.04,
+   "why": "ministry admission (directed measured)"
+  },
+  {
+   "where": "block 5.4",
+   "method": "PSOLA x1.08 on 2 phrase(s)",
+   "cur": 0,
+   "target": 0,
+   "at": 268.05,
+   "src_pos": 268.05,
+   "why": "golden rule (directed slow, came out fastest)"
+  },
+  {
+   "where": "block 5.8",
+   "method": "PSOLA x1.05 on 3 phrase(s)",
+   "cur": 0,
+   "target": 0,
+   "at": 287.91,
+   "src_pos": 287.91,
+   "why": "honest self-criticism (directed measured)"
+  }
+ ],
+ "src_len": 631.86,
+ "out_len": 680.6162,
+ "loud_edit_points": [
+  [
+   9.74,
+   -47.5
+  ],
+  [
+   36.205,
+   -42.3
+  ],
+  [
+   349.835,
+   -40.8
+  ],
+  [
+   431.975,
+   -43.8
+  ],
+  [
+   587.63,
+   -43.3
+  ],
+  [
+   619.195,
+   -45.7
+  ]
+ ]
+}

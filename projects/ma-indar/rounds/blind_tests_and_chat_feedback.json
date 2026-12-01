@@ -1,0 +1,130 @@
+{
+ "blind_tests": [
+  {
+   "round": "r2",
+   "test": "time-stretch method on 2.11, 3.2, 5.4, 5.8 (5-8%)",
+   "options": {
+    "A": "sox WSOLA",
+    "B": "Praat PSOLA",
+    "C": "Rubber Band R3"
+   },
+   "pick": "B (A also good)",
+   "user_words": "C was clearly the worst, A and B are good, cant decide clearly which is better, maybe B is slightly better",
+   "lesson": "metrics rated R3 clean; ears rated it worst. Metrics screen, ears decide."
+  },
+  {
+   "round": "r3",
+   "test": "inhale level",
+   "options": {
+    "A": "-6 dB",
+    "B": "removed",
+    "C": "as is",
+    "D": "-12 dB"
+   },
+   "pick": "B (removed)",
+   "user_words": "B sounds good to me"
+  },
+  {
+   "round": "r4",
+   "test": "voice realism chain",
+   "options": {
+    "A": "chain + faint booth reflections",
+    "B": "dry, untreated",
+    "C": "chain"
+   },
+   "pick": "C",
+   "user_words": "maybe C sounds better, didn't notice much, but C does maybe sound slightly better"
+  },
+  {
+   "round": "r9",
+   "test": "score palette on 0:00-2:14 (same plan)",
+   "options": {
+    "A": "atmospheric electronic (numpy synths)",
+    "B": "hybrid cinematic (numpy-modelled strings, piano, pizz, taiko)"
+   },
+   "pick": null,
+   "user_words": "yeah it does sound cheap",
+   "lesson": "no pick: both palettes rejected on sound quality and on structure (wall-to-wall)"
+  }
+ ],
+ "chat_feedback": [
+  {
+   "round": "r1",
+   "topic": "paced_v1 (+0.1-0.5 s on pauses, R2 stretch)",
+   "user_words": "the stretches turn the audio sounding metallic, slightly robotic. the opener didnt feel too long, and everything else, I didnt notice significant changes",
+   "outcome": "R2 stretch dropped; pacing redesigned with contrast (paced_v2)"
+  },
+  {
+   "round": "r2",
+   "topic": "paced_v2 contrast design",
+   "user_words": "some feel a bit draggy to be honest, but maybe the music can make it feel and sound natural, we'll see",
+   "outcome": "kept; judge scene breaks with music"
+  },
+  {
+   "round": "r3",
+   "topic": "breaths",
+   "user_words": "i do find the breaths annoying, maybe because the audio have no background music ... uncanny",
+   "outcome": "inhale treatment; blind test -> removed"
+  },
+  {
+   "round": "r4",
+   "topic": "workflow",
+   "user_words": "its hard and slow to always go to my drive and listen ... a UI where I can mark, write notes on specific timestamps or sections",
+   "outcome": "Review Desk artifact"
+  },
+  {
+   "round": "desk",
+   "topic": "Review Desk UX",
+   "user_words": "-5 and +5 are not enough, need precise rewind controls, something i drag, also zooming on the waveform",
+   "outcome": "scrub strip, zoom 120 s..0.5 s, 1 ms waveform, replay 3 s, set-to-playhead note times"
+  },
+  {
+   "round": "desk",
+   "topic": "rating labels",
+   "user_words": "what do Keep / Shorter / Longer communicate ... if I click longer, it means longer than it should?",
+   "outcome": "labels describe what is heard: Feels right / Too long / Too short"
+  },
+  {
+   "round": "r8",
+   "topic": "voice sign-off",
+   "user_words": "Ok it feels right, currently, well see.",
+   "outcome": "voice locked at v8 (pending: 8.3->8.4 rated too long in r8)"
+  },
+  {
+   "round": "r9",
+   "topic": "score sketch 1 (wall-to-wall underscore, two code-synth palettes)",
+   "user_words": "yeah it does sound cheap, but that is not the only problem, I know its only about 2 min long, but a constant track might cause fatigue no, it should serve as pacing and attention reset to keep viewer engaged and to serve a polished premium experience, like what james jani, jhonny harris, Sam Ellis and a bunch of other channels that offer good sound candy. anyways, for the expansive parts, what are our options? there is no genre that you can nail just with code? we need sound samples? I am skeptic with the library option because isn't it just traditional editing? getting ready sounds, and cuttings, fading and stuff? not like a real DAW producer?",
+   "outcome": "sketch 1 rejected; spotting moves to cues with drop-outs and transition sound design; sound sources re-planned (docs/scoring.md)"
+  },
+  {
+   "round": "r10",
+   "topic": "score sketch 2 (5 cues, hard drop-outs, dry stretches, 66 % music)",
+   "user_words": "this is bad, this is even worse, didnt you notice anything when you were working, full of awkward frantic cuts, silence no background music, complete cutoff, its weird and not truly contextual and creative. it does not feel natural, top creators never completely cut the music so much, its only done rarely when its truly required, and its not done that frantically. do you understand what I mean?",
+   "outcome": "sketch 2 rejected (no blind pick made); spotting rules rewritten: continuous evolving score, resets by change not silence, full stops rare and designed (docs/scoring.md, lesson 25)"
+  },
+  {
+   "round": "r11",
+   "topic": "score sketch 3 (continuous composed score, A synth / B samples)",
+   "user_words": "I dont like it, both A and B, that drone becomes annoying the longer it goes, it still does not feel premium at all, please do research, gain insights and taste, maybe you approaching this incorrectly",
+   "outcome": "sketch 3 rejected (no pick). Research done (docs/scoring.md -> Research r11); proposal: stop synthesising every note, use professionally produced music (AI generation driven by our spotting plan, or library tracks with stems) and do the spotting, editing, sound design and mix in code"
+  },
+  {
+   "round": "r11b",
+   "topic": "after the research",
+   "user_words": "cant you have another try without music? maybe there is a skill or plugin that already solved this problem ... check reddit ... I want to try before resorting to generation ai music for this",
+   "outcome": "tool search; user accepted existing tracks as raw material ('ok, lets hear') -> sketch 4"
+  },
+  {
+   "round": "r12",
+   "topic": "score sketch 4 (Scott Buckley orchestral tracks retargeted)",
+   "user_words": "try something else, other than this orchestra stuff, it feels too classic for me",
+   "outcome": "sketch 5: modern beats and electronic ambient (CC BY), same retargeting"
+  },
+  {
+   "round": "r14",
+   "topic": "score sketch 6 / the score step",
+   "user_words": "well, I am still not happy, maybe because I am worried on how this will go in the editing phase, because these are stock tracks, it wont be easy to seamlessly adjust when the visuals dictate it. I will try with the editor ai agent first, and see how this will go, since it will compose the scoring it self and atmosphere tracks, sfx...etc. I will see what workflow is the best, so now give me the final without score. unless you have a better idea",
+   "outcome": "delivered voice-only session v9 + music/BRIEF.md (spotting map, rejected directions, mix numbers) for the editing agent; score paused"
+  }
+ ]
+}

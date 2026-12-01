@@ -1,0 +1,72 @@
+[
+ {
+  "id": "s1",
+  "n": 1,
+  "t": 0,
+  "t2": 6,
+  "label": "Opening title card",
+  "kind": "title",
+  "source": "code (ffmpeg, test pattern)",
+  "why": "Opens the test. Fade in from black over 0.5 s, then holds."
+ },
+ {
+  "id": "s2",
+  "n": 2,
+  "t": 6,
+  "t2": 16,
+  "label": "Drifting colour field",
+  "kind": "motion",
+  "source": "code (ffmpeg, test pattern)",
+  "why": "Stands in for a slow motion-graphics move."
+ },
+ {
+  "id": "s3",
+  "n": 3,
+  "t": 16,
+  "t2": 26,
+  "label": "Grainy archive look",
+  "kind": "archive",
+  "source": "code (ffmpeg, test pattern)",
+  "why": "Stands in for archive footage: grey, grain, vignette."
+ },
+ {
+  "id": "s4",
+  "n": 4,
+  "t": 26,
+  "t2": 38,
+  "label": "Pattern b-roll",
+  "kind": "broll",
+  "source": "code (ffmpeg, test pattern)",
+  "why": "Stands in for b-roll with constant small movement."
+ },
+ {
+  "id": "s5",
+  "n": 5,
+  "t": 38,
+  "t2": 48,
+  "label": "Lower third over a gradient",
+  "kind": "text",
+  "source": "code (ffmpeg, test pattern)",
+  "why": "A name/role lower third slides in at 1 s."
+ },
+ {
+  "id": "s6",
+  "n": 6,
+  "t": 48,
+  "t2": 58,
+  "label": "Colour bars",
+  "kind": "reference",
+  "source": "code (ffmpeg, test pattern)",
+  "why": "Reference picture for judging colour on your screen."
+ },
+ {
+  "id": "s7",
+  "n": 7,
+  "t": 58,
+  "t2": 72,
+  "label": "Precision targets",
+  "kind": "graphic",
+  "source": "code (ffmpeg, test pattern)",
+  "why": "Nine numbered targets and a moving square: try circling one and see where your mark lands."
+ }
+]
