@@ -223,3 +223,7 @@ Who you work for and what they have decided. Quotes are verbatim. Update this fi
   because it consumes compute units when idle ... we cant continue like this, it will take days at this pace to finish a
   few min video since we are iterating and just experimenting and learning." → Draft previews (960×540), GPU builds on
   Colab, machines stopped after every job (`docs/environment.md` → Colab). The user signed in to Colab the same day.
+- Machines (2026-12-01): "the studio workflow is unique to you, so pure antigravity cli will work differently since the
+  env it will be installed on is persistence through sessions, if I ever load repo in antigravity, it should work as
+  expected." → `docs/environment.md` → which machine am I on. Colab sign-in kept on the Studio for Claude cloud sessions
+  ("sure, do it"). On Drive inside Colab: "I shouldn't overthink this as a human, so will leave the black box to you."
