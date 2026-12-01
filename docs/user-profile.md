@@ -116,6 +116,10 @@ Who you work for and what they have decided. Quotes are verbatim. Update this fi
   we developed and learn from, and continue where we left off, at any checkpoint, maybe a project isn't finished, so
   continue from there, same bussiness as usual, env agnostic." → `AGENTS.md`, `setup.sh`, `python -m editor doctor`,
   `status`, the `session-start` skill.
+- **Role**: "what is my role and concerns? ... stuff i wont care about and will cause me a headache?"; "I just want to make
+  sure that this can be taken care off without me worrying about it ... should I stop overthinking things and trust the
+  process?" → the user gives taste, decisions, references and access; the agent handles everything else
+  (`AGENTS.md` → who does what). Big files live in Drive, not the repo (confirmed by the user's question).
 - **Tools get better through real work**: on the video desk, "no need, its fine now, the only way to improve is when its
   put to real work."
 

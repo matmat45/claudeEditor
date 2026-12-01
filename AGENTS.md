@@ -37,6 +37,24 @@ The `session-start` skill does all of this.
 6. **Read feedback as a direction, not a mechanism** (lesson 25): keep what was not criticised; when a new plan departs
    sharply from the last round, describe its shape in a few lines before producing it.
 
+## Who does what (the user asked, 2026-12-01)
+The user wants to create, not administer: "I just want to make sure that this can be taken care off without me worrying
+about it".
+- **The user**: scripts and voice takes; watching and listening on the desks and saying what they feel (vague is fine);
+  references with a line on why; decisions at forks (blind tests, a channel's identity); access when asked (Drive
+  sign-in, an API key, pressing Run on a Colab notebook); merging the working branch into `main` when asked.
+- **You**: everything else. Folders, code, data, Drive organisation, asset licences, research, new tools and models,
+  recording what was learned. Never ask the user to manage files or the repo's structure; ask only what needs their
+  taste, their decision or their account, and explain choices in plain words.
+
+## Extending the toolbox
+Production will need tools that are not here yet: open-source models on a Colab GPU (image to 3D, depth, relighting,
+upscaling, interpolation, stem separation, voice and sound models), new APIs, new techniques. The user does not plan for
+these; propose one when a moment in the video calls for it. Path: research → **licence check** (commercial use on
+YouTube; many research releases forbid it) → trial on one shot or moment → the user judges it on a desk → a library
+entry (`trial` → `proven` or `retired`) with its setup (`colab/<tool>.ipynb` or code in `editor/`) so the next video
+reuses it in minutes.
+
 ## Hard rules
 - **Never cut, clean or edit inside a word.** Forced alignment + the word guard (`pacer/render.py`, `pacer/clean.py`)
   enforce it; the render fails rather than damage a word. Run `pacer check` after every voice render.

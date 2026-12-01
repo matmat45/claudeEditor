@@ -46,6 +46,17 @@ Inputs, archive, assets and deliverables live in the user's Drive; `project.json
 - `--enable-gdrive-access` grants full Drive scope (gcloud has no read-only option): say so to the user; read only the
   project's input folder, write only to its output folder. After an upload, list the target folder (lesson 23).
 
+## Drive layout (set up by the agent at the first Drive sign-in; the user does not need to maintain it)
+```
+Studio/
+  channels/<channel>/<project>/input/     the user drops script, take, transcript export here
+  channels/<channel>/<project>/output/    renders, previews, deliveries (versioned subfolders)
+  library/{footage,photos,textures,sounds,music,fonts,luts,models}/   curated assets, catalogued in library/catalog.json
+  references/                             copies of reference videos or audio the user wants measured
+```
+Folder ids go into `project.json → drive` and `library/catalog.json`. Existing projects keep their folders (Ma-Indar's
+are under `rvc_project/…`); move nothing without asking.
+
 ## Assets: where to find them, how to log them
 Log every asset when it is downloaded: source URL, author, licence, credit line, Drive id (`library/catalog.json` for
 reusables, the project's asset list for one-offs). Check the licence of each item, not of the site.
