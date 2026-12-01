@@ -18,8 +18,10 @@ the checkpoints.
 - **Git is the undo.** Every step is a commit: any decision, rule or code change can be compared with or rolled back to
   an earlier one (`git log`, `git diff`, `git revert`, or rebuild an older version from its decision file). Renders are
   deterministic (lesson 14), so an old version re-renders identically.
-- **Approved versions get a tag** (`<project>-<stage>-vN`, e.g. `ma-indar-voice-v9`): the restore point if later work
-  goes wrong. Tag at sign-off and push the tag.
+- **Approved versions get a restore point**: the commit id in `project.json → restore_points`
+  (`{"name": "voice-v9", "commit": "<sha>", "what": "..."}`). Restore with `git checkout <sha> -- projects/<p>` or
+  re-render from that version's decision file. (Git tags would be the usual tool, but the Claude cloud proxy refuses tag
+  pushes and the API's tag endpoints: lesson 34.)
 - **Debugging** starts from the logs each step writes (render logs, desk exports, `editor marks` output) and a diff with
   the last good version; the fix goes in the code, the mistake in `docs/lessons.md`.
 

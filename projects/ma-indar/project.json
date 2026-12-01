@@ -152,5 +152,12 @@
     "file": "score_sketch6/sk6_B_mix.wav"
    }
   }
- }
+ },
+ "restore_points": [
+  {
+   "name": "voice-v9",
+   "commit": "91df318f22b5bc2f78c2ed0d35d8bd0c547f087d",
+   "what": "voice signed off (v8 + the round-8 rating), delivered as session v9 without a score; edits/edits_v9.json"
+  }
+ ]
 }
