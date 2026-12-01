@@ -1,12 +1,12 @@
 [
  {
   "name": "agy_imagegen",
-  "prompt": "Research the image (and video, if any) generation capabilities available to you in this Antigravity CLI session with a Google AI Pro account, and to Antigravity in general (December 2026): which model(s) (e.g. Nano Banana / Gemini image models, Imagen, Veo), how they are invoked from the CLI (tool names, flags, slash commands, headless -p use), whether reference images can be given (style references, subject references, image editing/inpainting, multiple references), output resolution and aspect ratios (16:9 1920x1080 or larger?), text rendering quality in Arabic script, quotas on Google AI Pro, and the licence/terms for commercial use of generated images in monetised YouTube videos (and any SynthID/watermark). Check official Google documentation and recent sources on the web and cite URLs. Then TEST it: generate one 16:9 image into ./gen/test_paper_texture.png: 'a macro photograph of aged off-white cotton paper with subtle fibres and a faint fold, soft raking light from the left, no text', and report exactly how you did it, what tool you called, the resolution you got and how long it took. If you cannot generate images headlessly, say so and explain what would be needed. Answer in Markdown.",
+  "prompt": "Research the image (and video, if any) generation capabilities available to you in this Antigravity CLI session with a Google AI Pro account, and to Antigravity in general (December 2026): which model(s) (e.g. Nano Banana / Gemini image models, Imagen, Veo), how they are invoked from the CLI (tool names, flags, slash commands, headless -p use), whether reference images can be given (style references, subject references, image editing/inpainting, multiple references), output resolution and aspect ratios (16:9 1920x1080 or larger?), text rendering quality in Arabic script, quotas on Google AI Pro, and the licence/terms for commercial use of generated images in monetised YouTube videos (and any SynthID/watermark). Check official Google documentation and recent sources on the web and cite URLs. Then TEST it with your generate_image tool: generate one 16:9 image into ./gen/test_paper_texture.png: 'a macro photograph of aged off-white cotton paper with subtle fibres and a faint fold, soft raking light from the left, no text', and report exactly how you did it, what tool you called, the resolution you got and how long it took. If you cannot generate images headlessly, say so and explain what would be needed. Answer in Markdown.\nOnly these shell commands are permitted, each on its own (no '&&', pipes or scripts): ls, mkdir, file, ffprobe.",
   "allow": [
    "command(ls)",
    "command(mkdir)",
-   "command(python3)",
-   "command(file)"
+   "command(file)",
+   "command(ffprobe)"
   ],
   "cwd": "~/work/research/gen_test"
  },
