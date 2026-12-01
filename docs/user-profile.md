@@ -132,6 +132,8 @@ Who you work for and what they have decided. Quotes are verbatim. Update this fi
   pacing, aesthetics, choreography and you understand me." Repo changes must still work when Antigravity is the agent.
 - **Storage**: about 5 TB on Google Drive, "assets to work with and files...etc can get real big fast"; may run agents on
   cloud machines with little disk (lightning.ai). → Drive is the store, local disk is a working set.
+- **GitHub**: "I dont want to be involved in this github technicalities, I am no coder, so please, onwards handle it for
+  me" (2026-12-01) → the agent commits, opens pull requests and merges into `main` itself at every checkpoint.
 - **Tools get better through real work**: on the video desk, "no need, its fine now, the only way to improve is when its
   put to real work."
 

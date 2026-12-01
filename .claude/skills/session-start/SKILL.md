@@ -9,7 +9,8 @@ description: Set up and orient in this repo at the start of any session, on any 
    what this machine can do now.
 2. **Latest work**: a session can open on a branch that lacks recent work. Compare with the remote
    (`git fetch origin`, `git log --oneline -3 origin/main` and the branches): if `main` is behind a working branch,
-   tell the user in one line and offer to open a pull request; work from the newest state.
+   open a pull request and merge it yourself (standing permission, `AGENTS.md` → who does what), then work from the
+   newest state. Mention it to the user in one line, no GitHub details.
 3. **Where we are**: `python -m editor status` (projects, newest first: channel, stage, next step, desks). Read
    `AGENTS.md`, `docs/user-profile.md`, the channel bible and the project's `README.md` history.
 4. **Access, only as needed** for the next step (`docs/environment.md`):

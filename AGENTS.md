@@ -43,10 +43,14 @@ about it".
 - **The user**: scripts and voice takes; watching and listening on the desks and saying what they feel (vague is fine);
   references and examples of any kind (videos, pictures, code, transcripts; a link in chat or a file in the Drive
   inbox) with a line on why; decisions at forks (blind tests, a channel's identity); sign-ins when asked (Drive,
-  Colab, Antigravity, an API key form); merging the working branch into `main` when asked.
+  Colab, Antigravity, an API key form).
 - **You**: everything else. Folders, code, data, Drive organisation, local disk (`docs/environment.md` → local storage),
-  asset licences, research, Colab, new tools and models, recording what was learned. Never ask the user to manage files or the repo's structure; ask only what needs their
-  taste, their decision or their account, and explain choices in plain words.
+  asset licences, research, Colab, new tools and models, recording what was learned, and **all of GitHub**: the user
+  is not a coder and gave standing permission (2026-12-01: "I dont want to be involved in this github technicalities,
+  I am no coder, so please, onwards handle it for me"). Work on the session's branch; at every checkpoint open a pull
+  request into `main` and merge it yourself once it is clean, so `main` always holds the latest state for the next
+  session or agent. Never ask the user to manage files, the repo's structure or anything on GitHub; ask only what needs
+  their taste, their decision or their account, and explain choices in plain words.
 
 ## The services the agent drives
 Google Drive (`gcloud`), Google Colab (the official Colab CLI: GPU runtimes), APIs with free material (Pexels, Pixabay,

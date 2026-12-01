@@ -6,7 +6,8 @@ Commands run from the repo root; `<p>` is the project folder.
 
 ## Checkpoints (how work survives a lost session)
 After every step: update `projects/<p>/project.json → status` (`stage`, `next`, `updated`), add a row to the history
-table in `projects/<p>/README.md`, commit and push. Renders and downloads are caches: a new machine rebuilds them from
+table in `projects/<p>/README.md`, commit, push, and merge into `main` through a pull request (the agent does this; the
+user never handles GitHub). Renders and downloads are caches: a new machine rebuilds them from
 the decisions in git plus the sources in Drive (`setup.sh`, then the step's commands). `python -m editor status` reads
 the checkpoints.
 
