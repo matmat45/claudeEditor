@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Rakkas;src:url(../fonts/Rakkas-Regular.ttf)}
+@font-face{font-family:ArefRuqaa;src:url(../fonts/ArefRuqaa-Bold.ttf)}
+@font-face{font-family:Amiri;src:url(../fonts/Amiri-Bold.ttf)}
+@font-face{font-family:ReemKufi;src:url("../fonts/ReemKufi[wght].ttf");font-weight:400 700}
+@font-face{font-family:ElMessiri;src:url("../fonts/ElMessiri[wght].ttf");font-weight:400 700}
+@font-face{font-family:Alexandria;src:url("../fonts/Alexandria[wght].ttf");font-weight:100 900}
+@font-face{font-family:Kufam;src:url("../fonts/Kufam[wght].ttf");font-weight:400 900}
+@font-face{font-family:Lalezar;src:url(../fonts/Lalezar-Regular.ttf)}
+@font-face{font-family:Readex;src:url("../fonts/ReadexPro[HEXP,wght].ttf");font-weight:160 700}
+:root{--amber:#f5b301;--display:Rakkas}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000}
+.f{position:relative;width:1920px;height:1080px;overflow:hidden;background:#0b0c0e}
+.fill{position:absolute;inset:0;background-size:cover;background-position:center}
+/* surface stack, shared by every frame */
+.grain{position:absolute;inset:-2%;background:url(tex/grain.jpg) center/cover;mix-blend-mode:overlay;opacity:.38;pointer-events:none}
+.dust{position:absolute;inset:0;background:url(tex/dust.jpg) center/cover;mix-blend-mode:screen;opacity:.35;pointer-events:none}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse 75% 70% at 50% 48%,transparent 52%,rgba(0,0,0,.62) 100%);pointer-events:none}
+.leak{position:absolute;inset:0;background:url(tex/leak.jpg) center/cover;mix-blend-mode:screen;opacity:.28;pointer-events:none}
+.src{position:absolute;font:500 18px/1 "DejaVu Sans Mono",monospace;letter-spacing:.12em;color:rgba(235,232,225,.62);direction:ltr}
+
+/* A · the bulletin: pushed in on the warning card, the alert word lit */
+#a .plate{position:absolute;inset:0;background:url(frames/bulletin.jpg);background-size:200%;background-position:88% 26%;
+  filter:contrast(1.08) saturate(.88) brightness(.92)}
+#a .hal{position:absolute;inset:0;background:url(frames/bulletin.jpg);background-size:200%;background-position:88% 26%;
+  filter:brightness(1.4) contrast(2.2) blur(16px) sepia(1) saturate(3) hue-rotate(-18deg);mix-blend-mode:screen;opacity:.22}
+#a .mark{position:absolute;left:606px;top:690px;width:252px;height:104px;background:var(--amber);mix-blend-mode:multiply;border-radius:6px;opacity:.92;transform:rotate(-.6deg)}
+#a .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 2px,transparent 2px 4px);mix-blend-mode:multiply;opacity:.5}
+
+/* B · the moment: CCTV full bleed, title in the display face */
+.sb .plate{position:absolute;inset:0;background:url(frames/cctv.jpg);background-size:112%;background-position:50% 78%;
+  filter:grayscale(.55) sepia(.25) hue-rotate(40deg) contrast(1.12) brightness(.78)}
+.sb .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,8,.0) 35%,rgba(6,8,8,.78) 100%)}
+.sb .title{position:absolute;left:120px;bottom:160px;font-family:var(--display);font-size:200px;line-height:1.05;color:#f2eee6;
+  text-shadow:0 6px 40px rgba(0,0,0,.55)}
+.sb .date{position:absolute;left:126px;bottom:104px;font:500 40px/1 "DejaVu Sans Mono",monospace;letter-spacing:.18em;color:var(--amber);direction:ltr}
+
+/* C · the photo as an object on a lit desk */
+#c .desk{position:absolute;inset:0;background:url(tex/desk.jpg) center/cover;filter:brightness(.72)}
+#c .print{position:absolute;left:170px;top:170px;width:1000px;height:690px;background:#efe9de;padding:22px 22px 70px;
+  transform:perspective(2200px) rotateX(9deg) rotateZ(-3.2deg);
+  box-shadow:0 2px 3px rgba(0,0,0,.55),0 22px 40px rgba(0,0,0,.45),0 60px 120px rgba(0,0,0,.5)}
+#c .print i{display:block;width:100%;height:100%;background:url(talat.jpg) center/cover;filter:contrast(1.04) saturate(.86) sepia(.12)}
+#c .print b{position:absolute;inset:0;background:url(tex/newsprint.jpg) center/cover;mix-blend-mode:multiply;opacity:.35}
+#c .print u{position:absolute;left:28px;bottom:22px;font:500 17px/1 "DejaVu Sans Mono",monospace;letter-spacing:.1em;color:#5d564c;text-decoration:none;direction:ltr}
+#c .lamp{position:absolute;inset:0;background:radial-gradient(ellipse 55% 60% at 40% 42%,rgba(255,214,160,.20),transparent 60%),radial-gradient(ellipse 90% 90% at 40% 45%,transparent 45%,rgba(0,0,0,.72) 100%)}
+#c .num{position:absolute;right:170px;top:340px;text-align:center;color:#f2eee6;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+#c .num b{display:block;font-family:var(--display);font-size:220px;line-height:1}
+#c .num span{display:block;font-family:var(--display);font-size:96px;margin-top:-6px;color:#d8d2c6}
+
+/* type sheet: the same frame, eight display faces (scaled tiles) */
+.tile{width:960px;height:540px;overflow:hidden;position:relative;display:inline-block}
+.tile>.f{transform:scale(.5);transform-origin:0 0;position:absolute;left:0;top:0}
+.tag{position:absolute;left:18px;top:14px;z-index:9;font:600 22px/1 "DejaVu Sans",sans-serif;color:#111;background:#f5b301;padding:6px 10px;direction:ltr}
+#sheet{width:1920px;display:flex;flex-wrap:wrap;background:#000;direction:ltr}
+</style></head><body>
+
+<section class="f" id="a">
+ <div class="plate"></div><div class="hal"></div><div class="mark"></div><div class="scan"></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,rgba(5,5,6,.92) 92%)"></div>
+ <div class="grain"></div><div class="dust"></div><div class="vig"></div>
+ <div class="src" style="left:70px;bottom:56px">2M · AL DHOHRIA · ORANGE WARNING</div>
+</section>
+
+<section class="f sb" id="b">
+ <div class="plate"></div><div class="shade"></div>
+ <div class="title">زلزال الحوز</div><div class="date">08 · 09 · 2023 — 23:11</div>
+ <div class="grain"></div><div class="dust"></div><div class="vig"></div><div class="leak"></div>
+ <div class="src" style="right:70px;top:56px">CCTV · VIA BBC NEWS ARABIC</div>
+</section>
+
+<section class="f" id="c">
+ <div class="desk"></div>
+ <div class="print"><i></i><b></b><u>TALAT N'YAAQOUB · 09.2023 · PHOTO LUCYIN · CC BY-SA 4.0</u></div>
+ <div class="lamp"></div>
+ <div class="num"><b>2960</b><span>شهيد</span></div>
+ <div class="grain"></div><div class="dust"></div>
+</section>
+
+<div id="sheet"></div>
+<script>
+const faces=[['Rakkas','Rakkas',400],['Aref Ruqaa','ArefRuqaa',700],['Amiri','Amiri',700],['Reem Kufi','ReemKufi',700],
+ ['El Messiri','ElMessiri',700],['Alexandria','Alexandria',800],['Kufam','Kufam',800],['Lalezar','Lalezar',400]];
+const b=document.getElementById('b'), sh=document.getElementById('sheet');
+for(const [name,fam,w] of faces){const t=document.createElement('div');t.className='tile';const c=b.cloneNode(true);c.id='';
+ c.querySelector('.title').style.fontFamily=fam;c.querySelector('.title').style.fontWeight=w;t.appendChild(c);
+ const g=document.createElement('div');g.className='tag';g.textContent=name;t.appendChild(g);sh.appendChild(t)}
+</script>
+</body></html>

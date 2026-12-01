@@ -75,8 +75,8 @@
   }
  },
  "status": {
-  "stage": "picture r2 stills judged cheap (Arabic type default, no texture/life, flat photos); 3D parked",
-  "next": "Research (delegated to Antigravity/Hydrogen): premium Arabic typefaces in video, how editors give frames texture and life, Moroccan footage on YouTube (bulletins, floods, Al Haouz) with timestamps. Then a type comparison and 2-3 re-treated stills for the user before any animation.",
+  "stage": "picture r3: three re-treated stills + Arabic type comparison published; waiting for the user's verdict",
+  "next": "Read the user's reaction to https://claude.ai/artifact/U8BBftjuGrzKeUK9fieG3K (rounds/video/round3_stills.json); pick the display face; then a 10-15 s moving test of one beat (motion, transitions, sound) before the full minute.",
   "updated": "2026-12-01"
  },
  "archive": {
