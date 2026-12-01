@@ -191,3 +191,9 @@ Who you work for and what they have decided. Quotes are verbatim. Update this fi
 - Research lives in Drive `YouTube Research/<project>/` (brief, script, shot list, asset log, screenshots); "I dont think
   its nearly enough to make the entire video. so we will see and decide along the way."
 - Access on request: "ask me anytime if you need antigravity cli access or colab. or need api key for any site".
+- Video r1 verdict (2026-12-01): "the entire thing is bad, looks amateurish, no premium taste at all, i couldn't leave
+  any note because the entire thing was that bad, just scrap this try, its baad. I will give you references to learn
+  form later". → References first; a direction is agreed on stills before any sequence is rendered (lesson 39).
+- Infrastructure: the user has a lightning.ai account; its Studios are not blocked by YouTube or Wikimedia ("you got
+  blocked because lot of people use claude for stuff like this"); "you can install in lightning studio antigravity or
+  anything you need. an extra arm basically."

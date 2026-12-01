@@ -302,6 +302,12 @@
     "project": "ma-indar",
     "round": "video r1",
     "result": "first use; waiting for notes"
+   },
+   {
+    "project": "ma-indar",
+    "round": "video r1",
+    "result": "the look it produced was rejected as amateurish; the pipeline (data -> render -> desk) worked",
+    "words": "the entire thing is bad, looks amateurish, no premium taste at all, i couldn't leave any note because the entire thing was that bad, just scrap this try"
    }
   ],
   "used_in": [
@@ -318,7 +324,7 @@
   "name": "Clippings on a desk with marker work timed to words",
   "kind": "recipe",
   "domain": "picture",
-  "status": "trial",
+  "status": "retired",
   "channels": [
    "tarik-dante"
   ],
@@ -329,6 +335,12 @@
     "project": "ma-indar",
     "round": "video r1",
     "result": "waiting for notes"
+   },
+   {
+    "project": "ma-indar",
+    "round": "video r1",
+    "result": "rejected with the whole cut, no notes",
+    "words": "the entire thing is bad, looks amateurish, no premium taste at all, i couldn't leave any note because the entire thing was that bad, just scrap this try"
    }
   ],
   "used_in": [
@@ -345,7 +357,7 @@
   "name": "Moving map from Natural Earth, channel point of view",
   "kind": "recipe",
   "domain": "picture",
-  "status": "trial",
+  "status": "retired",
   "channels": [
    "tarik-dante"
   ],
@@ -356,6 +368,12 @@
     "project": "ma-indar",
     "round": "video r1",
     "result": "waiting for notes"
+   },
+   {
+    "project": "ma-indar",
+    "round": "video r1",
+    "result": "rejected with the whole cut, no notes",
+    "words": "the entire thing is bad, looks amateurish, no premium taste at all, i couldn't leave any note because the entire thing was that bad, just scrap this try"
    }
   ],
   "used_in": [

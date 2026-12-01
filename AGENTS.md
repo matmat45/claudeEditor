@@ -123,8 +123,8 @@ collects notes in chat, then records them in `projects/<p>/rounds/` the same way
   was a mistake ... without having anything to look at"): sound is now designed with the picture. The old repo is the
   archive.
 - Channel **Tarik Dante** (`channels/tarik-dante/`), the user's first, named 2026-12-01.
-- `projects/ma-indar` (Tarik Dante) — voice done (v9 session, no score). Picture v1 of 0:00–1:22 on the video desk
-  (round 1, https://claude.ai/artifact/GMdftcNEwT1hqabwQDzHHv); sound comes after the picture is approved.
+- `projects/ma-indar` (Tarik Dante) — voice done (v9 session, no score). Picture v1 (0:00–1:22) rejected whole as
+  amateurish (lesson 39); waiting for the user's references before any new direction.
 - `projects/desk-test` — the video desk test (rounds 0–1): done; the user: "its fine now, the only way to improve is
   when its put to real work".
-- Next: read video round 1 notes, revise, then the sound pass on that minute; then continue the picture from 1:22.
+- Next: the Lightning Studio as an extra machine (Remote Control); then the user's references → a new direction on stills.
