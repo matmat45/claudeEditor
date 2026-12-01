@@ -6,13 +6,14 @@ Drive folder Studio/bridge/to-studio for command files the agent writes, runs th
     python3 studio_bridge.py install     # once: config, start now, start on every Studio start
     python3 studio_bridge.py run         # the loop (started by install / on_start)
     python3 studio_bridge.py status      # is it running here
+    python3 studio_bridge.py restart     # safe restart, also from a bridge command (after updating this file)
     python3 studio_bridge.py put FILE [FOLDER_ID]   # upload a file to Drive (default: bridge/transfer), prints the id
     python3 studio_bridge.py get FILE_ID DEST       # download a Drive file
 
 Standard library only. Only the signed-in Google account (the user) can write into those folders, so only the user and
 the agent working for them can send commands. Code: matmat45/claudeEditor bridge/ (docs/environment.md → Studio bridge).
 """
-import fcntl, json, os, shutil, socket, subprocess, sys, threading, time, traceback, urllib.parse, urllib.request
+import fcntl, json, os, shutil, socket, subprocess, sys, threading, time, traceback, urllib.error, urllib.parse, urllib.request
 
 API = 'https://www.googleapis.com/drive/v3/files'
 UP = 'https://www.googleapis.com/upload/drive/v3/files'
@@ -53,10 +54,18 @@ def token():
 def req(url, data=None, method=None, headers=None, params=None, raw=False):
     if params:
         url += ('&' if '?' in url else '?') + urllib.parse.urlencode(params)
-    h = {'Authorization': 'Bearer ' + token()}
-    h.update(headers or {})
-    r = urllib.request.urlopen(urllib.request.Request(url, data=data, method=method, headers=h), timeout=120)
-    return r if raw else json.load(r)
+    for attempt in (0, 1):
+        h = {'Authorization': 'Bearer ' + token()}
+        h.update(headers or {})
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(url, data=data, method=method, headers=h), timeout=120)
+            return r if raw else json.load(r)
+        except urllib.error.HTTPError as e:
+            # gcloud can hand out a token minutes before it expires and we cache it: on 401 get a fresh one and retry
+            # (2026-12-01: the loop sat on 401 for 20 minutes because of this)
+            if e.code != 401 or attempt:
+                raise
+            _tok['t'] = None
 
 
 def ls(folder, extra=''):
@@ -191,6 +200,32 @@ def running():
         return False
 
 
+def loops():
+    """pids of the run loop, matched on the exact argv (pkill -f also matches any shell whose text mentions it)"""
+    me, out = os.path.abspath(__file__), []
+    for pid in filter(str.isdigit, os.listdir('/proc')):
+        try:
+            argv = open(f'/proc/{pid}/cmdline', 'rb').read().split(b'\0')
+        except OSError:
+            continue
+        a = [x.decode(errors='replace') for x in argv if x]
+        if len(a) >= 2 and a[-1] == 'run' and os.path.abspath(a[-2]) == me:
+            out.append(int(pid))
+    return out
+
+
+def stop():
+    import signal
+    pids = loops()
+    for pid in pids:
+        os.kill(pid, signal.SIGTERM)
+    for _ in range(20):
+        if not running():
+            break
+        time.sleep(0.5)
+    return pids
+
+
 def ensure():
     """start the loop in the background unless it is already running"""
     if running():
@@ -243,7 +278,14 @@ if __name__ == '__main__':
     elif a[0] == 'ensure':
         print(ensure())
     elif a[0] == 'stop':
-        subprocess.run(['pkill', '-f', 'studio_bridge.py run']); print('stopped')
+        print('stopped', stop())
+    elif a[0] == 'restart':
+        # safe from inside a bridge command: a detached helper stops the loop after this command has answered
+        subprocess.Popen([sys.executable, os.path.abspath(__file__), '_restart'], cwd=BASE, start_new_session=True,
+                         stdin=subprocess.DEVNULL, stdout=open(LOG, 'a'), stderr=subprocess.STDOUT)
+        print('restarting in a few seconds')
+    elif a[0] == '_restart':
+        time.sleep(5); log('restart: stopped', stop()); print(ensure())
     elif a[0] == 'status':
         print('running' if running() else 'not running')
     elif a[0] == 'put':
