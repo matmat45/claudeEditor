@@ -129,6 +129,13 @@ Drive (≈5 TB) is the store; the machine holds only what the current step needs
   WebGL/3D-heavy compositions and hardware encoding, while plain 2D motion graphics scale with CPU cores. Decide per
   project with a timed test, then record the numbers here.
 
+- **Measured (Ma-Indar picture v1, 4 cores here)**: 81.7 s at 0.5 scale (960×540) in 158–185 s; at 2/3 scale
+  (1280×720) in 234 s; a single still in ~15 s (each still re-bundles). Plenty for minute-long rounds; Colab only if a
+  composition gets heavy (3D, many layers) or for long final renders.
+- **Picture kit** (`python -m editor kit <p>`): Arabic fonts (Noto Kufi/Naskh Arabic, IBM Plex Sans Arabic, Aref Ruqaa;
+  SIL OFL) from github.com/google/fonts, Natural Earth borders (public domain; point-of-view edition per channel), seeded
+  textures, the cut's assets from Drive. Wikimedia downloads fail from cloud sessions (lesson 35).
+
 ## Costs measured
 Voice (4 cores, 10.5 min take): analyze 2 s · align 2.5 min · prepare 10 s · render ~20 s · chain ~15 s · audio round
 ~20 s. Video desk round for a 72 s clip: 12 s (preview, filmstrip, waveform). `setup.sh` on a warm container: 30 s.

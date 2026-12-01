@@ -10,6 +10,9 @@ provisional until a Tarik Dante video confirms it.
 3. **Picture language**: not decided. Topic-specific choices every time (anti-template rule, `library/README.md`).
    Provisional, test clip only: a fade-in from black opened better than a hard cut with a slide (desk-test r0, blind);
    a long hold worked when something kept moving in it, a slow abstract drift did not.
+   Ma-Indar v1 proposes (not yet judged): night desk with printed clippings, amber/red accents taken from the alert
+   tiers, moving maps from the Morocco point-of-view borders, numbers as events, cuts on the word (`docs/picture.md`).
+   The user's current lean: Johnny Harris, "but thats what the video will dictate" (2026-12-01).
 4. **Sound**: designed with the picture. Premium and modern; thinking music under information, feeling music only where
    earned; no constant bed, no drone, no frantic stops, not orchestral; sound candy at turns
    (`docs/sound/score-attempts-2026.md`, `music/BRIEF.md` in each voice session).

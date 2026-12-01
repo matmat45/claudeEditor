@@ -1,6 +1,6 @@
 """See what the user marked: draw each note's marks on the exact frame of the full-quality render.
 
-Input: the notes exported from the desk (ArtifactData list → projects/<p>/rounds/notes_rK.json, a list of {id, data,
+Input: the notes exported from the desk (ArtifactData list → projects/<p>/rounds/video/notes_rK.json, a list of {id, data,
 version}). A note can carry marks on several frames (`draws`; older notes have one `draw`). For every marked frame it writes, in projects/<p>/.cache/marks/<round>/:
   n<no>_f<frame>.png       the whole frame with the marks (as the user drew them, scaled to the render)
   n<no>_f<frame>_zoom.png  the marked region enlarged, marks drawn thin, so the detail under them stays visible
@@ -76,7 +76,7 @@ def draw(img, shapes, region=None, thin=False):
 
 def render_marks(P, notes_path, rid=None, use='master'):
     notes = [flat(d) for d in json.load(open(P.p(notes_path), encoding='utf-8'))]
-    state = json.load(open(P.p('rounds', 'desk_review.json'), encoding='utf-8'))
+    state = json.load(open(P.p('rounds', 'video', 'desk_review.json'), encoding='utf-8'))
     rid = rid or state['round']['id']
     tracks = {t['id']: t for t in state['tracks']}
     mine = sorted([n for n in notes if n.get('round') == rid], key=lambda n: (n['t'], n.get('created', 0)))

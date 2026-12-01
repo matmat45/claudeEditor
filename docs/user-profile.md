@@ -182,3 +182,12 @@ Who you work for and what they have decided. Quotes are verbatim. Update this fi
 
 ## Open (asked, not answered yet)
 - First video and channel, visual sources for it, first references. Render path: code, Remotion planned (2026-12-01).
+
+## Picture: first real round (2026-12-01)
+- "make just the first min or so, we dont want to waste time doing everything at once without feedback and iterations."
+- "my taste leans to jhonny harris currently, but thats what the video will dectate."
+- Order of work left to the agent ("chose best practices"): picture first, then sound on the approved picture.
+- "the goal is to immerse the viewer, capture his attention, make the experience effortless."
+- Research lives in Drive `YouTube Research/<project>/` (brief, script, shot list, asset log, screenshots); "I dont think
+  its nearly enough to make the entire video. so we will see and decide along the way."
+- Access on request: "ask me anytime if you need antigravity cli access or colab. or need api key for any site".

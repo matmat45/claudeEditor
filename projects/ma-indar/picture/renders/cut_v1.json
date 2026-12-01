@@ -1,0 +1,177 @@
+{
+ "ver": "v1",
+ "file": "cut_v1.mp4",
+ "duration_s": 81.7,
+ "scale": 0.6666666666666666,
+ "shots": [
+  {
+   "id": "s01",
+   "kind": "count",
+   "start": 0,
+   "end": 2.04,
+   "beat": "13 days"
+  },
+  {
+   "id": "s02",
+   "kind": "board",
+   "start": 2.04,
+   "end": 5.59,
+   "beat": "Polisario: full readiness for war"
+  },
+  {
+   "id": "s03",
+   "kind": "board",
+   "start": 5.59,
+   "end": 8.455,
+   "beat": "Morocco announces an emergency system"
+  },
+  {
+   "id": "s04",
+   "kind": "video",
+   "start": 8.455,
+   "end": 10.64,
+   "beat": "called Ma-Indar: the real alert pops on the name"
+  },
+  {
+   "id": "s05",
+   "kind": "map",
+   "start": 10.64,
+   "end": 14.225,
+   "beat": "one of the first in all of Africa"
+  },
+  {
+   "id": "s06",
+   "kind": "board",
+   "start": 14.225,
+   "end": 20.32,
+   "beat": "coincidence, or something hidden?"
+  },
+  {
+   "id": "s07",
+   "kind": "board",
+   "start": 20.32,
+   "end": 26.305,
+   "beat": "always slow to respond; for decades"
+  },
+  {
+   "id": "s08",
+   "kind": "photo",
+   "start": 26.305,
+   "end": 27.485,
+   "beat": "disaster strikes"
+  },
+  {
+   "id": "s09",
+   "kind": "photo",
+   "start": 27.485,
+   "end": 28.57,
+   "beat": "people are caught by surprise"
+  },
+  {
+   "id": "s10",
+   "kind": "photo",
+   "start": 28.57,
+   "end": 30.59,
+   "beat": "relief comes after (round-1 stand-in: civil protection rescue, Ksar El Kebir)"
+  },
+  {
+   "id": "s11",
+   "kind": "tv",
+   "start": 30.59,
+   "end": 34.555,
+   "beat": "the warning stays on the TV bulletin"
+  },
+  {
+   "id": "s12",
+   "kind": "photo",
+   "start": 34.555,
+   "end": 38.02,
+   "beat": "it never reaches the road or the douars"
+  },
+  {
+   "id": "s13",
+   "kind": "map",
+   "start": 38.02,
+   "end": 45.93,
+   "beat": "Al Haouz, Sept 2023; 2960 dead"
+  },
+  {
+   "id": "s14",
+   "kind": "photo",
+   "start": 45.93,
+   "end": 48.82,
+   "beat": "the slap that woke the state"
+  },
+  {
+   "id": "s15",
+   "kind": "type",
+   "start": 48.82,
+   "end": 52.83,
+   "beat": "managing after the fact is no longer enough"
+  },
+  {
+   "id": "s16",
+   "kind": "board",
+   "start": 52.83,
+   "end": 60.34,
+   "beat": "Nassif: manage risk before it strikes"
+  },
+  {
+   "id": "s17",
+   "kind": "map",
+   "start": 60.34,
+   "end": 62.705,
+   "beat": "real planning begins"
+  },
+  {
+   "id": "s18",
+   "kind": "board",
+   "start": 62.705,
+   "end": 67.175,
+   "beat": "May 2025: royal programme, 7.6 billion dirhams"
+  },
+  {
+   "id": "s19",
+   "kind": "map",
+   "start": 67.175,
+   "end": 69.58,
+   "beat": "12 regional relief platforms"
+  },
+  {
+   "id": "s20",
+   "kind": "board",
+   "start": 69.58,
+   "end": 76.03,
+   "beat": "Safi floods Dec 2025; Ksar El Kebir early 2026"
+  },
+  {
+   "id": "s21",
+   "kind": "chain",
+   "start": 76.03,
+   "end": 79.32,
+   "beat": "exposed the last missing link"
+  },
+  {
+   "id": "s22",
+   "kind": "video",
+   "start": 79.32,
+   "end": 81.7,
+   "beat": "how to put the alert in every citizen's hand, in seconds?"
+  }
+ ],
+ "audio": [
+  {
+   "what": "the real Ma-Indar alert tone (853+960 Hz) as the alert appears on the name",
+   "at": 8.995,
+   "dur": 1.45,
+   "gain_db": -14
+  },
+  {
+   "what": "the tone again as the alert reaches the hand; carries the ending",
+   "at": 80.25,
+   "dur": 1.6,
+   "gain_db": -11
+  }
+ ],
+ "rendered": "2026-12-01T14:55:22Z"
+}

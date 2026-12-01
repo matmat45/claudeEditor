@@ -1,12 +1,12 @@
 """Video Review Desk rounds (the user's watching/feedback page: a claude.ai artifact with a notes database).
 
-build_round(P, n, meta) assembles a publishable folder in projects/<p>/.cache/desk/:
+build_round(P, n, meta) assembles a publishable folder in projects/<p>/.cache/video_desk/:
   index.html (from review-desk/video.html), review.json, video/<track>.p<k>.mp4 (480p preview split in ≤ 14 MB parts),
   thumbs/<track>.jpg (filmstrip sprite), peaks/<track>.json + _hi.json, tests/<test>_<label>.mp4 (blind options)
-and keeps the round state in projects/<p>/rounds/desk_review.json (committed). Publishing, reading notes and replying
+and keeps the round state in projects/<p>/rounds/video/desk_review.json (committed; the audio desk keeps rounds/desk_review.json). Publishing, reading notes and replying
 happen with the Artifact / ArtifactData tools: docs/desks.md.
 
-meta (projects/<p>/rounds/roundK.json):
+meta (projects/<p>/rounds/video/roundK.json):
   {"desk_title": "...",                          # page title (a name, e.g. "Ma-Indar Video Desk")
    "round": {"title": ..., "asks": [...], "locked": [[topic, state], ...]},
    "tracks": [{"id", "label", "short", "video": "renders/x.mp4"}],   # versions; first one opens
@@ -26,7 +26,7 @@ def _load(P, v):
 
 
 def build_round(P, n, meta):
-    desk = P.cache('desk')
+    desk = P.cache('video_desk')
     for sub in ('video', 'thumbs', 'peaks', 'tests'):
         os.makedirs(os.path.join(desk, sub), exist_ok=True)
     html = open(os.path.join(REPO, 'review-desk', 'video.html'), encoding='utf-8').read()
@@ -67,7 +67,7 @@ def build_round(P, n, meta):
             opts.append(dict(label=o['label'], src=f'tests/{name}'))
         tests.append(dict(id=t['id'], question=t['question'], hint=t.get('hint', ''), options=opts))
 
-    state_path = P.p('rounds', 'desk_review.json')
+    state_path = P.p('rounds', 'video', 'desk_review.json')
     rv = json.load(open(state_path, encoding='utf-8')) if os.path.exists(state_path) else {}
     rv.update(project=P.meta.get('title', P.name), projectLatin=P.meta.get('title_latin', ''))
     rv['round'] = dict(id=f'r{n}', n=n, **meta['round'])

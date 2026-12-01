@@ -84,7 +84,8 @@ reuses it in minutes.
 | path | what |
 |---|---|
 | `pacer/` | voice stage (`python -m pacer <cmd> <p>`): fetch, transcript, analyze, align, prepare, inventory, render, chain, check, round (audio desk), session |
-| `editor/` | picture stage + desks + environment (`python -m editor <cmd>`): round (video desk), marks, frame, doctor, status, testclip |
+| `editor/` | picture stage + desks + environment (`python -m editor <cmd>`): cut (render a picture cut), kit (fetch fonts, maps, assets), checkmarks, round (video desk), marks, frame, doctor, status, testclip |
+| `motion/` | the picture engine (Remotion): shot kinds board, photo, video, map, tv, count, type, chain (`docs/picture.md`) |
 | `review-desk/` | the two Review Desks (claude.ai artifacts with a notes database): `audio.html`, `video.html` |
 | `projects/<p>/` | one folder per video: `project.json` (channel, sources, Drive, desks, **status**), README (history), data, edits, rounds, session |
 | `channels/` | one style bible per YouTube channel; `_default/` until the user starts one |
@@ -98,6 +99,7 @@ reuses it in minutes.
 | `docs/voice/` | pacing (values learned), treatment (cleaning, inhales, clicks, stretch, chain), upstream advice, session package |
 | `docs/sound/` | what six score attempts taught (2026) and the music brief method |
 | `docs/inbox.md` | the user's drop point: what they do, how the agent classifies (reference / example / asset / input), files and clears it |
+| `docs/picture.md` | the picture engine's shot kinds and the visual direction per video |
 | `docs/desks.md` | both Review Desks: publishing, reading notes and marks, replying |
 | `docs/environment.md` | setup on any machine, credentials, Drive, asset sources, screenshots, rendering (local / Colab) |
 
@@ -121,7 +123,8 @@ collects notes in chat, then records them in `projects/<p>/rounds/` the same way
   was a mistake ... without having anything to look at"): sound is now designed with the picture. The old repo is the
   archive.
 - Channel **Tarik Dante** (`channels/tarik-dante/`), the user's first, named 2026-12-01.
-- `projects/ma-indar` (Tarik Dante) — voice done (v9 session, no score). Picture stage starting (the user chose it).
+- `projects/ma-indar` (Tarik Dante) — voice done (v9 session, no score). Picture v1 of 0:00–1:22 on the video desk
+  (round 1, https://claude.ai/artifact/GMdftcNEwT1hqabwQDzHHv); sound comes after the picture is approved.
 - `projects/desk-test` — the video desk test (rounds 0–1): done; the user: "its fine now, the only way to improve is
   when its put to real work".
-- Next: Ma-Indar's visual direction (references for it, if the user has any), then the shot plan.
+- Next: read video round 1 notes, revise, then the sound pass on that minute; then continue the picture from 1:22.

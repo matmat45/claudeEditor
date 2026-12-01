@@ -1,13 +1,16 @@
 """python -m editor <command> <project> [options]
 
   testclip <p>                         make the desk test clip (project desk-test)
-  round <p> --n K --meta rounds/roundK.json   build a Review Desk round in projects/<p>/.cache/desk/
-  marks <p> --notes rounds/notes_rK.json [--round rK] [--preview]   draw the user's marks on the exact frames
+  round <p> --n K --meta rounds/video/roundK.json   build a Video Desk round in projects/<p>/.cache/video_desk/
+  marks <p> --notes rounds/video/notes_rK.json [--round rK] [--preview]   draw the user's marks on the exact frames
   frame <p> --video renders/x.mp4 --frame N --out file.png          one exact frame
   doctor [--online]                    what this machine can do, what is missing, how to provide it
   shot <url> --out page.png            full-page screenshot with Playwright (references, layouts)
   status                               every project: channel, stage, next step, desks
   cache [<p>] [--clean]                local working files per project; --clean <p> frees its regenerable cache
+  cut <p> --ver vN [--scale 0.6667] [--frames a-b] [--still 12.5,40]   render a picture cut (motion engine + sound + mux)
+  kit <p>                              fonts, map data, textures, assets and voice for the picture stage (fresh machine)
+  checkmarks <p> --ver vN              draw every highlight/circle box on its crop, before rendering
 """
 import argparse, json
 from . import Project
@@ -15,11 +18,12 @@ from . import Project
 
 def main():
     ap = argparse.ArgumentParser(prog='python -m editor')
-    ap.add_argument('cmd', choices=['testclip', 'round', 'marks', 'frame', 'doctor', 'status', 'shot', 'cache'])
+    ap.add_argument('cmd', choices=['testclip', 'round', 'marks', 'frame', 'doctor', 'status', 'shot', 'cache', 'cut', 'checkmarks', 'kit'])
     ap.add_argument('project', nargs='?')
     ap.add_argument('--online', action='store_true'); ap.add_argument('--clean', action='store_true')
     ap.add_argument('--n', type=int); ap.add_argument('--meta'); ap.add_argument('--notes'); ap.add_argument('--round')
     ap.add_argument('--preview', action='store_true'); ap.add_argument('--video'); ap.add_argument('--frame', type=int); ap.add_argument('--out')
+    ap.add_argument('--ver'); ap.add_argument('--scale', type=float, default=2 / 3); ap.add_argument('--frames'); ap.add_argument('--still')
     a = ap.parse_args()
     if a.cmd == 'shot':
         from .media import screenshot
@@ -30,6 +34,17 @@ def main():
     if a.cmd in ('doctor', 'status'):
         from .doctor import doctor, status
         return doctor(a.online) if a.cmd == 'doctor' else status()
+    if a.cmd == 'cut':
+        from . import cut
+        if a.still:
+            return print(cut.render_video(a.project, a.ver, stills=[float(x) for x in a.still.split(',')]))
+        return print(cut.build(a.project, a.ver, a.scale, a.frames))
+    if a.cmd == 'kit':
+        from . import kit
+        return kit.ensure(a.project)
+    if a.cmd == 'checkmarks':
+        from . import cut
+        return print(cut.check_marks(a.project, a.ver))
     P = Project(a.project)
     if a.cmd == 'testclip':
         from .testclip import make; make(P)

@@ -1,0 +1,151 @@
+{
+ "what": "every external asset used by the picture cuts: source, licence, credit, where the file lives. Files are fetched into projects/ma-indar/.cache/ by python -m editor kit ma-indar.",
+ "research_log": "Drive: YouTube Research/ma-indar/asset_log.csv (the research tool's full log)",
+ "assets": [
+  {
+   "file": "assets/A004.mp4",
+   "id": "A004",
+   "drive_id": "1ftmxvoX1lspf8Bl5uPMDkWp54H7FpP1Z",
+   "what": "official-ma-indar-alert-demo",
+   "source": "Article19 ma (Ministry of Interior demo)",
+   "source_url": "https://www.youtube.com/watch?v=9PdnNOOpF6U&t=0s",
+   "licence": "fair-use candidate (official public-interest demo)",
+   "author": "Ministry of Interior / Article19 ma",
+   "drive_path": "YouTube Research/ma-indar/03_assets/clips/S02_CLIP_article19-ma-ministr_official-ma-indar-alert-demo_A004.mp4",
+   "use": "commentary/reporting: shown as a cited clipping (source visible), cropped, not the whole page"
+  },
+  {
+   "file": "assets/A021.jpg",
+   "id": "A021",
+   "drive_id": "1bOUxfoasHIzLkRTYUpmPqdABBmFGXeRE",
+   "what": "al-haouz-2023-earthquake-far-relief-camp",
+   "source": "Wikimedia Commons",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Royal_Armed_Forces_during_2023_Al_Haouz_earthquake_4.jpg",
+   "licence": "CC BY 3.0",
+   "author": "Wikimedia Commons contributor (CC BY 3.0)",
+   "drive_path": "YouTube Research/ma-indar/03_assets/images/S03_IMG_wikimedia-commons_al-haouz-2023-earthquake-far-relief-camp_A021.jpg",
+   "credit": "Photo: al-haouz-2023-earthquake-far-relief-camp, Wikimedia Commons contributor (CC BY 3.0), CC BY 3.0, via Wikimedia Commons (credit in the video description)"
+  },
+  {
+   "file": "assets/A037.png",
+   "id": "A037",
+   "drive_id": "1Xu4Px9RtJA3-F16CFF_8Nh_Qoj8jO39e",
+   "what": "alyaoum24-ar-laftit-7-6b-mad-12-platforms",
+   "source": "Alyaoum24 (Arabic)",
+   "source_url": "https://alyaoum24.com/2055776.html",
+   "licence": "fair-use candidate (press article)",
+   "author": "Alyaoum24",
+   "drive_path": "YouTube Research/ma-indar/03_assets/screenshots/S04_SHOT_alyaoum24-arabic_alyaoum24-ar-laftit-7-6b-mad-12-platform_A037.png",
+   "use": "commentary/reporting: shown as a cited clipping (source visible), cropped, not the whole page"
+  },
+  {
+   "file": "assets/A038.png",
+   "id": "A038",
+   "drive_id": "1jHrRcMaU4CWO6Ct6aZkIvIbSltBnRZqn",
+   "what": "trtarabi-ksar-el-kebir-full-evacuation-floods",
+   "source": "TRT Arabi",
+   "source_url": "https://www.trtarabi.com/article/97d75c1b4b0c",
+   "licence": "fair-use candidate (press article)",
+   "author": "TRT Arabi",
+   "drive_path": "YouTube Research/ma-indar/03_assets/screenshots/S03_SHOT_trt-arabi_trtarabi-ksar-el-kebir-full-evacuation-f_A038.png",
+   "use": "commentary/reporting: shown as a cited clipping (source visible), cropped, not the whole page"
+  },
+  {
+   "file": "assets/A041.png",
+   "id": "A041",
+   "drive_id": "1o6ZXL4fGcy53EP90o1wEvL6Eh70gChYY",
+   "what": "hespress-ar-safi-dec-2025-floods-37-dead",
+   "source": "Hespress",
+   "source_url": "https://www.hespress.com/%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A5%D9%82%D9%84%D9%8A%D9%85-%D8%A2%D8%B3%D9%81%D9%8A-%D8%AA%D8%B3%D8%AC%D9%84-37-%D8%AD%D8%A7-1671321.html",
+   "licence": "fair-use candidate (press article)",
+   "author": "Hespress",
+   "drive_path": "YouTube Research/ma-indar/03_assets/screenshots/S03_SHOT_hespress_hespress-ar-safi-dec-2025-floods-37-dead_A041.png",
+   "use": "commentary/reporting: shown as a cited clipping (source visible), cropped, not the whole page"
+  },
+  {
+   "file": "assets/A044.png",
+   "id": "A044",
+   "drive_id": "1YKoPuK4ESAHoDaLJz1P2-nkQzH3lCKcr",
+   "what": "hespress-ar-tata-2024-flood-bus",
+   "source": "Hespress (Arabic)",
+   "source_url": "https://www.hespress.com/%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-%D8%B6%D8%AD%D8%A7%D9%8A%D8%A7-%D9%81%D8%A7%D8%AC%D8%B9%D8%A9-%D8%AD%D8%A7%D9%81%D9%84%D8%A9-%D8%B7%D8%A7%D8%B7%D8%A7-%D9%88%D8%AF%D9%88%D8%A7%D9%88%D9%8A-1435605.html",
+   "licence": "Fair use (news screenshot)",
+   "author": "Hespress (Arabic)",
+   "drive_path": "YouTube Research/ma-indar/03_assets/screenshots/S03_SHOT_hespress-arabic_hespress-ar-tata-2024-flood-bus_A044.png",
+   "use": "commentary/reporting: shown as a cited clipping (source visible), cropped, not the whole page"
+  },
+  {
+   "file": "assets/A046.png",
+   "id": "A046",
+   "drive_id": "1gjTjR1wcNbQW5FA5iciZedneNivE16mW",
+   "what": "hespress-ar-larache-2022-bouhachem-fire",
+   "source": "Hespress (Arabic)",
+   "source_url": "https://www.hespress.com/%D9%87%D8%B0%D9%87-%D9%85%D8%B3%D8%AA%D8%AC%D8%AF%D8%A7%D8%AA-%D8%A5%D8%AE%D9%85%D8%A7%D8%AF-%D8%AD%D8%B1%D9%8A%D9%82-%D8%BA%D8%A7%D8%A8%D8%A9-%D8%A8%D9%88%D9%87%D8%A7%D8%B4%D9%85-1023768.html",
+   "licence": "Fair use (news screenshot)",
+   "author": "Hespress (Arabic)",
+   "drive_path": "YouTube Research/ma-indar/03_assets/screenshots/S03_SHOT_hespress-arabic_hespress-ar-larache-2022-bouhachem-fire_A046.png",
+   "use": "commentary/reporting: shown as a cited clipping (source visible), cropped, not the whole page"
+  },
+  {
+   "file": "assets/A047.png",
+   "id": "A047",
+   "drive_id": "1AzokC7Zm4itTLtN7emY_LZJzj1cfnh8G",
+   "what": "hespress-ar-guelmim-2014-floods",
+   "source": "Hespress (Arabic)",
+   "source_url": "https://www.hespress.com/%D9%87%D9%84-%D9%8A%D8%B9%D9%84%D9%86-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-%D8%A7%D9%84%D8%AD%D8%AF%D8%A7%D8%AF-%D8%B9%D9%84%D9%89-%D8%B6%D8%AD%D8%A7%D9%8A%D8%A7-%D9%81%D9%8A%D8%B6%D8%A7%D9%86%D8%A7-196584.html",
+   "licence": "Fair use (news screenshot)",
+   "author": "Hespress (Arabic)",
+   "drive_path": "YouTube Research/ma-indar/03_assets/screenshots/S03_SHOT_hespress-arabic_hespress-ar-guelmim-2014-floods_A047.png",
+   "use": "commentary/reporting: shown as a cited clipping (source visible), cropped, not the whole page"
+  },
+  {
+   "file": "assets/A049.png",
+   "id": "A049",
+   "drive_id": "1p50lj8QeQD7dJUjv8ScDmfoTprz0D5NY",
+   "what": "africainside-ar-polisario-mobilization",
+   "source": "Africa Inside (Arabic)",
+   "source_url": "https://africainside.net/10-11-26834-6377266288.html",
+   "licence": "Fair use (news screenshot)",
+   "author": "Africa Inside (Arabic)",
+   "drive_path": "YouTube Research/ma-indar/03_assets/screenshots/S04_SHOT_africa-inside-arabic_africainside-ar-polisario-mobilization_A049.png",
+   "use": "commentary/reporting: shown as a cited clipping (source visible), cropped, not the whole page"
+  },
+  {
+   "file": "assets/A053.png",
+   "id": "A053",
+   "drive_id": "1fSPgf-tIpat4otXmyE6q6KIAhmvblH64",
+   "what": "aljarida24-ar-abdallah-nassif-proactive-risk-management",
+   "source": "AlJarida24 (Arabic)",
+   "source_url": "https://aljarida24.ma/p/actualites/363989/",
+   "licence": "Fair use (news screenshot)",
+   "author": "AlJarida24 (Arabic)",
+   "drive_path": "YouTube Research/ma-indar/03_assets/screenshots/S01_SHOT_aljarida24-arabic_aljarida24-ar-abdallah-nassif-proactive_A053.png",
+   "use": "commentary/reporting: shown as a cited clipping (source visible), cropped, not the whole page"
+  },
+  {
+   "file": "assets/A054.png",
+   "id": "A054",
+   "drive_id": "1s00fUQO6OfHXhzfqmM9GSUQSt4WxVql1",
+   "what": "maroc-ma-ar-official-ma-indar-communique-nov23",
+   "source": "Maroc.ma (Official Arabic Portal)",
+   "source_url": "https://maroc.ma/ar/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF-%D9%86%D8%B8%D8%A7%D9%85-%D9%88%D8%B7%D9%86%D9%8A-%D9%84%D9%84%D8%A5%D9%86%D8%B0%D8%A7%D8%B1-%D8%A7%D9%84%D8%B9%D9%85%D9%88%D9%85%D9%8A-%D8%B9%D8%A8%D8%B1-%D8%A7%D9%84%D9%87%D8%A7%D8%AA%D9%81-MA-INDAR-%D9%84%D8%AA%D8%B7%D9%88%D9%8A%D8%B1-%D8%A2%D9%84%D9%8A%D8%A7%D8%AA-%D8%A5%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86%D9%8A%D9%86-%D8%A8%D8%A7%D9%84%D9%85%D8%AE%D8%A7%D8%B7%D8%B1-%D9%88%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D8%A7%D8%AA",
+   "licence": "Public / Official Moroccan government portal",
+   "author": "Maroc.ma (Official Arabic Portal)",
+   "drive_path": "YouTube Research/ma-indar/03_assets/screenshots/S01_SHOT_maroc-ma-official-ar_maroc-ma-ar-official-ma-indar-communique_A054.png"
+  },
+  {
+   "file": "assets/X07_ourika_village.jpg",
+   "id": "X07_ourika_village",
+   "drive_id": "1X8NefoSOzYNuX7G65raE_7npOtxY1pgb",
+   "what": "Ourika berbere village",
+   "source": "Wikimedia Commons",
+   "source_url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Ourika_berbere_village.jpg",
+   "page": "https://commons.wikimedia.org/w/index.php?curid=4482977",
+   "licence": "CC BY-SA 2.0",
+   "author": "Fathzer / Jean-Marc Astesana from Bretonneux, France",
+   "credit": "Ourika berbere village by Fathzer / Jean-Marc Astesana from Bretonneux, France, CC BY-SA 2.0, via Wikimedia Commons",
+   "drive_path": "Studio/channels/Tarik Dante/ma-indar/work/assets/X07_ourika_village.jpg",
+   "caution": "CC BY-SA (share-alike): prefer a CC BY / CC0 / public-domain replacement before publishing; if kept, credit it in the description."
+  }
+ ]
+}

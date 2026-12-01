@@ -1,0 +1,96 @@
+"""Rebuild a project's picture working set on a fresh machine: python -m editor kit <p>
+
+Into projects/<p>/.cache/ (the motion engine's public dir), idempotent:
+  fonts/   open-licence fonts (SIL OFL) from the google/fonts repository on GitHub
+  geo/     Natural Earth countries (public domain), point-of-view edition per channel, simplified by editor/geo.py
+  tex/     desk, paper and film-grain textures (generated, seeded)
+  assets/  every file listed in picture/assets.json, from Drive
+  voice/   the signed-off voice from the session (project.json -> previews 'session_vN/voice_vN.wav')
+plus `npm install` in motion/ when node_modules is missing.
+"""
+import json, os, subprocess, urllib.request
+from pathlib import Path
+
+from . import REPO as _REPO
+
+REPO = Path(_REPO)
+FONTS = {
+    'NotoKufiArabic[wght].ttf': 'ofl/notokufiarabic/NotoKufiArabic%5Bwght%5D.ttf',
+    'NotoNaskhArabic[wght].ttf': 'ofl/notonaskharabic/NotoNaskhArabic%5Bwght%5D.ttf',
+    'ArefRuqaa-Regular.ttf': 'ofl/arefruqaa/ArefRuqaa-Regular.ttf',
+    'IBMPlexSansArabic-Bold.ttf': 'ofl/ibmplexsansarabic/IBMPlexSansArabic-Bold.ttf',
+}
+NE = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/'
+# which point-of-view edition of the borders a channel uses (Natural Earth publishes one per country)
+POV = {'tarik-dante': 'mar'}
+NEAR = 'ESP,PRT,FRA,ITA,GRC,TUR,SAU,YEM,OMN,ARE,ISR,PSE,JOR,SYR,IRQ,LBN,KWT,QAT,IRN,CYP,MLT,GIB'.split(',')
+
+
+def _get(url, dest):
+    if not dest.exists():
+        print('  fetch', dest.name)
+        with urllib.request.urlopen(url) as r, open(dest, 'wb') as f:
+            f.write(r.read())
+
+
+def textures(d):
+    import numpy as np
+    from PIL import Image, ImageFilter
+    d.mkdir(parents=True, exist_ok=True)
+    if (d / 'grain7.png').exists():
+        return
+    rng = np.random.default_rng(7)
+    W, H = 1920, 1080
+    low = Image.fromarray((rng.random((H // 24, W // 24)) * 255).astype('uint8')).resize((W, H), Image.BICUBIC).filter(ImageFilter.GaussianBlur(30))
+    low = np.asarray(low, float) / 255
+    fine = rng.normal(0, 1, (H, W))
+    yy, xx = np.mgrid[0:H, 0:W]
+    vig = np.clip(1 - 0.45 * np.hypot((xx - W / 2) / (W / 2), (yy - H / 2) / (H / 2)) ** 2, 0, 1)
+    img = np.array([20, 23, 29], float)[None, None, :] * (0.8 + 0.4 * low[..., None]) * vig[..., None] + fine[..., None] * 3.5
+    Image.fromarray(np.clip(img, 0, 255).astype('uint8')).save(d / 'board.png')
+    p = rng.normal(0, 1, (1024, 1024))
+    Image.fromarray(np.clip(235 + p * 9, 0, 255).astype('uint8')).filter(ImageFilter.GaussianBlur(0.6)).save(d / 'paper.png')
+    for i in range(8):
+        g = rng.normal(128, 26, (540, 960))
+        Image.fromarray(np.clip(g, 0, 255).astype('uint8')).resize((W, H), Image.NEAREST).filter(ImageFilter.GaussianBlur(0.5)).save(d / f'grain{i}.png')
+
+
+def ensure(p):
+    from . import geo
+    pdir = REPO / 'projects' / p
+    meta = json.load(open(pdir / 'project.json'))
+    cache = pdir / '.cache'
+    (cache / 'fonts').mkdir(parents=True, exist_ok=True)
+    for name, path in FONTS.items():
+        _get('https://raw.githubusercontent.com/google/fonts/main/' + path, cache / 'fonts' / name)
+    g = cache / 'geo'
+    g.mkdir(exist_ok=True)
+    pov = POV.get(meta.get('channel'))
+    src = f'ne_10m_admin_0_countries_{pov}.geojson' if pov else 'ne_10m_admin_0_countries.geojson'
+    _get(NE + src, g / src)
+    if not (g / 'world_mar.json').exists():
+        geo.build(g / src, g / 'world_mar.json', NEAR, ['Africa'])
+    if not (g / 'morocco_fine.json').exists():
+        geo.build(g / src, g / 'morocco_fine.json', ['MAR', 'DZA', 'ESP', 'MRT', 'PRT', 'GIB', 'TUN', 'MLI'], tol=0.004, min_area=0.001)
+    textures(cache / 'tex')
+    from pacer import drive
+    al = pdir / 'picture' / 'assets.json'
+    if al.exists():
+        for a in json.load(open(al))['assets']:
+            dest = cache / a['file']
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            if not dest.exists() and a.get('drive_id'):
+                print('  drive', a['file']); drive.download(a['drive_id'], str(dest))
+    v = cache / 'voice'
+    v.mkdir(exist_ok=True)
+    for k, x in meta.get('previews', {}).items():
+        if k.startswith('session_') and not (v / Path(k).name).exists():
+            print('  drive', k); drive.download(x['drive_id'], str(v / Path(k).name))
+    if not (REPO / 'motion' / 'node_modules').exists():
+        subprocess.run(['npm', 'install', '--no-audit', '--no-fund'], cwd=REPO / 'motion', check=True)
+    print('kit ready:', cache)
+
+
+if __name__ == '__main__':
+    import sys
+    ensure(sys.argv[1])

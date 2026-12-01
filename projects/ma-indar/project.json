@@ -68,17 +68,16 @@
   "audio": {
    "url": "https://claude.ai/artifact/4gdXJD8e6a27nzUsp7vqHm",
    "rounds": 14
+  },
+  "video": {
+   "url": "https://claude.ai/artifact/GMdftcNEwT1hqabwQDzHHv",
+   "rounds": 1
   }
  },
  "status": {
-  "stage": "voice done: v9 session delivered without a score (music/BRIEF.md). Picture not started.",
-  "next": "Picture stage: shot plan from session/timeline (words, markers, music rooms), visual sources, video desk round 1. Sound is designed with the cut (docs/workflow.md stage 3). Drive: Studio/projects/ma-indar.",
-  "updated": "2026-12-01",
-  "voice": {
-   "version": "v9",
-   "edits": "edits/edits_v9.json",
-   "preview": "previews → session_v9/voice_v9.wav"
-  }
+  "stage": "picture: round 1 (0:00-1:22) on the video desk, waiting for notes",
+  "next": "Read video desk round 1 notes (video-review-round skill), revise the cut, then the sound pass (music spotting + atmos/SFX) on the approved picture. Then continue the picture from 1:22.",
+  "updated": "2026-12-01"
  },
  "archive": {
   "score_sketches": "six score sketches (r9–r14), rejected or set aside; engine and plans in the archived re-pacer repo; lessons in docs/sound/score-attempts-2026.md",
@@ -167,5 +166,12 @@
    "commit": "91df318f22b5bc2f78c2ed0d35d8bd0c547f087d",
    "what": "voice signed off (v8 + the round-8 rating), delivered as session v9 without a score; edits/edits_v9.json"
   }
- ]
+ ],
+ "picture": {
+  "cut_v1": {
+   "drive_folder": "1MyChfrKhSI7yteER3PkUBST4HULezFsS",
+   "drive_id": "1GffSUGpwjCzl-dFalJwBvqV_tZrrE63q",
+   "what": "0:00-1:22 picture v1, 1280x720, voice v9 + alert tone, no music/sfx"
+  }
+ }
 }
