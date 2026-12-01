@@ -1,0 +1,77 @@
+{
+ "round": "picture r2 (stills only)",
+ "date": "2026-12-01",
+ "page": "https://claude.ai/artifact/RWeZ47TgtsgTxfpDvUi8i9",
+ "drive_folder": "1FokC5wZsrVyhr2pSDmm2MilVMduxCUlj",
+ "drive": {
+  "st1": "1pSkl8YYDKEedfh5ZzuGaV2kK7DjUP3rQ",
+  "st2": "1CXtUcIGQWPpN8ZoUTuOUDQoRKC6kWrWS",
+  "st3": "19nEljZryGHD3xRwz-3f-5OdjM1BFoe_b",
+  "st4": "1NmU_v-nF94rlhhZIhE27CiTpbZNLazGS",
+  "st5": "18YKhEIwvmukv8moB7h1AW7qghVtVM5Dd",
+  "st6": "1MqCKIWG0mXw8e7dzFfGs1Jyz-Kev58Ji"
+ },
+ "source": "picture/stills_r2/stills.html (+ shoot.js; assets in the scratch kit: fonts, phone/demo frames, talat.jpg, atlas_*_g.jpg)",
+ "stills": [
+  {
+   "id": "st1",
+   "tc": "0:00-0:07",
+   "idea": "two real headlines rebuilt (10.11 / 23.11.2026), 13-day rail + counter",
+   "refs": [
+    "sam_headline",
+    "sam_date",
+    "hoog_counter"
+   ]
+  },
+  {
+   "id": "st2",
+   "tc": "0:07-0:12",
+   "idea": "MA-INDAR alert rebuilt crisp with official wording, rings from the warning sign; Ministry demo frame as proof",
+   "refs": [
+    "jh_orb",
+    "sam_leader"
+   ]
+  },
+  {
+   "id": "st3",
+   "tc": "0:28-0:38",
+   "idea": "real High Atlas at night (Copernicus DEM, 976 OSM villages); amber arcs from the north fade before the villages",
+   "refs": [
+    "jh_map",
+    "nuke_3d"
+   ]
+  },
+  {
+   "id": "st4",
+   "tc": "0:38-0:44",
+   "idea": "same terrain, epicentre near Ighil in amber, outlined '8 شتنبر 2023' + 23:11",
+   "refs": [
+    "nuke_title",
+    "sam_date"
+   ]
+  },
+  {
+   "id": "st5",
+   "tc": "0:44-0:52",
+   "idea": "Talat N'Yaaqoub photo (Lucyin, CC BY-SA 4.0) in a rounded archive frame, 2960 in the sky",
+   "refs": [
+    "nuke_archive",
+    "lh_archive"
+   ]
+  },
+  {
+   "id": "st6",
+   "tc": "1:00-1:22",
+   "idea": "home timeline RTL 2023->2026, dashed amber gap = the missing link",
+   "refs": [
+    "moon_here"
+   ]
+  }
+ ],
+ "material": {
+  "commons": "Studio ~/work/mi/commons (13 photos, 5 testimony webm, credits.json; all Lucyin CC BY-SA 4.0 except 2 Anfas press CC BY 3.0)",
+  "terrain": "Studio ~/work/terrain1 (kit.json credits); night grade done in post from the lit render (atlas_*_g.jpg)",
+  "blocked": "YouTube refuses the Studio's address for new downloads; TV bulletins + Safi/Ksar flood clips must come from the user (Drive inbox)"
+ },
+ "feedback": null
+}

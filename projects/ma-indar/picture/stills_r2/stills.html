@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Plex;src:url(fonts/IBMPlexSansArabic-Bold.ttf);font-weight:700}
+@font-face{font-family:Naskh;src:url("fonts/NotoNaskhArabic[wght].ttf")}
+@font-face{font-family:Kufi;src:url("fonts/NotoKufiArabic[wght].ttf")}
+:root{--matte:#0c0f13;--slate:#141920;--line:#2a323c;--ink:#eef1f4;--dim:#8a949e;--amber:#f5b301}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000}
+.f{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--matte);color:var(--ink);font-family:Plex}
+.grain:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>")}
+.mono{font-family:"DejaVu Sans Mono",monospace;letter-spacing:.08em;font-size:17px;color:var(--dim);direction:ltr}
+.src{position:absolute;font-family:"DejaVu Sans Mono",monospace;font-size:15px;letter-spacing:.1em;color:#6f7882;direction:ltr}
+
+/* S1 two headlines, 13 days between them */
+#s1 .card{position:absolute;right:250px;width:1180px}
+#s1 .date{font-family:"DejaVu Sans Mono",monospace;font-size:22px;letter-spacing:.14em;color:var(--dim);direction:ltr;text-align:right;margin-bottom:18px}
+#s1 h2{font-size:52px;line-height:1.45;font-weight:700;color:#d9dee3}
+#s1 .wbar{background:linear-gradient(transparent 12%,rgba(238,241,244,.16) 12%,rgba(238,241,244,.16) 92%,transparent 92%);color:#fff;padding:0 6px}
+#s1 .abar{background:var(--amber);color:#111;padding:0 10px;white-space:nowrap;display:inline-block;direction:ltr;unicode-bidi:isolate;line-height:1.2}
+#s1 .rail{position:absolute;right:170px;top:150px;width:2px;height:780px;background:var(--line)}
+#s1 .tick{position:absolute;right:160px;width:22px;height:2px;background:#3a444f}
+#s1 .dot{position:absolute;right:161px;width:20px;height:20px;border-radius:50%;border:2px solid #9aa3ac;background:var(--matte)}
+#s1 .dot.a{border-color:var(--amber);background:var(--amber);box-shadow:0 0 24px 6px rgba(245,179,1,.45)}
+#s1 .count{position:absolute;left:150px;top:380px;text-align:center}
+#s1 .count b{display:block;font-size:300px;line-height:1;font-weight:700;font-family:"DejaVu Sans Mono",monospace;letter-spacing:-.04em;direction:ltr}
+#s1 .count span{font-size:58px;color:var(--dim)}
+
+/* S2 the official image, one symbol: the alert */
+#s2 .ring{position:absolute;border-radius:50%;border:3px solid var(--amber);transform:translate(-50%,-50%)}
+#s2 .alert{position:absolute;right:230px;top:250px;width:860px;background:rgba(246,247,249,.97);color:#111;border-radius:34px;padding:40px 48px 34px;box-shadow:0 40px 120px rgba(0,0,0,.55)}
+#s2 .ah{display:flex;gap:30px;align-items:center}
+#s2 .tri{width:0;height:0;border-left:44px solid transparent;border-right:44px solid transparent;border-bottom:78px solid var(--amber);position:relative;flex:none}
+#s2 .tri:after{content:"!";position:absolute;left:-8px;top:18px;font:700 50px/1 Plex;color:#111}
+#s2 .ah b{display:block;font-size:46px;direction:ltr;text-align:right;letter-spacing:.02em}
+#s2 .ah span{display:block;font-size:36px}
+#s2 .ah i{display:block;font-style:normal;font-family:"DejaVu Sans Mono",monospace;font-size:22px;color:#555;direction:ltr;text-align:right;margin-top:6px}
+#s2 .ab{font-family:Naskh;font-size:30px;line-height:1.65;margin-top:26px;color:#222}
+#s2 .af{font-family:Naskh;font-size:24px;color:#666;margin-top:16px}
+#s2 .proof{position:absolute;left:150px;top:410px;width:560px;height:315px;border-radius:16px;background:url(demo.jpg) center/cover;box-shadow:0 20px 60px rgba(0,0,0,.5);filter:saturate(.85)}
+
+/* 3D frames */
+.bg3d{position:absolute;inset:0;background-size:cover;background-position:center}
+#s3 .arc{position:absolute;left:50%;border-radius:50%;border:3px solid var(--amber);transform:translateX(-50%)}
+#s3 .tag{position:absolute;right:120px;bottom:120px;font-size:30px;color:#c9d0d7}
+#s3 .tag i{display:block;font-style:normal;font-family:"DejaVu Sans Mono",monospace;font-size:16px;letter-spacing:.14em;color:#7e8891;direction:ltr;text-align:right;margin-top:8px}
+#s4 .title{position:absolute;right:0;left:0;top:640px;text-align:center;font-size:190px;line-height:1;color:transparent;
+ -webkit-text-stroke:3px rgba(238,241,244,.85);letter-spacing:.02em}
+#s4 .time{position:absolute;left:0;right:0;top:860px;text-align:center;font-family:"DejaVu Sans Mono",monospace;font-size:54px;letter-spacing:.35em;color:var(--ink);direction:ltr}
+#s4 .ep{position:absolute;width:0;height:0}
+#s4 .ep i{position:absolute;left:0;top:0;border-radius:50%;border:2px solid var(--amber);transform:translate(-50%,-50%)}
+#s4 .ep b{position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--amber);transform:translate(-50%,-50%);box-shadow:0 0 22px 8px rgba(245,179,1,.55)}
+#s4 .epl{position:absolute;font-size:28px;color:var(--amber);white-space:nowrap}
+
+/* S5 archive frame */
+#s5 .frame{position:absolute;left:50%;top:50%;width:1340px;height:890px;transform:translate(-50%,-50%);border-radius:26px;overflow:hidden;
+ background:url(talat.jpg) center/cover;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#s5 .cap{position:absolute;left:290px;bottom:44px;font-size:15px;letter-spacing:.1em;font-family:"DejaVu Sans Mono",monospace;color:#7e8891;direction:ltr}
+#s5 .cap b{color:var(--amber);font-weight:400}
+#s5 .num{position:absolute;left:370px;top:150px;text-align:left;text-shadow:0 4px 40px rgba(10,20,40,.45)}
+#s5 .num b{display:block;font-family:"DejaVu Sans Mono",monospace;font-size:170px;line-height:1;direction:ltr;text-align:left;color:#fff}
+#s5 .num span{display:block;font-size:52px;color:#fff;text-align:left;direction:rtl;margin-top:4px}
+
+/* S6 home timeline */
+#s6 .axis{position:absolute;top:560px;right:150px;left:150px;height:2px;background:var(--line)}
+#s6 .ev{position:absolute;top:560px;width:300px;transform:translateX(50%)}
+#s6 .ev .d{position:absolute;right:50%;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--matte);border:2px solid #9aa3ac;transform:translateX(50%)}
+#s6 .ev .y{position:absolute;right:0;left:0;top:-120px;text-align:center;font-family:"DejaVu Sans Mono",monospace;font-size:22px;letter-spacing:.12em;color:var(--dim);direction:ltr}
+#s6 .ev .t{position:absolute;right:0;left:0;top:-80px;text-align:center;font-size:36px}
+#s6 .ev .s{position:absolute;right:0;left:0;top:44px;text-align:center;font-family:Naskh;font-size:28px;color:#aeb6be;line-height:1.5}
+#s6 .gap{position:absolute;top:520px;height:84px;border:2px dashed var(--amber);border-radius:14px}
+#s6 .here{position:absolute;top:640px;transform:translateX(50%);text-align:center;width:620px}
+#s6 .here .m{width:0;height:0;margin:0 auto;border-left:14px solid transparent;border-right:14px solid transparent;border-bottom:20px solid var(--amber)}
+#s6 .here p{margin-top:18px;font-size:46px;color:var(--amber);line-height:1.4}
+#s6 .q{position:absolute;right:0;left:0;top:150px;text-align:center;font-size:34px;color:var(--dim);font-family:"DejaVu Sans Mono",monospace;letter-spacing:.2em;direction:ltr}
+</style></head><body>
+
+<!-- S1 · 0:00 "13 يوم بالضبط ..." -->
+<section class="f grain" id="s1">
+ <div class="rail"></div>
+ <div class="dot" style="top:208px"></div>
+ <div class="dot a" style="top:700px"></div>
+ <div id="ticks"></div>
+ <div class="card" style="top:180px">
+  <div class="date">10 · 11 · 2026</div>
+  <h2>الأمانة الوطنية لجبهة البوليساريو تُعلن <span class="wbar">حالة التعبئة العامة</span> لمواجهة ما وصفته بـ«المحتل التوسعي المغربي»</h2>
+  <div class="src" style="position:static;margin-top:20px;text-align:right">AFRICA INSIDE</div>
+ </div>
+ <div class="card" style="top:672px">
+  <div class="date" style="color:var(--amber)">23 · 11 · 2026</div>
+  <h2 style="color:#fff">إعداد نظام وطني للإنذار العمومي عبر الهاتف <span class="abar">MA-INDAR</span> لتطوير آليات إخبار المواطنين بالمخاطر</h2>
+  <div class="src" style="position:static;margin-top:20px;text-align:right">MAROC.MA · وزارة الداخلية</div>
+ </div>
+ <div class="count"><b>13</b><span>يوم بالضبط</span></div>
+</section>
+
+<!-- S2 · 0:07 "سميتو ما إنذار" : the alert, rebuilt crisp with the official wording; the real demo frame as proof -->
+<section class="f grain" id="s2">
+ <div class="ring" style="left:1598px;top:372px;width:150px;height:150px;opacity:.95"></div>
+ <div class="ring" style="left:1598px;top:372px;width:330px;height:330px;opacity:.45"></div>
+ <div class="ring" style="left:1598px;top:372px;width:560px;height:560px;opacity:.18"></div>
+ <div class="alert">
+  <div class="ah"><div class="tri"></div><div><b>MA-INDAR</b><span>إنذار خطورة محتملة</span><i>24/11/2026 · 10h00</i></div></div>
+  <p class="ab">تجربة تجربة تجربة<br>هذه رسالة اختبار تقني لنظام جديد للإنذار تم إعداده للمساهمة في جهود الوقاية من المخاطر.<br>لا داعي للقلق. لا يرجى اتخاذ أي إجراء.</p>
+  <p class="af">المصدر : وزارة الداخلية</p>
+ </div>
+ <div class="proof"></div>
+ <div class="src" style="left:150px;top:742px">• MINISTERE DE L'INTERIEUR · DEMO · 24.11.2026</div>
+</section>
+
+<!-- S3 · 0:31 "... ما كتوصلش للي فالطريق ولا فالدواوير" -->
+<section class="f" id="s3">
+ <div class="bg3d" style="background-image:url(atlas_a_g.jpg)"></div>
+ <div class="arc" style="top:-560px;width:900px;height:900px;opacity:.55"></div>
+ <div class="arc" style="top:-760px;width:1300px;height:1300px;opacity:.28"></div>
+ <div class="arc" style="top:-960px;width:1700px;height:1700px;opacity:.05"></div>
+ <div class="tag">دواوير الأطلس الكبير<i>HIGH ATLAS · 976 VILLAGES</i></div>
+ <div class="src" style="left:60px;bottom:40px;font-size:12px">COPERNICUS DEM · SENTINEL-2 CLOUDLESS 2016 (EOX) · © OPENSTREETMAP</div>
+</section>
+
+<!-- S4 · 0:38 "حتى جا زلزال الحوز فشتنبر 2023" -->
+<section class="f" id="s4">
+ <div class="bg3d" style="background-image:url(atlas_b_g.jpg)"></div>
+ <div class="title">8 شتنبر 2023</div>
+ <div class="time">23:11</div>
+ <div class="ep" id="ep"><b></b><i style="width:60px;height:60px"></i><i style="width:150px;height:150px;opacity:.5"></i><i style="width:280px;height:280px;opacity:.2"></i></div>
+ <div class="src" style="left:60px;bottom:40px;font-size:12px">COPERNICUS DEM · SENTINEL-2 CLOUDLESS 2016 (EOX) · © OPENSTREETMAP</div>
+</section>
+
+<!-- S5 · 0:44 "ديك الفاجعة اللي دّات 2960 شهيد" -->
+<section class="f grain" id="s5">
+ <div class="frame"></div>
+ <div class="cap"><b>•</b> TALAT N'YAAQOUB · AL HAOUZ · 09.2023 — PHOTO LUCYIN, CC BY-SA 4.0</div>
+ <div class="num"><b>2960</b><span>شهيد</span></div>
+</section>
+
+<!-- S6 · 1:10 "... كيفاش توصل الإنذار ليد كل مواطن فثواني؟؟" -->
+<section class="f grain" id="s6">
+ <div class="axis"></div>
+ <div class="ev" style="right:300px"><div class="d"></div><div class="y">09 · 2023</div><div class="t">زلزال الحوز</div><div class="s">2960 شهيد</div></div>
+ <div class="ev" style="right:700px"><div class="d"></div><div class="y">05 · 2025</div><div class="t">7.6 مليار درهم</div><div class="s">12 منصة إغاثة جهوية</div></div>
+ <div class="ev" style="right:1060px"><div class="d"></div><div class="y">12 · 2025</div><div class="t">فيضانات آسفي</div><div class="s">&nbsp;</div></div>
+ <div class="ev" style="right:1380px"><div class="d"></div><div class="y">2026</div><div class="t">القصر الكبير</div><div class="s">&nbsp;</div></div>
+ <div class="gap" style="right:1560px;width:210px"></div>
+ <div class="here" style="right:1665px"><div class="m"></div><p>كيفاش يوصل الإنذار<br>ليد كل مواطن فثواني؟</p></div>
+</section>
+
+<script>
+// 13 ticks between the two dates on the rail
+const t=document.getElementById('ticks');
+for(let i=1;i<13;i++){const d=document.createElement('div');d.className='tick';d.style.top=(218+i*(492/13))+'px';t.appendChild(d)}
+// epicentre position from the render's json (set by the build script)
+const ep=window.EP||[0.5,0.62];const e=document.getElementById('ep');e.style.left=(ep[0]*1920)+'px';e.style.top=(ep[1]*1080)+'px';
+</script>
+</body></html>
