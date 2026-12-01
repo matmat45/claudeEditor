@@ -1,0 +1,4656 @@
+{
+ "timeline": "output",
+ "unit": "s",
+ "sample_rate": 48000,
+ "duration": 681.506,
+ "scenes": [
+  {
+   "n": 1,
+   "name": "The hook",
+   "t": 0.0
+  },
+  {
+   "n": 2,
+   "name": "Always too late",
+   "t": 20.31
+  },
+  {
+   "n": 3,
+   "name": "War or disasters?",
+   "t": 133.54
+  },
+  {
+   "n": 4,
+   "name": "Why not a normal SMS?",
+   "t": 174.83
+  },
+  {
+   "n": 5,
+   "name": "Myths and questions",
+   "t": 257.31
+  },
+  {
+   "n": 6,
+   "name": "The lives at stake",
+   "t": 359.44
+  },
+  {
+   "n": 7,
+   "name": "Morocco's disasters, one by one",
+   "t": 398.04
+  },
+  {
+   "n": 8,
+   "name": "Hawaii",
+   "t": 528.75
+  },
+  {
+   "n": 9,
+   "name": "Valencia, and our transparency",
+   "t": 581.09
+  },
+  {
+   "n": 10,
+   "name": "Conclusion",
+   "t": 664.57
+  }
+ ],
+ "blocks": [
+  {
+   "block": "1.1",
+   "scene": 1,
+   "start": 0.0,
+   "end": 16.815,
+   "family": "H",
+   "direction": "Open with a low, knowing tension, like sharing something you noticed that others missed; give the thirteen days a hard edge, a flash of pride on first-in-Africa, then drop the closing question low and let it hang; brisk, purposeful pace"
+  },
+  {
+   "block": "2.1",
+   "scene": 2,
+   "start": 20.32,
+   "end": 36.435,
+   "family": "B",
+   "direction": "Reset into storytelling, candid and a little rueful about a long-standing national habit; let the three-step cycle of disaster, surprise, then late relief land one beat at a time, and end on the warnings stuck on TV, never reaching the villages; brisk, purposeful pace"
+  },
+  {
+   "block": "2.2",
+   "scene": 2,
+   "start": 38.02,
+   "end": 51.46,
+   "family": "G",
+   "direction": "Drop the energy for the earthquake; name it plainly, give the death toll a real moment of weight without melodrama, then land the hard realization with quiet firmness; measured pace, letting it sink in"
+  },
+  {
+   "block": "2.3",
+   "scene": 2,
+   "start": 52.83,
+   "end": 59.365,
+   "family": "B",
+   "direction": "Shift to resolve: report the official's conclusion with calm authority, the stress on managing risk before it strikes instead of after; brisk, purposeful pace"
+  },
+  {
+   "block": "2.4",
+   "scene": 2,
+   "start": 60.34,
+   "end": 68.975,
+   "family": "B",
+   "direction": "Pick up momentum, the real planning starts; state the royal program crisply, the billions and the twelve regional platforms each clean and distinct, like items being ticked off; brisk, purposeful pace"
+  },
+  {
+   "block": "2.5",
+   "scene": 2,
+   "start": 69.58,
+   "end": 80.78,
+   "family": "H",
+   "direction": "Keep the momentum but darken as new floods strike back to back, then lift into the missing-link question and leave it open so the viewer wants the answer; brisk, purposeful pace"
+  },
+  {
+   "block": "2.6",
+   "scene": 2,
+   "start": 82.16,
+   "end": 92.015,
+   "family": "B",
+   "direction": "Answer with clear, confident delivery: the date, the city, the roughly two-billion plan, then put the light on the key promise, alerts sent straight to phones; brisk, purposeful pace"
+  },
+  {
+   "block": "2.7",
+   "scene": 2,
+   "start": 92.74,
+   "end": 103.355,
+   "family": "B",
+   "direction": "Add the parliamentary confirmation, separating the numbers so each one registers, the municipalities and the hours of warning, closing with assurance that the phone system is being built, and a hint that something more telling is coming; brisk, purposeful pace"
+  },
+  {
+   "block": "2.8",
+   "scene": 2,
+   "start": 104.275,
+   "end": 111.255,
+   "family": "I",
+   "direction": "Lean in with a conspiratorial glint, as if sliding evidence across the table: the secret test photos are the proof that settles it; brisk, purposeful pace"
+  },
+  {
+   "block": "2.9",
+   "scene": 2,
+   "start": 112.22,
+   "end": 116.645,
+   "family": "K",
+   "direction": "Ask the rhetorical question with a knowing half-smile, then deliver the two July dates as a clean, deliberate punchline, each date with its own beat; measured pace on the dates"
+  },
+  {
+   "block": "2.10",
+   "scene": 2,
+   "start": 117.81,
+   "end": 125.725,
+   "family": "B",
+   "direction": "Connect the dots like solving the case out loud: walk the calendar from planning to tests to the political events, making the months of distance unmistakable; brisk, purposeful pace"
+  },
+  {
+   "block": "2.11",
+   "scene": 2,
+   "start": 127.007,
+   "end": 130.59,
+   "family": "K",
+   "direction": "Close the case with calm finality: a coincidence of timing, not a war project put together in a hurry; measured pace on the verdict"
+  },
+  {
+   "block": "3.1",
+   "scene": 3,
+   "start": 133.648,
+   "end": 140.098,
+   "family": "H",
+   "direction": "Don't let the viewer off the hook: raise the war question again as a fair challenge, then answer with even-handed candor that a tool is just a tool; brisk, purposeful pace"
+  },
+  {
+   "block": "3.2",
+   "scene": 3,
+   "start": 141.125,
+   "end": 147.854,
+   "family": "B",
+   "direction": "Turn serious and precise, citing the interior ministry's own words; let terrorism and war register as sobering possibilities, said plainly, without fear-mongering; measured pace"
+  },
+  {
+   "block": "3.3",
+   "scene": 3,
+   "start": 148.847,
+   "end": 160.322,
+   "family": "B",
+   "direction": "Widen the frame with gravity, naming the countries that use it against missiles and drones, then pivot crisply to the limit: alone it sees nothing, it needs the army's radars and shelters; brisk, purposeful pace"
+  },
+  {
+   "block": "3.4",
+   "scene": 3,
+   "start": 161.447,
+   "end": 166.742,
+   "family": "K",
+   "direction": "Bring it home reassuringly, disasters first and not war, with a soft, sincere touch on the God-forbid aside; brisk, purposeful pace"
+  },
+  {
+   "block": "3.5",
+   "scene": 3,
+   "start": 167.662,
+   "end": 172.407,
+   "family": "H",
+   "direction": "Switch to the skeptical viewer's own voice with a playful challenge, a raised eyebrow at all this complexity when ordinary texts exist, ending on an inviting question; brisk, purposeful pace"
+  },
+  {
+   "block": "4.1",
+   "scene": 4,
+   "start": 174.937,
+   "end": 188.282,
+   "family": "V",
+   "direction": "Paint a moment everyone has lived, the night of Eid or of the earthquake when everyone calls at once, warm and familiar, then shift to clear explanation of the one-by-one queue and the sixty-one million lines; brisk, purposeful pace"
+  },
+  {
+   "block": "4.2",
+   "scene": 4,
+   "start": 189.107,
+   "end": 195.212,
+   "family": "T",
+   "direction": "Tighten the screws: the network chokes, the delay stretches from half an hour to two hours, and the last phrase lands like a door closing, too late; brisk pace, slowing on the last phrase"
+  },
+  {
+   "block": "4.3",
+   "scene": 4,
+   "start": 196.647,
+   "end": 206.422,
+   "family": "I",
+   "direction": "Bright, satisfying reveal of the hero technology; introduce cell broadcast with a spark of enthusiasm and make the radio comparison feel simple and obvious; brisk, purposeful pace"
+  },
+  {
+   "block": "4.4",
+   "scene": 4,
+   "start": 207.127,
+   "end": 215.732,
+   "family": "B",
+   "direction": "Explain the mechanism with confident clarity, keeping it visual: the authorities draw the danger zone on the map, and the towers fire one single message at once; brisk, purposeful pace"
+  },
+  {
+   "block": "4.5",
+   "scene": 4,
+   "start": 216.477,
+   "end": 229.642,
+   "family": "V",
+   "direction": "Speed up into a rhythmic run of no app, no internet, no GPS, even on a choked network, punching each one, then relax into the town-crier image with a warm smile; quick, rhythmic pace, easing at the end"
+  },
+  {
+   "block": "4.6",
+   "scene": 4,
+   "start": 230.932,
+   "end": 247.127,
+   "family": "B",
+   "direction": "Describe the alert screen vividly, as if holding up the phone: the big window, the yellow or red triangle, the name; then lay out the languages and the three levels in crisp order; brisk, purposeful pace"
+  },
+  {
+   "block": "4.7",
+   "scene": 4,
+   "start": 247.932,
+   "end": 254.727,
+   "family": "V",
+   "direction": "Light and a little amused: this siren is loud on purpose and wakes you even on silent or do-not-disturb, said with a knowing grin; brisk, purposeful pace"
+  },
+  {
+   "block": "5.1",
+   "scene": 5,
+   "start": 257.302,
+   "end": 266.212,
+   "family": "H",
+   "direction": "Start the myth-busting round: voice the worry of people with basic phones with empathy, then turn crisp and corrective on the social-media mistake; brisk, purposeful pace"
+  },
+  {
+   "block": "5.2",
+   "scene": 5,
+   "start": 267.447,
+   "end": 279.402,
+   "family": "K",
+   "direction": "Set the record straight with clean confidence, the two channels side by side, and give the two million messages an hour a proud emphasis; brisk, purposeful pace"
+  },
+  {
+   "block": "5.3",
+   "scene": 5,
+   "start": 280.732,
+   "end": 287.882,
+   "family": "W",
+   "direction": "Step closer, the protective friend: one thing to watch out for, scammers abusing the name, just like the fake road-safety texts; measured pace"
+  },
+  {
+   "block": "5.4",
+   "scene": 5,
+   "start": 289.235,
+   "end": 294.633,
+   "family": "W",
+   "direction": "The golden rule, said slowly and clearly so it sticks: one item at a time, money, a bank code, a link, a real alert never asks for any of them; slow, deliberate pace"
+  },
+  {
+   "block": "5.5",
+   "scene": 5,
+   "start": 296.442,
+   "end": 303.036,
+   "family": "H",
+   "direction": "Energy up with playful suspense: the biggest rumor, watched by over half a million, that your phone rings even when switched off; build it up so the debunk can knock it down; brisk, purposeful pace"
+  },
+  {
+   "block": "5.6",
+   "scene": 5,
+   "start": 304.067,
+   "end": 306.142,
+   "family": "K",
+   "direction": "Knock it down flat: short, dry and certain, no hedging; firm, clipped pace"
+  },
+  {
+   "block": "5.7",
+   "scene": 5,
+   "start": 307.096,
+   "end": 310.651,
+   "family": "B",
+   "direction": "Calmly list the cases where nothing arrives, switched off, airplane mode, no signal, matter-of-fact; brisk, purposeful pace"
+  },
+  {
+   "block": "5.8",
+   "scene": 5,
+   "start": 311.882,
+   "end": 321.258,
+   "family": "B",
+   "direction": "Shift to honest self-criticism, sober and fair: villages with weak signal, and Amazigh still missing because the phones themselves don't offer it; measured pace"
+  },
+  {
+   "block": "5.9",
+   "scene": 5,
+   "start": 322.111,
+   "end": 337.997,
+   "family": "B",
+   "direction": "Rapid-fire question and answers: pose the SIM question, then snap through the contrasts, Android yes, iPhone no on Apple's own word, basic phones impossible; quick, rhythmic pace"
+  },
+  {
+   "block": "5.10",
+   "scene": 5,
+   "start": 339.216,
+   "end": 344.101,
+   "family": "B",
+   "direction": "Practical and reassuring: yes, the minor alerts can be switched off in settings; brisk, purposeful pace"
+  },
+  {
+   "block": "5.11",
+   "scene": 5,
+   "start": 344.831,
+   "end": 349.566,
+   "family": "K",
+   "direction": "Firmer: for extreme danger the state keeps it locked and you can't switch it off, presented as a deliberate safeguard; brisk, purposeful pace"
+  },
+  {
+   "block": "5.12",
+   "scene": 5,
+   "start": 350.776,
+   "end": 355.811,
+   "family": "H",
+   "direction": "Change gear from technology to life and death: acknowledge the tech in passing, then ask the real question with weight and sincerity, does a siren on a phone actually save lives; measured pace, letting the question hang"
+  },
+  {
+   "block": "6.1",
+   "scene": 6,
+   "start": 359.366,
+   "end": 364.101,
+   "family": "B",
+   "direction": "Set up the United Nations figure like something worth stopping for, inviting the viewer to think; brisk, purposeful pace"
+  },
+  {
+   "block": "6.2",
+   "scene": 6,
+   "start": 364.086,
+   "end": 370.631,
+   "family": "K",
+   "direction": "Land the statistic with quiet force, six times fewer deaths, the number given a beat of its own; measured pace on the number"
+  },
+  {
+   "block": "6.3",
+   "scene": 6,
+   "start": 372.281,
+   "end": 376.736,
+   "family": "B",
+   "direction": "Stack a second finding cleanly, one day of warning cuts losses by about a third, said with growing conviction; brisk, purposeful pace"
+  },
+  {
+   "block": "6.4",
+   "scene": 6,
+   "start": 377.766,
+   "end": 385.096,
+   "family": "K",
+   "direction": "The money argument, numbers separated so the ear can follow, eight hundred million in, three to sixteen billion saved every year, finishing with a confident lift; measured pace on the figures"
+  },
+  {
+   "block": "6.5",
+   "scene": 6,
+   "start": 386.421,
+   "end": 394.981,
+   "family": "H",
+   "direction": "Turn personal and pointed, how many Moroccans would be alive, then promise the viewer they'll see the difference with their own eyes, case by case; brisk, purposeful pace"
+  },
+  {
+   "block": "7.1",
+   "scene": 7,
+   "start": 398.026,
+   "end": 407.716,
+   "family": "V",
+   "direction": "Tell the Ksar El Kebir floods as a vivid scene, the named storms, the dam released, and the scale of the evacuation landing hard on the hundred and forty-three thousand; brisk, purposeful pace"
+  },
+  {
+   "block": "7.2",
+   "scene": 7,
+   "start": 408.916,
+   "end": 422.611,
+   "family": "B",
+   "direction": "Turn to the solution with steady confidence and a hint of what could have been: hours ahead, a message to every neighbourhood with directions and closed roads, in seconds, no more loudspeakers; brisk, purposeful pace"
+  },
+  {
+   "block": "7.3",
+   "scene": 7,
+   "start": 423.656,
+   "end": 431.251,
+   "family": "V",
+   "direction": "Same rhythm, new disaster: the Larache fires, the nine thousand hectares and the families forced out, urgent and concrete; brisk, purposeful pace"
+  },
+  {
+   "block": "7.4",
+   "scene": 7,
+   "start": 432.196,
+   "end": 438.011,
+   "family": "K",
+   "direction": "The solution again, landing the final idea with conviction, extra minutes that are often the difference between life and death; brisk pace, slowing on the last phrase"
+  },
+  {
+   "block": "7.5",
+   "scene": 7,
+   "start": 439.511,
+   "end": 445.131,
+   "family": "B",
+   "direction": "A short hinge: that is when you have hours; now the stakes sharpen, even a few minutes make the difference; brisk, purposeful pace"
+  },
+  {
+   "block": "7.6",
+   "scene": 7,
+   "start": 446.846,
+   "end": 460.641,
+   "family": "G",
+   "direction": "Grave and specific about the sudden valley floods of Guelmim and Tata, each death toll given its own weight, then the painful detail of travellers who never saw the bulletin; measured pace"
+  },
+  {
+   "block": "7.7",
+   "scene": 7,
+   "start": 461.776,
+   "end": 466.251,
+   "family": "K",
+   "direction": "Quiet conviction: an alert ringing as they near the river could save lives, said as a simple truth; brisk, purposeful pace"
+  },
+  {
+   "block": "7.8",
+   "scene": 7,
+   "start": 467.996,
+   "end": 475.696,
+   "family": "G",
+   "direction": "Somber and still for Safi: the date, the thirty-seven dead, one hour of violent rain, the river overflowing; no drama, just weight; measured pace, letting it sink in"
+  },
+  {
+   "block": "7.9",
+   "scene": 7,
+   "start": 477.346,
+   "end": 483.381,
+   "family": "B",
+   "direction": "A restrained what-if, almost regretful: time was short, but an instant alert might have woken the traders of the historic medina and sent people upstairs; brisk, purposeful pace"
+  },
+  {
+   "block": "7.10",
+   "scene": 7,
+   "start": 484.451,
+   "end": 487.906,
+   "family": "H",
+   "direction": "Honest pivot: ask whether it works for every disaster as a fair challenge, then answer bluntly after the beat; brisk pace, the answer clipped"
+  },
+  {
+   "block": "7.11",
+   "scene": 7,
+   "start": 489.111,
+   "end": 497.086,
+   "family": "B",
+   "direction": "Calm, factual authority on earthquakes: they can't be predicted, and even Japan only gains a few seconds; brisk, purposeful pace"
+  },
+  {
+   "block": "7.12",
+   "scene": 7,
+   "start": 498.231,
+   "end": 507.766,
+   "family": "B",
+   "direction": "Reframe constructively, building quiet confidence: in Morocco its role starts after the first shock, warning of aftershocks, guiding people, fighting rumors; brisk, purposeful pace"
+  },
+  {
+   "block": "7.13",
+   "scene": 7,
+   "start": 508.586,
+   "end": 513.441,
+   "family": "K",
+   "direction": "Confident payoff of the chapter: in floods, fires and storms this can truly save many lives, said with conviction and warmth; brisk, purposeful pace"
+  },
+  {
+   "block": "7.14",
+   "scene": 7,
+   "start": 514.551,
+   "end": 517.346,
+   "family": "K",
+   "direction": "Cool the optimism with a sober maxim: technology on its own guarantees no safety; brisk, purposeful pace"
+  },
+  {
+   "block": "7.15",
+   "scene": 7,
+   "start": 518.646,
+   "end": 524.686,
+   "family": "T",
+   "direction": "Lower the voice into a cliffhanger: two advanced countries with exactly this system lived disasters that shook the world; build intrigue and hold the ending; measured pace, holding the ending"
+  },
+  {
+   "block": "8.1",
+   "scene": 8,
+   "start": 528.721,
+   "end": 535.921,
+   "family": "T",
+   "direction": "Precise and deliberate: set the date, the day and the minute in Hawaii like the opening of a true story, each detail placed deliberately; measured pace"
+  },
+  {
+   "block": "8.2",
+   "scene": 8,
+   "start": 536.921,
+   "end": 545.276,
+   "family": "T",
+   "direction": "Rising urgency, every phone on the island screaming at once; read the alert with growing dread, the missile, seek shelter now, and after the beat hit the final words hard; urgent pace"
+  },
+  {
+   "block": "8.3",
+   "scene": 8,
+   "start": 546.186,
+   "end": 551.481,
+   "family": "T",
+   "direction": "Peak panic in fast, breathless images: people abandoning cars on the highway, parents hiding children in storm drains, families saying goodbye; quick, urgent pace"
+  },
+  {
+   "block": "8.4",
+   "scene": 8,
+   "start": 553.626,
+   "end": 557.141,
+   "family": "K",
+   "direction": "Sudden drop into dry, almost deadpan deflation after the beat: there was no missile, nothing at all; slow, flat delivery"
+  },
+  {
+   "block": "8.5",
+   "scene": 8,
+   "start": 558.931,
+   "end": 565.506,
+   "family": "G",
+   "direction": "Incredulous and pointed, the human error step by step: one employee mixed a drill with reality, picked the real message from a menu, clicked yes; brisk, purposeful pace"
+  },
+  {
+   "block": "8.7",
+   "scene": 8,
+   "start": 567.026,
+   "end": 577.961,
+   "family": "B",
+   "direction": "Release the tension into a quick pattern: Canada, a false nuclear alert; Britain, a national test that missed thousands; not a one-off; quick, listing pace"
+  },
+  {
+   "block": "9.1",
+   "scene": 9,
+   "start": 581.036,
+   "end": 582.831,
+   "family": "K",
+   "direction": "Raise the stakes in one line, low and serious: the second case was worse; measured pace"
+  },
+  {
+   "block": "9.2",
+   "scene": 9,
+   "start": 584.391,
+   "end": 594.606,
+   "family": "T",
+   "direction": "Bring it next door, Valencia, right beside us; the system existed and worked, the warnings were out since morning, setting up the injustice that's coming; brisk, purposeful pace"
+  },
+  {
+   "block": "9.3",
+   "scene": 9,
+   "start": 595.726,
+   "end": 606.826,
+   "family": "G",
+   "direction": "Controlled anger: the officials waited and hesitated, the button pressed only at eight in the evening, water already in the streets and garages, and more than two hundred and twenty dead landing heavily; measured, intense pace"
+  },
+  {
+   "block": "9.4",
+   "scene": 9,
+   "start": 608.501,
+   "end": 613.216,
+   "family": "K",
+   "direction": "The consequence, crisp and cutting: the scandal was so big that the regional president had to resign; brisk, purposeful pace"
+  },
+  {
+   "block": "9.5",
+   "scene": 9,
+   "start": 614.381,
+   "end": 617.476,
+   "family": "K",
+   "direction": "Draw the lesson calmly and clearly: trust in this system begins with transparency; brisk, purposeful pace"
+  },
+  {
+   "block": "9.6",
+   "scene": 9,
+   "start": 618.911,
+   "end": 623.266,
+   "family": "H",
+   "direction": "Turn the spotlight on Morocco, pointed but fair: who actually built it, and how was the contract awarded; brisk, purposeful pace"
+  },
+  {
+   "block": "9.7",
+   "scene": 9,
+   "start": 624.151,
+   "end": 638.021,
+   "family": "I",
+   "direction": "Investigative and precise, like reading from a dossier: the ministry announced the tests without naming the company, and only days later the French firm stepped forward; let the omission speak for itself; brisk, purposeful pace"
+  },
+  {
+   "block": "9.8",
+   "scene": 9,
+   "start": 638.861,
+   "end": 651.181,
+   "family": "B",
+   "direction": "Even-handed critique without accusation: lay out what we still don't know, the price, when the deal was signed, how many people the tests actually reached; brisk, purposeful pace"
+  },
+  {
+   "block": "9.9",
+   "scene": 9,
+   "start": 652.476,
+   "end": 660.441,
+   "family": "H",
+   "direction": "The core question of the investigation, direct and serious: whose hand is on the button, and what stops a Hawaii or a Valencia here; measured pace, letting it hang"
+  },
+  {
+   "block": "10.1",
+   "scene": 10,
+   "start": 664.461,
+   "end": 672.521,
+   "family": "K",
+   "direction": "Resolve with balanced confidence, the verdict of the whole investigation: not a wartime coincidence but a civil system fixing our slowness in disasters, with a sincere touch on the God-forbid; brisk, purposeful pace"
+  },
+  {
+   "block": "10.2",
+   "scene": 10,
+   "start": 674.366,
+   "end": 681.221,
+   "family": "E",
+   "direction": "Drop the presenter voice and talk like a friend: invite comments casually, then share a personal, honest opinion with a little smile, a good step for neglected regions even if it came late; relaxed, natural pace"
+  }
+ ],
+ "sentences": [
+  {
+   "start": 0.0,
+   "end": 9.675,
+   "block": "1.1",
+   "text": "13 يوم بالضبط من مورا الإعلان ديال البوليساريو باستعدادها التام للحرب، المغرب كيعلن على إطلاق نظام طوارئ سميتو \"ما إنذار\"."
+  },
+  {
+   "start": 10.64,
+   "end": 13.065,
+   "block": "1.1",
+   "text": "نظام من الأوائل من نوعه في إفريقيا كاملة."
+  },
+  {
+   "start": 14.225,
+   "end": 16.815,
+   "block": "1.1",
+   "text": "واش صدفة، ولا شي حاجة مخبيينها علينا؟"
+  },
+  {
+   "start": 20.32,
+   "end": 22.7,
+   "block": "2.1",
+   "text": "المغرب كان ديما بطيء فالاستجابة للكوارث."
+  },
+  {
+   "start": 22.98,
+   "end": 25.945,
+   "block": "2.1",
+   "text": "لعقود، التعامل عندنا كان مبني غير على رد الفعل."
+  },
+  {
+   "start": 26.305,
+   "end": 30.05,
+   "block": "2.1",
+   "text": "الكارثة كتوقع، الناس كيتفاجؤو، وعاد كتجي الإغاثة من موراها."
+  },
+  {
+   "start": 30.59,
+   "end": 36.435,
+   "block": "2.1",
+   "text": "وحتى ملي كانت الأرصاد كتحذر، المعلومة كتبقى فالنشرة التلفزية ما كتوصلش للي فالطريق ولا فالدواوير."
+  },
+  {
+   "start": 38.02,
+   "end": 41.725,
+   "block": "2.2",
+   "text": "حتى جا زلزال الحوز فشتنبر 2023."
+  },
+  {
+   "start": 41.725,
+   "end": 51.46,
+   "block": "2.2",
+   "text": "ديك الفاجعة اللي دّات 2960 شهيد كانت هي الصفعة اللي فيّقات الدولة على واقع مر: تدبير الأزمة من مورا ما توقع ما بقاش كافي."
+  },
+  {
+   "start": 52.83,
+   "end": 59.365,
+   "block": "2.3",
+   "text": "وكيف قال والي مديرية تدبير المخاطر الطبيعية عبد الله نصيف، المغرب خاصو ينتاقل لتدبير المخاطر قبل ما توقع."
+  },
+  {
+   "start": 60.34,
+   "end": 62.185,
+   "block": "2.4",
+   "text": "من ديك اللحظة بدا التخطيط الحقيقي."
+  },
+  {
+   "start": 62.705,
+   "end": 68.975,
+   "block": "2.4",
+   "text": "فماي 2025، تطلق البرنامج الملكي ديال 7.6 مليار درهم ل 12 منصة إغاثة جهوية."
+  },
+  {
+   "start": 69.58,
+   "end": 80.78,
+   "block": "2.5",
+   "text": "ومن موراها مباشرة، فيضانات آسفي فدجنبر 2025 والقصر الكبير فبداية 2026 عرّات آخر حلقة ناقصة: كيفاش توصل الإنذار ليد كل مواطن فثواني؟"
+  },
+  {
+   "start": 82.16,
+   "end": 88.01,
+   "block": "2.6",
+   "text": "باش يحلو هاد المشكل، ف 26 يونيو 2026 فكازا، حطو خطة فيها تقريبا جوج مليار درهم."
+  },
+  {
+   "start": 88.35,
+   "end": 92.015,
+   "block": "2.6",
+   "text": "وكتبو فيها بلي غادي يطلقو نظام إنذار كيوصل ديريكت للتلفونات."
+  },
+  {
+   "start": 92.74,
+   "end": 100.35,
+   "block": "2.7",
+   "text": "وشهر من موراها، الوزير نزار بركة قال فالبرلمان بلي نشرات الطقس ولات كتوصل ل 1503 جماعة قبل ب 36 ساعة."
+  },
+  {
+   "start": 100.79,
+   "end": 103.355,
+   "block": "2.7",
+   "text": "وأكد بلي هاد النظام ديال التيليفونات خدامين عليه."
+  },
+  {
+   "start": 104.275,
+   "end": 106.14,
+   "block": "2.8",
+   "text": "وزيد عليها دليل كيسد الهضرة."
+  },
+  {
+   "start": 107.025,
+   "end": 111.255,
+   "block": "2.8",
+   "text": "هسبريس نشرات تصاور حقيقية لتجارب سرية ديال \"ما إنذار\"."
+  },
+  {
+   "start": 112.22,
+   "end": 112.86,
+   "block": "2.9",
+   "text": "والتاريخ فوقهم؟"
+  },
+  {
+   "start": 112.86,
+   "end": 116.645,
+   "block": "2.9",
+   "text": "16 و23 يوليوز 2026."
+  },
+  {
+   "start": 117.81,
+   "end": 125.725,
+   "block": "2.10",
+   "text": "يعني هاد النظام تخطط ليه وتعلن وتجرب ثلاثة ولا ربعة ديال الشهور قبل ما تسالي المينورسو فآخر أكتوبر، وقبل إعلان البوليساريو ف 10 نونبر."
+  },
+  {
+   "start": 127.007,
+   "end": 130.59,
+   "block": "2.11",
+   "text": "التوقيت مع هاد الصداع جا صدفة، ماشي مشروع وجدوه بالزربة للحرب."
+  },
+  {
+   "start": 133.648,
+   "end": 135.633,
+   "block": "3.1",
+   "text": "دابا يعني هادشي ما يمكنش يتستعمل فالحرب؟"
+  },
+  {
+   "start": 136.508,
+   "end": 140.098,
+   "block": "3.1",
+   "text": "هاد النظام غا أداة، وكأي أداة، ممكن يتستخدم فأي حالة."
+  },
+  {
+   "start": 141.125,
+   "end": 147.854,
+   "block": "3.2",
+   "text": "الداخلية ديجا قالت لتيلكيل بلي يقدر يتستعمل حتى إلا كان شي خطر أمني، بحال هجوم إرهابي محتمل ولا حتى حرب."
+  },
+  {
+   "start": 148.847,
+   "end": 153.312,
+   "block": "3.3",
+   "text": "هاد التكنولوجيا هي نفسها خدامة فإسرائيل وأوكرانيا وتايوان للصواريخ والمسيرات."
+  },
+  {
+   "start": 153.892,
+   "end": 160.322,
+   "block": "3.3",
+   "text": "غير هو هاد النظام بوحدو ما كيشوفش الصواريخ؛ باش يخدم فالحرب، خاصو يتربط نيشان مع رادارات الجيش وملاجئ للناس."
+  },
+  {
+   "start": 161.447,
+   "end": 166.742,
+   "block": "3.4",
+   "text": "السبب الأساسي ديالو هو الكوارث الطبيعية، ماشي الحرب، واخا يقدر يخدم للأمن لا قدر الله."
+  },
+  {
+   "start": 167.662,
+   "end": 169.327,
+   "block": "3.5",
+   "text": "ولكن علاش هاد التعقيد كامل؟"
+  },
+  {
+   "start": 169.347,
+   "end": 172.407,
+   "block": "3.5",
+   "text": "الميساجات العاديين ممكن يقضيو الغرض، لا؟"
+  },
+  {
+   "start": 174.937,
+   "end": 178.742,
+   "block": "4.1",
+   "text": "ليلة العيد ولا ليلة زلزال الحوز، كلشي كيعيط لعائلتو فدقة وحدة."
+  },
+  {
+   "start": 179.492,
+   "end": 188.282,
+   "block": "4.1",
+   "text": "فالمغرب كاينين أكثر من 61 مليون خط تيليفون، والميساج العادي كيخدم واحد لواحد: الريزو خاصو يعرف نمرتك ويديرك فالصف مع ملايين النمرات."
+  },
+  {
+   "start": 189.107,
+   "end": 195.212,
+   "block": "4.2",
+   "text": "وهادشي كيخنق الشبكة ديال الاتصالات، والميساج العادي كيتعطل نص ساعة ولا جوج سوايع، حتى يفوت الفوت."
+  },
+  {
+   "start": 196.647,
+   "end": 200.652,
+   "block": "4.3",
+   "text": "هنا فين كتجي تكنولوجيا \"سيل برودكاست\"، ولا البث الخلوي بالعربية."
+  },
+  {
+   "start": 201.212,
+   "end": 206.422,
+   "block": "4.3",
+   "text": "كتخدم تماما بحال راديو عادي، غير هو خارج من الريزوات ديال اتصالات المغرب وأورونج وإنوي."
+  },
+  {
+   "start": 207.127,
+   "end": 211.267,
+   "block": "4.4",
+   "text": "السلطات كيحددو غير البلاصة اللي فيها الخطر فالخريطة، حي ولا عمالة."
+  },
+  {
+   "start": 212.267,
+   "end": 215.732,
+   "block": "4.4",
+   "text": "ومن موراها الريزوات اللي تما كيطلقو ميساج واحد فدقة وحدة."
+  },
+  {
+   "start": 216.477,
+   "end": 224.247,
+   "block": "4.5",
+   "text": "كل تيليفون كاين فديك المنطقة كيستقبل الميساج فثواني، بلا تطبيق، بلا أنترنيت، بلا جي بي إس، واخا الشبكة تكون مخنوقة."
+  },
+  {
+   "start": 225.117,
+   "end": 229.642,
+   "block": "4.5",
+   "text": "بحال شي براح، نتا بعيد عليه وكتسمع شنو كيقول بلا ما يحتاج يعرفك شكون نتا."
+  },
+  {
+   "start": 230.932,
+   "end": 232.772,
+   "block": "4.6",
+   "text": "وكيفاش هاد الميساج كيبان فالتيليفون؟"
+  },
+  {
+   "start": 233.392,
+   "end": 237.917,
+   "block": "4.6",
+   "text": "كتطلع نافذة كبيرة فيها مثلث صفر ولا حمر وسمية \"ما إنذار\"."
+  },
+  {
+   "start": 238.557,
+   "end": 247.127,
+   "block": "4.6",
+   "text": "الرسالة كتجي بالعربية ولا الفرنسية ولا الإنجليزية على حساب لغة تيليفونك، بثلاث درجات: من خطر خفيف حتى لخطر كبير بزاف."
+  },
+  {
+   "start": 247.932,
+   "end": 254.727,
+   "block": "4.7",
+   "text": "والصوت ديالو كيكون صفارة مجهدة ومزعجة باش تفيقك، وكتغوت واخا تيليفونك فالوضع الصامت ولا وضع عدم الإزعاج."
+  },
+  {
+   "start": 257.302,
+   "end": 260.327,
+   "block": "5.1",
+   "text": "والناس اللي عندهم نوكيا بيل ما غيوصلهمش هاد الميساج؟"
+  },
+  {
+   "start": 261.262,
+   "end": 266.212,
+   "block": "5.1",
+   "text": "هنا كاين غلط تدار فوسائل التواصل الاجتماعي، فين قالو \"ما إنذار\" ما كيجيش فالميساجات العاديين."
+  },
+  {
+   "start": 267.447,
+   "end": 269.147,
+   "block": "5.2",
+   "text": "فالحقيقة، النظام خدام بجوج طرق."
+  },
+  {
+   "start": 269.627,
+   "end": 279.402,
+   "block": "5.2",
+   "text": "كيدير البث الخلوي للتيليفونات الجداد، ومعاه ميساجات عاديين بسمية \"ما إنذار\" كيوصلو لجوج مليون ميساج فالساعة، باش حتى مّالين التلفونات القدام يوصلهم الخبر."
+  },
+  {
+   "start": 280.732,
+   "end": 287.882,
+   "block": "5.3",
+   "text": "غير رد البال من حاجة وحدة: كيف ما وقع فالميساجات المزورة ديال \"نارسا\"، النصابة يقدرو يستغلو هاد السمية فميساجات عاديين."
+  },
+  {
+   "start": 289.235,
+   "end": 294.633,
+   "block": "5.4",
+   "text": "الإنذار الحقيقي عمرو ما غادي يطلب منك فلوس ولا كود بنكي ولا تدخل لشي رابط."
+  },
+  {
+   "start": 296.442,
+   "end": 303.036,
+   "block": "5.5",
+   "text": "وأكبر إشاعة تفرج فيها أكثر من نص مليون مغربي هي بلي تيليفونك كيغوت واخا طافي وبلا ريزو."
+  },
+  {
+   "start": 304.067,
+   "end": 306.142,
+   "block": "5.6",
+   "text": "هاد الهضرة غالطة ولا أساس لها من الصحة."
+  },
+  {
+   "start": 307.096,
+   "end": 310.651,
+   "block": "5.7",
+   "text": "إلا كان طافي، ولا فوضع الطائرة، ولا فشي بلاصة بلا ريزو، ما غادي يوصلك والو."
+  },
+  {
+   "start": 311.882,
+   "end": 315.463,
+   "block": "5.8",
+   "text": "وهادشي كيبين نقص باقي خاصو يتصلح فالدواوير اللي ما فيهاش ريزو مزيان."
+  },
+  {
+   "start": 316.077,
+   "end": 321.258,
+   "block": "5.8",
+   "text": "وزيد عليها الأمازيغية اللي مازال ما كايناش حيت التيليفونات براسهم مازال ما فيهاش الأمازيغية كلغة نظام."
+  },
+  {
+   "start": 322.111,
+   "end": 325.656,
+   "block": "5.9",
+   "text": "ومنين ما كيحتاجش رقم تيليفون، واش ممكن يوصلني وأنا ما دايرش كارط سيم؟"
+  },
+  {
+   "start": 326.351,
+   "end": 329.976,
+   "block": "5.9",
+   "text": "فالأندرويد، إلا كان شاعل وقريب من ريزو، يقدر يلقط البث الخلوي بلا كارط."
+  },
+  {
+   "start": 330.281,
+   "end": 334.826,
+   "block": "5.9",
+   "text": "ولكن فالآيفون لا؛ آبل نفسها قالت إنذارات الدولة خاصها كارط سيم ولا إي سيم خدامة."
+  },
+  {
+   "start": 335.297,
+   "end": 337.997,
+   "block": "5.9",
+   "text": "أما الميساج العادي ديال التلفونات القدام فمستحيل بلا كارط."
+  },
+  {
+   "start": 339.216,
+   "end": 341.301,
+   "block": "5.10",
+   "text": "وواش تقدر تطفي هاد الإنذار باش ما يوصلكش؟"
+  },
+  {
+   "start": 341.916,
+   "end": 341.996,
+   "block": "5.10",
+   "text": "آه."
+  },
+  {
+   "start": 342.216,
+   "end": 344.101,
+   "block": "5.10",
+   "text": "فالإعدادات تقدر تطفي الإنذارات الخفيفة."
+  },
+  {
+   "start": 344.831,
+   "end": 349.566,
+   "block": "5.11",
+   "text": "ولكن ملي كيكون خطر كبير بزاف، الدولة غالبا كتخليه مقفول وما تقدرش تطفيه."
+  },
+  {
+   "start": 350.776,
+   "end": 355.811,
+   "block": "5.12",
+   "text": "التكنولوجيا مفهومة، ولكن فالأخير واش صفارة فالتيليفون فعلا كتعتق الأرواح؟"
+  },
+  {
+   "start": 359.366,
+   "end": 364.101,
+   "block": "6.1",
+   "text": "الأمم المتحدة خرجات تقرير ف 2026 فيه رقم كيخليك توقف وتفكر."
+  },
+  {
+   "start": 364.086,
+   "end": 370.631,
+   "block": "6.2",
+   "text": "الدول اللي عندها أنظمة إنذار مبكر شاملة، كيموتو فيها الناس فالكوارث أقل بستة المرات."
+  },
+  {
+   "start": 372.281,
+   "end": 376.736,
+   "block": "6.3",
+   "text": "وغير إلا عرفو الناس بنهار واحد قبل ما تجي العاصفة، الخسائر كتنقص تقريبا بالثلث."
+  },
+  {
+   "start": 377.766,
+   "end": 385.096,
+   "block": "6.4",
+   "text": "وكل 800 مليون دولار كتتحط عالميا فالإنذار المبكر كتعتق ما بين ثلاثة و16 مليار دولار ديال الخسائر كل عام."
+  },
+  {
+   "start": 386.421,
+   "end": 390.126,
+   "block": "6.5",
+   "text": "ولكن شحال بالضبط من مغربي كان غادي يعيش لو كان \"ما إنذار\" واجد من قبل؟"
+  },
+  {
+   "start": 391.156,
+   "end": 394.981,
+   "block": "6.5",
+   "text": "إلا رجعنا لكوارث المغرب الأخيرة وحدة بوحدة، غادي يبان ليك الفرق بعينيك."
+  },
+  {
+   "start": 398.026,
+   "end": 403.816,
+   "block": "7.1",
+   "text": "ففيضانات القصر الكبير فبداية 2026، ضربو عواصف مارتا وليوناردو وطلقو الما ديال سد وادي المخازن."
+  },
+  {
+   "start": 404.331,
+   "end": 407.716,
+   "block": "7.1",
+   "text": "الدولة خاصها تخوي أكثر من 143 ألف واحد من ديورهم."
+  },
+  {
+   "start": 408.916,
+   "end": 417.766,
+   "block": "7.2",
+   "text": "هنا النظام كيدير خدمتو: قبل الكارثة بساعات طويلة، كيوصل ميساج للناس فكل حي كيعطي التعليمات فين يمشيو وأشمن طريق مسدودة."
+  },
+  {
+   "start": 418.506,
+   "end": 422.611,
+   "block": "7.2",
+   "text": "وهادشي كامل فثواني، بلا ما يبقاو يصيفطو براحة بالمايكروفون يحذرو الناس."
+  },
+  {
+   "start": 423.656,
+   "end": 431.251,
+   "block": "7.3",
+   "text": "نفس الحاجة فحرائق العرائش ف 2022، فين العافية كلات أكثر من تسع آلاف هكتار وخرجت أكثر من ألف ومية عائلة."
+  },
+  {
+   "start": 432.196,
+   "end": 438.011,
+   "block": "7.4",
+   "text": "إنذار للدواوير اللي قدام العافية كيعطي دقايق إضافية اللي فالغالب كتكون هي الفرق بين الحياة والموت."
+  },
+  {
+   "start": 439.511,
+   "end": 440.936,
+   "block": "7.5",
+   "text": "هادشي ملي كتكون عندك ساعات."
+  },
+  {
+   "start": 441.821,
+   "end": 445.131,
+   "block": "7.5",
+   "text": "ولكن حتى ملي كيكون عندك غير دقايق قليلة، الفرق كيبان."
+  },
+  {
+   "start": 446.846,
+   "end": 452.231,
+   "block": "7.6",
+   "text": "ففيضانات الوديان اللي كتجي على غفلة، بحال كلميم ف 2014 اللي ماتو فيها 32 واحد."
+  },
+  {
+   "start": 453.261,
+   "end": 457.271,
+   "block": "7.6",
+   "text": "ولا طاطا ف 2024 اللي ماتو فيها ما بين 11 و18 شخص."
+  },
+  {
+   "start": 458.441,
+   "end": 460.641,
+   "block": "7.6",
+   "text": "بزاف منهم كانو مسافرين ما شافوش النشرة."
+  },
+  {
+   "start": 461.776,
+   "end": 466.251,
+   "block": "7.7",
+   "text": "إنذار كيغوت فتيليفونهم غير يقربو من الواد يقدر يعتق أرواح."
+  },
+  {
+   "start": 467.996,
+   "end": 475.696,
+   "block": "7.8",
+   "text": "وفآسفي ف 14 دجنبر 2025، ماتو 37 شخص من مورا شتا مجهدة طاحت فساعة وفاض واد شعبة."
+  },
+  {
+   "start": 477.346,
+   "end": 483.381,
+   "block": "7.9",
+   "text": "الوقت كان مضيق، ولكن إنذار فوري للمدينة القديمة كان من الممكن يفيّق التجار والناس يطلعو للفوق."
+  },
+  {
+   "start": 484.451,
+   "end": 486.621,
+   "block": "7.10",
+   "text": "ولكن واش هاد النظام كيخدم فكاع الكوارث؟"
+  },
+  {
+   "start": 487.826,
+   "end": 487.906,
+   "block": "7.10",
+   "text": "لا."
+  },
+  {
+   "start": 489.111,
+   "end": 491.376,
+   "block": "7.11",
+   "text": "الزلازل مثلا ما كيتعرفوش قبل ما يوقعو."
+  },
+  {
+   "start": 491.956,
+   "end": 497.086,
+   "block": "7.11",
+   "text": "وحتى اليابان اللي عندها أنظمة متطورة لتحذير سكانها من الزلازل كتربح غير ثواني قلال."
+  },
+  {
+   "start": 498.231,
+   "end": 501.356,
+   "block": "7.12",
+   "text": "فالمغرب، دور \"ما إنذار\" فالزلزال كيبدا من مورا الهزة اللولة."
+  },
+  {
+   "start": 501.876,
+   "end": 507.766,
+   "block": "7.12",
+   "text": "كينبه من الهزات اللي كيجيو من موراها، ويوري الناس فين يمشيو، ويحارب الإشاعات اللي كينتاشرو فأوقات الكوارث."
+  },
+  {
+   "start": 508.586,
+   "end": 513.441,
+   "block": "7.13",
+   "text": "يعني فالفياضانات والحرائق والعواصف، هاد النظام يقدر فعلا يعتق بزاف ديال الأرواح."
+  },
+  {
+   "start": 514.551,
+   "end": 517.346,
+   "block": "7.14",
+   "text": "ولكن التكنولوجيا بوحدها ما كتضمنش الأمان."
+  },
+  {
+   "start": 518.646,
+   "end": 524.686,
+   "block": "7.15",
+   "text": "جوج دول متقدمة عندهم نفس النظام بالضبط، عاشو معاه كوارث خلات العالم كامل يفيق."
+  },
+  {
+   "start": 528.721,
+   "end": 535.921,
+   "block": "8.1",
+   "text": "الدولة اللولة هي أمريكا: السبت 13 يناير 2018، الثامنة وسبعة دقايق ديال الصباح فهاواي."
+  },
+  {
+   "start": 536.921,
+   "end": 545.276,
+   "block": "8.2",
+   "text": "كل تيليفون فالجزيرة غوّت بميساج واحد: تهديد بصاروخ باليستي جاي لهاواي، قلب على مخبأ دابا، هادي ماشي تجربة."
+  },
+  {
+   "start": 546.186,
+   "end": 551.481,
+   "block": "8.3",
+   "text": "الناس هربو من الطوموبيلات وسط اللوطوروت، والوالدين خباو ولادهم فالقوادس، والناس كيتوادعو مع عائلاتهم."
+  },
+  {
+   "start": 553.626,
+   "end": 557.141,
+   "block": "8.4",
+   "text": "غير هو، ما كان لا صاروخ لا والو."
+  },
+  {
+   "start": 558.931,
+   "end": 565.506,
+   "block": "8.5",
+   "text": "موظف واحد تخالط ليه تدريب روتيني مع الواقع، واختار الرسالة الحقيقية من واحد القائمة فالحاسوب، وضغط على \"نعم\"."
+  },
+  {
+   "start": 567.026,
+   "end": 572.946,
+   "block": "8.7",
+   "text": "هادشي ما وقعش غير فهاواي، نفس المشكل وقع فكندا ف 2020 بإنذار كاذب على محطة نووية."
+  },
+  {
+   "start": 573.516,
+   "end": 577.961,
+   "block": "8.7",
+   "text": "وفبريطانيا ف 2023، تجربة وطنية ما وصلاتش لآلاف الناس."
+  },
+  {
+   "start": 581.036,
+   "end": 582.831,
+   "block": "9.1",
+   "text": "ولكن الحالة الثانية كانت أخطر."
+  },
+  {
+   "start": 584.391,
+   "end": 589.156,
+   "block": "9.2",
+   "text": "نهار 29 أكتوبر 2024، ففالنسيا بإسبانيا، غير حدانا."
+  },
+  {
+   "start": 589.856,
+   "end": 594.606,
+   "block": "9.2",
+   "text": "نظام \"إي إس أليرت\" كان واجد وخدام، والنشرات الإخبارية كانت كتحذر من الصباح."
+  },
+  {
+   "start": 595.726,
+   "end": 601.056,
+   "block": "9.3",
+   "text": "ولكن المسؤولين تما بقاو كيتسناو وكيترددو، وما ضغطوش على البوطونة حتى لثمنية وحداش ديال الليل."
+  },
+  {
+   "start": 601.851,
+   "end": 606.826,
+   "block": "9.3",
+   "text": "الما كان ديجا غرق الشوارع والكراجات، وماتو أكثر من 220 واحد."
+  },
+  {
+   "start": 608.501,
+   "end": 613.216,
+   "block": "9.4",
+   "text": "هاد الفضيحة ديال الاستهتار كانت كبيرة لدرجة أن رئيس الجهة اضطر يقدم الاستقالة ديالو."
+  },
+  {
+   "start": 614.381,
+   "end": 617.476,
+   "block": "9.5",
+   "text": "هاد الجوج كوارث كيبينو بلي الثقة فهاد النظام كتبدا بالشفافية."
+  },
+  {
+   "start": 618.911,
+   "end": 623.266,
+   "block": "9.6",
+   "text": "ولكن فالمغرب، شكون أصلا الشركة اللي صايبات \"ما إنذار\"، وكيفاش دازت الصفقة؟"
+  },
+  {
+   "start": 624.151,
+   "end": 630.156,
+   "block": "9.7",
+   "text": "نهار 23 نونبر، ملي الداخلية علنات على التجارب فستة ديال العمالات، ما جبداتش كاع سمية الشركة اللي صايبات النظام."
+  },
+  {
+   "start": 630.911,
+   "end": 638.021,
+   "block": "9.7",
+   "text": "حتى ل 27 نونبر عاد الشركة الفرنسية \"إنترسيك\"، هي نفسها اللي دارت النظام ديال فرنسا، خرجات كتقول بلي هي اللي صايباتو للمغرب."
+  },
+  {
+   "start": 638.861,
+   "end": 646.536,
+   "block": "9.8",
+   "text": "ولحد الساعة، كيما قالت صحافة مغربية بحال موقع برلمان، مازال ما عرفنا بشحال تقامت الصفقة ولا إمتى تسنات."
+  },
+  {
+   "start": 647.096,
+   "end": 651.181,
+   "block": "9.8",
+   "text": "ومازال ما عرفنا حتى شحال ديال الناس وصلهم الإنذار فعلا فتجارب نونبر."
+  },
+  {
+   "start": 652.476,
+   "end": 655.986,
+   "block": "9.9",
+   "text": "والسؤال الأهم: شكون بالضبط اللي يدو فوق البوطونة؟"
+  },
+  {
+   "start": 657.211,
+   "end": 660.441,
+   "block": "9.9",
+   "text": "وواش كاينين إجراءات كيمنعو سيناريو هاواي وفالنسيا؟"
+  },
+  {
+   "start": 664.461,
+   "end": 672.521,
+   "block": "10.1",
+   "text": "المهم، \"ما إنذار\" ماشي صدفة ديال حرب، هو نظام مدني جا يصلح البطء ديالنا فالكوارث، واخا يقدر يخدم للأمن لا قدر الله."
+  },
+  {
+   "start": 674.366,
+   "end": 676.091,
+   "block": "10.2",
+   "text": "قول ليا فالتعليقات شنو ظهر ليك فهادشي؟"
+  },
+  {
+   "start": 676.971,
+   "end": 681.221,
+   "block": "10.2",
+   "text": "أنا كيبان ليا خطوة مزيانة للمناطق المهمشة واخا جات معطلة."
+  }
+ ],
+ "pauses": [
+  {
+   "start": 1.36,
+   "end": 1.62,
+   "len": 0.26,
+   "role": "phrase",
+   "after": "بالضبط",
+   "before": "من",
+   "block": "1.1"
+  },
+  {
+   "start": 4.865,
+   "end": 5.59,
+   "len": 0.725,
+   "role": "comma",
+   "after": "للحرب،",
+   "before": "المغرب",
+   "block": "1.1"
+  },
+  {
+   "start": 9.675,
+   "end": 10.64,
+   "len": 0.965,
+   "role": "sentence",
+   "after": "إنذار\".",
+   "before": "نظام",
+   "block": "1.1"
+  },
+  {
+   "start": 13.065,
+   "end": 14.225,
+   "len": 1.16,
+   "role": "sentence",
+   "after": "كاملة.",
+   "before": "واش",
+   "block": "1.1"
+  },
+  {
+   "start": 14.665,
+   "end": 15.355,
+   "len": 0.69,
+   "role": "comma",
+   "after": "صدفة،",
+   "before": "ولا",
+   "block": "1.1"
+  },
+  {
+   "start": 16.815,
+   "end": 20.32,
+   "len": 3.505,
+   "role": "scene_break",
+   "after": "علينا؟",
+   "before": "المغرب",
+   "block": "1.1"
+  },
+  {
+   "start": 22.7,
+   "end": 22.98,
+   "len": 0.28,
+   "role": "sentence",
+   "after": "للكوارث.",
+   "before": "لعقود،",
+   "block": "2.1"
+  },
+  {
+   "start": 25.945,
+   "end": 26.305,
+   "len": 0.36,
+   "role": "sentence",
+   "after": "الفعل.",
+   "before": "الكارثة",
+   "block": "2.1"
+  },
+  {
+   "start": 27.145,
+   "end": 27.485,
+   "len": 0.34,
+   "role": "comma",
+   "after": "كتوقع،",
+   "before": "الناس",
+   "block": "2.1"
+  },
+  {
+   "start": 28.23,
+   "end": 28.57,
+   "len": 0.34,
+   "role": "comma",
+   "after": "كيتفاجؤو،",
+   "before": "وعاد",
+   "block": "2.1"
+  },
+  {
+   "start": 30.05,
+   "end": 30.59,
+   "len": 0.54,
+   "role": "sentence",
+   "after": "موراها.",
+   "before": "وحتى",
+   "block": "2.1"
+  },
+  {
+   "start": 32.135,
+   "end": 32.435,
+   "len": 0.3,
+   "role": "comma",
+   "after": "كتحذر،",
+   "before": "المعلومة",
+   "block": "2.1"
+  },
+  {
+   "start": 34.255,
+   "end": 34.555,
+   "len": 0.3,
+   "role": "phrase",
+   "after": "التلفزية",
+   "before": "ما",
+   "block": "2.1"
+  },
+  {
+   "start": 36.435,
+   "end": 38.02,
+   "len": 1.585,
+   "role": "block_break",
+   "after": "فالدواوير.",
+   "before": "حتى",
+   "block": "2.1"
+  },
+  {
+   "start": 44.83,
+   "end": 45.57,
+   "len": 0.74,
+   "role": "phrase",
+   "after": "شهيد",
+   "before": "كانت",
+   "block": "2.2"
+  },
+  {
+   "start": 47.87,
+   "end": 48.82,
+   "len": 0.95,
+   "role": "comma",
+   "after": "مر:",
+   "before": "تدبير",
+   "block": "2.2"
+  },
+  {
+   "start": 50.26,
+   "end": 50.8,
+   "len": 0.54,
+   "role": "phrase",
+   "after": "توقع",
+   "before": "ما",
+   "block": "2.2"
+  },
+  {
+   "start": 51.46,
+   "end": 52.83,
+   "len": 1.37,
+   "role": "block_break",
+   "after": "كافي.",
+   "before": "وكيف",
+   "block": "2.2"
+  },
+  {
+   "start": 55.955,
+   "end": 56.48,
+   "len": 0.525,
+   "role": "comma",
+   "after": "نصيف،",
+   "before": "المغرب",
+   "block": "2.3"
+  },
+  {
+   "start": 59.365,
+   "end": 60.34,
+   "len": 0.975,
+   "role": "block_break",
+   "after": "توقع.",
+   "before": "من",
+   "block": "2.3"
+  },
+  {
+   "start": 60.92,
+   "end": 61.2,
+   "len": 0.28,
+   "role": "phrase",
+   "after": "اللحظة",
+   "before": "بدا",
+   "block": "2.4"
+  },
+  {
+   "start": 62.185,
+   "end": 62.705,
+   "len": 0.52,
+   "role": "sentence",
+   "after": "الحقيقي.",
+   "before": "فماي",
+   "block": "2.4"
+  },
+  {
+   "start": 66.75,
+   "end": 67.175,
+   "len": 0.425,
+   "role": "phrase",
+   "after": "درهم",
+   "before": "ل",
+   "block": "2.4"
+  },
+  {
+   "start": 68.975,
+   "end": 69.58,
+   "len": 0.605,
+   "role": "block_break",
+   "after": "جهوية.",
+   "before": "ومن",
+   "block": "2.4"
+  },
+  {
+   "start": 77.49,
+   "end": 78.32,
+   "len": 0.83,
+   "role": "comma",
+   "after": "ناقصة:",
+   "before": "كيفاش",
+   "block": "2.5"
+  },
+  {
+   "start": 80.78,
+   "end": 82.16,
+   "len": 1.38,
+   "role": "block_break",
+   "after": "فثواني؟",
+   "before": "باش",
+   "block": "2.5"
+  },
+  {
+   "start": 85.425,
+   "end": 85.805,
+   "len": 0.38,
+   "role": "comma",
+   "after": "فكازا،",
+   "before": "حطو",
+   "block": "2.6"
+  },
+  {
+   "start": 88.01,
+   "end": 88.35,
+   "len": 0.34,
+   "role": "sentence",
+   "after": "درهم.",
+   "before": "وكتبو",
+   "block": "2.6"
+  },
+  {
+   "start": 92.015,
+   "end": 92.74,
+   "len": 0.725,
+   "role": "block_break",
+   "after": "للتلفونات.",
+   "before": "وشهر",
+   "block": "2.6"
+  },
+  {
+   "start": 97.385,
+   "end": 98.31,
+   "len": 0.925,
+   "role": "phrase",
+   "after": "كتوصل",
+   "before": "ل",
+   "block": "2.7"
+  },
+  {
+   "start": 98.83,
+   "end": 99.19,
+   "len": 0.36,
+   "role": "phrase",
+   "after": "جماعة",
+   "before": "قبل",
+   "block": "2.7"
+  },
+  {
+   "start": 100.35,
+   "end": 100.79,
+   "len": 0.44,
+   "role": "sentence",
+   "after": "ساعة.",
+   "before": "وأكد",
+   "block": "2.7"
+  },
+  {
+   "start": 103.355,
+   "end": 104.275,
+   "len": 0.92,
+   "role": "block_break",
+   "after": "عليه.",
+   "before": "وزيد",
+   "block": "2.7"
+  },
+  {
+   "start": 104.775,
+   "end": 105.035,
+   "len": 0.26,
+   "role": "phrase",
+   "after": "عليها",
+   "before": "دليل",
+   "block": "2.8"
+  },
+  {
+   "start": 106.14,
+   "end": 107.025,
+   "len": 0.885,
+   "role": "sentence",
+   "after": "الهضرة.",
+   "before": "هسبريس",
+   "block": "2.8"
+  },
+  {
+   "start": 108.83,
+   "end": 109.21,
+   "len": 0.38,
+   "role": "phrase",
+   "after": "حقيقية",
+   "before": "لتجارب",
+   "block": "2.8"
+  },
+  {
+   "start": 110.415,
+   "end": 110.715,
+   "len": 0.3,
+   "role": "phrase",
+   "after": "ديال",
+   "before": "\"ما",
+   "block": "2.8"
+  },
+  {
+   "start": 111.255,
+   "end": 112.22,
+   "len": 0.965,
+   "role": "block_break",
+   "after": "إنذار\".",
+   "before": "والتاريخ",
+   "block": "2.8"
+  },
+  {
+   "start": 112.92,
+   "end": 113.995,
+   "len": 1.075,
+   "role": "phrase",
+   "after": "16",
+   "before": "و23",
+   "block": "2.9"
+  },
+  {
+   "start": 116.645,
+   "end": 117.81,
+   "len": 1.165,
+   "role": "block_break",
+   "after": "2026.",
+   "before": "يعني",
+   "block": "2.9"
+  },
+  {
+   "start": 119.935,
+   "end": 120.235,
+   "len": 0.3,
+   "role": "phrase",
+   "after": "وتجرب",
+   "before": "ثلاثة",
+   "block": "2.10"
+  },
+  {
+   "start": 123.32,
+   "end": 123.86,
+   "len": 0.54,
+   "role": "comma",
+   "after": "أكتوبر،",
+   "before": "وقبل",
+   "block": "2.10"
+  },
+  {
+   "start": 125.725,
+   "end": 127.007,
+   "len": 1.282,
+   "role": "block_break",
+   "after": "نونبر.",
+   "before": "التوقيت",
+   "block": "2.10"
+  },
+  {
+   "start": 128.363,
+   "end": 129.072,
+   "len": 0.709,
+   "role": "comma",
+   "after": "صدفة،",
+   "before": "ماشي",
+   "block": "2.11"
+  },
+  {
+   "start": 130.59,
+   "end": 133.648,
+   "len": 3.058,
+   "role": "scene_break",
+   "after": "للحرب.",
+   "before": "دابا",
+   "block": "2.11"
+  },
+  {
+   "start": 135.633,
+   "end": 136.508,
+   "len": 0.875,
+   "role": "sentence",
+   "after": "فالحرب؟",
+   "before": "هاد",
+   "block": "3.1"
+  },
+  {
+   "start": 140.098,
+   "end": 141.125,
+   "len": 1.027,
+   "role": "block_break",
+   "after": "حالة.",
+   "before": "الداخلية",
+   "block": "3.1"
+  },
+  {
+   "start": 145.142,
+   "end": 145.511,
+   "len": 0.369,
+   "role": "comma",
+   "after": "أمني،",
+   "before": "بحال",
+   "block": "3.2"
+  },
+  {
+   "start": 147.854,
+   "end": 148.847,
+   "len": 0.993,
+   "role": "block_break",
+   "after": "حرب.",
+   "before": "هاد",
+   "block": "3.2"
+  },
+  {
+   "start": 153.312,
+   "end": 153.892,
+   "len": 0.58,
+   "role": "sentence",
+   "after": "والمسيرات.",
+   "before": "غير",
+   "block": "3.3"
+  },
+  {
+   "start": 156.017,
+   "end": 156.477,
+   "len": 0.46,
+   "role": "comma",
+   "after": "الصواريخ؛",
+   "before": "باش",
+   "block": "3.3"
+  },
+  {
+   "start": 160.322,
+   "end": 161.447,
+   "len": 1.125,
+   "role": "block_break",
+   "after": "للناس.",
+   "before": "السبب",
+   "block": "3.3"
+  },
+  {
+   "start": 164.557,
+   "end": 164.877,
+   "len": 0.32,
+   "role": "comma",
+   "after": "الحرب،",
+   "before": "واخا",
+   "block": "3.4"
+  },
+  {
+   "start": 166.742,
+   "end": 167.662,
+   "len": 0.92,
+   "role": "block_break",
+   "after": "الله.",
+   "before": "ولكن",
+   "block": "3.4"
+  },
+  {
+   "start": 170.942,
+   "end": 171.202,
+   "len": 0.26,
+   "role": "phrase",
+   "after": "العاديين",
+   "before": "ممكن",
+   "block": "3.5"
+  },
+  {
+   "start": 172.407,
+   "end": 174.937,
+   "len": 2.53,
+   "role": "scene_break",
+   "after": "لا؟",
+   "before": "ليلة",
+   "block": "3.5"
+  },
+  {
+   "start": 176.717,
+   "end": 177.077,
+   "len": 0.36,
+   "role": "comma",
+   "after": "الحوز،",
+   "before": "كلشي",
+   "block": "4.1"
+  },
+  {
+   "start": 178.742,
+   "end": 179.492,
+   "len": 0.75,
+   "role": "sentence",
+   "after": "وحدة.",
+   "before": "فالمغرب",
+   "block": "4.1"
+  },
+  {
+   "start": 182.417,
+   "end": 182.957,
+   "len": 0.54,
+   "role": "comma",
+   "after": "تيليفون،",
+   "before": "والميساج",
+   "block": "4.1"
+  },
+  {
+   "start": 184.677,
+   "end": 185.057,
+   "len": 0.38,
+   "role": "comma",
+   "after": "لواحد:",
+   "before": "الريزو",
+   "block": "4.1"
+  },
+  {
+   "start": 188.282,
+   "end": 189.107,
+   "len": 0.825,
+   "role": "block_break",
+   "after": "النمرات.",
+   "before": "وهادشي",
+   "block": "4.1"
+  },
+  {
+   "start": 193.962,
+   "end": 194.512,
+   "len": 0.55,
+   "role": "comma",
+   "after": "سوايع،",
+   "before": "حتى",
+   "block": "4.2"
+  },
+  {
+   "start": 195.212,
+   "end": 196.647,
+   "len": 1.435,
+   "role": "block_break",
+   "after": "الفوت.",
+   "before": "هنا",
+   "block": "4.2"
+  },
+  {
+   "start": 197.967,
+   "end": 198.247,
+   "len": 0.28,
+   "role": "phrase",
+   "after": "تكنولوجيا",
+   "before": "\"سيل",
+   "block": "4.3"
+  },
+  {
+   "start": 200.652,
+   "end": 201.212,
+   "len": 0.56,
+   "role": "sentence",
+   "after": "بالعربية.",
+   "before": "كتخدم",
+   "block": "4.3"
+  },
+  {
+   "start": 202.897,
+   "end": 203.297,
+   "len": 0.4,
+   "role": "comma",
+   "after": "عادي،",
+   "before": "غير",
+   "block": "4.3"
+  },
+  {
+   "start": 206.422,
+   "end": 207.127,
+   "len": 0.705,
+   "role": "block_break",
+   "after": "وإنوي.",
+   "before": "السلطات",
+   "block": "4.3"
+  },
+  {
+   "start": 209.752,
+   "end": 210.527,
+   "len": 0.775,
+   "role": "comma",
+   "after": "فالخريطة،",
+   "before": "حي",
+   "block": "4.4"
+  },
+  {
+   "start": 211.267,
+   "end": 212.267,
+   "len": 1.0,
+   "role": "sentence",
+   "after": "عمالة.",
+   "before": "ومن",
+   "block": "4.4"
+  },
+  {
+   "start": 215.732,
+   "end": 216.477,
+   "len": 0.745,
+   "role": "block_break",
+   "after": "وحدة.",
+   "before": "كل",
+   "block": "4.4"
+  },
+  {
+   "start": 218.017,
+   "end": 218.377,
+   "len": 0.36,
+   "role": "phrase",
+   "after": "المنطقة",
+   "before": "كيستقبل",
+   "block": "4.5"
+  },
+  {
+   "start": 219.882,
+   "end": 220.242,
+   "len": 0.36,
+   "role": "comma",
+   "after": "فثواني،",
+   "before": "بلا",
+   "block": "4.5"
+  },
+  {
+   "start": 221.682,
+   "end": 222.022,
+   "len": 0.34,
+   "role": "comma",
+   "after": "أنترنيت،",
+   "before": "بلا",
+   "block": "4.5"
+  },
+  {
+   "start": 222.727,
+   "end": 223.087,
+   "len": 0.36,
+   "role": "comma",
+   "after": "إس،",
+   "before": "واخا",
+   "block": "4.5"
+  },
+  {
+   "start": 224.247,
+   "end": 225.117,
+   "len": 0.87,
+   "role": "sentence",
+   "after": "مخنوقة.",
+   "before": "بحال",
+   "block": "4.5"
+  },
+  {
+   "start": 225.737,
+   "end": 226.117,
+   "len": 0.38,
+   "role": "comma",
+   "after": "براح،",
+   "before": "نتا",
+   "block": "4.5"
+  },
+  {
+   "start": 226.802,
+   "end": 227.102,
+   "len": 0.3,
+   "role": "phrase",
+   "after": "عليه",
+   "before": "وكتسمع",
+   "block": "4.5"
+  },
+  {
+   "start": 228.102,
+   "end": 228.442,
+   "len": 0.34,
+   "role": "phrase",
+   "after": "كيقول",
+   "before": "بلا",
+   "block": "4.5"
+  },
+  {
+   "start": 229.642,
+   "end": 230.932,
+   "len": 1.29,
+   "role": "block_break",
+   "after": "نتا.",
+   "before": "وكيفاش",
+   "block": "4.5"
+  },
+  {
+   "start": 232.772,
+   "end": 233.392,
+   "len": 0.62,
+   "role": "sentence",
+   "after": "فالتيليفون؟",
+   "before": "كتطلع",
+   "block": "4.6"
+  },
+  {
+   "start": 236.357,
+   "end": 236.617,
+   "len": 0.26,
+   "role": "phrase",
+   "after": "حمر",
+   "before": "وسمية",
+   "block": "4.6"
+  },
+  {
+   "start": 237.017,
+   "end": 237.357,
+   "len": 0.34,
+   "role": "phrase",
+   "after": "وسمية",
+   "before": "\"ما",
+   "block": "4.6"
+  },
+  {
+   "start": 237.917,
+   "end": 238.557,
+   "len": 0.64,
+   "role": "sentence",
+   "after": "إنذار\".",
+   "before": "الرسالة",
+   "block": "4.6"
+  },
+  {
+   "start": 241.302,
+   "end": 241.622,
+   "len": 0.32,
+   "role": "phrase",
+   "after": "الإنجليزية",
+   "before": "على",
+   "block": "4.6"
+  },
+  {
+   "start": 242.822,
+   "end": 243.287,
+   "len": 0.465,
+   "role": "comma",
+   "after": "تيليفونك،",
+   "before": "بثلاث",
+   "block": "4.6"
+  },
+  {
+   "start": 244.207,
+   "end": 244.687,
+   "len": 0.48,
+   "role": "comma",
+   "after": "درجات:",
+   "before": "من",
+   "block": "4.6"
+  },
+  {
+   "start": 245.567,
+   "end": 245.847,
+   "len": 0.28,
+   "role": "phrase",
+   "after": "خفيف",
+   "before": "حتى",
+   "block": "4.6"
+  },
+  {
+   "start": 247.127,
+   "end": 247.932,
+   "len": 0.805,
+   "role": "block_break",
+   "after": "بزاف.",
+   "before": "والصوت",
+   "block": "4.6"
+  },
+  {
+   "start": 251.017,
+   "end": 251.522,
+   "len": 0.505,
+   "role": "comma",
+   "after": "تفيقك،",
+   "before": "وكتغوت",
+   "block": "4.7"
+  },
+  {
+   "start": 254.727,
+   "end": 257.302,
+   "len": 2.575,
+   "role": "scene_break",
+   "after": "الإزعاج.",
+   "before": "والناس",
+   "block": "4.7"
+  },
+  {
+   "start": 258.762,
+   "end": 259.107,
+   "len": 0.345,
+   "role": "phrase",
+   "after": "بيل",
+   "before": "ما",
+   "block": "5.1"
+  },
+  {
+   "start": 260.327,
+   "end": 261.262,
+   "len": 0.935,
+   "role": "sentence",
+   "after": "الميساج؟",
+   "before": "هنا",
+   "block": "5.1"
+  },
+  {
+   "start": 266.212,
+   "end": 267.447,
+   "len": 1.235,
+   "role": "block_break",
+   "after": "العاديين.",
+   "before": "فالحقيقة،",
+   "block": "5.1"
+  },
+  {
+   "start": 267.607,
+   "end": 267.947,
+   "len": 0.34,
+   "role": "comma",
+   "after": "فالحقيقة،",
+   "before": "النظام",
+   "block": "5.2"
+  },
+  {
+   "start": 269.147,
+   "end": 269.627,
+   "len": 0.48,
+   "role": "sentence",
+   "after": "طرق.",
+   "before": "كيدير",
+   "block": "5.2"
+  },
+  {
+   "start": 271.612,
+   "end": 272.012,
+   "len": 0.4,
+   "role": "comma",
+   "after": "الجداد،",
+   "before": "ومعاه",
+   "block": "5.2"
+  },
+  {
+   "start": 274.417,
+   "end": 274.817,
+   "len": 0.4,
+   "role": "phrase",
+   "after": "إنذار\"",
+   "before": "كيوصلو",
+   "block": "5.2"
+  },
+  {
+   "start": 276.722,
+   "end": 277.202,
+   "len": 0.48,
+   "role": "comma",
+   "after": "فالساعة،",
+   "before": "باش",
+   "block": "5.2"
+  },
+  {
+   "start": 279.402,
+   "end": 280.732,
+   "len": 1.33,
+   "role": "block_break",
+   "after": "الخبر.",
+   "before": "غير",
+   "block": "5.2"
+  },
+  {
+   "start": 282.152,
+   "end": 282.792,
+   "len": 0.64,
+   "role": "comma",
+   "after": "وحدة:",
+   "before": "كيف",
+   "block": "5.3"
+  },
+  {
+   "start": 284.817,
+   "end": 285.237,
+   "len": 0.42,
+   "role": "comma",
+   "after": "\"نارسا\"،",
+   "before": "النصابة",
+   "block": "5.3"
+  },
+  {
+   "start": 287.882,
+   "end": 289.235,
+   "len": 1.353,
+   "role": "block_break",
+   "after": "عاديين.",
+   "before": "الإنذار",
+   "block": "5.3"
+  },
+  {
+   "start": 290.256,
+   "end": 290.842,
+   "len": 0.586,
+   "role": "phrase",
+   "after": "الحقيقي",
+   "before": "عمرو",
+   "block": "5.4"
+  },
+  {
+   "start": 294.633,
+   "end": 296.442,
+   "len": 1.809,
+   "role": "block_break",
+   "after": "رابط.",
+   "before": "وأكبر",
+   "block": "5.4"
+  },
+  {
+   "start": 297.221,
+   "end": 297.601,
+   "len": 0.38,
+   "role": "phrase",
+   "after": "إشاعة",
+   "before": "تفرج",
+   "block": "5.5"
+  },
+  {
+   "start": 299.567,
+   "end": 300.112,
+   "len": 0.545,
+   "role": "phrase",
+   "after": "مغربي",
+   "before": "هي",
+   "block": "5.5"
+  },
+  {
+   "start": 303.036,
+   "end": 304.067,
+   "len": 1.031,
+   "role": "block_break",
+   "after": "ريزو.",
+   "before": "هاد",
+   "block": "5.5"
+  },
+  {
+   "start": 304.832,
+   "end": 305.091,
+   "len": 0.259,
+   "role": "phrase",
+   "after": "غالطة",
+   "before": "ولا",
+   "block": "5.6"
+  },
+  {
+   "start": 306.142,
+   "end": 307.096,
+   "len": 0.954,
+   "role": "block_break",
+   "after": "الصحة.",
+   "before": "إلا",
+   "block": "5.6"
+  },
+  {
+   "start": 310.651,
+   "end": 311.882,
+   "len": 1.231,
+   "role": "block_break",
+   "after": "والو.",
+   "before": "وهادشي",
+   "block": "5.7"
+  },
+  {
+   "start": 315.463,
+   "end": 316.077,
+   "len": 0.614,
+   "role": "sentence",
+   "after": "مزيان.",
+   "before": "وزيد",
+   "block": "5.8"
+  },
+  {
+   "start": 321.258,
+   "end": 322.111,
+   "len": 0.853,
+   "role": "block_break",
+   "after": "نظام.",
+   "before": "ومنين",
+   "block": "5.8"
+  },
+  {
+   "start": 325.656,
+   "end": 326.351,
+   "len": 0.695,
+   "role": "sentence",
+   "after": "سيم؟",
+   "before": "فالأندرويد،",
+   "block": "5.9"
+  },
+  {
+   "start": 329.976,
+   "end": 330.281,
+   "len": 0.305,
+   "role": "sentence",
+   "after": "كارط.",
+   "before": "ولكن",
+   "block": "5.9"
+  },
+  {
+   "start": 331.221,
+   "end": 331.741,
+   "len": 0.52,
+   "role": "comma",
+   "after": "لا؛",
+   "before": "آبل",
+   "block": "5.9"
+  },
+  {
+   "start": 334.826,
+   "end": 335.297,
+   "len": 0.471,
+   "role": "sentence",
+   "after": "خدامة.",
+   "before": "أما",
+   "block": "5.9"
+  },
+  {
+   "start": 337.997,
+   "end": 339.216,
+   "len": 1.219,
+   "role": "block_break",
+   "after": "كارط.",
+   "before": "وواش",
+   "block": "5.9"
+  },
+  {
+   "start": 341.301,
+   "end": 341.916,
+   "len": 0.615,
+   "role": "sentence",
+   "after": "يوصلكش؟",
+   "before": "آه.",
+   "block": "5.10"
+  },
+  {
+   "start": 344.101,
+   "end": 344.831,
+   "len": 0.73,
+   "role": "block_break",
+   "after": "الخفيفة.",
+   "before": "ولكن",
+   "block": "5.10"
+  },
+  {
+   "start": 346.696,
+   "end": 347.056,
+   "len": 0.36,
+   "role": "comma",
+   "after": "بزاف،",
+   "before": "الدولة",
+   "block": "5.11"
+  },
+  {
+   "start": 349.566,
+   "end": 350.776,
+   "len": 1.21,
+   "role": "block_break",
+   "after": "تطفيه.",
+   "before": "التكنولوجيا",
+   "block": "5.11"
+  },
+  {
+   "start": 352.801,
+   "end": 353.241,
+   "len": 0.44,
+   "role": "phrase",
+   "after": "فالأخير",
+   "before": "واش",
+   "block": "5.12"
+  },
+  {
+   "start": 355.811,
+   "end": 359.366,
+   "len": 3.555,
+   "role": "scene_break",
+   "after": "الأرواح؟",
+   "before": "الأمم",
+   "block": "5.12"
+  },
+  {
+   "start": 367.521,
+   "end": 367.921,
+   "len": 0.4,
+   "role": "comma",
+   "after": "شاملة،",
+   "before": "كيموتو",
+   "block": "6.2"
+  },
+  {
+   "start": 370.631,
+   "end": 372.281,
+   "len": 1.65,
+   "role": "block_break",
+   "after": "المرات.",
+   "before": "وغير",
+   "block": "6.2"
+  },
+  {
+   "start": 376.736,
+   "end": 377.766,
+   "len": 1.03,
+   "role": "block_break",
+   "after": "بالثلث.",
+   "before": "وكل",
+   "block": "6.3"
+  },
+  {
+   "start": 380.831,
+   "end": 381.446,
+   "len": 0.615,
+   "role": "phrase",
+   "after": "المبكر",
+   "before": "كتعتق",
+   "block": "6.4"
+  },
+  {
+   "start": 385.096,
+   "end": 386.421,
+   "len": 1.325,
+   "role": "block_break",
+   "after": "عام.",
+   "before": "ولكن",
+   "block": "6.4"
+  },
+  {
+   "start": 390.126,
+   "end": 391.156,
+   "len": 1.03,
+   "role": "sentence",
+   "after": "قبل؟",
+   "before": "إلا",
+   "block": "6.5"
+  },
+  {
+   "start": 393.261,
+   "end": 393.601,
+   "len": 0.34,
+   "role": "comma",
+   "after": "بوحدة،",
+   "before": "غادي",
+   "block": "6.5"
+  },
+  {
+   "start": 394.981,
+   "end": 398.026,
+   "len": 3.045,
+   "role": "scene_break",
+   "after": "بعينيك.",
+   "before": "ففيضانات",
+   "block": "6.5"
+  },
+  {
+   "start": 403.816,
+   "end": 404.331,
+   "len": 0.515,
+   "role": "sentence",
+   "after": "المخازن.",
+   "before": "الدولة",
+   "block": "7.1"
+  },
+  {
+   "start": 407.716,
+   "end": 408.916,
+   "len": 1.2,
+   "role": "block_break",
+   "after": "ديورهم.",
+   "before": "هنا",
+   "block": "7.1"
+  },
+  {
+   "start": 410.256,
+   "end": 410.776,
+   "len": 0.52,
+   "role": "comma",
+   "after": "خدمتو:",
+   "before": "قبل",
+   "block": "7.2"
+  },
+  {
+   "start": 412.361,
+   "end": 412.621,
+   "len": 0.26,
+   "role": "comma",
+   "after": "طويلة،",
+   "before": "كيوصل",
+   "block": "7.2"
+  },
+  {
+   "start": 414.341,
+   "end": 414.881,
+   "len": 0.54,
+   "role": "phrase",
+   "after": "حي",
+   "before": "كيعطي",
+   "block": "7.2"
+  },
+  {
+   "start": 416.286,
+   "end": 416.726,
+   "len": 0.44,
+   "role": "phrase",
+   "after": "يمشيو",
+   "before": "وأشمن",
+   "block": "7.2"
+  },
+  {
+   "start": 417.766,
+   "end": 418.506,
+   "len": 0.74,
+   "role": "sentence",
+   "after": "مسدودة.",
+   "before": "وهادشي",
+   "block": "7.2"
+  },
+  {
+   "start": 419.691,
+   "end": 420.011,
+   "len": 0.32,
+   "role": "comma",
+   "after": "فثواني،",
+   "before": "بلا",
+   "block": "7.2"
+  },
+  {
+   "start": 422.611,
+   "end": 423.656,
+   "len": 1.045,
+   "role": "block_break",
+   "after": "الناس.",
+   "before": "نفس",
+   "block": "7.2"
+  },
+  {
+   "start": 428.866,
+   "end": 429.306,
+   "len": 0.44,
+   "role": "phrase",
+   "after": "هكتار",
+   "before": "وخرجت",
+   "block": "7.3"
+  },
+  {
+   "start": 431.251,
+   "end": 432.196,
+   "len": 0.945,
+   "role": "block_break",
+   "after": "عائلة.",
+   "before": "إنذار",
+   "block": "7.3"
+  },
+  {
+   "start": 435.206,
+   "end": 435.626,
+   "len": 0.42,
+   "role": "phrase",
+   "after": "إضافية",
+   "before": "اللي",
+   "block": "7.4"
+  },
+  {
+   "start": 438.011,
+   "end": 439.511,
+   "len": 1.5,
+   "role": "block_break",
+   "after": "والموت.",
+   "before": "هادشي",
+   "block": "7.4"
+  },
+  {
+   "start": 440.936,
+   "end": 441.821,
+   "len": 0.885,
+   "role": "sentence",
+   "after": "ساعات.",
+   "before": "ولكن",
+   "block": "7.5"
+  },
+  {
+   "start": 444.026,
+   "end": 444.391,
+   "len": 0.365,
+   "role": "comma",
+   "after": "قليلة،",
+   "before": "الفرق",
+   "block": "7.5"
+  },
+  {
+   "start": 445.131,
+   "end": 446.846,
+   "len": 1.715,
+   "role": "block_break",
+   "after": "كيبان.",
+   "before": "ففيضانات",
+   "block": "7.5"
+  },
+  {
+   "start": 448.986,
+   "end": 449.346,
+   "len": 0.36,
+   "role": "phrase",
+   "after": "بحال",
+   "before": "كلميم",
+   "block": "7.6"
+  },
+  {
+   "start": 452.231,
+   "end": 453.261,
+   "len": 1.03,
+   "role": "sentence",
+   "after": "واحد.",
+   "before": "ولا",
+   "block": "7.6"
+  },
+  {
+   "start": 453.421,
+   "end": 453.681,
+   "len": 0.26,
+   "role": "phrase",
+   "after": "ولا",
+   "before": "طاطا",
+   "block": "7.6"
+  },
+  {
+   "start": 457.271,
+   "end": 458.441,
+   "len": 1.17,
+   "role": "sentence",
+   "after": "شخص.",
+   "before": "بزاف",
+   "block": "7.6"
+  },
+  {
+   "start": 460.641,
+   "end": 461.776,
+   "len": 1.135,
+   "role": "block_break",
+   "after": "النشرة.",
+   "before": "إنذار",
+   "block": "7.6"
+  },
+  {
+   "start": 463.261,
+   "end": 463.555,
+   "len": 0.294,
+   "role": "phrase",
+   "after": "فتيليفونهم",
+   "before": "غير",
+   "block": "7.7"
+  },
+  {
+   "start": 464.566,
+   "end": 465.266,
+   "len": 0.7,
+   "role": "phrase",
+   "after": "الواد",
+   "before": "يقدر",
+   "block": "7.7"
+  },
+  {
+   "start": 466.251,
+   "end": 467.996,
+   "len": 1.745,
+   "role": "block_break",
+   "after": "أرواح.",
+   "before": "وفآسفي",
+   "block": "7.7"
+  },
+  {
+   "start": 474.071,
+   "end": 474.536,
+   "len": 0.465,
+   "role": "phrase",
+   "after": "فساعة",
+   "before": "وفاض",
+   "block": "7.8"
+  },
+  {
+   "start": 474.916,
+   "end": 475.236,
+   "len": 0.32,
+   "role": "phrase",
+   "after": "وفاض",
+   "before": "واد",
+   "block": "7.8"
+  },
+  {
+   "start": 475.696,
+   "end": 477.346,
+   "len": 1.65,
+   "role": "block_break",
+   "after": "شعبة.",
+   "before": "الوقت",
+   "block": "7.8"
+  },
+  {
+   "start": 478.651,
+   "end": 478.926,
+   "len": 0.275,
+   "role": "phrase",
+   "after": "ولكن",
+   "before": "إنذار",
+   "block": "7.9"
+  },
+  {
+   "start": 480.436,
+   "end": 480.736,
+   "len": 0.3,
+   "role": "phrase",
+   "after": "القديمة",
+   "before": "كان",
+   "block": "7.9"
+  },
+  {
+   "start": 483.381,
+   "end": 484.451,
+   "len": 1.07,
+   "role": "block_break",
+   "after": "للفوق.",
+   "before": "ولكن",
+   "block": "7.9"
+  },
+  {
+   "start": 486.621,
+   "end": 487.826,
+   "len": 1.205,
+   "role": "sentence",
+   "after": "الكوارث؟",
+   "before": "لا.",
+   "block": "7.10"
+  },
+  {
+   "start": 487.906,
+   "end": 489.111,
+   "len": 1.205,
+   "role": "block_break",
+   "after": "لا.",
+   "before": "الزلازل",
+   "block": "7.10"
+  },
+  {
+   "start": 491.376,
+   "end": 491.956,
+   "len": 0.58,
+   "role": "sentence",
+   "after": "يوقعو.",
+   "before": "وحتى",
+   "block": "7.11"
+  },
+  {
+   "start": 495.566,
+   "end": 495.926,
+   "len": 0.36,
+   "role": "phrase",
+   "after": "الزلازل",
+   "before": "كتربح",
+   "block": "7.11"
+  },
+  {
+   "start": 497.086,
+   "end": 498.231,
+   "len": 1.145,
+   "role": "block_break",
+   "after": "قلال.",
+   "before": "فالمغرب،",
+   "block": "7.11"
+  },
+  {
+   "start": 501.356,
+   "end": 501.876,
+   "len": 0.52,
+   "role": "sentence",
+   "after": "اللولة.",
+   "before": "كينبه",
+   "block": "7.12"
+  },
+  {
+   "start": 503.621,
+   "end": 503.901,
+   "len": 0.28,
+   "role": "comma",
+   "after": "موراها،",
+   "before": "ويوري",
+   "block": "7.12"
+  },
+  {
+   "start": 505.041,
+   "end": 505.441,
+   "len": 0.4,
+   "role": "comma",
+   "after": "يمشيو،",
+   "before": "ويحارب",
+   "block": "7.12"
+  },
+  {
+   "start": 507.766,
+   "end": 508.586,
+   "len": 0.82,
+   "role": "block_break",
+   "after": "الكوارث.",
+   "before": "يعني",
+   "block": "7.12"
+  },
+  {
+   "start": 510.691,
+   "end": 511.136,
+   "len": 0.445,
+   "role": "comma",
+   "after": "والعواصف،",
+   "before": "هاد",
+   "block": "7.13"
+  },
+  {
+   "start": 513.441,
+   "end": 514.551,
+   "len": 1.11,
+   "role": "block_break",
+   "after": "الأرواح.",
+   "before": "ولكن",
+   "block": "7.13"
+  },
+  {
+   "start": 517.346,
+   "end": 518.646,
+   "len": 1.3,
+   "role": "block_break",
+   "after": "الأمان.",
+   "before": "جوج",
+   "block": "7.14"
+  },
+  {
+   "start": 519.726,
+   "end": 520.171,
+   "len": 0.445,
+   "role": "phrase",
+   "after": "متقدمة",
+   "before": "عندهم",
+   "block": "7.15"
+  },
+  {
+   "start": 521.576,
+   "end": 522.221,
+   "len": 0.645,
+   "role": "comma",
+   "after": "بالضبط،",
+   "before": "عاشو",
+   "block": "7.15"
+  },
+  {
+   "start": 524.686,
+   "end": 528.721,
+   "len": 4.035,
+   "role": "scene_break",
+   "after": "يفيق.",
+   "before": "الدولة",
+   "block": "7.15"
+  },
+  {
+   "start": 529.361,
+   "end": 529.641,
+   "len": 0.28,
+   "role": "phrase",
+   "after": "اللولة",
+   "before": "هي",
+   "block": "8.1"
+  },
+  {
+   "start": 530.246,
+   "end": 531.076,
+   "len": 0.83,
+   "role": "comma",
+   "after": "أمريكا:",
+   "before": "السبت",
+   "block": "8.1"
+  },
+  {
+   "start": 535.921,
+   "end": 536.921,
+   "len": 1.0,
+   "role": "block_break",
+   "after": "فهاواي.",
+   "before": "كل",
+   "block": "8.1"
+  },
+  {
+   "start": 539.166,
+   "end": 539.906,
+   "len": 0.74,
+   "role": "comma",
+   "after": "واحد:",
+   "before": "تهديد",
+   "block": "8.2"
+  },
+  {
+   "start": 541.871,
+   "end": 542.271,
+   "len": 0.4,
+   "role": "comma",
+   "after": "لهاواي،",
+   "before": "قلب",
+   "block": "8.2"
+  },
+  {
+   "start": 543.251,
+   "end": 544.376,
+   "len": 1.125,
+   "role": "comma",
+   "after": "دابا،",
+   "before": "هادي",
+   "block": "8.2"
+  },
+  {
+   "start": 545.276,
+   "end": 546.186,
+   "len": 0.91,
+   "role": "block_break",
+   "after": "تجربة.",
+   "before": "الناس",
+   "block": "8.2"
+  },
+  {
+   "start": 547.811,
+   "end": 548.111,
+   "len": 0.3,
+   "role": "comma",
+   "after": "اللوطوروت،",
+   "before": "والوالدين",
+   "block": "8.3"
+  },
+  {
+   "start": 549.616,
+   "end": 549.896,
+   "len": 0.28,
+   "role": "comma",
+   "after": "فالقوادس،",
+   "before": "والناس",
+   "block": "8.3"
+  },
+  {
+   "start": 551.481,
+   "end": 553.626,
+   "len": 2.145,
+   "role": "block_break",
+   "after": "عائلاتهم.",
+   "before": "غير",
+   "block": "8.3"
+  },
+  {
+   "start": 553.886,
+   "end": 555.936,
+   "len": 2.05,
+   "role": "comma",
+   "after": "هو،",
+   "before": "ما",
+   "block": "8.4"
+  },
+  {
+   "start": 557.141,
+   "end": 558.931,
+   "len": 1.79,
+   "role": "block_break",
+   "after": "والو.",
+   "before": "موظف",
+   "block": "8.4"
+  },
+  {
+   "start": 561.556,
+   "end": 561.836,
+   "len": 0.28,
+   "role": "comma",
+   "after": "الواقع،",
+   "before": "واختار",
+   "block": "8.5"
+  },
+  {
+   "start": 564.366,
+   "end": 564.766,
+   "len": 0.4,
+   "role": "comma",
+   "after": "فالحاسوب،",
+   "before": "وضغط",
+   "block": "8.5"
+  },
+  {
+   "start": 565.506,
+   "end": 567.026,
+   "len": 1.52,
+   "role": "block_break",
+   "after": "\"نعم\".",
+   "before": "هادشي",
+   "block": "8.5"
+  },
+  {
+   "start": 568.346,
+   "end": 568.816,
+   "len": 0.47,
+   "role": "comma",
+   "after": "فهاواي،",
+   "before": "نفس",
+   "block": "8.7"
+  },
+  {
+   "start": 572.946,
+   "end": 573.516,
+   "len": 0.57,
+   "role": "sentence",
+   "after": "نووية.",
+   "before": "وفبريطانيا",
+   "block": "8.7"
+  },
+  {
+   "start": 577.961,
+   "end": 581.036,
+   "len": 3.075,
+   "role": "scene_break",
+   "after": "الناس.",
+   "before": "ولكن",
+   "block": "8.7"
+  },
+  {
+   "start": 582.831,
+   "end": 584.391,
+   "len": 1.56,
+   "role": "block_break",
+   "after": "أخطر.",
+   "before": "نهار",
+   "block": "9.1"
+  },
+  {
+   "start": 588.076,
+   "end": 588.716,
+   "len": 0.64,
+   "role": "comma",
+   "after": "بإسبانيا،",
+   "before": "غير",
+   "block": "9.2"
+  },
+  {
+   "start": 589.156,
+   "end": 589.856,
+   "len": 0.7,
+   "role": "sentence",
+   "after": "حدانا.",
+   "before": "نظام",
+   "block": "9.2"
+  },
+  {
+   "start": 592.061,
+   "end": 592.406,
+   "len": 0.345,
+   "role": "comma",
+   "after": "وخدام،",
+   "before": "والنشرات",
+   "block": "9.2"
+  },
+  {
+   "start": 594.606,
+   "end": 595.726,
+   "len": 1.12,
+   "role": "block_break",
+   "after": "الصباح.",
+   "before": "ولكن",
+   "block": "9.2"
+  },
+  {
+   "start": 598.291,
+   "end": 598.751,
+   "len": 0.46,
+   "role": "comma",
+   "after": "وكيترددو،",
+   "before": "وما",
+   "block": "9.3"
+  },
+  {
+   "start": 601.056,
+   "end": 601.851,
+   "len": 0.795,
+   "role": "sentence",
+   "after": "الليل.",
+   "before": "الما",
+   "block": "9.3"
+  },
+  {
+   "start": 603.996,
+   "end": 604.946,
+   "len": 0.95,
+   "role": "comma",
+   "after": "والكراجات،",
+   "before": "وماتو",
+   "block": "9.3"
+  },
+  {
+   "start": 606.826,
+   "end": 608.501,
+   "len": 1.675,
+   "role": "block_break",
+   "after": "واحد.",
+   "before": "هاد",
+   "block": "9.3"
+  },
+  {
+   "start": 613.216,
+   "end": 614.381,
+   "len": 1.165,
+   "role": "block_break",
+   "after": "ديالو.",
+   "before": "هاد",
+   "block": "9.4"
+  },
+  {
+   "start": 617.476,
+   "end": 618.911,
+   "len": 1.435,
+   "role": "block_break",
+   "after": "بالشفافية.",
+   "before": "ولكن",
+   "block": "9.5"
+  },
+  {
+   "start": 619.671,
+   "end": 619.996,
+   "len": 0.325,
+   "role": "comma",
+   "after": "فالمغرب،",
+   "before": "شكون",
+   "block": "9.6"
+  },
+  {
+   "start": 622.021,
+   "end": 622.301,
+   "len": 0.28,
+   "role": "comma",
+   "after": "إنذار\"،",
+   "before": "وكيفاش",
+   "block": "9.6"
+  },
+  {
+   "start": 623.266,
+   "end": 624.151,
+   "len": 0.885,
+   "role": "block_break",
+   "after": "الصفقة؟",
+   "before": "نهار",
+   "block": "9.6"
+  },
+  {
+   "start": 627.816,
+   "end": 628.076,
+   "len": 0.26,
+   "role": "comma",
+   "after": "العمالات،",
+   "before": "ما",
+   "block": "9.7"
+  },
+  {
+   "start": 630.156,
+   "end": 630.911,
+   "len": 0.755,
+   "role": "sentence",
+   "after": "النظام.",
+   "before": "حتى",
+   "block": "9.7"
+  },
+  {
+   "start": 635.741,
+   "end": 636.081,
+   "len": 0.34,
+   "role": "comma",
+   "after": "فرنسا،",
+   "before": "خرجات",
+   "block": "9.7"
+  },
+  {
+   "start": 638.021,
+   "end": 638.861,
+   "len": 0.84,
+   "role": "block_break",
+   "after": "للمغرب.",
+   "before": "ولحد",
+   "block": "9.7"
+  },
+  {
+   "start": 642.591,
+   "end": 643.211,
+   "len": 0.62,
+   "role": "comma",
+   "after": "برلمان،",
+   "before": "مازال",
+   "block": "9.8"
+  },
+  {
+   "start": 645.196,
+   "end": 645.516,
+   "len": 0.32,
+   "role": "phrase",
+   "after": "الصفقة",
+   "before": "ولا",
+   "block": "9.8"
+  },
+  {
+   "start": 645.696,
+   "end": 645.956,
+   "len": 0.26,
+   "role": "phrase",
+   "after": "ولا",
+   "before": "إمتى",
+   "block": "9.8"
+  },
+  {
+   "start": 646.536,
+   "end": 647.096,
+   "len": 0.56,
+   "role": "sentence",
+   "after": "تسنات.",
+   "before": "ومازال",
+   "block": "9.8"
+  },
+  {
+   "start": 651.181,
+   "end": 652.476,
+   "len": 1.295,
+   "role": "block_break",
+   "after": "نونبر.",
+   "before": "والسؤال",
+   "block": "9.8"
+  },
+  {
+   "start": 653.336,
+   "end": 654.206,
+   "len": 0.87,
+   "role": "comma",
+   "after": "الأهم:",
+   "before": "شكون",
+   "block": "9.9"
+  },
+  {
+   "start": 655.986,
+   "end": 657.211,
+   "len": 1.225,
+   "role": "sentence",
+   "after": "البوطونة؟",
+   "before": "وواش",
+   "block": "9.9"
+  },
+  {
+   "start": 660.441,
+   "end": 664.461,
+   "len": 4.02,
+   "role": "scene_break",
+   "after": "وفالنسيا؟",
+   "before": "المهم،",
+   "block": "9.9"
+  },
+  {
+   "start": 664.881,
+   "end": 665.161,
+   "len": 0.28,
+   "role": "comma",
+   "after": "المهم،",
+   "before": "\"ما",
+   "block": "10.1"
+  },
+  {
+   "start": 666.866,
+   "end": 667.411,
+   "len": 0.545,
+   "role": "comma",
+   "after": "حرب،",
+   "before": "هو",
+   "block": "10.1"
+  },
+  {
+   "start": 670.336,
+   "end": 670.656,
+   "len": 0.32,
+   "role": "comma",
+   "after": "فالكوارث،",
+   "before": "واخا",
+   "block": "10.1"
+  },
+  {
+   "start": 672.521,
+   "end": 674.366,
+   "len": 1.845,
+   "role": "block_break",
+   "after": "الله.",
+   "before": "قول",
+   "block": "10.1"
+  },
+  {
+   "start": 676.091,
+   "end": 676.971,
+   "len": 0.88,
+   "role": "sentence",
+   "after": "فهادشي؟",
+   "before": "أنا",
+   "block": "10.2"
+  },
+  {
+   "start": 679.436,
+   "end": 679.796,
+   "len": 0.36,
+   "role": "phrase",
+   "after": "المهمشة",
+   "before": "واخا",
+   "block": "10.2"
+  },
+  {
+   "start": 680.041,
+   "end": 680.641,
+   "len": 0.6,
+   "role": "phrase",
+   "after": "واخا",
+   "before": "جات",
+   "block": "10.2"
+  }
+ ],
+ "decisions": [
+  {
+   "id": "d1",
+   "kind": "beat",
+   "t": 4.91,
+   "block": "1.1",
+   "words": "للحرب، ‖ المغرب",
+   "label": null,
+   "before": 0.48,
+   "after": 0.7,
+   "why": "the 13-days fact gets its hard edge before the reveal"
+  },
+  {
+   "id": "d4",
+   "kind": "beat",
+   "t": 9.88,
+   "block": "1.1",
+   "words": "\"ما-إنذار\". ‖ نظام",
+   "label": null,
+   "before": 0.4,
+   "after": 0.7,
+   "why": "the name lands"
+  },
+  {
+   "id": "d5",
+   "kind": "beat",
+   "t": 13.11,
+   "block": "1.1",
+   "words": "كاملة. ‖ واش صدفة",
+   "label": null,
+   "before": 0.58,
+   "after": 1.1,
+   "why": "setup done, drop into the hook question"
+  },
+  {
+   "id": "d6",
+   "kind": "beat",
+   "t": 14.72,
+   "block": "1.1",
+   "words": "واش صدفة، ‖ ولا",
+   "label": null,
+   "before": 0.45,
+   "after": 0.6,
+   "why": "coincidence... or something hidden"
+  },
+  {
+   "id": "d7",
+   "kind": "scene",
+   "t": 16.81,
+   "block": null,
+   "words": null,
+   "label": "Scene 1→2",
+   "before": 0.74,
+   "after": 3.5,
+   "why": "hook question hangs; title-card breather"
+  },
+  {
+   "id": "d16",
+   "kind": "beat",
+   "t": 36.45,
+   "block": null,
+   "words": null,
+   "label": "2.1 → 2.2",
+   "before": 0.34,
+   "after": 1.1,
+   "why": "tone drops into Al Haouz (was run in at 0.34s) · round 5: too long, 1.6 -> 1.1"
+  },
+  {
+   "id": "d17",
+   "kind": "beat",
+   "t": 40.51,
+   "block": "2.2",
+   "words": "فشتنبر 2023. ‖ ديك",
+   "label": null,
+   "before": 0.45,
+   "after": 0.8,
+   "why": "the earthquake named, beat"
+  },
+  {
+   "id": "d19",
+   "kind": "beat",
+   "t": 44.86,
+   "block": "2.2",
+   "words": "2960 شهيد ‖ كانت",
+   "label": null,
+   "before": 0.46,
+   "after": 0.7,
+   "why": "death toll gets weight · round 7: too long, 1.0 -> 0.7"
+  },
+  {
+   "id": "d20",
+   "kind": "beat",
+   "t": 47.82,
+   "block": "2.2",
+   "words": "واقع مر: ‖ تدبير",
+   "label": null,
+   "before": 0.85,
+   "after": 1.0,
+   "why": "the realization"
+  },
+  {
+   "id": "d22",
+   "kind": "beat",
+   "t": 51.41,
+   "block": null,
+   "words": null,
+   "label": "2.2 → 2.3",
+   "before": 0.85,
+   "after": 1.4,
+   "why": "'ما بقاش كافي' lands; shift to resolve"
+  },
+  {
+   "id": "d24",
+   "kind": "beat",
+   "t": 59.36,
+   "block": null,
+   "words": null,
+   "label": "2.3 → 2.4",
+   "before": 0.43,
+   "after": 0.7,
+   "why": "reset before momentum"
+  },
+  {
+   "id": "d28",
+   "kind": "beat",
+   "t": 77.5,
+   "block": "2.5",
+   "words": "ناقصة: ‖ كيفاش",
+   "label": null,
+   "before": 0.54,
+   "after": 0.8,
+   "why": "setup to the missing-link question"
+  },
+  {
+   "id": "d29",
+   "kind": "beat",
+   "t": 80.77,
+   "block": null,
+   "words": null,
+   "label": "2.5 → 2.6",
+   "before": 0.86,
+   "after": 1.4,
+   "why": "question left open so the viewer wants the answer"
+  },
+  {
+   "id": "d33",
+   "kind": "beat",
+   "t": 103.37,
+   "block": null,
+   "words": null,
+   "label": "2.7 → 2.8",
+   "before": 0.57,
+   "after": 0.9,
+   "why": "hint that something more telling is coming"
+  },
+  {
+   "id": "d35",
+   "kind": "beat",
+   "t": 106.18,
+   "block": "2.8",
+   "words": "كيسد الهضرة. ‖ هسبريس",
+   "label": null,
+   "before": 0.49,
+   "after": 0.8,
+   "why": "slide the evidence across the table"
+  },
+  {
+   "id": "d38",
+   "kind": "beat",
+   "t": 112.9,
+   "block": "2.9",
+   "words": "فوقهم؟ ‖ 16 و23",
+   "label": null,
+   "before": 0.83,
+   "after": 1.1,
+   "why": "rhetorical question, beat, the dates as punchline"
+  },
+  {
+   "id": "d40",
+   "kind": "beat",
+   "t": 116.61,
+   "block": null,
+   "words": null,
+   "label": "2.9 → 2.10",
+   "before": 0.96,
+   "after": 1.2,
+   "why": "dates click into place"
+  },
+  {
+   "id": "d43",
+   "kind": "beat",
+   "t": 125.72,
+   "block": null,
+   "words": null,
+   "label": "2.10 → 2.11",
+   "before": 0.86,
+   "after": 1.3,
+   "why": "case solved out loud, then the verdict"
+  },
+  {
+   "id": "s2_11",
+   "kind": "stretch",
+   "t": 127.01,
+   "block": "2.11",
+   "label": "Block 2.11 slowed 1.08×",
+   "why": "verdict was rushed (directed measured)"
+  },
+  {
+   "id": "d44",
+   "kind": "beat",
+   "t": 128.4,
+   "block": "2.11",
+   "words": "صدفة، ‖ ماشي",
+   "label": null,
+   "before": 0.4,
+   "after": 0.6,
+   "why": "verdict measured (replaces the dropped stretch)"
+  },
+  {
+   "id": "d45",
+   "kind": "scene",
+   "t": 130.6,
+   "block": null,
+   "words": null,
+   "label": "Scene 2→3",
+   "before": 0.46,
+   "after": 3.0,
+   "why": "verdict lands; chapter turn"
+  },
+  {
+   "id": "d46",
+   "kind": "beat",
+   "t": 135.66,
+   "block": "3.1",
+   "words": "فالحرب؟ ‖ هاد النظام",
+   "label": null,
+   "before": 0.48,
+   "after": 0.8,
+   "why": "fair challenge, then the candid answer"
+  },
+  {
+   "id": "d48",
+   "kind": "beat",
+   "t": 140.14,
+   "block": null,
+   "words": null,
+   "label": "3.1 → 3.2",
+   "before": 0.81,
+   "after": 1.0,
+   "why": "turn serious for the ministry's words"
+  },
+  {
+   "id": "s3_2",
+   "kind": "stretch",
+   "t": 141.13,
+   "block": "3.2",
+   "label": "Block 3.2 slowed 1.06×",
+   "why": "ministry admission (directed measured)"
+  },
+  {
+   "id": "d56",
+   "kind": "beat",
+   "t": 166.75,
+   "block": null,
+   "words": null,
+   "label": "3.4 → 3.5",
+   "before": 0.33,
+   "after": 0.9,
+   "why": "switch to the skeptical viewer's voice"
+  },
+  {
+   "id": "d57",
+   "kind": "beat",
+   "t": 169.38,
+   "block": "3.5",
+   "words": "كامل؟ ‖ الميساجات",
+   "label": null,
+   "before": 0.33,
+   "after": 0.5,
+   "why": "raised eyebrow"
+  },
+  {
+   "id": "d58",
+   "kind": "scene",
+   "t": 172.41,
+   "block": null,
+   "words": null,
+   "label": "Scene 3→4",
+   "before": 0.78,
+   "after": 2.5,
+   "why": "question to the explainer chapter"
+  },
+  {
+   "id": "d60",
+   "kind": "beat",
+   "t": 178.78,
+   "block": "4.1",
+   "words": "فدقة وحدة. ‖ فالمغرب",
+   "label": null,
+   "before": 0.51,
+   "after": 0.7,
+   "why": "scene painted, now the explanation"
+  },
+  {
+   "id": "d64",
+   "kind": "beat",
+   "t": 194.02,
+   "block": "4.2",
+   "words": "جوج سوايع، ‖ حتى يفوت",
+   "label": null,
+   "before": 0.25,
+   "after": 0.5,
+   "why": "beat before the door closes"
+  },
+  {
+   "id": "d65",
+   "kind": "beat",
+   "t": 195.26,
+   "block": null,
+   "words": null,
+   "label": "4.2 → 4.3",
+   "before": 0.49,
+   "after": 1.3,
+   "why": "'too late' sits, then the hero reveal"
+  },
+  {
+   "id": "d69",
+   "kind": "beat",
+   "t": 209.72,
+   "block": "4.4",
+   "words": "فالخريطة، ‖ حي",
+   "label": null,
+   "before": 0.38,
+   "after": 0.75,
+   "why": "round 7: first pause, so 'حي ولا عمالة' comes out clear"
+  },
+  {
+   "id": "d70",
+   "kind": "beat",
+   "t": 211.25,
+   "block": "4.4",
+   "words": "عمالة. ‖ ومن موراها",
+   "label": null,
+   "before": 0.6,
+   "after": 1.0,
+   "why": "round 7: second pause, a little longer than the first (sentence end vs comma)"
+  },
+  {
+   "id": "d75",
+   "kind": "beat",
+   "t": 224.23,
+   "block": "4.5",
+   "words": "مخنوقة. ‖ بحال شي براح",
+   "label": null,
+   "before": 0.65,
+   "after": 0.9,
+   "why": "rhythmic run ends; ease into the analogy"
+  },
+  {
+   "id": "d79",
+   "kind": "beat",
+   "t": 229.63,
+   "block": null,
+   "words": null,
+   "label": "4.5 → 4.6",
+   "before": 0.58,
+   "after": 1.3,
+   "why": "let the smile land · round 7: too short, 0.9 -> 1.3"
+  },
+  {
+   "id": "d88",
+   "kind": "scene",
+   "t": 254.78,
+   "block": null,
+   "words": null,
+   "label": "Scene 4→5",
+   "before": 0.81,
+   "after": 2.5,
+   "why": "chapter turn into myths"
+  },
+  {
+   "id": "d89",
+   "kind": "beat",
+   "t": 260.38,
+   "block": "5.1",
+   "words": "الميساج؟ ‖ هنا كاين غلط",
+   "label": null,
+   "before": 0.55,
+   "after": 0.8,
+   "why": "worry voiced, then corrective"
+  },
+  {
+   "id": "d90",
+   "kind": "beat",
+   "t": 266.2,
+   "block": null,
+   "words": null,
+   "label": "5.1 → 5.2",
+   "before": 0.47,
+   "after": 0.8,
+   "why": "then the record set straight"
+  },
+  {
+   "id": "d96",
+   "kind": "beat",
+   "t": 279.38,
+   "block": null,
+   "words": null,
+   "label": "5.2 → 5.3",
+   "before": 0.99,
+   "after": 1.3,
+   "why": "step closer: protective friend"
+  },
+  {
+   "id": "d97",
+   "kind": "beat",
+   "t": 282.2,
+   "block": "5.3",
+   "words": "حاجة وحدة: ‖ كيف ما",
+   "label": null,
+   "before": 0.41,
+   "after": 0.6,
+   "why": "one thing to watch out for..."
+  },
+  {
+   "id": "d98",
+   "kind": "beat",
+   "t": 287.94,
+   "block": null,
+   "words": null,
+   "label": "5.3 → 5.4",
+   "before": 0.76,
+   "after": 1.3,
+   "why": "lean-in before the golden rule"
+  },
+  {
+   "id": "s5_4",
+   "kind": "stretch",
+   "t": 289.23,
+   "block": "5.4",
+   "label": "Block 5.4 slowed 1.08×",
+   "why": "golden rule (directed slow, came out fastest)"
+  },
+  {
+   "id": "d99",
+   "kind": "beat",
+   "t": 290.36,
+   "block": "5.4",
+   "words": "الإنذار الحقيقي ‖ عمرو",
+   "label": null,
+   "before": 0.23,
+   "after": 0.45,
+   "why": "only natural gap in the golden rule; give it a beat"
+  },
+  {
+   "id": "d100",
+   "kind": "beat",
+   "t": 294.64,
+   "block": null,
+   "words": null,
+   "label": "5.4 → 5.5",
+   "before": 0.7,
+   "after": 1.8,
+   "why": "golden rule sticks (safety line)"
+  },
+  {
+   "id": "d103",
+   "kind": "beat",
+   "t": 303.04,
+   "block": null,
+   "words": null,
+   "label": "5.5 → 5.6",
+   "before": 0.42,
+   "after": 1.0,
+   "why": "rumor built up, beat, knock it down"
+  },
+  {
+   "id": "d105",
+   "kind": "beat",
+   "t": 306.19,
+   "block": null,
+   "words": null,
+   "label": "5.6 → 5.7",
+   "before": 0.69,
+   "after": 0.9,
+   "why": "debunk lands"
+  },
+  {
+   "id": "d106",
+   "kind": "beat",
+   "t": 310.61,
+   "block": null,
+   "words": null,
+   "label": "5.7 → 5.8",
+   "before": 0.92,
+   "after": 1.3,
+   "why": "tone shift to honest self-criticism"
+  },
+  {
+   "id": "s5_8",
+   "kind": "stretch",
+   "t": 311.9,
+   "block": "5.8",
+   "label": "Block 5.8 slowed 1.05×",
+   "why": "honest self-criticism (directed measured)"
+  },
+  {
+   "id": "d113",
+   "kind": "tighten",
+   "t": 334.82,
+   "block": "5.9",
+   "words": "خدامة. ‖ أما الميساج",
+   "label": null,
+   "before": 0.6,
+   "after": 0.45,
+   "why": "rapid-fire: keep it snapping"
+  },
+  {
+   "id": "d114",
+   "kind": "beat",
+   "t": 338.02,
+   "block": null,
+   "words": null,
+   "label": "5.9 → 5.10",
+   "before": 0.55,
+   "after": 1.2,
+   "why": "new question · round 7: too short, 0.8 -> 1.2"
+  },
+  {
+   "id": "d115",
+   "kind": "beat",
+   "t": 341.32,
+   "block": "5.10",
+   "words": "ما يوصلكش؟ ‖ آه",
+   "label": null,
+   "before": 0.24,
+   "after": 0.45,
+   "why": "beat before the yes"
+  },
+  {
+   "id": "d117",
+   "kind": "beat",
+   "t": 344.13,
+   "block": null,
+   "words": null,
+   "label": "5.10 → 5.11",
+   "before": 0.49,
+   "after": 0.7,
+   "why": "but for extreme danger..."
+  },
+  {
+   "id": "d118",
+   "kind": "beat",
+   "t": 349.52,
+   "block": null,
+   "words": null,
+   "label": "5.11 → 5.12",
+   "before": 0.68,
+   "after": 1.3,
+   "why": "gear change: tech to life and death"
+  },
+  {
+   "id": "d120",
+   "kind": "scene",
+   "t": 355.86,
+   "block": null,
+   "words": null,
+   "label": "Scene 5→6",
+   "before": 0.49,
+   "after": 3.5,
+   "why": "'does it save lives?' hangs"
+  },
+  {
+   "id": "a335_265",
+   "kind": "beat",
+   "t": 364.15,
+   "block": null,
+   "words": null,
+   "label": "6.1 → 6.2",
+   "before": 0.05,
+   "after": 1.0,
+   "why": "'stop and think' - then the stat. Round 5: moved to the real gap after تفكر (v5 cut the word)"
+  },
+  {
+   "id": "d123",
+   "kind": "beat",
+   "t": 370.67,
+   "block": null,
+   "words": null,
+   "label": "6.2 → 6.3",
+   "before": 0.58,
+   "after": 1.6,
+   "why": "six times fewer deaths: headline stat sinks in"
+  },
+  {
+   "id": "d125",
+   "kind": "beat",
+   "t": 376.76,
+   "block": null,
+   "words": null,
+   "label": "6.3 → 6.4",
+   "before": 0.68,
+   "after": 1.0,
+   "why": "second proof lands"
+  },
+  {
+   "id": "d126",
+   "kind": "beat",
+   "t": 380.86,
+   "block": "6.4",
+   "words": "المبكر ‖ كتعتق",
+   "label": null,
+   "before": 0.35,
+   "after": 0.6,
+   "why": "800M in | 3-16B saved: separate the numbers"
+  },
+  {
+   "id": "d127",
+   "kind": "beat",
+   "t": 385.11,
+   "block": null,
+   "words": null,
+   "label": "6.4 → 6.5",
+   "before": 0.72,
+   "after": 1.3,
+   "why": "economics land before the turn to Morocco"
+  },
+  {
+   "id": "d128",
+   "kind": "beat",
+   "t": 390.13,
+   "block": "6.5",
+   "words": "من قبل؟ ‖ إلا رجعنا",
+   "label": null,
+   "before": 0.56,
+   "after": 1.0,
+   "why": "the personal question gets weight"
+  },
+  {
+   "id": "d129",
+   "kind": "scene",
+   "t": 395.01,
+   "block": null,
+   "words": null,
+   "label": "Scene 6→7",
+   "before": 0.78,
+   "after": 3.0,
+   "why": "promise made; case by case begins"
+  },
+  {
+   "id": "d131",
+   "kind": "beat",
+   "t": 403.82,
+   "block": "7.1",
+   "words": "المخازن. ‖ الدولة",
+   "label": null,
+   "before": 0.36,
+   "after": 0.5,
+   "why": "scene, then the scale"
+  },
+  {
+   "id": "d132",
+   "kind": "beat",
+   "t": 407.74,
+   "block": null,
+   "words": null,
+   "label": "7.1 → 7.2",
+   "before": 0.72,
+   "after": 1.1,
+   "why": "143 thousand lands"
+  },
+  {
+   "id": "d144",
+   "kind": "beat",
+   "t": 438.04,
+   "block": null,
+   "words": null,
+   "label": "7.4 → 7.5",
+   "before": 1.02,
+   "after": 1.4,
+   "why": "difference between life and death"
+  },
+  {
+   "id": "d145",
+   "kind": "beat",
+   "t": 441.01,
+   "block": "7.5",
+   "words": "ساعات. ‖ ولكن حتى",
+   "label": null,
+   "before": 0.59,
+   "after": 0.8,
+   "why": "hinge: hours... but minutes"
+  },
+  {
+   "id": "d147",
+   "kind": "beat",
+   "t": 445.16,
+   "block": null,
+   "words": null,
+   "label": "7.5 → 7.6",
+   "before": 0.53,
+   "after": 1.2,
+   "why": "into grave territory"
+  },
+  {
+   "id": "d148",
+   "kind": "beat",
+   "t": 452.24,
+   "block": "7.6",
+   "words": "32 واحد. ‖ ولا طاطا",
+   "label": null,
+   "before": 0.59,
+   "after": 1.0,
+   "why": "each death toll its own weight"
+  },
+  {
+   "id": "d149",
+   "kind": "beat",
+   "t": 457.47,
+   "block": "7.6",
+   "words": "11 و18 شخص. ‖ بزاف منهم",
+   "label": null,
+   "before": 0.49,
+   "after": 0.9,
+   "why": "each death toll its own weight"
+  },
+  {
+   "id": "d150",
+   "kind": "beat",
+   "t": 460.66,
+   "block": null,
+   "words": null,
+   "label": "7.6 → 7.7",
+   "before": 0.73,
+   "after": 1.1,
+   "why": "travellers who never saw the bulletin"
+  },
+  {
+   "id": "a425_68",
+   "kind": "beat",
+   "t": 463.47,
+   "block": "7.7",
+   "words": "فتيليفونهم ‖ غير",
+   "label": null,
+   "before": 0.0,
+   "after": 0.25,
+   "why": "round 7: subtle pause, it felt rushed. No dip between the words: 30 ms fades"
+  },
+  {
+   "id": "d152",
+   "kind": "beat",
+   "t": 466.35,
+   "block": null,
+   "words": null,
+   "label": "7.7 → 7.8",
+   "before": 0.66,
+   "after": 1.4,
+   "why": "reset into Safi"
+  },
+  {
+   "id": "d153",
+   "kind": "beat",
+   "t": 470.5,
+   "block": "7.8",
+   "words": "2025، ‖ ماتو 37",
+   "label": null,
+   "before": 0.29,
+   "after": 0.5,
+   "why": "date, beat, the toll"
+  },
+  {
+   "id": "d155",
+   "kind": "beat",
+   "t": 475.72,
+   "block": null,
+   "words": null,
+   "label": "7.8 → 7.9",
+   "before": 0.88,
+   "after": 1.6,
+   "why": "37 dead sinks in"
+  },
+  {
+   "id": "d156",
+   "kind": "beat",
+   "t": 483.41,
+   "block": null,
+   "words": null,
+   "label": "7.9 → 7.10",
+   "before": 0.61,
+   "after": 1.0,
+   "why": "honest pivot"
+  },
+  {
+   "id": "d157",
+   "kind": "beat",
+   "t": 486.7,
+   "block": "7.10",
+   "words": "الكوارث؟ ‖ لا",
+   "label": null,
+   "before": 0.82,
+   "after": 1.0,
+   "why": "fair challenge... blunt no"
+  },
+  {
+   "id": "d158",
+   "kind": "beat",
+   "t": 487.9,
+   "block": null,
+   "words": null,
+   "label": "7.10 → 7.11",
+   "before": 0.86,
+   "after": 1.2,
+   "why": "let the no land"
+  },
+  {
+   "id": "d164",
+   "kind": "beat",
+   "t": 507.78,
+   "block": null,
+   "words": null,
+   "label": "7.12 → 7.13",
+   "before": 0.58,
+   "after": 0.8,
+   "why": "build to the payoff"
+  },
+  {
+   "id": "d165",
+   "kind": "beat",
+   "t": 513.49,
+   "block": null,
+   "words": null,
+   "label": "7.13 → 7.14",
+   "before": 0.52,
+   "after": 1.0,
+   "why": "optimism, then the check"
+  },
+  {
+   "id": "d166",
+   "kind": "beat",
+   "t": 517.29,
+   "block": null,
+   "words": null,
+   "label": "7.14 → 7.15",
+   "before": 0.77,
+   "after": 1.3,
+   "why": "maxim lands before the cliffhanger"
+  },
+  {
+   "id": "d168",
+   "kind": "beat",
+   "t": 521.66,
+   "block": "7.15",
+   "words": "بالضبط، ‖ عاشو",
+   "label": null,
+   "before": 0.32,
+   "after": 0.5,
+   "why": "hold the intrigue"
+  },
+  {
+   "id": "d169",
+   "kind": "scene",
+   "t": 524.72,
+   "block": null,
+   "words": null,
+   "label": "Scene 7→8",
+   "before": 0.65,
+   "after": 4.0,
+   "why": "cliffhanger hangs; Hawaii story opens"
+  },
+  {
+   "id": "d171",
+   "kind": "beat",
+   "t": 530.28,
+   "block": "8.1",
+   "words": "أمريكا: ‖ السبت",
+   "label": null,
+   "before": 0.51,
+   "after": 0.8,
+   "why": "true-story opening, each detail placed"
+  },
+  {
+   "id": "d173",
+   "kind": "beat",
+   "t": 533.49,
+   "block": "8.1",
+   "words": "2018، ‖ الثامنة",
+   "label": null,
+   "before": 0.39,
+   "after": 0.5,
+   "why": "date... then the minute"
+  },
+  {
+   "id": "d174",
+   "kind": "beat",
+   "t": 535.94,
+   "block": null,
+   "words": null,
+   "label": "8.1 → 8.2",
+   "before": 0.83,
+   "after": 1.0,
+   "why": "calm before the alert"
+  },
+  {
+   "id": "d177",
+   "kind": "beat",
+   "t": 543.28,
+   "block": "8.2",
+   "words": "دابا، ‖ هادي ماشي تجربة",
+   "label": null,
+   "before": 0.98,
+   "after": 1.1,
+   "why": "beat before the hard final words"
+  },
+  {
+   "id": "d178",
+   "kind": "beat",
+   "t": 545.29,
+   "block": null,
+   "words": null,
+   "label": "8.2 → 8.3",
+   "before": 0.61,
+   "after": 0.9,
+   "why": "'not a drill' hangs, then panic rushes"
+  },
+  {
+   "id": "d180",
+   "kind": "beat",
+   "t": 551.54,
+   "block": null,
+   "words": null,
+   "label": "8.3 → 8.4",
+   "before": 1.98,
+   "after": 2.0,
+   "why": "silence after the panic; deadpan drop · round 8: too long, 2.6 -> 2.0"
+  },
+  {
+   "id": "d182",
+   "kind": "beat",
+   "t": 557.09,
+   "block": null,
+   "words": null,
+   "label": "8.4 → 8.5",
+   "before": 0.85,
+   "after": 1.8,
+   "why": "the anticlimax sits"
+  },
+  {
+   "id": "cut185",
+   "kind": "cut",
+   "t": 565.46,
+   "block": null,
+   "words": null,
+   "label": "8.5 → 8.7 (block 8.6 removed)",
+   "before": 11.51,
+   "after": 1.5,
+   "why": "round 5: remove 8.6, your call. 'وضغط على نعم' lands, then the pattern",
+   "removed": 11.31
+  },
+  {
+   "id": "d190",
+   "kind": "tighten",
+   "t": 568.4,
+   "block": "8.7",
+   "words": "فهاواي، ‖ نفس",
+   "label": null,
+   "before": 0.39,
+   "after": 0.3,
+   "why": "listing pace: tighten"
+  },
+  {
+   "id": "d191",
+   "kind": "tighten",
+   "t": 572.98,
+   "block": "8.7",
+   "words": "نووية. ‖ وفبريطانيا",
+   "label": null,
+   "before": 0.42,
+   "after": 0.35,
+   "why": "listing pace: tighten"
+  },
+  {
+   "id": "d193",
+   "kind": "scene",
+   "t": 578.02,
+   "block": null,
+   "words": null,
+   "label": "Scene 8→9",
+   "before": 1.05,
+   "after": 3.0,
+   "why": "pattern established; chapter turn"
+  },
+  {
+   "id": "d194",
+   "kind": "beat",
+   "t": 582.86,
+   "block": null,
+   "words": null,
+   "label": "9.1 → 9.2",
+   "before": 0.89,
+   "after": 1.5,
+   "why": "'it was worse' braces the listener"
+  },
+  {
+   "id": "d198",
+   "kind": "beat",
+   "t": 594.66,
+   "block": null,
+   "words": null,
+   "label": "9.2 → 9.3",
+   "before": 0.45,
+   "after": 0.8,
+   "why": "setup, then the anger"
+  },
+  {
+   "id": "d200",
+   "kind": "beat",
+   "t": 601.04,
+   "block": "9.3",
+   "words": "الليل. ‖ الما كان",
+   "label": null,
+   "before": 0.67,
+   "after": 0.8,
+   "why": "8 PM... and the water was already there"
+  },
+  {
+   "id": "d201",
+   "kind": "beat",
+   "t": 604.02,
+   "block": "9.3",
+   "words": "والكراجات، ‖ وماتو",
+   "label": null,
+   "before": 0.45,
+   "after": 0.9,
+   "why": "beat before the toll"
+  },
+  {
+   "id": "d202",
+   "kind": "beat",
+   "t": 606.84,
+   "block": null,
+   "words": null,
+   "label": "9.3 → 9.4",
+   "before": 0.67,
+   "after": 1.6,
+   "why": "220 dead sinks in"
+  },
+  {
+   "id": "d203",
+   "kind": "beat",
+   "t": 613.22,
+   "block": null,
+   "words": null,
+   "label": "9.4 → 9.5",
+   "before": 0.74,
+   "after": 1.1,
+   "why": "consequence, then the lesson"
+  },
+  {
+   "id": "d204",
+   "kind": "beat",
+   "t": 617.52,
+   "block": null,
+   "words": null,
+   "label": "9.5 → 9.6",
+   "before": 0.69,
+   "after": 1.4,
+   "why": "turn the question on Morocco"
+  },
+  {
+   "id": "d207",
+   "kind": "beat",
+   "t": 623.31,
+   "block": null,
+   "words": null,
+   "label": "9.6 → 9.7",
+   "before": 0.58,
+   "after": 0.8,
+   "why": "open the dossier"
+  },
+  {
+   "id": "d208",
+   "kind": "beat",
+   "t": 630.2,
+   "block": "9.7",
+   "words": "النظام. ‖ حتى لـ 27",
+   "label": null,
+   "before": 0.3,
+   "after": 0.7,
+   "why": "let the omission speak for itself"
+  },
+  {
+   "id": "d211",
+   "kind": "beat",
+   "t": 637.98,
+   "block": null,
+   "words": null,
+   "label": "9.7 → 9.8",
+   "before": 0.56,
+   "after": 0.9,
+   "why": "then what we still don't know"
+  },
+  {
+   "id": "d215",
+   "kind": "beat",
+   "t": 651.18,
+   "block": null,
+   "words": null,
+   "label": "9.8 → 9.9",
+   "before": 0.83,
+   "after": 1.3,
+   "why": "build to the key question"
+  },
+  {
+   "id": "d216",
+   "kind": "beat",
+   "t": 653.46,
+   "block": "9.9",
+   "words": "الأهم: ‖ شكون",
+   "label": null,
+   "before": 0.43,
+   "after": 0.7,
+   "why": "the most important question:"
+  },
+  {
+   "id": "d217",
+   "kind": "beat",
+   "t": 656.01,
+   "block": "9.9",
+   "words": "البوطونة؟ ‖ وواش",
+   "label": null,
+   "before": 0.58,
+   "after": 1.2,
+   "why": "first question hangs before the second"
+  },
+  {
+   "id": "d218",
+   "kind": "scene",
+   "t": 660.49,
+   "block": null,
+   "words": null,
+   "label": "Scene 9→10",
+   "before": 0.98,
+   "after": 4.0,
+   "why": "the key question hangs; conclusion"
+  },
+  {
+   "id": "d219",
+   "kind": "beat",
+   "t": 666.91,
+   "block": "10.1",
+   "words": "حرب، ‖ هو نظام",
+   "label": null,
+   "before": 0.35,
+   "after": 0.5,
+   "why": "not a war coincidence | a civil system"
+  },
+  {
+   "id": "d221",
+   "kind": "beat",
+   "t": 672.53,
+   "block": null,
+   "words": null,
+   "label": "10.1 → 10.2",
+   "before": 0.58,
+   "after": 1.8,
+   "why": "step out of narrator mode"
+  },
+  {
+   "id": "d222",
+   "kind": "beat",
+   "t": 676.15,
+   "block": "10.2",
+   "words": "فهادشي؟ ‖ أنا",
+   "label": null,
+   "before": 0.34,
+   "after": 0.8,
+   "why": "invite, then the personal opinion"
+  }
+ ],
+ "music_room": [
+  {
+   "start": 16.815,
+   "end": 20.32,
+   "len": 3.505,
+   "role": "scene_break",
+   "after": "علينا؟",
+   "before": "المغرب",
+   "block": "1.1"
+  },
+  {
+   "start": 130.59,
+   "end": 133.648,
+   "len": 3.058,
+   "role": "scene_break",
+   "after": "للحرب.",
+   "before": "دابا",
+   "block": "2.11"
+  },
+  {
+   "start": 172.407,
+   "end": 174.937,
+   "len": 2.53,
+   "role": "scene_break",
+   "after": "لا؟",
+   "before": "ليلة",
+   "block": "3.5"
+  },
+  {
+   "start": 254.727,
+   "end": 257.302,
+   "len": 2.575,
+   "role": "scene_break",
+   "after": "الإزعاج.",
+   "before": "والناس",
+   "block": "4.7"
+  },
+  {
+   "start": 355.811,
+   "end": 359.366,
+   "len": 3.555,
+   "role": "scene_break",
+   "after": "الأرواح؟",
+   "before": "الأمم",
+   "block": "5.12"
+  },
+  {
+   "start": 394.981,
+   "end": 398.026,
+   "len": 3.045,
+   "role": "scene_break",
+   "after": "بعينيك.",
+   "before": "ففيضانات",
+   "block": "6.5"
+  },
+  {
+   "start": 524.686,
+   "end": 528.721,
+   "len": 4.035,
+   "role": "scene_break",
+   "after": "يفيق.",
+   "before": "الدولة",
+   "block": "7.15"
+  },
+  {
+   "start": 577.961,
+   "end": 581.036,
+   "len": 3.075,
+   "role": "scene_break",
+   "after": "الناس.",
+   "before": "ولكن",
+   "block": "8.7"
+  },
+  {
+   "start": 660.441,
+   "end": 664.461,
+   "len": 4.02,
+   "role": "scene_break",
+   "after": "وفالنسيا؟",
+   "before": "المهم،",
+   "block": "9.9"
+  }
+ ],
+ "note": "music_room = scene breaks deliberately left long (2.5-4 s) for the score to carry; decisions = the pacing choices with their reasons (see voice/edits.json)"
+}

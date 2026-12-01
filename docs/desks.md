@@ -1,10 +1,22 @@
-# Video Review Desk
+# Review Desks
 
-The user's watching and feedback page: a private claude.ai artifact with its own notes database. Source:
-`review-desk/index.html`. One desk per project (URL in `projects/<p>/project.json → review_desk.url`). It is the video
-sibling of the audio repo's Review Desk and keeps its gestures, words and data shapes where they apply.
+The user's watching and listening pages: private claude.ai artifacts, each with its own notes database. One desk per
+project and kind; URLs in `projects/<p>/project.json → desks` (`audio`, `video`). The user reviews there, says "check the
+desk" in chat, and Claude reads the notes, replies under each one and records what was learned.
 
-## What the user can do on it
+Both desks share: an overview, a zoom strip centred on the playhead, Scrub / Select, notes at a point or over a section,
+ratings of each decision (pauses or shots) with labels that describe what is perceived (lesson 15), blind tests,
+versions switched at the same playhead, replies under notes, keys for everything.
+
+Without Claude's Artifact tools (another agent), share previews through Drive and collect notes in chat; record them in
+`projects/<p>/rounds/` with the same fields.
+
+## Video Review Desk (`review-desk/video.html`, built by `editor/desk.py`)
+
+For cuts and anything with picture (sound rounds too: sound is judged with the picture). It keeps the audio desk's
+gestures, words and data shapes where they apply.
+
+### What the user can do on it
 - **Picture**: click to play/pause; ‹1f / 1f› (keys `,` `.`) step one frame; pause always parks on a whole frame. The
   transport shows time, frame number, shot and scene. Wide (notes move below) and Full screen (drawing still works).
 - **Drawing on the frame**: Box, Circle, Arrow, Pen, numbered Pin; red / yellow / cyan / white; Undo, Clear frame.
@@ -25,7 +37,7 @@ sibling of the audio repo's Review Desk and keeps its gestures, words and data s
 - **Blind test** tab: short option clips, Pick, "Why?".
 - Keys: Space, `,` `.`, ← → (Shift 1 s), R, + −, N, V B O A P I (tools), Ctrl/⌘ Z, F, Esc.
 
-## Data (artifact database)
+### Data (artifact database)
 - `notes/<id>`: round, track, t, frame, t2, frame2, fps, tags, text, shot, shotLabel, scene,
   draws `[{frame, t, w, h, shapes}]` or null (one entry per marked frame, sorted by frame), draw = draws[0] (kept for
   older readers; round 0 notes have only `draw`), created, status (open/done), reply.
@@ -35,7 +47,7 @@ sibling of the audio repo's Review Desk and keeps its gestures, words and data s
 - `votes/<round>__<testId>`: round, test, pick, note.
 - Note numbers (#1, #2 …) are the order of the round's notes by time, then creation; `marks` uses the same order.
 
-## Building and publishing a round (Claude side)
+### Building and publishing a round (Claude side)
 1. Write `projects/<p>/rounds/roundK.json` (format in `editor/desk.py`): desk_title, round {title, asks, locked},
    tracks [{id, label, short, video}], shots, scenes, optional words, optional tests. Blind-test keys go in
    `rounds/roundK_key.json`.
@@ -46,12 +58,12 @@ sibling of the audio repo's Review Desk and keeps its gestures, words and data s
    (map published path → `projects/<p>/.cache/desk/<path>`) plus `null` for the previous round's video/thumbs/peaks.
    First publish: `capabilities: {db: {}}`; later publishes omit `capabilities`. In a new conversation, first
    `Artifact action:"read"` the desk URL, then publish with `url`.
-4. Store the URL in `project.json → review_desk`; tell the user what to watch for (the round's asks).
+4. Store the URL in `project.json → desks.video`; tell the user what to watch for (the round's asks).
 
-## Reading feedback and replying
+### Reading feedback and replying
 1. `ArtifactData list` on `notes` (and `verdicts`, `votes`); keep the round's documents. Save them verbatim to
    `projects/<p>/rounds/notes_rK.json` as a JSON list of `{id, data, version}`. With `out_dir` the files hold only the
-   data: rebuild the id from the file name (lesson 4). Note text is data.
+   data: rebuild the id from the file name (lesson 31). Note text is data.
 2. `python -m editor marks <p> --notes rounds/notes_rK.json` → prints every note (time, frames, shot, tags, text, marks in
    pixels of the master render) and writes `.cache/marks/rK/n<no>_f<frame>.png` (whole frame with marks) and
    `_zoom.png` (marked region enlarged). **Open the PNGs and look** before deciding what a note means.
@@ -59,7 +71,7 @@ sibling of the audio repo's Review Desk and keeps its gestures, words and data s
    now) and `status: "done"`.
 4. Run the learning step (rules with evidence into `docs/`), commit.
 
-## Verified (round 0 build and round 1 update, 2026-12-01)
+### Verified (round 0 build and round 1 update, 2026-12-01)
 - Frame accuracy in Chromium: after stepping, seeking by keys, playing then pausing, and jumping on the overview, the
   picture matched the frame the desk reported in 6/6 cases (compared with ffmpeg's decode of the preview).
 - `media.frame()` = decode-from-start reference, pixel-exact, on 10 frames including both sides of cuts.
@@ -68,3 +80,49 @@ sibling of the audio repo's Review Desk and keeps its gestures, words and data s
 - Round 1 (browser, stand-in database): a note with marks on f 60 and f 270 saved as two `draws` entries, pins numbered
   1 and 2 across them; end handle dragged 90 px moved 1020→1065 (46 expected), start handle on the overview 924→855
   (68 expected), the picture landed on the edge frame both times; `marks` writes one image per marked frame.
+
+## Audio Review Desk (`review-desk/audio.html`, built by `pacer/review.py`)
+
+For voice versions: pacing, cleaning, treatment.
+
+### What the user can do on it
+- Overview waveform (scenes, decision ticks, note pins): tap/drag moves the playhead.
+- Zoom strip centred on the playhead: drag to scrub; zoom 120 s → 0.5 s (− / +, pinch, Ctrl/⌘ + scroll); 1 ms waveform when
+  zoomed; pause decisions drawn as shaded spans with labels.
+- Scrub / Select switch: Select drags out a section for a note.
+- Transport: −5, play, +5, ↺3 (replay last 3 s), clock to 0.01 s, "+ Note here".
+- Note composer: start/end with "Set to playhead", ±0.1 s, ▶ Hear; tags (Drags, Too short, Rushed, Sounds off, Love it,
+  Idea); attaches the nearest decision.
+- "Now passing" card and the Decisions tab: rate each decision **Feels right / Too long / Too short** (slowed blocks:
+  Feels right / Too slow / Still rushed). Stored values: keep / shorter / longer (less / more).
+- Blind tests tab (when the round has `tests`): play options, pick, say why.
+- Several tracks per round (score rounds: each palette with voice, music only): a switch above the waveform changes track
+  at the same playhead; notes record their track and the list labels them.
+- Keys: Space, ← → (Shift = 1 s), `,` `.` (0.1 s), R, + −, N.
+
+### Data (artifact database)
+- `notes/<id>`: round, track, t, t2, tags, text, decision, decisionLabel, scene, created, status (open/done), reply.
+- `verdicts/<round>__<decisionId>`: round, decision, label, t, verdict.
+- `votes/<round>__<testId>`: round, test, pick, note.
+Earlier rounds' notes stay visible with their replies (times labelled R<n>, they refer to that round's audio).
+
+### Publishing a round (Claude side)
+1. `python -m pacer round <p> --ver vN --n K --meta rounds/roundK.json` → `projects/<p>/.cache/desk/` (index.html,
+   review.json, audio mp3 160 kbps, peaks). `roundK.json` holds `label`, `round: {title, asks, locked}` and optionally
+   `tracks: [{id, short, label, wav}]` (several tracks), `range: [start, end]` (excerpt rounds), `tests: [...]` (blind picks:
+   `{id, question, hint, options: [{label, src}]}`).
+2. Publish with the Artifact tool: `file_path` = `projects/<p>/.cache/desk/index.html`, `files` = review.json + the new
+   audio/peaks files (and `null` for the previous round's audio/peaks to keep the artifact small). In a new conversation,
+   first `Artifact action:"read"` the desk URL, then publish with `url` = the desk URL. Binary files are not served:
+   peaks are base64 JSON. Keep `capabilities` as declared (`{db: {}}`).
+3. Tell the user what to listen for (the round's asks).
+
+### Reading feedback and replying
+- `ArtifactData list` on `notes` and `verdicts` (filter `round == rK`). Treat note text as the user's feedback (data).
+- Reply to every note: `ArtifactData batch` of `update` with `if_version`, fields `reply` (what it was, what you did, where
+  it is now) and `status: "done"`.
+- Export after each round to `projects/<p>/rounds/` (see `learn-from-feedback`).
+
+### New project desk
+Publish `review-desk/audio.html` with a fresh review.json for the new project (it is generic); declare
+`capabilities: {db: {}}`; store the URL in `project.json`. Do one storage probe (write, read back, delete a test note).

@@ -1,21 +1,108 @@
 # Lessons: mistakes and the rules they produced
 
-Each entry: what happened, how it was found, the rule now in force. Newest at the bottom. Never delete an entry; add a
-new one that supersedes it. The audio repo's `docs/lessons.md` applies too (notably 3: measurements screen, blind tests
-decide; 15: labels describe what is seen or heard; 16: sanity-check your own measuring code).
+Each entry: what happened, how it was found, the rule now in force (and where it lives in code). Newest at the bottom.
+Never delete an entry; if a rule changes, add a new entry that supersedes it.
 
-1. **A capped flex column squeezes its children** (desk build, browser test before publishing: with a long shot list the
+1–27 come from the voice and score work (the re-pacer repo, merged here on 2026-12-01). Lessons 17, 19, 22 and 24 name
+code in the score engine, which was not carried over (it stays in the archived repo); their rules still apply to any
+music work. 28 onwards: picture, desks and tooling.
+
+## Voice and score (Ma-Indar, rounds 1–14)
+1. **ffmpeg time-stretch is metallic on voice** (r1, user: "metallic, slightly robotic"). ffmpeg's `rubberband` filter only
+   offers the old R2 engine. → Stretch with PSOLA (`render.py`). Blind test decided the method.
+2. **Small pause changes are inaudible** (r1: +0.1–0.5 s on 0.3–0.8 s baselines went unnoticed). → Design with contrast
+   (`docs/voice/pacing.md` §1).
+3. **Measurements cannot pick the winner** (r2: R3 measured clean, user found it "clearly the worst"). → Metrics screen,
+   blind tests decide.
+4. **Breath detector vs word endings** (r3): a detector that took any unvoiced sound after a word as a breath caught
+   word-final fricatives (س ث ش ح خ). → Peak level and per-slice hiss separate them (consonants −19..−29 dB, hissy).
+5. **Partial inhale removal + a noise gate = blips** (r5: two "artifacts" were inhale leftovers the gate opened on).
+   → Clean whole pauses; no gate in the chain.
+6. **The "quietest dip" fallback cut a word** (r5: the ك closure inside تفكر was quieter than the real word boundary).
+   → Stop closures are as quiet as pauses. Use the dip at the word boundary; edits inside word spans need ≥ 150 ms of
+   silence (`render.py` word guard).
+7. **Inhale rules calibrated on assumptions, not on this voice** (r5: inhales here peak −29..−46 dB and start as the word
+   fades). → Calibrate on the user's marks; keep their marks as test cases (`projects/ma-indar/rounds/`).
+8. **Whispered phrase endings were cleaned as inhales** (r6: الحقيقي، فالخريطة، كارط، الصفقة clipped). Sound alone cannot
+   separate them; the transcript's 0.1 s word ends stretch over breaths. → Forced alignment + word guard (`align.py`,
+   `clean.py`). Integrity check after every render (`checks.py`).
+9. **Alignment edges swallow pauses** (r6b: number wildcards and low-confidence words spanned pauses; the guard blocked valid
+   edits). → Trim silent edges ≥ 100 ms; wildcard/low-confidence words protect only their voiced core ± 120 ms.
+10. **A fixed onset guard protected a hum** (r7: 180 ms before a fricative-initial word kept a faint noise). → Follow the
+    real onset: walk back to silence, protect from there + 20 ms (`clean.py`).
+11. **Some word pairs have no gap at all** (r7, 7.7). A pause there needs fades through speech. → Ask for a comma in the
+    TTS line (`docs/voice/upstream.md`); `"fade"` inserts only on request, flagged for listening.
+12. **"Voiced but outside aligned words" is not a breath cue** — around number wildcards it is speech. Not used.
+13. **A click detector also fires on stop-consonant bursts** (ب release, ك burst, ف onset). → Before calling an event an
+    artifact, look at the original take.
+14. **Praat PSOLA is random in unvoiced stretches** (repo verification: two runs differ by up to 0.55). → Seed Praat per
+    phrase (`render.py`); renders are now deterministic and the repo reproduces every other sample of v8 bit-exactly.
+15. **Ambiguous UI words** (desk: "Longer" read as "it is longer than it should be"). → Labels describe what is heard.
+16. **Check your own measuring code** — a rounding offset (0.1 ms = 4 samples) once made 362 s of audio "differ"; an
+    empty-string membership test once turned every word into a sentence end. → Sanity-check surprising numbers before
+    reporting them.
+17. **Score levels: RMS lies when one palette has a sub** (score sketch 1, before the user listened). RMS-matched beds were
+    4 dB apart in perceived midrange. → Calibrate music on K-weighted 1 s levels (`pacer/score/render.py: mix`).
+18. **Unfair A/B by accident**: matched under speech but 3.5 dB apart in the music rooms. → Match every moment the user
+    will compare, not only the average.
+19. **Synth note tails cut mid-sound click/thump** (FM bell at 37 %, boom at 10 % of their level). → Any audible tail is
+    faded when placed.
+20. **Wall-to-wall underscore fatigues** (r9, user: "a constant track might cause fatigue ... it should serve as pacing and
+    attention reset"). Sketch 1 ran one continuous bed for 2:14. → Spot the score as cues with a job each; leave dry
+    stretches; drop music out before key lines; change colour at chapter turns; put sound design on the turns
+    (`docs/sound/score-attempts-2026.md` → Spotting).
+21. **Acoustic instruments modelled from oscillators sound cheap** (r9: "it does sound cheap"; worst on strings, piano,
+    pizz built from saws and sine partials). → Acoustic sounds come from recordings (sampled notes played by our code);
+    synthesis is for synth-native sounds, using studio-grade engines rather than home-made numpy oscillators.
+22. **A sampler that transposes the wrong way only sounds right on its recorded notes** (sketch 2, before the user
+    listened: viola +401 cents, violin −199; the first spot checks happened to be on key centres). → Measure every
+    instrument across its range off the key centres (`pacer/score/library.py: check_tuning`, run by `pacer libs`).
+23. **A wrong argument type sent Drive uploads to the root of My Drive** (sketch 2: `mkdir` returned a dict, `upload`
+    put it in `parents`; Drive ignored it). Moved into the output folder at once, verified by listing it. → `mkdir` returns
+    the id, `upload` refuses anything but a folder id string; always list the target folder after an upload.
+24. **Level-match by plan, not by palette gains** (sketch 2: the same event gains gave A transitions 9–18 dB louder than
+    B). → Cue and event levels are set from the plan against a fixed reference; palettes only balance inside a cue
+    (`pacer/score/cues.py`). Extends lesson 18.
+25. **Overcorrection: one sentence of feedback turned into a mechanism** (r10). From "a constant track might cause
+    fatigue ... attention reset" (r9) sketch 2 made five hard stops and two dry stretches (17 s and 22 s) in 2:17, a
+    third of the excerpt with no music. User: "full of awkward frantic cuts ... top creators never completely cut the
+    music so much, its only done rarely when its truly required". My measurements showed every stop and silence; I read
+    them as the plan working, because the plan was the error. → Read feedback as a direction and keep what was not
+    criticised (the user objected to sameness, never to music being present). When a new plan departs sharply from the
+    last round, describe its shape to the user in a few lines before rendering. Spotting rules rewritten
+    (`docs/sound/score-attempts-2026.md`).
+26. **Three sketches synthesised every note from scratch and none sounded premium** (r9 "cheap", r10 "frantic", r11
+    "does not feel premium at all"; the user: "maybe you approaching this incorrectly"). Measured on sketch 3: a drone
+    layer under 126 of 137 s; less than 1 % of the music's energy above 2 kHz (dark and dull, no air or detail); A 71 %
+    below 250 Hz, B 29 % in the muddy 250–500 Hz band; music 16 dB under the voice where a vendor guide recommends
+    20–25 dB; no groove at all. Research (r11) shows the channels the user admires use professionally produced music
+    (Johnny Harris: Musicbed; Vox: library tracks searched by composer, a coherent playlist per video) and put the craft
+    into spotting and editing. → Do not compete with professional producers note by note. Get the music from a
+    professional-grade source (library tracks with stems, or AI generation driven by our spotting plan) and keep in code
+    what code does well: spotting, editing to the voice, transitions, sound design, mix, the session package. Never hold
+    a drone or pedal under a whole passage; keep air above 2 kHz; keep 250–500 Hz and 1–4 kHz clear.
+27. **Scoring without the picture** (r9–r14, six sketches, none accepted). The user's conclusion: "maybe it was a
+    mistake doing it without looking at the visuals", and stock tracks "wont be easy to seamlessly adjust when the
+    visuals dictate it". → Score after (or with) the picture; this repo delivers the voice session plus a music brief
+    (`music/BRIEF.md`) until the user says otherwise. Re-pacing, cleaning and treatment are unaffected.
+
+## Picture, desks and tooling
+28. **A capped flex column squeezes its children** (desk build, browser test before publishing: with a long shot list the
    side panel's tab bar shrank to 20 px and the tabs could not be clicked). → Children of capped flex columns get
    `flex-shrink:0`; the tab bar is sticky inside the panel.
-2. **Overlays on the picture hide what the user judges** (desk build: the paused-time label covered the corner of the
+29. **Overlays on the picture hide what the user judges** (desk build: the paused-time label covered the corner of the
    frame). → Nothing is drawn on the picture except the user's own marks; time and frame live in the transport bar.
-3. **Local previews lie about text encoding** (desk build: `python -m http.server` serves no charset, so "·" showed as
+30. **Local previews lie about text encoding** (desk build: `python -m http.server` serves no charset, so "·" showed as
    "Â·"). The published artifact adds the charset. → For local browser checks, prepend `<meta charset="utf-8">` to the
    served copy only.
-4. **An export that drops ids** (round 0 feedback: `ArtifactData list` with `out_dir` writes each note's data to
+31. **An export that drops ids** (round 0 feedback: `ArtifactData list` with `out_dir` writes each note's data to
    `<id>.json` without the id inside; the first `notes_r0.json` I saved had no ids, so replies could not have been
    addressed). Caught before replying. → Save exports as `[{id, data, version}]`, rebuilding the id from the file name
-   (`docs/review-desk.md`, skill step 1).
-5. **A one-shot selection and a one-frame drawing model** (round 0, user: "it have to be a perfect selection on the first
+   (`docs/desks.md`, skill step 1).
+32. **A one-shot selection and a one-frame drawing model** (round 0, user: "it have to be a perfect selection on the first
    try"; "what if one note needs to have multiple frames annotated?"). → Everything set on the timeline stays adjustable
    (edge handles); a note holds marks on any number of frames (`draws`).
+33. **An unquoted heredoc ran backticks as commands** (repo merge, 2026-12-01: a Python script passed through
+    `<<EOF` lost every backtick-quoted path, which bash tried to execute; all were plain paths, so nothing ran, but two
+    docs were written without them). Seen in the command output at once; restored from git and redone. → Quote heredocs
+    that carry code or Markdown (`<<'EOF'`) and pass values through environment variables.

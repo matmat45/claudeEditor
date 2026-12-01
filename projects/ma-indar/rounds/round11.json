@@ -1,0 +1,29 @@
+{
+ "label": "Score sketch 3",
+ "range": [0, 137.2],
+ "tracks": [
+  {"id": "sk3_A_mix",   "short": "A + voice",  "label": "Score sketch 3 · direction A with voice",  "wav": "renders/score/sk3_A_mix.wav"},
+  {"id": "sk3_B_mix",   "short": "B + voice",  "label": "Score sketch 3 · direction B with voice",  "wav": "renders/score/sk3_B_mix.wav"},
+  {"id": "sk3_A_music", "short": "A music",    "label": "Score sketch 3 · direction A, music only", "wav": "renders/score/sk3_A_music.wav"},
+  {"id": "sk3_B_music", "short": "B music",    "label": "Score sketch 3 · direction B, music only", "wav": "renders/score/sk3_B_music.wav"}
+ ],
+ "tests": [
+  {"id": "direction", "question": "Which production direction should the score take?",
+   "hint": "Same composition, same dynamics, matched in loudness section by section; only the instruments and sound sources differ. Pick one and say why. I'll tell you what each one is after you pick.",
+   "options": [{"label": "A", "src": "audio/sk3_A_mix.mp3"}, {"label": "B", "src": "audio/sk3_B_mix.mp3"}]}
+ ],
+ "round": {
+  "title": "Score sketch 3: one continuous score that follows the story",
+  "asks": [
+   "Does the music now carry the pacing: does its energy and emotion change with the story (hook tension, calm backstory, the weight of Al Haouz, momentum, the answer, the evidence, the verdict), without ever dropping out?",
+   "Under the key lines (the hook question, the 'how do you reach every citizen' question, the dates) the music thins instead of stopping. Do those lines land, and does it still feel natural?",
+   "Pick a direction in the Blind tests tab (A or B) and say why. Mark anything that sounds cheap, boring, distracting or unnatural."
+  ],
+  "locked": [
+   ["Voice", "v9, unchanged"],
+   ["Composition", "7 sections in D minor that hand off with overlaps; a theme built from the alert interval (A-D-E-D) that appears as the hook's alert motif, low piano in Al Haouz, a melody that darkens with the floods, a rising line in 'connect the dots', and resolves to D major in the scene break"],
+   ["Dynamics", "set by the plan, section by section: hook builds, backstory calmer, Al Haouz quietest, momentum, the answer lighter, evidence and the build the loudest, the verdict releases, music softly into scene 3; 4-5 dB thinner under the key lines"],
+   ["Level rule", "While both play, the music sits about 16 dB under the voice on average (10-20 dB depending on the section), ducked 4 dB more under speech. Mix at -14 LUFS"]
+  ]
+ }
+}

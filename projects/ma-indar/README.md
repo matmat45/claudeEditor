@@ -1,0 +1,50 @@
+# ما-إنذار (Ma-Indar)
+
+Faceless investigative explainer in Moroccan Darija about Morocco's cell-broadcast emergency alerts. 74 directed blocks in
+10 scenes. Take: Gemini TTS → RVC v2 (40k), one continuous file, 10:31.86 mono 40 kHz.
+
+**Status (2026-12-01):** voice done, **v9** delivered as a voice session without a score (`session/`, with
+`session/music/BRIEF.md`). Six score sketches (r9–r14) were rejected or set aside; the score moves to the picture stage.
+Picture: not started. Checkpoint: `project.json → status`.
+
+Audio Review Desk: https://claude.ai/artifact/4gdXJD8e6a27nzUsp7vqHm (private to the user). Drive: see `project.json`.
+
+## Files
+| path | what |
+|---|---|
+| `project.json` | Drive ids (take, script, transcript export, folders, previews), desk URL, status |
+| `script/m-indar_directed.md` | the directed TTS script (blocks, styles, listener map) |
+| `data/words.tsv` | Gemini transcript words (0.1 s) |
+| `data/map.json` | pause map: 225 gaps, block boundaries |
+| `data/words_aligned.json` | forced alignment of all 1,484 script words |
+| `data/clicks.json`, `clean_zones.json`, `declick.json` | cleaning record |
+| `edits/edits_v1..v9.json` | decision lists (history; formats evolved, see below) |
+| `renders/paced_v9.log.json` | current render log (copy map); v8 and `renders/history/` older logs |
+| `rounds/` | Review Desk state, feedback export (r5–r8), blind tests and chat feedback (r1–r4) |
+| `session/` | editor session package (v9) |
+| (archived) | score plans, palettes and sketch logs stayed in the re-pacer repo; Drive ids under `project.json → archive` |
+
+## History (what each round taught)
+| round | version | what changed | user feedback |
+|---|---|---|---|
+| r1 | v1 | +0.1–0.5 s on 35 pauses, R2 stretch on 4 blocks | stretches metallic; pauses unnoticed except the opener |
+| r2 | v2 | contrast redesign: 104 decisions, scene breaks 2.5–4 s; stretch blind test | PSOLA (B); "some feel a bit draggy … music" |
+| r3 | v3/v4 | PSOLA back; inhale level blind test | inhales removed (B) |
+| r4 | v5 | voice realism chain blind test | chain C |
+| — | — | Review Desk built (scrub, zoom, notes, ratings) | "UI is great" + asked for scrub/zoom |
+| r5 | v5 | first desk round | 10 inhales, 8 artifacts, a cut word (تفكر), remove 8.6, 2.1→2.2 too long |
+| r6 | v6 | pause cleaner, no gate, de-click, 8.6 removed | 4 whispered word endings clipped |
+| r7 | v7 | forced alignment + word guard | pauses around "حي ولا عمالة", 7.7 rushed, a hum, 3 ratings |
+| r8 | v8 | onset rule, new pauses, faded 7.7 beat | signed off; 8.3→8.4 too long |
+| r9 | v9 + score sketch 1 | 8.3→8.4 2.0 s; score plan + two palettes on 0:00–2:14 | no pick: "it does sound cheap"; a constant track fatigues, music should pace and reset attention (refs: James Jani, Johnny Harris, Sam Ellis) |
+| r10 | v9 + score sketch 2 | 5 cues with drop-outs and transitions, 66 % music; A electronic vs B hybrid organic (blind) | rejected, no pick: "full of awkward frantic cuts ... top creators never completely cut the music so much" |
+| r11 | v9 + score sketch 3 | one continuous composed score (7 overlapping sections, theme, plan-set dynamics, thinning under key lines); A vs B blind | rejected, both: "that drone becomes annoying ... does not feel premium at all ... maybe you approaching this incorrectly" → research, change of approach proposed |
+| r12 | v9 + score sketch 4 | real tracks (Scott Buckley, CC BY) retargeted to the story: thinking/feeling map, beat splice, fader rider, 20 dB under voice | "other than this orchestra stuff, it feels too classic for me" |
+| r13 | v9 + score sketch 5 | modern beats and electronic ambient (Broke For Free, Zabriskie, Kai Engel; CC BY) retargeted | one note: hook "too distracting" |
+| r14 | v9 + score sketch 6 | calmer hook, blind A/B (Tumult vs Zabriskie) | no pick: score moved to the editing phase; voice-only session v9 delivered |
+
+## Decision-list format history
+- v1: `gaps` as `[after, before, target, kind, why]` pairs + `stretch` list (old renderer, not runnable with `pacer`).
+- v2–v3: `edits` with `{"gap": id, "target": s}` and `{"t": time}` (v3 adds `stretch`).
+- v6+: `{"at": t, "confirmed": true}` replaces `t`, adds `cut`; v8 adds `"fade"`; `removed_blocks` documents cuts.
+`pacer render` runs v6 and later.

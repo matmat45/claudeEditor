@@ -109,3 +109,12 @@ def frame_slow(src, n, out_png):
     """Reference implementation for checks: decode from the start and keep frame index n."""
     subprocess.run(FF + ['-i', src, '-vf', f"select='eq(n\\,{n})'", '-frames:v', '1', '-fps_mode', 'vfr', out_png], check=True)
     return out_png
+
+
+def screenshot(url, out, width=1440, height=900):
+    """Full-page screenshot of a web page with Playwright (Node). Returns the output path."""
+    js = ("const { chromium } = require('playwright');(async()=>{const b=await chromium.launch();"
+          "const p=await b.newPage({viewport:{width:%d,height:%d}});await p.goto(process.argv[1],{waitUntil:'networkidle',timeout:60000});"
+          "await p.screenshot({path:process.argv[2],fullPage:true});await b.close();})().catch(e=>{console.error(String(e));process.exit(1)});") % (width, height)
+    subprocess.run(['node', '-e', js, url, os.path.abspath(out)], check=True)
+    return os.path.abspath(out)

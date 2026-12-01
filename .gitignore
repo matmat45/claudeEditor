@@ -9,7 +9,12 @@
 *.flac
 *.npy
 projects/*/.cache/
-projects/*/renders/
 __pycache__/
 *.pyc
 .DS_Store
+
+# credentials stay on the machine
+.env
+
+# raw AI Studio exports carry account profile data (commit only data/words.tsv)
+projects/*/script/*_transcript_export.json

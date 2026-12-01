@@ -1,9 +1,17 @@
 {
  "title": "Desk test",
  "title_latin": "",
+ "channel": null,
  "description": "A 72-second clip made in code to try the Video Review Desk (round 0). Not the user's footage.",
- "review_desk": {
-  "url": "https://claude.ai/artifact/X19yjFmpUnecM9nrYnbZUf",
-  "current_round": 1
+ "desks": {
+  "video": {
+   "url": "https://claude.ai/artifact/X19yjFmpUnecM9nrYnbZUf",
+   "rounds": 1
+  }
+ },
+ "status": {
+  "stage": "done: video desk tested in rounds 0–1 and accepted (\"its fine now\")",
+  "next": "nothing; regression data for the desk (rounds/notes_r0.json)",
+  "updated": "2026-12-01"
  }
 }

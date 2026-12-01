@@ -1,0 +1,596 @@
+<title>Ma-Indar Review Desk</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one studio console column. Player (overview + zoomable scrub strip + "now passing" card) on top,
+   review lists below in tabs, transport pinned to the bottom edge so it is always under the thumb. */
+:root{
+  --bg:#edf1f1; --surface:#ffffff; --surface-2:#e2e9ea; --line:#cdd7d9; --ink:#13202a; --ink-2:#4b5c65; --ink-3:#71838b;
+  --accent:#0c676c; --accent-ink:#ffffff; --accent-soft:#d4e8e7;
+  --wave:#9db1b6; --wave-played:#0c676c; --scene-band:#e5ebec;
+  --k-scene:#4a46b5; --k-beat:#b9730b; --k-stretch:#ab2f7b; --k-tighten:#2e7a33; --k-note:#cf432d; --k-cut:#5b6b74;
+  --ok:#2e7a33; --warn:#b9730b; --bad:#bb3628;
+  --f-ui:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-head:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --f-ar:"IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,sans-serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1416; --surface:#151f23; --surface-2:#1c292e; --line:#2a3a40; --ink:#e3ebed; --ink-2:#a0b3b9; --ink-3:#7c9097;
+  --accent:#3bb3ac; --accent-ink:#04201e; --accent-soft:#173b3b;
+  --wave:#3d555b; --wave-played:#3bb3ac; --scene-band:#18262a;
+  --k-scene:#9592f2; --k-beat:#e6a53f; --k-stretch:#e670b6; --k-tighten:#70c274; --k-note:#ff7c64; --k-cut:#9fb1b9;
+  --ok:#70c274; --warn:#e6a53f; --bad:#ff7c64; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1416; --surface:#151f23; --surface-2:#1c292e; --line:#2a3a40; --ink:#e3ebed; --ink-2:#a0b3b9; --ink-3:#7c9097;
+  --accent:#3bb3ac; --accent-ink:#04201e; --accent-soft:#173b3b;
+  --wave:#3d555b; --wave-played:#3bb3ac; --scene-band:#18262a;
+  --k-scene:#9592f2; --k-beat:#e6a53f; --k-stretch:#e670b6; --k-tighten:#70c274; --k-note:#ff7c64; --k-cut:#9fb1b9;
+  --ok:#70c274; --warn:#e6a53f; --bad:#ff7c64; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.lab{display:inline-flex;flex-wrap:wrap;gap:4px 6px;align-items:baseline;color:var(--ink);min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-ui);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:18px 108px}
+.wrap{max-width:1060px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--f-head);margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.ar{font-family:var(--f-ar)}
+.eyebrow{font:500 11px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 18px}
+.top h1{font-size:26px;font-weight:600;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.top h1 .ar{font-weight:500}
+.top h1 .latin{color:var(--ink-3);font-size:16px;font-family:var(--f-mono);font-weight:400}
+.round{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:var(--surface-2);font-size:13px;color:var(--ink-2)}
+.chip.round-n{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.store{font-size:12.5px;color:var(--ink-3)}
+.store.err{color:var(--bad)}
+.banner{border:1px solid var(--bad);color:var(--ink);background:var(--surface);border-radius:var(--r);padding:10px 14px;font-size:14px}
+
+/* player */
+.player{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.cv-wrap{position:relative;width:100%}
+canvas{display:block;width:100%;touch-action:none;border-radius:6px;user-select:none;-webkit-user-select:none}
+#ov{height:84px;cursor:pointer}
+#dt{height:150px;background:var(--surface-2);cursor:grab}
+#dt.grabbing{cursor:grabbing}
+#dt.select{cursor:crosshair}
+.cv-head{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.hint{font-size:12.5px;color:var(--ink-3)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink-2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.zoombar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.zctl{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.zctl button{border:0;background:var(--surface);min-width:36px;height:34px;font:600 16px var(--f-mono)}
+.zctl button+button,.zctl span+button{border-left:1px solid var(--line)}
+.zctl span{padding:0 10px;font:500 13px var(--f-mono);min-width:64px;text-align:center;border-left:1px solid var(--line);line-height:34px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:0 12px;height:34px;font-size:13px;color:var(--ink-2)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.seg.tracks{align-self:flex-start;max-width:100%;overflow-x:auto;flex-wrap:nowrap}
+.seg.tracks button{white-space:nowrap;height:36px;padding:0 14px;font-size:13.5px}
+
+/* now-passing card */
+.now{border-top:1px solid var(--line);padding-top:10px;display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center}
+.now .what{min-width:0;display:flex;flex-direction:column;gap:2px}
+.now .line1{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.now .why{font-size:13.5px;color:var(--ink-2)}
+.kdot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+.verd{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
+.verd button{border:0;background:transparent;padding:6px 11px;font-size:13px;color:var(--ink-2);min-height:34px}
+.verd button+button{border-left:1px solid var(--line)}
+.verd button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.verd button[data-v="shorter"][aria-pressed="true"],.verd button[data-v="less"][aria-pressed="true"]{background:var(--warn);color:var(--surface)}
+.verd button[data-v="longer"][aria-pressed="true"],.verd button[data-v="more"][aria-pressed="true"]{background:var(--k-scene);color:var(--surface)}
+.verd button:disabled{opacity:.45;cursor:not-allowed}
+
+/* composer */
+.composer{background:var(--surface);border:2px solid var(--accent);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.composer .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tpoint{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 6px 4px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.tpoint .mono{font-size:15px;min-width:74px}
+.sm{border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:3px 9px;min-height:32px;font-size:13px}
+.sm.mono{font-family:var(--f-mono)}
+.tagbtn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:13px;min-height:32px}
+.tagbtn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);font-weight:500}
+textarea{width:100%;min-height:76px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:9px 11px;font:15px/1.45 var(--f-ui)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 14px;min-height:38px;font-size:14px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.attach{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13.5px;color:var(--ink-2)}
+
+/* tabs + panels */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{border:0;background:none;padding:9px 14px;font-weight:500;color:var(--ink-2);border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs .count{font:500 12px var(--f-mono);color:var(--ink-3);margin-left:4px}
+.panel{display:flex;flex-direction:column;gap:10px}
+.empty{border:1px dashed var(--line);border-radius:var(--r);padding:18px;color:var(--ink-2);font-size:14px;background:var(--surface)}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+
+.note,.dec{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start}
+.dec.hl{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.tbtn{font:500 13px var(--f-mono);font-variant-numeric:tabular-nums;border:1px solid var(--line);background:var(--surface-2);border-radius:6px;padding:4px 8px;min-width:72px;text-align:center}
+.tbtn:hover{border-color:var(--accent)}
+.body{min-width:0;display:flex;flex-direction:column;gap:4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--ink-2)}
+.tag{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--surface-2);color:var(--ink-2)}
+.tag.k{color:var(--surface)}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere}
+.reply{border-left:3px solid var(--accent);padding:4px 10px;background:var(--accent-soft);border-radius:0 6px 6px 0;font-size:14px}
+.reply b{font-family:var(--f-head);font-weight:600}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.link{border:0;background:none;padding:2px 0;color:var(--ink-3);font-size:13px;text-decoration:underline;text-underline-offset:2px}
+.link.danger{color:var(--bad)}
+.dec .ch{font:500 13px var(--f-mono);color:var(--ink)}
+.dec .why{font-size:13.5px;color:var(--ink-2)}
+.dec .foot{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-top:2px}
+.scene-h{display:flex;align-items:baseline;gap:10px;margin-top:8px}
+.scene-h h3{font-size:16px}
+.scene-h .mono{color:var(--ink-3);font-size:12.5px}
+
+.round-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.round-card h3{font-size:16px}
+.round-card ol,.round-card ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:72ch}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;font-size:14px}
+.kv dt{font-weight:600}
+.kv dd{margin:0;color:var(--ink-2);min-width:0}
+
+.test{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.opt[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft)}
+
+/* transport */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.transport{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.transport .in{max-width:1060px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.tp{border:1px solid var(--line);background:var(--surface);border-radius:999px;min-width:42px;height:42px;display:grid;place-items:center;font:500 13px var(--f-mono);padding:0 6px}
+.tp.play{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);min-width:52px;height:52px}
+.tp svg{width:20px;height:20px;fill:currentColor}
+.clock{display:flex;flex-direction:column;min-width:0;flex:1}
+.clock .t{font:500 16px var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.clock .sc{font-size:12.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.addnote{white-space:nowrap}
+@media (max-width:560px){
+  .top h1{font-size:22px}
+  .tp{min-width:38px;height:38px}
+  .now{grid-template-columns:1fr}
+  .addnote .long,.clock .tot{display:none}
+  #dt{height:136px}
+}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">Review desk</div>
+      <h1><span class="ar" lang="ar" dir="rtl" id="pname">ما-إنذار</span><span class="latin" id="plat">Ma-Indar</span></h1>
+    </div>
+    <div class="round">
+      <span class="chip round-n" id="roundN">Round</span>
+      <span class="chip" id="roundT">Loading…</span>
+      <span class="store" id="store">Connecting to notes…</span>
+    </div>
+  </header>
+
+  <div class="banner" id="dbBanner" hidden></div>
+
+  <section class="player" aria-label="Player">
+    <div class="seg tracks" id="trackBar" role="group" aria-label="Tracks" hidden></div>
+    <div class="cv-head"><span class="eyebrow" id="trackLabel">Track</span><span class="hint" id="ovHint">Tap or drag to move the playhead</span></div>
+    <div class="cv-wrap"><canvas id="ov" aria-label="Whole track waveform with scenes and decisions"></canvas></div>
+    <div class="cv-head">
+      <div class="zoombar">
+        <span class="zctl" aria-label="Zoom"><button id="zOut" aria-label="Zoom out" title="Zoom out (−)">−</button><span id="zLabel">16 s</span><button id="zIn" aria-label="Zoom in" title="Zoom in (+)">+</button></span>
+        <span class="seg" role="group" aria-label="Drag on the zoom strip">
+          <button id="mScrub" aria-pressed="true" title="Drag the waveform to move through time">Scrub</button><button id="mSelect" aria-pressed="false" title="Drag across the waveform to mark a section for a note">Select</button></span>
+      </div>
+      <span class="hint" id="dtHint">Drag to scrub · pinch or Ctrl/⌘ + scroll to zoom</span>
+    </div>
+    <div class="cv-wrap"><canvas id="dt" aria-label="Zoomable waveform centred on the playhead"></canvas></div>
+    <span class="legend">
+      <span><i style="background:var(--k-scene)"></i>Scene break</span>
+      <span><i style="background:var(--k-beat)"></i>Beat opened</span>
+      <span><i style="background:var(--k-tighten)"></i>Tightened</span>
+      <span><i style="background:var(--k-stretch)"></i>Slowed</span>
+      <span><i style="background:var(--k-cut)"></i>Section removed</span>
+      <span><i style="background:var(--k-note)"></i>Your note</span></span>
+    <div class="now" id="now" hidden>
+      <div class="what">
+        <div class="line1"><span class="kdot" id="nowDot"></span><span id="nowLabel" class="lab"></span><span class="mono" id="nowCh"></span></div>
+        <div class="why" id="nowWhy"></div>
+      </div>
+      <div class="actions"><span class="verd" id="nowVerd"></span><button class="btn" id="nowNote">Note on this</button></div>
+    </div>
+  </section>
+
+  <section class="composer" id="composer" hidden aria-label="New note">
+    <div class="row" id="cTimes"></div>
+    <div class="row" id="cTags"></div>
+    <div class="attach" id="cAttachWrap" hidden><input type="checkbox" id="cAttach" checked><label for="cAttach">About decision:</label> <span id="cAttachLabel" class="lab"></span></div>
+    <textarea id="cText" placeholder="What do you hear? e.g. this pause drags, cut it to about 1 s"></textarea>
+    <div class="row"><button class="btn primary" id="cSave">Save note</button><button class="btn" id="cCancel">Cancel</button><span class="store" id="cMsg"></span></div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-notes" aria-selected="true" data-tab="notes">Your notes<span class="count" id="nCount">0</span></button>
+    <button role="tab" id="tab-dec" aria-selected="false" data-tab="dec">Decisions<span class="count" id="dCount"></span></button>
+    <button role="tab" id="tab-tests" aria-selected="false" data-tab="tests" hidden>Blind tests<span class="count" id="tCount"></span></button>
+    <button role="tab" id="tab-round" aria-selected="false" data-tab="round">This round</button>
+  </nav>
+
+  <section class="panel" id="p-notes">
+    <div id="notesList"></div>
+    <button class="link" id="olderToggle" hidden></button>
+  </section>
+  <section class="panel" id="p-dec" hidden>
+    <div class="filters" id="decFilters"></div>
+    <div id="decList"></div>
+  </section>
+  <section class="panel" id="p-tests" hidden><div id="testList"></div></section>
+  <section class="panel" id="p-round" hidden><div id="roundInfo" style="display:flex;flex-direction:column;gap:12px"></div></section>
+</div>
+
+<div class="transport" role="region" aria-label="Transport">
+  <div class="in">
+    <button class="tp" id="bBack" aria-label="Back 5 seconds">−5</button>
+    <button class="tp play" id="bPlay" aria-label="Play"><svg viewBox="0 0 24 24" id="icPlay"><path d="M8 5v14l11-7z"/></svg></button>
+    <button class="tp" id="bFwd" aria-label="Forward 5 seconds">+5</button>
+    <button class="tp" id="bReplay" aria-label="Replay the last 3 seconds" title="Replay the last 3 s (R)">↺3</button>
+    <div class="clock"><span class="t"><span id="clock">0:00.00</span><span class="tot" id="clockTot"> / 0:00</span></span><span class="sc" id="clockScene">—</span></div>
+    <button class="btn primary addnote" id="bNote">+ Note<span class="long"> here</span></button>
+  </div>
+</div>
+<audio id="au" preload="metadata"></audio>
+<audio id="au2" preload="none"></audio>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const au = $('au');
+const S = { cfg:null, track:null, peaks:null, hi:null, hiRate:1000, dur:0, notes:[], verdicts:{}, votes:{}, db:null, dbOk:false,
+            showOlder:true, decFilter:'all', hl:null, span:16, mode:'scrub', scrubT:null, pointers:new Map(), pinch:null,
+            gesture:null, sel:null, composerOpen:false, cTags:new Set(), cT:0, cT2:null, cDec:null, cDecFixed:false };
+const KIND = { scene:'--k-scene', beat:'--k-beat', stretch:'--k-stretch', tighten:'--k-tighten', cut:'--k-cut' };
+const KIND_NAME = { scene:'Scene break', beat:'Beat', stretch:'Slowed', tighten:'Tightened', cut:'Section removed' };
+const TAGS = ['Drags','Too short','Rushed','Sounds off','Love it','Idea'];
+const ZMIN=0.5, ZMAX=120;
+
+const fmt = (t,dec=1) => { if (!isFinite(t)) t=0; t=Math.max(0,t); const m=Math.floor(t/60); let s=(t-m*60); let ss=s.toFixed(dec); if (parseFloat(ss)>=60){ return fmt(Math.ceil(t),dec); } return m+':'+(s<10?'0':'')+ss; };
+const fmt2 = t => fmt(t,2);
+const clamp = (v,a,b) => Math.min(b,Math.max(a,v));
+const el = (tag, attrs={}, ...kids) => { const e=document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs)) { if (v==null) continue; if (k==='class') e.className=v; else if (k==='text') e.textContent=v; else if (k.startsWith('on')) e.addEventListener(k.slice(2),v); else e.setAttribute(k,v); }
+  for (const k of kids) if (k!=null) e.append(k); return e; };
+let colorCache=null;
+const css = () => { if (colorCache) return colorCache; const cs=getComputedStyle(document.documentElement); const g=n=>cs.getPropertyValue(n).trim();
+  colorCache={ wave:g('--wave'), played:g('--wave-played'), band:g('--scene-band'), ink:g('--ink'), ink2:g('--ink-2'), ink3:g('--ink-3'), line:g('--line'),
+    note:g('--k-note'), accent:g('--accent'), surface:g('--surface'), s2:g('--surface-2'), k:Object.fromEntries(Object.entries(KIND).map(([a,b])=>[a,g(b)])) }; return colorCache; };
+const invalidate = () => { colorCache=null; resize(); };
+try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', invalidate); } catch(e){}
+new MutationObserver(invalidate).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+const cur = () => S.scrubT!=null ? S.scrubT : (au.currentTime||0);
+
+/* ---------- labels ---------- */
+function decLabel(d){ const f=document.createDocumentFragment();
+  if (d.block){ f.append(el('span',{class:'mono',dir:'ltr',text:d.block})); if (d.words) f.append(el('span',{class:'ar',lang:'ar',dir:'rtl',text:d.words})); }
+  else f.append(el('span',{text:d.label||''})); return f; }
+const decText = d => d.block ? (d.block + (d.words ? ' ' + d.words : '')) : (d.label||'');
+const decChange = d => d.kind==='stretch' ? (d.label||'').replace(/^Block [\d.]+ /,'') : d.kind==='cut' ? `${d.removed} s removed · new pause ${d.after.toFixed(2)} s` : `pause ${d.before.toFixed(2)} → ${d.after.toFixed(2)} s${d.breath?' · breath moved':''}`;
+const sceneAt = t => { const sc=S.cfg.scenes; let s=sc[0]; for (const x of sc) if (x.t<=t+0.01) s=x; return s; };
+
+/* ---------- canvases ---------- */
+const ov=$('ov'), dt=$('dt'); let ovBins=null;
+function fit(c){ const r=c.getBoundingClientRect(); const d=window.devicePixelRatio||1; const W=Math.max(1,Math.round(r.width*d)), H=Math.max(1,Math.round(r.height*d));
+  if (c.width!==W) c.width=W; if (c.height!==H) c.height=H; const x=c.getContext('2d'); x.setTransform(d,0,0,d,0,0); return {x,w:r.width,h:r.height}; }
+function resize(){ if (!S.peaks) { draw(); return; } const w=ov.getBoundingClientRect().width; const n=Math.max(1,Math.floor(w)); ovBins=new Float32Array(n);
+  const per=S.peaks.length/n; for (let i=0;i<n;i++){ let m=0; const a=Math.floor(i*per), b=Math.max(a+1,Math.floor((i+1)*per)); for (let j=a;j<b&&j<S.peaks.length;j++) if (S.peaks[j]>m) m=S.peaks[j]; ovBins[i]=m/255; } draw(); }
+new ResizeObserver(()=>resize()).observe(ov);
+
+function composerMarks(x,X,top,h,C){ if (!S.composerOpen) return; x.save(); x.strokeStyle=C.accent; x.fillStyle=C.accent; x.lineWidth=2; x.setLineDash([4,3]);
+  const a=X(S.cT); if (S.cT2!=null){ const b=X(S.cT2); x.globalAlpha=.16; x.fillRect(a,top,b-a,h-top); x.globalAlpha=1; x.beginPath(); x.moveTo(b,top); x.lineTo(b,h); x.stroke(); }
+  x.beginPath(); x.moveTo(a,top); x.lineTo(a,h); x.stroke(); x.restore(); }
+
+function drawOv(){
+  const {x,w,h}=fit(ov); const C=css(); const now=cur(); const dur=S.dur||1; const X=t=>t/dur*w;
+  x.clearRect(0,0,w,h);
+  const sc=S.cfg.scenes;
+  sc.forEach((s,i)=>{ const a=X(s.t), b=X(i+1<sc.length?sc[i+1].t:dur); if (i%2){ x.fillStyle=C.band; x.fillRect(a,0,b-a,h); } });
+  x.font='500 10px "IBM Plex Mono", monospace'; x.textBaseline='top';
+  sc.forEach((s,i)=>{ const a=X(s.t), b=X(i+1<sc.length?sc[i+1].t:dur); x.fillStyle=C.line; x.fillRect(a,0,1,h); x.fillStyle=C.ink3; if (b-a>14) x.fillText(String(s.n),a+3,2); });
+  // zoom window
+  const za=X(now-S.span/2), zb=X(now+S.span/2); x.fillStyle=C.accent; x.globalAlpha=.10; x.fillRect(za,0,Math.max(2,zb-za),h); x.globalAlpha=1;
+  const mid=h/2+4, amp=(h-22)/2; const px=X(now);
+  if (ovBins) for (let i=0;i<ovBins.length;i++){ const v=ovBins[i]*amp; x.fillStyle = i<px ? C.played : C.wave; x.fillRect(i,mid-v,1,Math.max(1,v*2)); }
+  for (const d of S.cfg.decisions){ x.fillStyle=C.k[d.kind]; const hh=d.kind==='scene'?12:6; x.fillRect(Math.round(X(d.t)),h-hh,2,hh); }
+  for (const n of curNotes()){ const a=X(n.t); x.fillStyle=C.note; if (n.t2!=null){ x.globalAlpha=.18; x.fillRect(a,0,X(n.t2)-a,h); x.globalAlpha=1; }
+    x.beginPath(); x.moveTo(a-5,0); x.lineTo(a+5,0); x.lineTo(a,7); x.fill(); }
+  const g=S.gesture; if (g&&g.kind==='select'&&g.cv===ov&&g.moved){ const a=X(Math.min(g.t0,g.t1)), b=X(Math.max(g.t0,g.t1)); x.fillStyle=C.accent; x.globalAlpha=.22; x.fillRect(a,0,b-a,h); x.globalAlpha=1; }
+  composerMarks(x,X,0,h,C);
+  x.fillStyle=C.ink; x.fillRect(Math.round(px)-1,0,2,h);
+}
+const TICKS=[0.01,0.02,0.05,0.1,0.2,0.5,1,2,5,10,15,30,60];
+function tickLabel(t,step){ const dec = step<0.1?2:(step<1?1:0); const m=Math.floor(t/60+1e-9); const s=t-m*60; const ss=s.toFixed(dec); return m+':'+(s<10-1e-9?'0':'')+ss; }
+function drawDt(){
+  const {x,w,h}=fit(dt); const C=css(); const now=cur(); const span=S.span; const a=now-span/2, b=now+span/2; const X=t=>(t-a)/span*w;
+  x.clearRect(0,0,w,h); const top=22, bot=18, mid=top+(h-top-bot)/2, amp=(h-top-bot)/2-2;
+  // outside the track
+  x.fillStyle=C.surface; if (a<0) x.fillRect(0,0,X(0),h); if (b>S.dur) x.fillRect(X(S.dur),0,w-X(S.dur),h);
+  // pause spans
+  for (const d of S.cfg.decisions){ if (d.kind==='stretch') continue; const s=d.t, e=d.t+d.after; if (e<a||s>b) continue;
+    x.fillStyle=C.k[d.kind]; x.globalAlpha=.14; x.fillRect(X(s),top,X(e)-X(s),h-top-bot); x.globalAlpha=1; }
+  // waveform
+  const hi=S.hi, R=S.hiRate;
+  for (let px=0; px<w; px++){ const t0=a+px/w*span, t1=a+(px+1)/w*span; if (t1<0||t0>S.dur) continue;
+    let top_,bot_;
+    if (hi){ let i0=Math.max(0,Math.floor(t0*R)), i1=Math.min(hi.length/2-1,Math.max(i0,Math.ceil(t1*R)-1)); let mn=127,mx=-127;
+      for (let j=i0;j<=i1;j++){ const lo=hi[2*j], up=hi[2*j+1]; if (lo<mn) mn=lo; if (up>mx) mx=up; } if (mx<mn){mn=0;mx=0;}
+      top_=mid-mx/127*amp; bot_=mid-mn/127*amp; }
+    else if (S.peaks){ let m=0; for (let j=Math.max(0,Math.floor(t0*100)); j<=Math.floor(t1*100)&&j<S.peaks.length; j++) if (S.peaks[j]>m) m=S.peaks[j]; const v=m/255*amp; top_=mid-v; bot_=mid+v; }
+    else continue;
+    x.fillStyle = t0<now ? C.played : C.wave; x.fillRect(px,top_,1,Math.max(1,bot_-top_)); }
+  x.fillStyle=C.line; x.fillRect(0,mid,w,1);
+  // ticks
+  const pps=w/span; const step=TICKS.find(s=>s*pps>=70)||60; const minor=step/5;
+  x.font='400 10px "IBM Plex Mono", monospace'; x.textBaseline='top'; x.fillStyle=C.ink3;
+  for (let t=Math.ceil(Math.max(0,a)/minor)*minor; t<=Math.min(b,S.dur); t+=minor){ const p=X(t); const major=Math.abs(t/step-Math.round(t/step))<1e-6;
+    x.fillRect(p,h-bot,1,major?6:3); if (major){ const lb=tickLabel(Math.round(t/step)*step,step); if (p+3+x.measureText(lb).width<=w) x.fillText(lb,p+3,h-bot+5); } }
+  // notes
+  for (const n of curNotes()){ if ((n.t2??n.t)<a||n.t>b) continue; x.fillStyle=C.note; if (n.t2!=null){ x.globalAlpha=.16; x.fillRect(X(n.t),top,X(n.t2)-X(n.t),h-top-bot); x.globalAlpha=1; }
+    x.fillRect(X(n.t)-1,top,2,h-top-bot); x.beginPath(); x.arc(X(n.t),top+5,4,0,7); x.fill(); }
+  // decision markers + labels
+  x.font='500 10.5px "IBM Plex Mono", monospace'; let lastEnd=-1e9;
+  for (const d of S.cfg.decisions){ if (d.t<a-1||d.t>b) continue; const p=X(d.t); x.fillStyle=C.k[d.kind]; x.fillRect(p-1,top,2,h-top-bot);
+    const lab=(d.block||((d.label||'').replace('Scene ','S').replace(/ /g,''))) + (d.kind==='stretch' ? ' slow' : ' '+d.after.toFixed(1)+'s');
+    const tw=x.measureText(lab).width+8; let lx=Math.min(Math.max(p-tw/2,0),w-tw); if (lx<lastEnd+3) continue;
+    x.fillRect(lx,3,tw,16); x.fillStyle=C.surface; x.fillText(lab,lx+4,5); lastEnd=lx+tw; }
+  const g=S.gesture; if (g&&g.kind==='select'&&g.cv===dt&&g.moved){ const p0=X(Math.min(g.t0,g.t1)), p1=X(Math.max(g.t0,g.t1)); x.fillStyle=C.accent; x.globalAlpha=.22; x.fillRect(p0,top,p1-p0,h-top-bot); x.globalAlpha=1; }
+  composerMarks(x,X,top,h-bot,C);
+  // playhead (always centred)
+  x.fillStyle=C.ink; x.fillRect(Math.round(w/2)-1,0,2,h); x.beginPath(); x.moveTo(w/2-6,0); x.lineTo(w/2+6,0); x.lineTo(w/2,7); x.fill();
+}
+let drawQueued=false;
+function draw(){ if (!S.cfg) return; drawOv(); drawDt(); updateClock(); updateNow(); }
+function drawSoon(){ if (drawQueued) return; drawQueued=true; requestAnimationFrame(()=>{ drawQueued=false; draw(); }); }
+
+/* ---------- seeking ---------- */
+let seekQueued=false;
+function seek(t, play){ t=clamp(t,0,Math.max(0,S.dur-0.02)); S.scrubT=null; au.currentTime=t; draw(); if (play) au.play().catch(()=>{}); }
+function scrubTo(t){ S.scrubT=clamp(t,0,Math.max(0,S.dur-0.02)); if (!seekQueued){ seekQueued=true; requestAnimationFrame(()=>{ seekQueued=false; if (S.scrubT!=null) au.currentTime=S.scrubT; }); } drawSoon(); }
+function endScrub(resume){ if (S.scrubT!=null){ au.currentTime=S.scrubT; S.scrubT=null; } if (resume) au.play().catch(()=>{}); draw(); }
+
+/* ---------- gestures ---------- */
+function tAt(cv, clientX){ const r=cv.getBoundingClientRect(); const f=clamp((clientX-r.left)/r.width,0,1);
+  if (cv===ov) return f*S.dur; return cur()-S.span/2+f*S.span; }
+function zoomTo(span){ S.span=clamp(span,ZMIN,ZMAX); $('zLabel').textContent = S.span>=10 ? Math.round(S.span)+' s' : (S.span>=1 ? S.span.toFixed(1).replace(/\.0$/,'')+' s' : S.span.toFixed(2).replace(/0$/,'')+' s'); drawSoon(); }
+$('zIn').onclick=()=>zoomTo(S.span/2); $('zOut').onclick=()=>zoomTo(S.span*2);
+function setMode(m){ S.mode=m; $('mScrub').setAttribute('aria-pressed',String(m==='scrub')); $('mSelect').setAttribute('aria-pressed',String(m==='select'));
+  dt.classList.toggle('select',m==='select'); $('dtHint').textContent = m==='scrub' ? 'Drag to scrub · pinch or Ctrl/⌘ + scroll to zoom' : 'Drag across the waveform to mark a section for a note';
+  $('ovHint').textContent = m==='scrub' ? 'Tap or drag to move the playhead' : 'Drag to mark a section · tap to jump'; }
+$('mScrub').onclick=()=>setMode('scrub'); $('mSelect').onclick=()=>setMode('select');
+
+function down(cv, ev){ if (!S.dur) return; cv.setPointerCapture(ev.pointerId); S.pointers.set(ev.pointerId,ev.clientX);
+  if (cv===dt && S.pointers.size===2){ const xs=[...S.pointers.values()]; S.pinch={d0:Math.max(20,Math.abs(xs[0]-xs[1])),span0:S.span}; if (S.gesture&&S.gesture.wasPlaying&&S.gesture.moved) {} S.gesture=null; S.scrubT=null; return; }
+  if (S.pointers.size>1) return;
+  const wasPlaying=!au.paused;
+  if (S.mode==='select') S.gesture={kind:'select',cv,x0:ev.clientX,t0:tAt(cv,ev.clientX),t1:tAt(cv,ev.clientX),moved:false};
+  else if (cv===dt) S.gesture={kind:'scrub',cv,x0:ev.clientX,start:cur(),moved:false,wasPlaying};
+  else { S.gesture={kind:'seekbar',cv,x0:ev.clientX,moved:false,wasPlaying}; scrubTo(tAt(ov,ev.clientX)); }
+  if (cv===dt) dt.classList.add('grabbing'); }
+function move(cv, ev){ if (!S.pointers.has(ev.pointerId)) return; S.pointers.set(ev.pointerId,ev.clientX);
+  if (S.pinch && S.pointers.size>=2){ const xs=[...S.pointers.values()]; const d=Math.max(20,Math.abs(xs[0]-xs[1])); zoomTo(S.pinch.span0*S.pinch.d0/d); return; }
+  const g=S.gesture; if (!g||g.cv!==cv) return; const dx=ev.clientX-g.x0; if (!g.moved && Math.abs(dx)>4){ g.moved=true; if (g.kind!=='select' && g.wasPlaying) au.pause(); }
+  if (!g.moved) return;
+  if (g.kind==='scrub'){ const w=dt.getBoundingClientRect().width; scrubTo(g.start - dx/w*S.span); }
+  else if (g.kind==='seekbar') scrubTo(tAt(ov,ev.clientX));
+  else { g.t1=tAt(cv,ev.clientX); drawSoon(); } }
+function up(cv, ev){ S.pointers.delete(ev.pointerId); dt.classList.remove('grabbing');
+  if (S.pinch){ if (S.pointers.size<2) S.pinch=null; return; }
+  const g=S.gesture; if (!g||g.cv!==cv) return; S.gesture=null;
+  if (g.kind==='select'){ if (g.moved){ const t1=Math.min(g.t0,g.t1), t2=Math.max(g.t0,g.t1); if (t2-t1>0.05) openComposer(t1,t2); else draw(); } else seek(tAt(cv,ev.clientX)); return; }
+  if (g.kind==='scrub'){ if (!g.moved){ seek(tAt(dt,ev.clientX)); return; } endScrub(g.wasPlaying); return; }
+  if (g.kind==='seekbar'){ endScrub(g.moved && g.wasPlaying); } }
+for (const cv of [ov,dt]){ cv.addEventListener('pointerdown',e=>down(cv,e)); cv.addEventListener('pointermove',e=>move(cv,e));
+  cv.addEventListener('pointerup',e=>up(cv,e)); cv.addEventListener('pointercancel',e=>{ S.pointers.delete(e.pointerId); S.pinch=null; if (S.gesture){ const g=S.gesture; S.gesture=null; endScrub(g.wasPlaying&&g.moved); } }); }
+dt.addEventListener('wheel',ev=>{ if (!S.dur) return; const w=dt.getBoundingClientRect().width;
+  if (ev.ctrlKey||ev.metaKey){ ev.preventDefault(); zoomTo(S.span*Math.exp(ev.deltaY*0.01)); return; }
+  const horiz=Math.abs(ev.deltaX)>Math.abs(ev.deltaY); if (!horiz && !ev.shiftKey) return; ev.preventDefault();
+  const d=horiz?ev.deltaX:ev.deltaY; seek(cur()+d/w*S.span); },{passive:false});
+
+/* ---------- transport ---------- */
+$('bPlay').onclick=()=>{ au.paused ? au.play().catch(()=>{}) : au.pause(); };
+$('bBack').onclick=()=>seek(cur()-5);
+$('bFwd').onclick=()=>seek(cur()+5);
+$('bReplay').onclick=()=>seek(cur()-3,true);
+$('bNote').onclick=()=>openComposer(cur(),null);
+const icon=p=>{ $('icPlay').innerHTML = p ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>'; $('bPlay').setAttribute('aria-label',p?'Pause':'Play'); };
+au.addEventListener('play',()=>{icon(true);loop();}); au.addEventListener('pause',()=>{icon(false);draw();});
+au.addEventListener('seeked',()=>{ if (S.scrubT==null) draw(); }); au.addEventListener('loadedmetadata',()=>{ if (isFinite(au.duration)&&au.duration>0) S.dur=au.duration; resize(); });
+let raf=0; function loop(){ cancelAnimationFrame(raf); const f=()=>{ draw(); if (!au.paused) raf=requestAnimationFrame(f); }; raf=requestAnimationFrame(f); }
+function updateClock(){ $('clock').textContent=fmt2(cur()); $('clockTot').textContent=' / '+fmt(S.dur,0); const s=sceneAt(cur()); $('clockScene').textContent=`Scene ${s.n} · ${s.name}`; }
+document.addEventListener('keydown',ev=>{ const tg=ev.target.tagName; if (tg==='TEXTAREA'||tg==='INPUT') return; if (ev.metaKey||ev.ctrlKey||ev.altKey) return;
+  const k=ev.key;
+  if (ev.code==='Space'){ if (tg==='BUTTON') return; ev.preventDefault(); $('bPlay').click(); }
+  else if (k==='ArrowLeft'){ ev.preventDefault(); seek(cur()-(ev.shiftKey?1:5)); }
+  else if (k==='ArrowRight'){ ev.preventDefault(); seek(cur()+(ev.shiftKey?1:5)); }
+  else if (k===','){ ev.preventDefault(); seek(cur()-0.1); }
+  else if (k==='.'){ ev.preventDefault(); seek(cur()+0.1); }
+  else if (k==='+'||k==='='){ ev.preventDefault(); zoomTo(S.span/2); }
+  else if (k==='-'||k==='_'){ ev.preventDefault(); zoomTo(S.span*2); }
+  else if (k==='r'||k==='R'){ ev.preventDefault(); $('bReplay').click(); }
+  else if (k==='n'||k==='N'){ ev.preventDefault(); $('bNote').click(); } });
+
+/* ---------- now-passing card ---------- */
+function nearestDec(t, win=4){ let best=null, bd=1e9; for (const d of S.cfg.decisions){ const span = d.kind==='stretch'?0:d.after; const dd = t<d.t ? d.t-t : (t<=d.t+span ? 0 : t-(d.t+span)); if (dd<bd){bd=dd;best=d;} } return bd<=win?best:null; }
+let nowId=null;
+function updateNow(){ const d=nearestDec(cur()); if (!d){ $('now').hidden=true; nowId=null; return; } $('now').hidden=false;
+  if (nowId===d.id && !S._verdDirty) return; nowId=d.id; S._verdDirty=false;
+  $('nowDot').style.background=`var(${KIND[d.kind]})`; $('nowLabel').replaceChildren(el('b',{text:KIND_NAME[d.kind]}), decLabel(d));
+  $('nowCh').textContent=decChange(d); $('nowWhy').textContent=d.why||''; $('nowVerd').replaceChildren(...verdButtons(d)); $('nowNote').onclick=()=>openComposer(d.t,null,d); }
+
+/* ---------- verdicts ---------- */
+// stored values say what to DO (shorter = cut the pause); labels say what you HEAR
+const VOPTS = d => d.kind==='stretch' ? [['keep','Feels right'],['less','Too slow'],['more','Still rushed']] : [['keep','Feels right'],['shorter','Too long'],['longer','Too short']];
+const vKey = d => `${S.cfg.round.id}__${d.id}`;
+function verdButtons(d){ const v=(S.verdicts[vKey(d)]||{}).verdict;
+  return VOPTS(d).map(([k,l])=>el('button',{'data-v':k,'aria-pressed':String(v===k),disabled:S.dbOk?null:'', onclick:()=>setVerdict(d,k)},l)); }
+async function setVerdict(d,v){ if (!S.db) return; const k=vKey(d); const c=(S.verdicts[k]||{}).verdict; const ref=S.db.doc('verdicts/'+k);
+  try { if (c===v) await ref.delete(); else await ref.set({round:S.cfg.round.id, decision:d.id, label:decText(d), t:d.t, verdict:v, updated:Date.now()}); }
+  catch(e){ storeMsg('Could not save that rating. Try again.',true); } }
+
+/* ---------- composer ---------- */
+function openComposer(t,t2,dec){ S.composerOpen=true; $('composer').hidden=false; S.cT=clamp(t,0,S.dur); S.cT2=t2!=null?clamp(t2,0,S.dur):null; S.cTags.clear(); $('cText').value=''; $('cMsg').textContent='';
+  S.cDecFixed=!!dec; S.cDec = dec || nearestDec(S.cT, S.cT2!=null ? 0.6 : 1.5); renderComposer(); draw();
+  $('composer').scrollIntoView({block:'nearest',behavior:'smooth'}); }
+function closeComposer(){ S.composerOpen=false; $('composer').hidden=true; draw(); }
+function setCT(which,v){ v=clamp(v,0,S.dur); if (which===1) S.cT=v; else S.cT2=v; if (S.cT2!=null && S.cT2<S.cT){ const t=S.cT; S.cT=S.cT2; S.cT2=t; }
+  if (!S.cDecFixed) S.cDec=nearestDec(S.cT, S.cT2!=null?0.6:1.5); renderComposer(); draw(); }
+function tpoint(label,which){ const v = which===1?S.cT:S.cT2;
+  return el('span',{class:'tpoint'}, el('span',{class:'eyebrow',text:label}), el('span',{class:'mono',text:fmt2(v)}),
+    el('button',{class:'sm',title:'Set to the playhead position',onclick:()=>setCT(which,cur())},'Set to playhead'),
+    el('button',{class:'sm mono','aria-label':'0.1 s earlier',onclick:()=>setCT(which,(which===1?S.cT:S.cT2)-0.1)},'−0.1'),
+    el('button',{class:'sm mono','aria-label':'0.1 s later',onclick:()=>setCT(which,(which===1?S.cT:S.cT2)+0.1)},'+0.1'),
+    el('button',{class:'sm',title:'Play from 2 s before',onclick:()=>seek((which===1?S.cT:S.cT2)-2,true)},'▶ Hear')); }
+function renderComposer(){ const T=$('cTimes');
+  if (S.cT2==null) T.replaceChildren(tpoint('At',1), el('button',{class:'link',text:'Make it a section',onclick:()=>{ S.cT2=Math.max(S.cT+1, cur()>S.cT+0.2?cur():S.cT+1); setCT(2,S.cT2); }}));
+  else T.replaceChildren(tpoint('From',1), tpoint('To',2), el('button',{class:'link',text:'Make it a single point',onclick:()=>{ S.cT2=null; setCT(1,S.cT); }}));
+  $('cTags').replaceChildren(...TAGS.map(g=>el('button',{class:'tagbtn','aria-pressed':String(S.cTags.has(g)),onclick:()=>{ S.cTags.has(g)?S.cTags.delete(g):S.cTags.add(g); renderComposer(); }},g)));
+  if (S.cDec){ $('cAttachWrap').hidden=false; $('cAttachLabel').replaceChildren(decLabel(S.cDec), el('span',{class:'mono',text:'('+decChange(S.cDec)+')'})); } else $('cAttachWrap').hidden=true;
+  $('cSave').disabled=!S.dbOk; if (!S.dbOk) $('cMsg').textContent='Notes can’t be saved in this view.'; }
+$('cCancel').onclick=closeComposer;
+$('cSave').onclick=async()=>{ const text=$('cText').value.trim(); if (!text && !S.cTags.size){ $('cMsg').textContent='Add a tag or a few words first.'; return; }
+  const dec = S.cDec && $('cAttach').checked ? S.cDec : null; $('cSave').disabled=true; $('cMsg').textContent='Saving…';
+  try { await S.db.collection('notes').add({ round:S.cfg.round.id, track:S.track.id, t:+S.cT.toFixed(2), t2:S.cT2!=null?+S.cT2.toFixed(2):null, tags:[...S.cTags], text,
+      decision:dec?dec.id:null, decisionLabel:dec?decText(dec):null, scene:sceneAt(S.cT).n, created:Date.now(), status:'open', reply:'' });
+    closeComposer(); switchTab('notes'); }
+  catch(e){ $('cMsg').textContent = e&&e.code==='quota_exceeded' ? 'The notes store is full. Tell Claude in chat.' : 'Could not save. Check your connection and try again.'; }
+  finally { $('cSave').disabled=!S.dbOk; } };
+
+/* ---------- notes list ---------- */
+const curNotes = () => S.notes.filter(n=>n.round===(S.cfg&&S.cfg.round.id) && n.track===(S.track&&S.track.id));
+function renderNotes(){ const mine=S.notes.filter(n=>n.round===S.cfg.round.id).sort((a,b)=>a.t-b.t); const older=S.notes.filter(n=>n.round!==S.cfg.round.id);
+  $('nCount').textContent=mine.length; const L=$('notesList'); L.replaceChildren();
+  if (!mine.length) L.append(el('div',{class:'empty'}, S.dbOk ? 'No notes yet this round. Press “+ Note” while listening, or switch the zoom strip to Select and drag across a section. Your notes land here, and Claude’s replies appear under them.' : 'Notes appear here once storage connects.'));
+  const list = S.showOlder ? [...mine, ...older.sort((a,b)=>(a.round<b.round?1:-1)||a.t-b.t)] : mine;
+  let lastRound=null;
+  for (const n of list){ if (S.showOlder && n.round!==lastRound){ L.append(el('div',{class:'eyebrow',style:'margin-top:8px',text:n.round===S.cfg.round.id?'This round':'Round '+n.round.replace(/^r/,'')})); lastRound=n.round; }
+    const meta=el('div',{class:'meta'});
+    if (S.cfg.tracks.length>1 || n.track!==(S.track&&S.track.id)){ const tr=(S.cfg.tracks.find(x=>x.id===n.track)||{}); meta.append(el('span',{class:'tag',text:tr.short||n.track})); }
+    for (const g of (n.tags||[])) meta.append(el('span',{class:'tag',text:g}));
+    if (n.decisionLabel) meta.append(el('span',{class:'tag',dir:'auto',text:'↳ '+n.decisionLabel}));
+    meta.append(el('span',{class:'tag',text:n.status==='done'?'Addressed':'Open',style:n.status==='done'?'background:var(--accent-soft);color:var(--ink)':null}));
+    const body=el('div',{class:'body'}, meta); if (n.text) body.append(el('div',{class:'txt',dir:'auto',text:n.text}));
+    if (n.reply) body.append(el('div',{class:'reply',dir:'auto'}, el('b',{text:'Claude: '}), n.reply));
+    const del=el('button',{class:'link danger',text:'Delete'}); del.onclick=async()=>{ if (del.dataset.armed){ try{ await S.db.doc('notes/'+n.id).delete(); }catch(e){ storeMsg('Could not delete. Try again.',true);} } else { del.dataset.armed='1'; del.textContent='Confirm delete'; setTimeout(()=>{ if (del.isConnected){ delete del.dataset.armed; del.textContent='Delete'; } },4000); } };
+    if (S.dbOk) body.append(el('div',{class:'actions'}, del));
+    const isCur=n.round===S.cfg.round.id;
+    const tb=el('button',{class:'tbtn',text:(isCur?'':'R'+n.round.replace(/^r/,'')+' ')+fmt2(n.t),title:isCur?'Play from 2 s before':'Time in round '+n.round.replace(/^r/,'')+'’s audio; the reply says where it is now',disabled:isCur?null:'',onclick:()=>{ if (isCur) seek(n.t-2,true); }});
+    if (n.t2!=null) tb.append(el('div',{style:'font-size:11px;color:var(--ink-3)',text:'→ '+fmt2(n.t2)}));
+    L.append(el('div',{class:'note'}, tb, body)); }
+  const ot=$('olderToggle'); ot.hidden=!older.length; ot.textContent = S.showOlder ? 'Hide earlier rounds' : `Show ${older.length} note${older.length===1?'':'s'} from earlier rounds`; }
+$('olderToggle').onclick=()=>{ S.showOlder=!S.showOlder; renderNotes(); };
+
+/* ---------- decisions list ---------- */
+const FILTERS=[['all','All'],['scene','Scene breaks'],['beat','Beats'],['other','Slowed / tightened'],['unrated','Not rated yet'],['rated','Rated']];
+function renderDecFilters(){ $('decFilters').replaceChildren(...FILTERS.map(([k,l])=>el('button',{class:'tagbtn','aria-pressed':String(S.decFilter===k),onclick:()=>{S.decFilter=k;renderDecFilters();renderDecs();}},l))); }
+function renderDecs(){ const L=$('decList'); L.replaceChildren(); const f=S.decFilter; let shown=0, rated=0;
+  for (const d of S.cfg.decisions) if (S.verdicts[vKey(d)]) rated++;
+  $('dCount').textContent = `${rated}/${S.cfg.decisions.length}`;
+  let lastScene=null;
+  for (const d of S.cfg.decisions){ const v=S.verdicts[vKey(d)];
+    if (f==='scene'&&d.kind!=='scene') continue; if (f==='beat'&&d.kind!=='beat') continue; if (f==='other'&&!(d.kind==='stretch'||d.kind==='tighten')) continue;
+    if (f==='unrated'&&v) continue; if (f==='rated'&&!v) continue;
+    const sc=sceneAt(d.t+0.05); if (sc.n!==lastScene){ L.append(el('div',{class:'scene-h'}, el('h3',{text:`${sc.n} · ${sc.name}`}), el('span',{class:'mono',text:fmt(sc.t)}))); lastScene=sc.n; }
+    const head=el('div',{class:'meta'}, el('span',{class:'tag k',style:`background:var(${KIND[d.kind]})`,text:KIND_NAME[d.kind]}), el('span',{class:'lab'},decLabel(d)));
+    const body=el('div',{class:'body'}, head, el('div',{class:'ch',text:decChange(d)}), el('div',{class:'why',text:d.why||''}),
+      el('div',{class:'foot'}, el('span',{class:'verd'},...verdButtons(d)), el('button',{class:'link',text:'Note on this',onclick:()=>openComposer(d.t,null,d)})));
+    L.append(el('div',{class:'dec'+(S.hl===d.id?' hl':''),id:'dec-'+d.id}, el('button',{class:'tbtn',text:fmt2(d.t),title:'Play from 3 s before',onclick:()=>{ S.hl=d.id; seek(d.t-3,true); renderDecs(); }}), body)); shown++; }
+  if (!shown) L.append(el('div',{class:'empty',text: f==='unrated' ? 'Every decision in this round has a rating.' : 'Nothing matches this filter.'})); }
+
+/* ---------- blind tests ---------- */
+const au2=$('au2');
+function renderTests(){ const T=S.cfg.tests||[]; $('tab-tests').hidden=!T.length; if (!T.length) return; const L=$('testList'); L.replaceChildren(); let done=0;
+  for (const t of T){ const k=`${S.cfg.round.id}__${t.id}`; const vote=S.votes[k]||{}; if (vote.pick) done++;
+    const opts=el('div',{class:'opts'}); for (const o of t.options){ const pb=el('button',{class:'btn',text:'▶ '+o.label,onclick:()=>{ au.pause(); if (au2.dataset.src!==o.src){ au2.src=o.src; au2.dataset.src=o.src; } au2.paused?au2.play().catch(()=>{}):au2.pause(); }});
+      const pick=el('button',{class:'btn'+(vote.pick===o.label?' primary':''),text:vote.pick===o.label?'Picked':'Pick',disabled:S.dbOk?null:'',onclick:()=>saveVote(t,{pick:o.label})});
+      opts.append(el('div',{class:'opt','aria-current':String(vote.pick===o.label)}, el('b',{text:o.label}), pb, pick)); }
+    const ta=el('textarea',{placeholder:'Why? (optional)'}); ta.value=vote.note||''; ta.addEventListener('change',()=>saveVote(t,{note:ta.value.trim()}));
+    L.append(el('div',{class:'test'}, el('h3',{text:t.question}), t.hint?el('div',{class:'hint',text:t.hint}):null, opts, ta)); }
+  $('tCount').textContent=`${done}/${T.length}`; }
+async function saveVote(t,patch){ if (!S.db) return; const k=`${S.cfg.round.id}__${t.id}`; const c=S.votes[k]||{};
+  try { await S.db.doc('votes/'+k).set({...c, ...patch, round:S.cfg.round.id, test:t.id, updated:Date.now()}); } catch(e){ storeMsg('Could not save your pick. Try again.',true); } }
+
+/* ---------- round info ---------- */
+function renderRound(){ const R=S.cfg.round; $('roundInfo').replaceChildren(
+  el('div',{class:'round-card'}, el('h3',{text:'What I need from you this round'}), el('ol',{}, ...R.asks.map(a=>el('li',{text:a})))),
+  el('div',{class:'round-card'}, el('h3',{text:'Locked so far'}), el('dl',{class:'kv'}, ...R.locked.flatMap(([k,v])=>[el('dt',{text:k}),el('dd',{text:v})]))),
+  el('div',{class:'round-card'}, el('h3',{text:'How this page works'}), el('ul',{},
+    el('li',{text:'The zoom strip keeps the playhead in the middle. Drag the waveform to scrub; pinch, use − / +, or Ctrl/⌘ + scroll to zoom from 2 minutes down to half a second.'}),
+    el('li',{text:'Switch the strip to Select to drag out a section. In a note, “Set to playhead” places its start or end exactly where you scrubbed to.'}),
+    el('li',{text:'Rating a decision: “Feels right” keeps it; “Too long” means the pause drags and Claude shortens it; “Too short” means it needs more room. On slowed blocks, “Too slow” or “Still rushed”. Add a note if you have an amount in mind.'}),
+    el('li',{text:'Notes and ratings save as you make them. Claude reads them directly, so when you are done just say so in chat. Replies show up under your notes.'}),
+    el('li',{text:'Keys on a computer: Space play/pause · ← → 5 s (Shift 1 s) · , and . 0.1 s · R replay 3 s · + and − zoom · N new note.'}),
+    el('li',{text:'This page plays a 128 kbps preview. The full-quality files stay in your Drive.'})))); }
+
+/* ---------- tabs ---------- */
+function switchTab(t){ for (const b of document.querySelectorAll('.tabs [data-tab]')) b.setAttribute('aria-selected',String(b.dataset.tab===t));
+  $('p-notes').hidden=t!=='notes'; $('p-dec').hidden=t!=='dec'; $('p-tests').hidden=t!=='tests'; $('p-round').hidden=t!=='round'; }
+document.querySelector('.tabs').addEventListener('click',ev=>{ const b=ev.target.closest('[data-tab]'); if (b) switchTab(b.dataset.tab); });
+
+/* ---------- storage ---------- */
+function storeMsg(m,err){ const s=$('store'); s.textContent=m; s.classList.toggle('err',!!err); }
+async function connect(){
+  const timer=setTimeout(()=>storeMsg('Still connecting to notes…',true),10000);
+  let db=null; try { db = window.claude && window.claude.use ? await window.claude.use('db') : null; } catch(e){ db=null; }
+  if (!db){ clearTimeout(timer); storeMsg('Notes are off in this view',true); const b=$('dbBanner'); b.hidden=false;
+    b.textContent='Notes and ratings can’t be saved in this view. Open the page on claude.ai while signed in to leave feedback. You can still listen.'; renderAll(); return; }
+  S.db=db; let pending=2; const ready=()=>{ if (--pending===0){ clearTimeout(timer); S.dbOk=true; storeMsg('Notes save automatically'); renderAll(); } };
+  const fail=e=>{ clearTimeout(timer); S.dbOk=false; storeMsg(e&&e.code==='revoked'?'Notes are off in this view':'Lost connection to notes. Reload to reconnect.',true); renderAll(); };
+  let gotN=false, gotV=false;
+  db.collection('notes').onSnapshot(s=>{ S.notes=s.docs.map(d=>({id:d.id,...d.data()})); if (!gotN&&!s.metadata.fromCache){gotN=true;ready();} renderNotes(); draw(); }, fail);
+  db.collection('verdicts').onSnapshot(s=>{ const m={}; for (const d of s.docs) m[d.id]=d.data(); S.verdicts=m; S._verdDirty=true; if (!gotV&&!s.metadata.fromCache){gotV=true;ready();} renderDecs(); updateNow(); }, fail);
+  db.collection('votes').onSnapshot(s=>{ const m={}; for (const d of s.docs) m[d.id]=d.data(); S.votes=m; renderTests(); }, ()=>{});
+}
+function renderAll(){ renderNotes(); renderDecFilters(); renderDecs(); renderTests(); renderRound(); S._verdDirty=true; updateNow(); if (S.composerOpen) renderComposer(); }
+
+/* ---------- tracks ---------- */
+let trackTok=0;
+function renderTrackBar(){ const T=S.cfg.tracks, bar=$('trackBar'); bar.hidden=T.length<2; if (T.length<2) return;
+  bar.replaceChildren(...T.map(tr=>el('button',{'aria-pressed':String(tr.id===S.track.id),title:tr.label,onclick:()=>{ if (tr.id!==S.track.id) loadTrack(tr,true); }},tr.short||tr.label))); }
+async function loadTrack(tr, keepTime){
+  const tok=++trackTok; const t=keepTime?(au.currentTime||0):0; const wasPlaying=!au.paused;
+  S.track=tr; S.dur=tr.duration; S.hiRate=tr.hiRate||1000; S.peaks=null; S.hi=null; ovBins=null; S.scrubT=null;
+  $('trackLabel').textContent=tr.label+' · '+fmt(tr.duration,0);
+  au.addEventListener('loadedmetadata',()=>{ if (tok!==trackTok) return; au.currentTime=Math.min(t,Math.max(0,S.dur-0.05)); if (wasPlaying) au.play().catch(()=>{}); },{once:true});
+  au.src=tr.src; renderTrackBar(); renderAll(); draw();
+  try { const pk=await (await fetch(tr.peaks)).json(); if (tok!==trackTok) return;
+    const bin=atob(pk.data); const u=new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); S.peaks=u; resize(); } catch(e){}
+  if (tr.hi) fetch(tr.hi).then(r=>r.json()).then(j=>{ if (tok!==trackTok) return; const s2=atob(j.data); const a=new Int8Array(s2.length); for (let i=0;i<s2.length;i++){ const c=s2.charCodeAt(i); a[i]=c>127?c-256:c; } S.hi=a; draw(); }).catch(()=>{});
+}
+
+/* ---------- boot ---------- */
+(async function boot(){
+  try {
+    const cfg = await (await fetch('review.json')).json(); S.cfg=cfg;
+    $('pname').textContent=cfg.project; $('plat').textContent=cfg.projectLatin; $('roundN').textContent='Round '+cfg.round.n; $('roundT').textContent=cfg.round.title;
+    zoomTo(S.span); setMode('scrub');
+    await loadTrack(cfg.tracks[0], false);
+  } catch(e){ const b=$('dbBanner'); b.hidden=false; b.textContent='This round’s files didn’t load. Reload the page; if it keeps happening, tell Claude in chat.'; }
+  connect();
+})();
+})();
+</script>

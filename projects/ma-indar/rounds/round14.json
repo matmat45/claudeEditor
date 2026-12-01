@@ -1,0 +1,27 @@
+{
+ "label": "Score sketch 6",
+ "range": [0, 137.2],
+ "tracks": [
+  {"id": "sk6_A_mix",   "short": "A + voice",  "label": "Sketch 6 · hook A with voice", "wav": "renders/score/sk6_A_mix.wav"},
+  {"id": "sk6_B_mix",   "short": "B + voice",  "label": "Sketch 6 · hook B with voice", "wav": "renders/score/sk6_B_mix.wav"},
+  {"id": "sk6_A_music", "short": "A music",    "label": "Sketch 6 · hook A, music only", "wav": "renders/score/sk6_A_music.wav"},
+  {"id": "sk6_B_music", "short": "B music",    "label": "Sketch 6 · hook B, music only", "wav": "renders/score/sk6_B_music.wav"}
+ ],
+ "tests": [
+  {"id": "hook", "question": "Which hook (0:00-0:20) works better under the voice?",
+   "hint": "Your note on sketch 5: 'the music here is too distracting'. Two calmer replacements; everything after 0:17 is the same as sketch 5 (scene 3 brings the hook's track back). Pick one and say why.",
+   "options": [{"label": "A", "src": "audio/sk6_A_mix.mp3"}, {"label": "B", "src": "audio/sk6_B_mix.mp3"}]}
+ ],
+ "round": {
+  "title": "Sketch 6: a calmer hook (your note), the rest as sketch 5",
+  "asks": [
+   "Pick the hook in the Blind tests tab: is it still distracting, or does it hold tension without pulling attention from the voice?",
+   "You noted only the hook in sketch 5. Is the rest (backstory, Al Haouz, planning, evidence, verdict) working for you? Mark anything that isn't."
+  ],
+  "locked": [
+   ["Voice", "v9, unchanged"],
+   ["After 0:17", "identical to sketch 5 (Zabriskie, Kai Engel, Broke For Free; CC BY), except scene 3 now brings back the new hook track"],
+   ["Mix", "music about 20 dB under the voice while it speaks; -14 LUFS"]
+  ]
+ }
+}

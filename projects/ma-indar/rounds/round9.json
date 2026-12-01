@@ -1,0 +1,29 @@
+{
+ "label": "Score sketch 1",
+ "range": [0, 134.1],
+ "tracks": [
+  {"id": "sk1_A_mix",   "short": "A + voice",  "label": "Score sketch 1 · palette A with voice",  "wav": "renders/score/sketch1_A_mix.wav"},
+  {"id": "sk1_B_mix",   "short": "B + voice",  "label": "Score sketch 1 · palette B with voice",  "wav": "renders/score/sketch1_B_mix.wav"},
+  {"id": "sk1_A_music", "short": "A music",    "label": "Score sketch 1 · palette A, music only", "wav": "renders/score/sketch1_A_music.wav"},
+  {"id": "sk1_B_music", "short": "B music",    "label": "Score sketch 1 · palette B, music only", "wav": "renders/score/sketch1_B_music.wav"}
+ ],
+ "tests": [
+  {"id": "palette", "question": "Which direction should the whole score take?",
+   "hint": "Same plan (harmony, structure, intensity), two sound palettes, matched in loudness. Pick one and say why: what to keep, what to change. I'll tell you what each one is after you pick.",
+   "options": [{"label": "A", "src": "audio/sk1_A_mix.mp3"}, {"label": "B", "src": "audio/sk1_B_mix.mp3"}]}
+ ],
+ "round": {
+  "title": "Score sketch 1: hook to the end of scene 2, two palettes",
+  "asks": [
+   "Pick a direction in the Blind tests tab: A or B, and why. Does it sound expensive? Does it pull you in without getting in the way of the voice?",
+   "Mark moments on any track: where the music helps, where it distracts, too loud or too quiet, a chord or change that feels wrong. Switch tracks with the buttons above the waveform; the playhead stays put.",
+   "The two music rooms (0:16.8 and 2:10.6): do the swell, hit and motif land? With music under them, do the long breaks still feel draggy?"
+  ],
+  "locked": [
+   ["Voice", "v9 = v8 + your round 8 rating (silence before the deadpan 2.6 → 2.0 s)"],
+   ["Score plan", "D minor, chords change only on block boundaries and pauses, intensity follows the listener map (hook 7 → reset 5 → Al Haouz 4 → build → evidence 7 → verdict); pulse in the hook, the planning build and the evidence; a 4-note motif only in the music rooms and after the Al Haouz realization; no hits on words"],
+   ["Level rule", "Music sits 17 dB under the voice while it speaks (perceived loudness), ducked 4 dB more under speech; it rises in the music rooms. Mix at −14 LUFS"],
+   ["Everything is code", "Plan and palettes are data (projects/ma-indar/score/), rendered deterministically by pacer/score"]
+  ]
+ }
+}

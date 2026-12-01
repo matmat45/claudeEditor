@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# One-command environment for this repo, on any Linux/macOS machine or cloud session (Windows: use WSL).
+# Idempotent; safe to re-run. ~2-4 min on a fresh container. Ends with `python3 -m editor doctor`, which says what is
+# ready, what is missing and how to provide it (tools, models, credentials).
+set -uo pipefail
+cd "$(dirname "$0")"
+ok(){ printf '  ok   %s\n' "$1"; }; miss(){ printf '  MISS %s\n' "$1"; }
+echo "== system tools"
+for t in ffmpeg ffprobe git python3; do command -v $t >/dev/null && ok $t || miss "$t (install it: apt-get install -y $t / brew install $t)"; done
+command -v node >/dev/null && ok "node $(node -v)" || miss "node (needed for the picture stage: Remotion, desk checks) https://nodejs.org"
+echo "== python packages"
+pip3 install -q -r requirements.txt 2>&1 | tail -2
+python3 -c "import torch, torchaudio" 2>/dev/null || \
+  pip3 install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -2
+python3 -c "import numpy, scipy, soundfile, librosa, pyloudnorm, parselmouth, uroman, torch, torchaudio, PIL" \
+  && ok "voice + picture python deps" || miss "python deps (see the pip output above)"
+echo "== skills visible to every agent"
+[ -e .agents/skills ] || ln -s ../.claude/skills .agents/skills 2>/dev/null || true
+[ -d .agents/skills ] && ok ".agents/skills -> .claude/skills (Antigravity, other agents)" || miss ".agents/skills link (copy .claude/skills there)"
+echo
+python3 -m editor doctor

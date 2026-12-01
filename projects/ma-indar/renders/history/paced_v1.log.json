@@ -1,0 +1,630 @@
+{
+ "verify": [
+  {
+   "src": 0.0,
+   "out": 0.0,
+   "dur": 16.005,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 16.005,
+   "out": 17.465,
+   "dur": 16.705,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 32.71,
+   "out": 35.035,
+   "dur": 13.695,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 46.405,
+   "out": 48.875,
+   "dur": 7.15,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 53.555,
+   "out": 56.195,
+   "dur": 64.385,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 117.94,
+   "out": 120.72,
+   "dur": 0.37,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 121.585,
+   "out": 124.597,
+   "dur": 0.28,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 121.865,
+   "out": 126.222,
+   "dur": 7.135,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 135.5,
+   "out": 140.2169,
+   "dur": 19.005,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 154.505,
+   "out": 159.4969,
+   "dur": 5.14,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 159.645,
+   "out": 165.4619,
+   "dur": 20.55,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 180.195,
+   "out": 186.5219,
+   "dur": 57.125,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 237.32,
+   "out": 244.4369,
+   "dur": 9.295,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 246.615,
+   "out": 253.8619,
+   "dur": 21.06,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 267.675,
+   "out": 275.0619,
+   "dur": 0.335,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 272.945,
+   "out": 280.6966,
+   "dur": 0.32,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 273.265,
+   "out": 281.5116,
+   "dur": 7.16,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 280.425,
+   "out": 289.0566,
+   "dur": 7.445,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 296.99,
+   "out": 306.0476,
+   "dur": 33.245,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 330.235,
+   "out": 341.0027,
+   "dur": 4.82,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 335.055,
+   "out": 346.3677,
+   "dur": 6.08,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 341.135,
+   "out": 352.8727,
+   "dur": 12.905,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 354.04,
+   "out": 365.9577,
+   "dur": 8.73,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 362.77,
+   "out": 375.7077,
+   "dur": 61.14,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 423.91,
+   "out": 437.1177,
+   "dur": 4.9,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 428.81,
+   "out": 442.3576,
+   "dur": 8.575,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 437.385,
+   "out": 451.2577,
+   "dur": 35.715,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 473.1,
+   "out": 487.2577,
+   "dur": 3.45,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 476.55,
+   "out": 490.9427,
+   "dur": 6.345,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 483.46,
+   "out": 499.6026,
+   "dur": 27.91,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 511.37,
+   "out": 527.8577,
+   "dur": 18.22,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 529.59,
+   "out": 546.7026,
+   "dur": 11.685,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 541.275,
+   "out": 559.1377,
+   "dur": 3.11,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 544.385,
+   "out": 562.3627,
+   "dur": 10.925,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 555.31,
+   "out": 573.5426,
+   "dur": 11.39,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 566.7,
+   "out": 585.3626,
+   "dur": 5.495,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 572.195,
+   "out": 591.0176,
+   "dur": 35.57,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 608.5,
+   "out": 627.4926,
+   "dur": 7.225,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 616.61,
+   "out": 637.0176,
+   "dur": 8.335,
+   "maxdiff": 0.0
+  },
+  {
+   "src": 624.945,
+   "out": 645.9726,
+   "dur": 6.915,
+   "maxdiff": 0.0
+  }
+ ],
+ "log": [
+  {
+   "after": "1.1",
+   "before": "2.1",
+   "kind": "scene",
+   "why": "hook question hangs before the backstory reset (title-card room)",
+   "cur": 0.74,
+   "target": 2.2,
+   "method": "insert",
+   "at": 16.005
+  },
+  {
+   "after": "2.1",
+   "before": "2.2",
+   "kind": "beat",
+   "why": "energy drops 5->4 into Al Haouz; was run straight in at 0.34s",
+   "cur": 0.34,
+   "target": 1.2,
+   "method": "insert",
+   "at": 32.71
+  },
+  {
+   "after": "2.2",
+   "before": "2.3",
+   "kind": "beat",
+   "why": "let 'ما بقاش كافي' land before the resolve",
+   "cur": 0.85,
+   "target": 1.0,
+   "method": "insert",
+   "at": 46.405
+  },
+  {
+   "after": "2.3",
+   "before": "2.4",
+   "kind": "beat",
+   "why": "small reset before momentum picks up",
+   "cur": 0.43,
+   "target": 0.6,
+   "method": "insert",
+   "at": 53.555
+  },
+  {
+   "after": "2.10",
+   "before": "2.11",
+   "kind": "beat",
+   "why": "case closed: a breath before the verdict",
+   "cur": 0.86,
+   "target": 1.0,
+   "method": "insert",
+   "at": 117.94
+  },
+  {
+   "after": "2.11",
+   "before": "3.1",
+   "kind": "scene",
+   "why": "verdict lands, chapter turn",
+   "cur": 0.46,
+   "target": 1.8,
+   "method": "insert",
+   "at": 121.865
+  },
+  {
+   "after": "3.4",
+   "before": "3.5",
+   "kind": "beat",
+   "why": "switch into the skeptical viewer's voice",
+   "cur": 0.33,
+   "target": 0.6,
+   "method": "insert",
+   "at": 154.505
+  },
+  {
+   "after": "3.5",
+   "before": "4.1",
+   "kind": "scene",
+   "why": "question to answer, chapter turn",
+   "cur": 0.78,
+   "target": 1.6,
+   "method": "insert",
+   "at": 159.645
+  },
+  {
+   "after": "4.2",
+   "before": "4.3",
+   "kind": "beat",
+   "why": "'حتى يفوت الفوت' closes like a door before the reveal",
+   "cur": 0.49,
+   "target": 1.0,
+   "method": "insert",
+   "at": 180.195
+  },
+  {
+   "after": "4.7",
+   "before": "5.1",
+   "kind": "scene",
+   "why": "chapter turn into myths",
+   "cur": 0.81,
+   "target": 1.6,
+   "method": "insert",
+   "at": 237.32
+  },
+  {
+   "after": "5.1",
+   "before": "5.2",
+   "kind": "beat",
+   "why": "worry voiced, then the correction",
+   "cur": 0.47,
+   "target": 0.6,
+   "method": "insert",
+   "at": 246.615
+  },
+  {
+   "after": "5.3",
+   "before": "5.4",
+   "kind": "beat",
+   "why": "lean-in before the golden rule",
+   "cur": 0.76,
+   "target": 0.9,
+   "method": "insert",
+   "at": 267.675
+  },
+  {
+   "after": "5.4",
+   "before": "5.5",
+   "kind": "beat",
+   "why": "let the golden rule stick (safety line)",
+   "cur": 0.7,
+   "target": 1.2,
+   "method": "insert",
+   "at": 273.265
+  },
+  {
+   "after": "5.5",
+   "before": "5.6",
+   "kind": "beat",
+   "why": "set up the rumor, beat, knock it down",
+   "cur": 0.42,
+   "target": 0.8,
+   "method": "insert",
+   "at": 280.425
+  },
+  {
+   "after": "5.12",
+   "before": "6.1",
+   "kind": "scene",
+   "why": "'does it save lives?' must hang; gear change to life and death",
+   "cur": 0.49,
+   "target": 2.2,
+   "method": "insert",
+   "at": 330.235
+  },
+  {
+   "after": "6.1",
+   "before": "6.2",
+   "kind": "beat",
+   "why": "number had no runway (0.1s); give the stat its own beat",
+   "cur": 0.06,
+   "target": 0.6,
+   "method": "insert@quietest",
+   "at": 335.055
+  },
+  {
+   "after": "6.2",
+   "before": "6.3",
+   "kind": "beat",
+   "why": "'six times fewer' sinks in",
+   "cur": 0.58,
+   "target": 1.0,
+   "method": "insert",
+   "at": 341.135
+  },
+  {
+   "after": "6.4",
+   "before": "6.5",
+   "kind": "beat",
+   "why": "economics land before the turn to Morocco",
+   "cur": 0.72,
+   "target": 0.9,
+   "method": "insert",
+   "at": 354.04
+  },
+  {
+   "after": "6.5",
+   "before": "7.1",
+   "kind": "scene",
+   "why": "promise made, chapter turn into case-by-case",
+   "cur": 0.78,
+   "target": 1.8,
+   "method": "insert",
+   "at": 362.77
+  },
+  {
+   "after": "7.6",
+   "before": "7.7",
+   "kind": "beat",
+   "why": "the travellers who never saw the bulletin",
+   "cur": 0.73,
+   "target": 1.0,
+   "method": "insert",
+   "at": 423.91
+  },
+  {
+   "after": "7.7",
+   "before": "7.8",
+   "kind": "beat",
+   "why": "reset into Safi (grave)",
+   "cur": 0.66,
+   "target": 1.0,
+   "method": "insert",
+   "at": 428.81
+  },
+  {
+   "after": "7.8",
+   "before": "7.9",
+   "kind": "beat",
+   "why": "37 dead: weight before the what-if",
+   "cur": 0.88,
+   "target": 1.2,
+   "method": "insert",
+   "at": 437.385
+  },
+  {
+   "after": "7.13",
+   "before": "7.14",
+   "kind": "beat",
+   "why": "optimism, then the check",
+   "cur": 0.52,
+   "target": 0.8,
+   "method": "insert",
+   "at": 473.1
+  },
+  {
+   "after": "7.14",
+   "before": "7.15",
+   "kind": "beat",
+   "why": "maxim lands before the cliffhanger",
+   "cur": 0.77,
+   "target": 1.0,
+   "method": "insert",
+   "at": 476.55
+  },
+  {
+   "after": "7.15",
+   "before": "8.1",
+   "kind": "scene",
+   "why": "cliffhanger hangs; story opening",
+   "cur": 0.65,
+   "target": 2.4,
+   "method": "rebuild: breath moved to lead-in",
+   "at": 482.895
+  },
+  {
+   "after": "8.4",
+   "before": "8.5",
+   "kind": "beat",
+   "why": "let the anticlimax sit (deadpan)",
+   "cur": 0.85,
+   "target": 1.2,
+   "method": "insert",
+   "at": 511.37
+  },
+  {
+   "after": "8.6",
+   "before": "8.7",
+   "kind": "beat",
+   "why": "38 minutes of terror lands heavily",
+   "cur": 0.48,
+   "target": 1.1,
+   "method": "insert",
+   "at": 529.59
+  },
+  {
+   "after": "8.7",
+   "before": "9.1",
+   "kind": "scene",
+   "why": "pattern established, chapter turn",
+   "cur": 1.05,
+   "target": 1.8,
+   "method": "insert before breath",
+   "at": 541.275
+  },
+  {
+   "after": "9.1",
+   "before": "9.2",
+   "kind": "beat",
+   "why": "'كانت أخطر' braces the listener",
+   "cur": 0.89,
+   "target": 1.0,
+   "method": "insert",
+   "at": 544.385
+  },
+  {
+   "after": "9.2",
+   "before": "9.3",
+   "kind": "beat",
+   "why": "setup to anger, keep it moving",
+   "cur": 0.45,
+   "target": 0.7,
+   "method": "insert",
+   "at": 555.31
+  },
+  {
+   "after": "9.3",
+   "before": "9.4",
+   "kind": "beat",
+   "why": "220 dead lands before the consequence",
+   "cur": 0.67,
+   "target": 1.1,
+   "method": "insert",
+   "at": 566.7
+  },
+  {
+   "after": "9.4",
+   "before": "9.5",
+   "kind": "beat",
+   "why": "consequence, then the lesson",
+   "cur": 0.74,
+   "target": 0.9,
+   "method": "insert",
+   "at": 572.195
+  },
+  {
+   "after": "9.8",
+   "before": "9.9",
+   "kind": "beat",
+   "why": "unknowns listed, then the key question",
+   "cur": 0.83,
+   "target": 1.0,
+   "method": "rebuild: breath moved to lead-in",
+   "at": 607.765
+  },
+  {
+   "after": "9.9",
+   "before": "10.1",
+   "kind": "scene",
+   "why": "the key question hangs; conclusion",
+   "cur": 0.98,
+   "target": 2.4,
+   "method": "rebuild: breath moved to lead-in",
+   "at": 615.725
+  },
+  {
+   "after": "10.1",
+   "before": "10.2",
+   "kind": "beat",
+   "why": "step out of narrator mode",
+   "cur": 0.58,
+   "target": 1.2,
+   "method": "insert",
+   "at": 624.945
+  },
+  {
+   "stretch": "2.11",
+   "factor": 1.08,
+   "why": "verdict was rushed (directed measured)",
+   "src": 3.27,
+   "new": 3.54,
+   "at": 118.31
+  },
+  {
+   "stretch": "3.2",
+   "factor": 1.06,
+   "why": "interior ministry admission (directed measured)",
+   "src": 6.5,
+   "new": 6.89,
+   "at": 129.0
+  },
+  {
+   "stretch": "5.4",
+   "factor": 1.08,
+   "why": "golden rule (directed slow, came out fastest)",
+   "src": 4.93,
+   "new": 5.33,
+   "at": 268.01
+  },
+  {
+   "stretch": "5.8",
+   "factor": 1.05,
+   "why": "honest self-criticism (directed measured)",
+   "src": 9.12,
+   "new": 9.58,
+   "at": 287.87
+  }
+ ],
+ "src_len": 631.86,
+ "out_len": 652.8876
+}

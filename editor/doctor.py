@@ -1,0 +1,125 @@
+"""Environment doctor and project status: what is ready, what is missing, how to provide it, where work stopped.
+
+  python -m editor doctor [--online]   tools, python packages, models, credentials (never printed), what each stage can do
+  python -m editor status              every project: channel, stage, next step, desks
+
+Credentials come from the environment or a local `.env` file at the repo root (git-ignored, KEY=value lines). In a
+Claude cloud session an API key can instead be stored as a network secret for its host (the proxy injects it); the
+`--online` probe sees that case too. Docs: docs/environment.md.
+"""
+import glob, importlib, json, os, shutil, subprocess, urllib.request
+from . import REPO
+
+CREDS = [  # (env var, what it unlocks, how to get it, online probe url or None)
+    ('PEXELS_API_KEY', 'stock video + photos (Pexels API, free)', 'https://www.pexels.com/api/ → "Your API key"',
+     'https://api.pexels.com/v1/search?query=test&per_page=1'),
+    ('PIXABAY_API_KEY', 'stock video, photos, music, SFX (Pixabay API, free)', 'https://pixabay.com/api/docs/ (key shown when signed in)', None),
+    ('FREESOUND_API_KEY', 'CC-licensed sound effects and ambiences (Freesound API)', 'https://freesound.org/apiv2/apply', None),
+    ('ELEVENLABS_API_KEY', 'optional: generated music / SFX (paid plans allow sync to video)', 'https://elevenlabs.io → profile → API keys', None),
+]
+PY = ['numpy', 'scipy', 'soundfile', 'librosa', 'pyloudnorm', 'parselmouth', 'uroman', 'torch', 'torchaudio', 'PIL']
+
+
+def load_env():
+    """KEY=value lines from <repo>/.env into os.environ (existing variables win). Returns the keys loaded."""
+    p = os.path.join(REPO, '.env'); keys = []
+    if os.path.exists(p):
+        for line in open(p, encoding='utf-8'):
+            line = line.strip()
+            if line and not line.startswith('#') and '=' in line:
+                k, v = line.split('=', 1); k = k.strip()
+                if k and k not in os.environ:
+                    os.environ[k] = v.strip().strip('"').strip("'"); keys.append(k)
+    return keys
+
+
+def _run(cmd, env=None):
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=20, env=env)
+        return r.returncode == 0, (r.stdout or r.stderr).strip()
+    except Exception as e:  # missing binary, timeout
+        return False, str(e)
+
+
+def _probe(url, key):
+    req = urllib.request.Request(url, headers={'Authorization': key or 'proxy-injected', 'User-Agent': 'studio-doctor'})
+    try:
+        with urllib.request.urlopen(req, timeout=10) as r:
+            return r.status
+    except urllib.error.HTTPError as e:
+        return e.code
+    except Exception:
+        return None
+
+
+def doctor(online=False):
+    load_env(); have = {}
+    line = lambda ok, name, note='': print(f"  {'ok  ' if ok else 'MISS'} {name}" + (f"  — {note}" if note else ''))
+    print('== tools')
+    for t, why in [('ffmpeg', 'every stage'), ('ffprobe', 'every stage'), ('git', 'the brain lives in git'),
+                   ('node', 'picture stage (Remotion), desk checks'), ('gcloud', 'Google Drive access')]:
+        have[t] = shutil.which(t) is not None
+        line(have[t], t, '' if have[t] else why)
+    ok, _ = _run(['node', '-e', "require('playwright')"]) if have['node'] else (False, '')
+    have['playwright'] = ok; line(ok, 'playwright (node)', '' if ok else 'screenshots of pages and desk checks: npm i -g playwright')
+    print('== python packages')
+    miss = []
+    for m in PY:
+        try:
+            importlib.import_module(m)
+        except Exception:
+            miss.append(m)
+    have['py'] = not miss; line(not miss, 'voice + picture packages', 'missing: ' + ', '.join(miss) + ' → bash setup.sh' if miss else '')
+    print('== models and repo')
+    mms = glob.glob(os.path.expanduser('~/.cache/torch/hub/checkpoints/*'))
+    line(bool(mms), 'MMS aligner model', '' if mms else 'downloads by itself on the first `pacer align` (1.2 GB)')
+    sk = os.path.isdir(os.path.join(REPO, '.agents', 'skills'))
+    line(sk, '.agents/skills → .claude/skills', '' if sk else 'run bash setup.sh (other agents find the skills there)')
+    print('== credentials (values never shown)')
+    drive = False
+    if have['gcloud']:
+        env = {k: v for k, v in os.environ.items() if k != 'CLOUDSDK_AUTH_ACCESS_TOKEN'}  # cloud placeholder quirk
+        drive, _ = _run(['gcloud', 'auth', 'print-access-token'], env)
+    have['drive'] = drive
+    line(drive, 'Google Drive (gcloud sign-in)', '' if drive else 'sign in once per machine: docs/environment.md → Google Drive')
+    for k, what, how, url in CREDS:
+        v = os.environ.get(k); st = None
+        if online and url:
+            st = _probe(url, v)
+        ok = bool(v) or st == 200
+        have[k] = ok
+        note = what if ok else f'{what}. Get it: {how}; put {k}=... in .env (or a network secret for its host in a cloud session)'
+        if st is not None:
+            note += f' [online probe: HTTP {st}]'
+        line(ok, k, note)
+    print('== what this machine can do now')
+    stages = [
+        ('voice stage (re-pace, clean, treat, check)', have['ffmpeg'] and have['py']),
+        ('  … fetch takes / deliver to Drive', have['drive']),
+        ('picture stage: code-made graphics, maps, type (Remotion)', have['ffmpeg'] and have['node']),
+        ('  … stock footage and photos', have['PEXELS_API_KEY'] or have['PIXABAY_API_KEY']),
+        ('  … public-domain / CC archives (Wikimedia, Internet Archive, NASA, LoC)', True),
+        ('sound: CC sound effects', have['FREESOUND_API_KEY'] or have['PIXABAY_API_KEY']),
+        ('review desks (claude.ai artifacts)', True),
+    ]
+    for name, ok in stages:
+        line(ok, name)
+    print('\nNext: ask the user only for what the current task needs (docs/environment.md). Then `python -m editor status`.')
+
+
+def status():
+    rows = []
+    for pj in sorted(glob.glob(os.path.join(REPO, 'projects', '*', 'project.json'))):
+        m = json.load(open(pj, encoding='utf-8')); st = m.get('status', {})
+        name = os.path.basename(os.path.dirname(pj))
+        desks = {k: v.get('url') for k, v in (m.get('desks') or {}).items()}
+        if not desks and m.get('review_desk', {}).get('url'):
+            desks = {'desk': m['review_desk']['url']}
+        rows.append((st.get('updated', ''), name, m, st, desks))
+    for upd, name, m, st, desks in sorted(rows, key=lambda r: r[0], reverse=True):
+        title = m.get('title_latin') or m.get('title') or name
+        print(f"■ {name}  ({title})  channel: {m.get('channel') or '—'}  updated: {upd or '—'}")
+        print(f"   stage: {st.get('stage', '—')}")
+        print(f"   next:  {st.get('next', '—')}")
+        for k, u in desks.items():
+            print(f"   {k}: {u}")

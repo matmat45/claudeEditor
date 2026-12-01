@@ -5,7 +5,7 @@ description: Publish a video version to the project's Video Review Desk and proc
 
 # Video review round
 
-Reference: `docs/review-desk.md`. The desk URL is in `projects/<p>/project.json → review_desk.url`.
+Reference: `docs/desks.md` → Video Review Desk. The desk URL is in `projects/<p>/project.json → desks.video.url`.
 
 ## Publish a round
 1. Write `projects/<p>/rounds/roundK.json` (desk_title, round {title, asks (3 short asks: what to watch for, always

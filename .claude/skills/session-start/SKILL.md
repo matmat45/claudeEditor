@@ -1,0 +1,20 @@
+---
+name: session-start
+description: Set up and orient in this repo at the start of any session, on any machine or agent - when a session begins fresh, or the user says "continue", "where were we", "pick up where we left off", "set up", "new machine". Installs what is missing, reports what the machine can do, asks only for the access the next step needs, finds each project's checkpoint and resumes from it.
+---
+
+# Session start
+
+1. **Environment**: `bash setup.sh` (idempotent; ends with `python -m editor doctor`). Read the doctor's last section:
+   what this machine can do now.
+2. **Where we are**: `python -m editor status` (projects, newest first: channel, stage, next step, desks). Read
+   `AGENTS.md`, `docs/user-profile.md`, the channel bible and the project's `README.md` history.
+3. **Access, only as needed** for the next step (`docs/environment.md`):
+   - Drive (fetching a take, delivering, assets): start the gcloud sign-in, give the user the URL, wait for the code.
+   - An API key (stock, sound): in a Claude cloud session use `request_credential` for the API host; elsewhere ask the
+     user to put `KEY=value` in `.env` at the repo root. Never ask them to paste a key into chat.
+   - Colab (heavy renders): only when a timed local render says it is needed.
+4. **Rebuild caches** the next step needs (renders and downloads are not in git): e.g. `python -m pacer fetch <p>` then
+   `python -m pacer prepare <p>` for the voice; the project README says what its stage needs.
+5. **Tell the user in a few lines**: what is set up, what is missing (and whether it blocks the next step), where each
+   unfinished project stands, and the next step you propose. Then continue, step by step (`AGENTS.md` → how we work).

@@ -1,0 +1,22 @@
+{
+ "label": "Score sketch 5",
+ "range": [0, 137.2],
+ "tracks": [
+  {"id": "sk5_mix",   "short": "Mix",        "label": "Score sketch 5 · modern electronic tracks, with voice", "wav": "renders/score/sk5_mix.wav"},
+  {"id": "sk5_music", "short": "Music only", "label": "Score sketch 5 · music only", "wav": "renders/score/sk5_music.wav"}
+ ],
+ "round": {
+  "title": "Score sketch 5: modern beats and electronic ambient, fitted to the story",
+  "asks": [
+   "Is this the right world: modern beats and electronic textures instead of orchestra? Closer to premium?",
+   "Each section: dark beat under the hook, ambient electronic under the backstory, dark ambient for Al Haouz, a beat for the planning, a dark electronic build to the verdict, the hook's beat back for scene 3. Which ones work, which don't?",
+   "Mark any join that sounds edited, anything that feels cheap, and say if the level (about 20 dB under your voice) is right."
+  ],
+  "locked": [
+   ["Voice", "v9, unchanged"],
+   ["Music", "Broke For Free (Knock Knock, Only Knows), Chris Zabriskie (Direct To Video), Kai Engel (Scenery, Run); all CC BY 3.0, credit lines go in the video description"],
+   ["Editing by code", "Same method as sketch 4: start offsets (the hook's accent lands on the scene break, chosen so the beat never drops out), one beat-aligned splice in Run so its arrival lands on the verdict's scene break (0.1 s from target), crossfades in pauses"],
+   ["Mix", "Music about 20 dB under the voice while it speaks, up between lines, thinner under the key questions; -14 LUFS"]
+  ]
+ }
+}

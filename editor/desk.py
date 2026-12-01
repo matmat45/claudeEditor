@@ -1,10 +1,10 @@
 """Video Review Desk rounds (the user's watching/feedback page: a claude.ai artifact with a notes database).
 
 build_round(P, n, meta) assembles a publishable folder in projects/<p>/.cache/desk/:
-  index.html (from review-desk/), review.json, video/<track>.p<k>.mp4 (480p preview split in ≤ 14 MB parts),
+  index.html (from review-desk/video.html), review.json, video/<track>.p<k>.mp4 (480p preview split in ≤ 14 MB parts),
   thumbs/<track>.jpg (filmstrip sprite), peaks/<track>.json + _hi.json, tests/<test>_<label>.mp4 (blind options)
 and keeps the round state in projects/<p>/rounds/desk_review.json (committed). Publishing, reading notes and replying
-happen with the Artifact / ArtifactData tools: docs/review-desk.md.
+happen with the Artifact / ArtifactData tools: docs/desks.md.
 
 meta (projects/<p>/rounds/roundK.json):
   {"desk_title": "...",                          # page title (a name, e.g. "Ma-Indar Video Desk")
@@ -29,7 +29,7 @@ def build_round(P, n, meta):
     desk = P.cache('desk')
     for sub in ('video', 'thumbs', 'peaks', 'tests'):
         os.makedirs(os.path.join(desk, sub), exist_ok=True)
-    html = open(os.path.join(REPO, 'review-desk', 'index.html'), encoding='utf-8').read()
+    html = open(os.path.join(REPO, 'review-desk', 'video.html'), encoding='utf-8').read()
     title = meta.get('desk_title') or f"{P.meta.get('title_latin', P.name)} Video Desk"
     html = re.sub(r'<title>.*?</title>', f'<title>{title}</title>', html, count=1)
     open(os.path.join(desk, 'index.html'), 'w', encoding='utf-8').write(html)
