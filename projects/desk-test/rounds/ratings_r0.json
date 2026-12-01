@@ -1,0 +1,20 @@
+{
+ "verdicts": [
+  {
+   "id": "r0__test_v1__s2",
+   "verdict": "shorter",
+   "label": "Shot 2 · Drifting colour field"
+  },
+  {
+   "id": "r0__test_v1__s4",
+   "verdict": "keep",
+   "label": "Shot 4 · Pattern b-roll"
+  }
+ ],
+ "votes": [
+  {
+   "id": "r0__t1",
+   "pick": "A"
+  }
+ ]
+}

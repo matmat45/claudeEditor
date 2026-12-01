@@ -1,0 +1,106 @@
+[
+ {
+  "id": "9n68vhseam1cl5ypyzjh",
+  "data": {
+   "created": 1796118746264,
+   "draw": null,
+   "fps": 30,
+   "frame": 56,
+   "frame2": null,
+   "reply": "",
+   "round": "r0",
+   "scene": 1,
+   "shot": "s1",
+   "shotLabel": "Shot 1 · Opening title card",
+   "status": "open",
+   "t": 1.867,
+   "t2": null,
+   "tags": [],
+   "text": "I tested this, is this whats called a plain note? test, test. \n\nanyways, what if one note needs to have multiple frames annotated? in case its required, now its for one single frame, but what if there is a relation one second with another one in 7 seconds or even more. \n\nabout the selection of section, its good, but it have to be a perfect selection on the first try, right now, i cant adjust the ends, I only have the choice to move each end by single frames, which is good for precise stuff of course",
+   "track": "test_v1"
+  },
+  "version": 1
+ },
+ {
+  "id": "ga2o9vazkegry91bsyst",
+  "data": {
+   "created": 1796118282586,
+   "draw": {
+    "frame": 1750,
+    "h": 480,
+    "shapes": [
+     {
+      "c": "red",
+      "h": 0.1158,
+      "k": "ellipse",
+      "w": 0.0759,
+      "x": 0.4609,
+      "y": 0.495
+     },
+     {
+      "c": "red",
+      "h": 0.126,
+      "k": "box",
+      "w": 0.0831,
+      "x": 0.76,
+      "y": 0.7395
+     },
+     {
+      "c": "red",
+      "k": "arrow",
+      "x1": 0.2977,
+      "x2": 0.1174,
+      "y1": 0.9458,
+      "y2": 0.9037
+     },
+     {
+      "c": "red",
+      "k": "pin",
+      "n": 1,
+      "x": 0.1946,
+      "y": 0.5612
+     }
+    ],
+    "t": 58.333,
+    "w": 854
+   },
+   "fps": 30,
+   "frame": 1750,
+   "frame2": null,
+   "reply": "",
+   "round": "r0",
+   "scene": 3,
+   "shot": "s7",
+   "shotLabel": "Shot 7 · Precision targets",
+   "status": "open",
+   "t": 58.333,
+   "t2": null,
+   "tags": [],
+   "text": "",
+   "track": "test_v1"
+  },
+  "version": 1
+ },
+ {
+  "id": "m104ld9rpdnhucgkjxdp",
+  "data": {
+   "created": 1796118389811,
+   "draw": null,
+   "fps": 30,
+   "frame": 781,
+   "frame2": 891,
+   "reply": "",
+   "round": "r0",
+   "scene": 2,
+   "shot": "s4",
+   "shotLabel": "Shot 4 · Pattern b-roll",
+   "status": "open",
+   "t": 26.033,
+   "t2": 29.7,
+   "tags": [],
+   "text": "nice, supposed to be micro organisms? lol",
+   "track": "test_v1"
+  },
+  "version": 1
+ }
+]

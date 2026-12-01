@@ -1,0 +1,20 @@
+{
+ "desk_title": "Video Review Desk",
+ "round": {
+  "title": "Desk test 2: several moments per note, adjustable sections",
+  "asks": [
+   "One note, several moments: draw on one frame, move to another moment (say 7 s later), draw again, write how they relate, and save. Pins keep counting across frames.",
+   "Adjust a section after the first drag: make a section note, then drag its edge handles on the zoom strip or the overview. The picture shows the frame each edge lands on; ±1f still nudges.",
+   "Read the replies under your round 0 notes, and tell me anything the desk still needs before we use it on your video."
+  ],
+  "locked": [
+   ["Precision (round 0)", "Your four marks on frame 1750 landed where you drew them: circle on target 5, box on 9, arrow at the orange square, pin 1 on target 4."],
+   ["Opening (round 0, blind)", "You picked A: fade in from black over 1 s. B was a hard cut with a quick slide-up. Test clip only, so this is a first data point, not a rule."],
+   ["This clip", "Same 72 s test clip as round 0. Nothing about your video is decided here."]
+  ]
+ },
+ "tracks": [{"id": "test_v1", "label": "Test clip v1", "short": "v1", "video": "renders/test_v1.mp4"}],
+ "shots": "data/shots_v1.json",
+ "scenes": [{"n": 1, "name": "Opening", "t": 0}, {"n": 2, "name": "Body", "t": 6}, {"n": 3, "name": "Precision", "t": 58}],
+ "tests": []
+}

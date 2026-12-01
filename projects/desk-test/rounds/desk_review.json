@@ -2,22 +2,26 @@
  "project": "Desk test",
  "projectLatin": "",
  "round": {
-  "id": "r0",
-  "n": 0,
-  "title": "Desk test: try every tool",
+  "id": "r1",
+  "n": 1,
+  "title": "Desk test 2: several moments per note, adjustable sections",
   "asks": [
-   "Play and pause by clicking the picture, step single frames with ‹1f and 1f›, and scrub the zoom strip down to single frames. Does it feel precise and quick enough?",
-   "Precision test (shot 7, from 0:58): circle target 5, box target 9, put an arrow on the orange square, drop a pin or two, and save it as a note. I will draw your marks on the frame myself and tell you which targets I see marked.",
-   "Leave one plain note and one section note (Select mode), rate two or three shots, pick an opening in the blind test, and tell me anything the desk is missing."
+   "One note, several moments: draw on one frame, move to another moment (say 7 s later), draw again, write how they relate, and save. Pins keep counting across frames.",
+   "Adjust a section after the first drag: make a section note, then drag its edge handles on the zoom strip or the overview. The picture shows the frame each edge lands on; ±1f still nudges.",
+   "Read the replies under your round 0 notes, and tell me anything the desk still needs before we use it on your video."
   ],
   "locked": [
    [
-    "This clip",
-    "Made in code to test the desk. Nothing about your video is decided here."
+    "Precision (round 0)",
+    "Your four marks on frame 1750 landed where you drew them: circle on target 5, box on 9, arrow at the orange square, pin 1 on target 4."
    ],
    [
-    "Preview",
-    "480p, 30 fps. Every frame shows its number in the bottom-right corner, so you can check that the desk and the picture agree."
+    "Opening (round 0, blind)",
+    "You picked A: fade in from black over 1 s. B was a hard cut with a quick slide-up. Test clip only, so this is a first data point, not a rule."
+   ],
+   [
+    "This clip",
+    "Same 72 s test clip as round 0. Nothing about your video is decided here."
    ]
   ]
  },
@@ -149,21 +153,5 @@
   }
  ],
  "words": [],
- "tests": [
-  {
-   "id": "t1",
-   "question": "Which opening works better?",
-   "hint": "Both show the same title for 5 seconds. Watch each from the start.",
-   "options": [
-    {
-     "label": "A",
-     "src": "tests/t1_A.mp4"
-    },
-    {
-     "label": "B",
-     "src": "tests/t1_B.mp4"
-    }
-   ]
-  }
- ]
+ "tests": []
 }

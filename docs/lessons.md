@@ -12,3 +12,10 @@ decide; 15: labels describe what is seen or heard; 16: sanity-check your own mea
 3. **Local previews lie about text encoding** (desk build: `python -m http.server` serves no charset, so "·" showed as
    "Â·"). The published artifact adds the charset. → For local browser checks, prepend `<meta charset="utf-8">` to the
    served copy only.
+4. **An export that drops ids** (round 0 feedback: `ArtifactData list` with `out_dir` writes each note's data to
+   `<id>.json` without the id inside; the first `notes_r0.json` I saved had no ids, so replies could not have been
+   addressed). Caught before replying. → Save exports as `[{id, data, version}]`, rebuilding the id from the file name
+   (`docs/review-desk.md`, skill step 1).
+5. **A one-shot selection and a one-frame drawing model** (round 0, user: "it have to be a perfect selection on the first
+   try"; "what if one note needs to have multiple frames annotated?"). → Everything set on the timeline stays adjustable
+   (edge handles); a note holds marks on any number of frames (`draws`).

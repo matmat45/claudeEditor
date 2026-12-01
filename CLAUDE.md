@@ -52,9 +52,10 @@ node + playwright are preinstalled in Claude cloud sessions (used only for desk 
 
 ## Current state (2026-12-01)
 
-- **Round 0, desk test** is live: `projects/desk-test` (a 72 s clip made in code, frame numbers burned in, not the user's
-  footage). Desk URL in `projects/desk-test/project.json`. Asks: try every tool, the precision targets, a blind test.
-  When the user says the notes are in: export them, run `marks`, check which targets they marked, reply on the desk.
+- **Desk test** (`projects/desk-test`, a 72 s clip made in code, not the user's footage). Round 0 done: precision
+  verified on the user's marks, blind pick A (fade-in opening), two feature asks. **Round 1 is live** (same URL, in
+  `project.json`): several frames per note, draggable section edges. Replies are on the round 0 notes. When the user
+  says the notes are in: export, run `marks`, reply, record.
 - **Open questions to the user** (asked in chat, not answered yet): which video first (Ma-Indar's voice is signed off,
   its score is on round 10 in the audio repo); where visuals come from (archive, stock, AI-generated, code-made
   graphics, a mix); whether the final render is all code or also exported to an editing app; one reference video.

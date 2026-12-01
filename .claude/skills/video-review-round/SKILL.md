@@ -19,7 +19,8 @@ Reference: `docs/review-desk.md`. The desk URL is in `projects/<p>/project.json 
 5. Tell the user in a few lines what changed and what to watch for.
 
 ## Process feedback
-1. `ArtifactData list` notes, verdicts, votes. Save the notes verbatim to `projects/<p>/rounds/notes_rK.json`.
+1. `ArtifactData list` notes, verdicts, votes. Save the notes verbatim to `projects/<p>/rounds/notes_rK.json` as
+   `[{id, data, version}]` (with `out_dir`, rebuild the id from each file name). Ratings and votes → `ratings_rK.json`.
 2. `python -m editor marks <p> --notes rounds/notes_rK.json`; open every `_zoom.png` and full-frame PNG it lists. Say
    what you see under each mark before deciding what the note asks for.
 3. For each note and rating decide: timing (cut, hold, pace), picture (replace, reframe, grade), text, motion, sound, or

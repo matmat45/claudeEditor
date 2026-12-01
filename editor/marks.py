@@ -1,7 +1,7 @@
 """See what the user marked: draw each note's marks on the exact frame of the full-quality render.
 
-Input: the notes exported from the desk (ArtifactData list → projects/<p>/rounds/notes_rK.json). For every note with a
-drawing it writes, in projects/<p>/.cache/marks/<round>/:
+Input: the notes exported from the desk (ArtifactData list → projects/<p>/rounds/notes_rK.json, a list of {id, data,
+version}). A note can carry marks on several frames (`draws`; older notes have one `draw`). For every marked frame it writes, in projects/<p>/.cache/marks/<round>/:
   n<no>_f<frame>.png       the whole frame with the marks (as the user drew them, scaled to the render)
   n<no>_f<frame>_zoom.png  the marked region enlarged, marks drawn thin, so the detail under them stays visible
 and prints each note with its marks in pixel coordinates of the render. Claude then opens the PNGs to look.
@@ -84,27 +84,28 @@ def render_marks(P, notes_path, rid=None, use='master'):
     for no, n in enumerate(mine, 1):
         line = f"#{no} {n['t']:.3f}s f{n.get('frame')}" + (f"→{n['t2']:.3f}s f{n.get('frame2')}" if n.get('t2') is not None else '')
         line += f" [{n.get('track')}] {n.get('shotLabel') or ''} tags={n.get('tags')} text={n.get('text')!r}"
-        d = n.get('draw')
-        if not d or not d.get('shapes'):
+        D = [e for e in (n.get('draws') or ([n['draw']] if n.get('draw') else [])) if e and e.get('shapes')]
+        if not D:
             report.append(line); continue
         tr = tracks[n['track']]
         src = P.p(tr['master']['path']) if use == 'master' and os.path.exists(P.p(tr['master']['path'])) else \
             os.path.join(P.cache('previews'), f"{tr['id']}_480p.mp4")
         info = infos.setdefault(src, media.probe(src))
-        fno = round(d['frame'] / tr['fps'] * info['fps']) if abs(info['fps'] - tr['fps']) > 1e-3 else d['frame']
-        base = os.path.join(out, f'n{no}_f{d["frame"]}')
-        media.frame(src, fno, base + '_clean.png', info)
-        img = Image.open(base + '_clean.png').convert('RGB'); W, H = img.size
-        draw(img.copy(), d['shapes']).save(base + '.png')
-        bx = [bbox(s) for s in d['shapes']]
-        a, b, c, e = min(v[0] for v in bx), min(v[1] for v in bx), max(v[2] for v in bx), max(v[3] for v in bx)
-        pad = max(0.06, 0.3 * max(c - a, e - b)); a, b, c, e = max(0, a - pad), max(0, b - pad), min(1, c + pad), min(1, e + pad)
-        crop = img.crop((round(a * W), round(b * H), round(c * W), round(e * H)))
-        scale = max(1, 900 / max(1, crop.width)); crop = crop.resize((round(crop.width * scale), round(crop.height * scale)), Image.LANCZOS)
-        draw(crop, d['shapes'], region=(a, b, c, e), thin=True).save(base + '_zoom.png')
-        os.remove(base + '_clean.png')
-        line += f"\n    frame {d['frame']} of {os.path.basename(src)} ({W}x{H}): " + '; '.join(describe(s, W, H) for s in d['shapes'])
-        line += f"\n    → {base}.png  and  {base}_zoom.png"
+        for k, d in enumerate(D, 1):
+            fno = round(d['frame'] / tr['fps'] * info['fps']) if abs(info['fps'] - tr['fps']) > 1e-3 else d['frame']
+            base = os.path.join(out, f'n{no}_f{d["frame"]}')
+            media.frame(src, fno, base + '_clean.png', info)
+            img = Image.open(base + '_clean.png').convert('RGB'); W, H = img.size
+            draw(img.copy(), d['shapes']).save(base + '.png')
+            bx = [bbox(s) for s in d['shapes']]
+            a, b, c, e = min(v[0] for v in bx), min(v[1] for v in bx), max(v[2] for v in bx), max(v[3] for v in bx)
+            pad = max(0.06, 0.3 * max(c - a, e - b)); a, b, c, e = max(0, a - pad), max(0, b - pad), min(1, c + pad), min(1, e + pad)
+            crop = img.crop((round(a * W), round(b * H), round(c * W), round(e * H)))
+            scale = max(1, 900 / max(1, crop.width)); crop = crop.resize((round(crop.width * scale), round(crop.height * scale)), Image.LANCZOS)
+            draw(crop, d['shapes'], region=(a, b, c, e), thin=True).save(base + '_zoom.png')
+            os.remove(base + '_clean.png')
+            line += f"\n    [{k}/{len(D)}] frame {d['frame']} ({d['frame'] / tr['fps']:.3f} s) of {os.path.basename(src)} ({W}x{H}): " + '; '.join(describe(s, W, H) for s in d['shapes'])
+            line += f"\n    → {base}.png  and  {base}_zoom.png"
         report.append(line)
     print('\n'.join(report) if report else f'no notes for {rid}')
     return out
