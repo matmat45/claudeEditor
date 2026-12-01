@@ -140,6 +140,9 @@ Who you work for and what they have decided. Quotes are verbatim. Update this fi
 - **Channels share and differ**: "each channel might have different style, creative work and genre, but also channels
   might share specific stuff ... the first channel is currently a blank slate ... second channel, its wont be efficient to
   start from scratch" → inheritance layers and the new-channel kickoff (`channels/README.md`).
+- **Inbox** (2026-12-01): asked whether to attach notes, how to name them, whether anything can go to the inbox, whether
+  it is checked automatically and cleared → `docs/inbox.md` (notes optional and vague is fine; checked each session and on
+  request; moved, never deleted).
 - **Tools get better through real work**: on the video desk, "no need, its fine now, the only way to improve is when its
   put to real work."
 
