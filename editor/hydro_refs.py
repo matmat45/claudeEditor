@@ -63,14 +63,16 @@ def sh(*a):
 def cut(src, t0, dur, dst):
     if not os.path.exists(dst):
         sh('ffmpeg', '-v', 'error', '-y', '-ss', str(t0), '-t', str(dur), '-i', src, '-vf', 'scale=-2:480', '-r', '24',
-           '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '28', '-c:a', 'aac', '-b:a', '96k', '-ac', '1', dst)
+           '-c:v', 'libx264', '-threads', '2', '-preset', 'veryfast', '-crf', '28', '-c:a', 'aac', '-b:a', '96k', '-ac', '1', dst)
 
 
 def job(spec):
     out = spec['out']
     if os.path.exists(out):
         return out, 'skip'
-    cut(spec['src'], spec['t0'], spec['dur'], spec['clip'])
+    # cut from the light copy when there is one (480p H.264 decodes ~20x faster than the 1080p AV1 originals)
+    light = os.path.join(spec['light'], spec['id'] + '.mp4') if spec.get('light') else None
+    cut(light if light and os.path.exists(light) else spec['src'], spec['t0'], spec['dur'], spec['clip'])
     schema = SHOT_SCHEMA if spec['kind'] == 'shots' else MOMENT_SCHEMA
     p = subprocess.run([AGY, '--model', MODEL, '-p', spec['prompt'], '--output-format', 'json', '--json-schema', json.dumps(schema),
                         '--print-timeout', '15m'], capture_output=True, text=True, cwd=os.path.dirname(spec['clip']) or '.')
@@ -94,7 +96,7 @@ def job(spec):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--refs', default='refs'); ap.add_argument('--out', default='hydro'); ap.add_argument('--chunk', type=int, default=300)
-    ap.add_argument('--jobs', type=int, default=6); ap.add_argument('--opening', type=int, default=150); ap.add_argument('--only')
+    ap.add_argument('--jobs', type=int, default=6); ap.add_argument('--opening', type=int, default=150); ap.add_argument('--only'); ap.add_argument('--light', default='refs480')
     a = ap.parse_args()
     clips = os.path.join(a.out, 'clips'); os.makedirs(clips, exist_ok=True)
     specs = []
@@ -105,7 +107,7 @@ def main():
         info = json.load(open(os.path.join(a.refs, vid + '.info.json')))
         dur, title, ch = info['duration'], info['title'], info.get('channel')
         c = os.path.join(clips, f'{vid}_open.mp4')
-        specs.append({'id': vid, 'kind': 'shots', 'src': src, 't0': 0, 'dur': a.opening, 'clip': os.path.abspath(c),
+        specs.append({'light': a.light, 'id': vid, 'kind': 'shots', 'src': src, 't0': 0, 'dur': a.opening, 'clip': os.path.abspath(c),
                       'out': os.path.join(a.out, f'{vid}_shots_0.json'),
                       'prompt': SHOT_PROMPT.format(clip=os.path.basename(c), title=title, channel=ch)})
         for t0 in range(0, int(dur), a.chunk):
@@ -113,7 +115,7 @@ def main():
             if d < 20:
                 continue
             c = os.path.join(clips, f'{vid}_{t0}.mp4')
-            specs.append({'id': vid, 'kind': 'moments', 'src': src, 't0': t0, 'dur': d, 'clip': os.path.abspath(c),
+            specs.append({'light': a.light, 'id': vid, 'kind': 'moments', 'src': src, 't0': t0, 'dur': d, 'clip': os.path.abspath(c),
                           'out': os.path.join(a.out, f'{vid}_moments_{t0}.json'),
                           'prompt': MOMENT_PROMPT.format(clip=os.path.basename(c), m0=round(t0 / 60, 1), m1=round((t0 + d) / 60, 1),
                                                          title=title, channel=ch)})
