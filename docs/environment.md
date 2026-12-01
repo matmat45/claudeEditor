@@ -151,6 +151,13 @@ set up without the user; the user then switched the permission mode and approved
   wants a descriptive User-Agent: `TarikDanteStudio/1.0 (documentary research; low volume)`). Lightning's own
   `on_start.sh` template confirms it runs on every Studio start. Work files go under `work/`.
 
+- 2026-12-01 (evening): the loop sat on Drive 401s for 20 minutes (gcloud handed out a token close to expiry and the
+  bridge cached it for 25 min). Fixed: on a 401 it fetches a fresh token and retries. A Studio stop/start brought the
+  bridge back by itself (on_start.sh), ffmpeg included. To update the bridge: `put` the new file, copy it over
+  `studio_bridge.py`, then `python3 "$BRIDGE" restart` (detached; it matches the loop by exact argv). Never
+  `pkill -f 'studio_bridge.py run'` from a bridge command: the command's own shell matches and dies first (that took
+  the bridge down once; the user had to open a terminal).
+
 ## Local storage (the working set)
 Drive (≈5 TB) is the store; the machine holds only what the current step needs. Cloud machines have limited disk
 (Claude cloud ≈ 60 GB free here; lightning.ai and others can be smaller).
