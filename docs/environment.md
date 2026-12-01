@@ -145,6 +145,11 @@ set up without the user; the user then switched the permission mode and approved
 - After changing `bridge/studio_bridge.py`: upload it over the Drive copy and run `python3 "$BRIDGE" stop` then
   `python3 "$BRIDGE" ensure` through the bridge (as one command: `… stop; sleep 1; python3 <path> ensure`).
 - Tested 2026-12-01 on a stand-in here: commands, a 300 kB file both ways (identical), restart via on_start.sh.
+- **Live on claudeArm since 2026-12-01**: HOME = `/teamspace/studios/this_studio` (persistent, 369 GB disk), 4 cores,
+  15 GB RAM, conda Python 3.14 (persistent), node 22, git. Installed for the agent: yt-dlp (pip, persistent), ffmpeg
+  (apt; `on_start.sh` reinstalls it if a restart drops it). YouTube and Wikimedia downloads work from there (Wikimedia
+  wants a descriptive User-Agent: `TarikDanteStudio/1.0 (documentary research; low volume)`). Lightning's own
+  `on_start.sh` template confirms it runs on every Studio start. Work files go under `work/`.
 
 ## Local storage (the working set)
 Drive (≈5 TB) is the store; the machine holds only what the current step needs. Cloud machines have limited disk
