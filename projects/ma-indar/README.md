@@ -48,7 +48,7 @@ Audio Review Desk: https://claude.ai/artifact/4gdXJD8e6a27nzUsp7vqHm (private to
 |---|---|---|---|
 | r1 | picture v1, 0:00–1:22 | first pass: 22 shots from the research folder (clippings, Ministry demo, maps, counters); voice v9 + the real alert tone; no music or effects yet | rejected whole, no notes: "looks amateurish, no premium taste at all ... just scrap this try" |
 | r2 | six direction stills (no render) | after studying reference set 1: real headlines rebuilt, the official alert rebuilt, real-terrain 3D Atlas at night, Wikimedia epicentre photo in an archive frame, home timeline | "it does actually feel cheap, the font of arabic feels cheap ... composition does not have texture or feel alive, images are flat and boring"; 3D too slow to iterate, parked |
-| r3 | three re-treated stills + type sheet | real footage found by Antigravity (2M bulletin, CCTV of the quake), generated textures, photo as a print on a lit desk, 8 OFL display faces on the same frame; craft rules `docs/picture-craft.md` | (waiting) |
+| r3 | three re-treated stills + type sheet | real footage found by Antigravity (2M bulletin, CCTV of the quake), generated textures, photo as a print on a lit desk, 8 OFL display faces on the same frame; craft rules `docs/picture-craft.md` | "close, but not quite": real textures not generated, effects in code, the wooden desk is a cliché; Alexandria for now |
 
 ## Decision-list format history
 - v1: `gaps` as `[after, before, target, kind, why]` pairs + `stretch` list (old renderer, not runnable with `pacer`).

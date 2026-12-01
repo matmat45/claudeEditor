@@ -75,8 +75,8 @@
   }
  },
  "status": {
-  "stage": "picture r3: three re-treated stills + Arabic type comparison published; waiting for the user's verdict",
-  "next": "Read the user's reaction to https://claude.ai/artifact/U8BBftjuGrzKeUK9fieG3K (rounds/video/round3_stills.json); pick the display face; then a 10-15 s moving test of one beat (motion, transitions, sound) before the full minute.",
+  "stage": "picture r3 'close, but not quite': real textures, effects in code, no cliches; Alexandria chosen (provisional)",
+  "next": "Build the code effects layer in the engine (grain, halation, leak, weave, vignette, CA; seeded, animatable); source real scanned textures with licences; redo the r3 frames without the desk/print cliche; then a short moving test of one beat.",
   "updated": "2026-12-01"
  },
  "archive": {
