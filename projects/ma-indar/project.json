@@ -75,8 +75,8 @@
   }
  },
  "status": {
-  "stage": "picture v1 rejected whole (\"amateurish, no premium taste\"); waiting for the user's references",
-  "next": "Learn from the references the user will bring (add-reference skill), then propose a new direction in words and stills before rendering anything. Set up the Lightning Studio as an extra machine (Remote Control) for downloads that the cloud session gets blocked on.",
+  "stage": "picture r2: direction as 6 stills published (no render), waiting for the user's verdict",
+  "next": "Read the user's reaction to https://claude.ai/artifact/RWeZ47TgtsgTxfpDvUi8i9 (rounds/video/round2_stills.json); if yes, animate the first minute in this direction (Remotion + Blender terrain moves), sound designed per beat; ask the user for TV-bulletin and flood clips (YouTube blocks automated downloads).",
   "updated": "2026-12-01"
  },
  "archive": {
