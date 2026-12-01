@@ -43,6 +43,11 @@ Audio Review Desk: https://claude.ai/artifact/4gdXJD8e6a27nzUsp7vqHm (private to
 | r13 | v9 + score sketch 5 | modern beats and electronic ambient (Broke For Free, Zabriskie, Kai Engel; CC BY) retargeted | one note: hook "too distracting" |
 | r14 | v9 + score sketch 6 | calmer hook, blind A/B (Tumult vs Zabriskie) | no pick: score moved to the editing phase; voice-only session v9 delivered |
 
+## Picture rounds (video desk: rounds/video/)
+| round | version | what changed | the user's verdict |
+|---|---|---|---|
+| r1 | picture v1, 0:00–1:22 | first pass: 22 shots from the research folder (clippings, Ministry demo, maps, counters); voice v9 + the real alert tone; no music or effects yet | waiting |
+
 ## Decision-list format history
 - v1: `gaps` as `[after, before, target, kind, why]` pairs + `stretch` list (old renderer, not runnable with `pacer`).
 - v2–v3: `edits` with `{"gap": id, "target": s}` and `{"t": time}` (v3 adds `stretch`).

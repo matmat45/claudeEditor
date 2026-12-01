@@ -14,6 +14,8 @@ python3 -c "import torch, torchaudio" 2>/dev/null || \
   pip3 install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -2
 python3 -c "import numpy, scipy, soundfile, librosa, pyloudnorm, parselmouth, uroman, torch, torchaudio, PIL" \
   && ok "voice + picture python deps" || miss "python deps (see the pip output above)"
+echo "== picture engine (motion/: Remotion)"
+if command -v npm >/dev/null; then (cd motion && { [ -d node_modules ] || npm ci --no-audit --no-fund 2>&1 | tail -1; }) && ok "motion/node_modules"; else miss "npm (picture engine)"; fi
 echo "== skills visible to every agent"
 [ -e .agents/skills ] || ln -s ../.claude/skills .agents/skills 2>/dev/null || true
 [ -d .agents/skills ] && ok ".agents/skills -> .claude/skills (Antigravity, other agents)" || miss ".agents/skills link (copy .claude/skills there)"

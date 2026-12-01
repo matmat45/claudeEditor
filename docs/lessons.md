@@ -112,3 +112,19 @@ music work. 28 onwards: picture, desks and tooling.
     proxy cuts off tag pushes ("unexpected disconnect") and refuses the API's tag endpoints (HTTP 403). → Test the
     command's own exit status (`if git push …; then …`); restore points are commit ids in `project.json →
     restore_points`, not tags.
+35. **Wikimedia refuses this cloud machine** (Ma-Indar picture v1, 2026-12-01): the Commons API, original files,
+    standard thumbnails and the Openverse image proxy all answered 429 ("robot policy") after the first one or two
+    requests, and the policy wants a contact address in the User-Agent, which must not carry the user's details. One photo
+    of eight arrived. → Do not plan a cut around Commons downloads from a cloud session: use the research folder's files,
+    fetch Commons from the user's own machine or the Antigravity CLI, or use a keyed API (Pexels, Pixabay). Missing photos
+    get a stand-in that is named on the desk (round 1: the "relief comes after" shot).
+36. **Highlight boxes read off a scaled zoom were a word off** (picture v1 draft, before the user saw it): coordinates
+    estimated from a downscaled screenshot put three marker sweeps on the neighbouring words (e.g. "التعبئة العامة
+    لمواجهة" instead of "تُعلن حالة التعبئة العامة"). Seen in the draft frames. → `python -m editor checkmarks <p> --ver vN`
+    draws every box on its crop at full resolution; check it before rendering.
+37. **Two desks, one state file** (picture v1): the audio desk and the video desk both wrote
+    `rounds/desk_review.json` and `.cache/desk/`, so a video round would have overwritten Ma-Indar's audio desk state.
+    Caught before building. → The video desk lives in `rounds/video/` and `.cache/video_desk/`.
+38. **Dashed outlines from a non-scaling stroke** (picture v1 draft): `vector-effect: non-scaling-stroke` makes Chrome
+    read `stroke-dasharray` in screen pixels, so a `pathLength`-based draw-on rendered as dashes. → Draw-on paths use a
+    stroke width in map units (`motion/src/map.tsx`).

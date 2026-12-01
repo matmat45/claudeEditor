@@ -1,0 +1,20 @@
+{
+  "name": "studio-motion",
+  "private": true,
+  "description": "Picture engine: Remotion compositions driven by projects/<p>/picture/*.json",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/media-utils": "4.0.548",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3",
+    "@types/react": "18.3.12"
+  }
+}

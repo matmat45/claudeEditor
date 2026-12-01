@@ -11,7 +11,7 @@
  },
  "status": {
   "stage": "done: video desk tested in rounds 0–1 and accepted (\"its fine now\")",
-  "next": "nothing; regression data for the desk (rounds/notes_r0.json)",
+  "next": "nothing; regression data for the desk (rounds/video/notes_r0.json)",
   "updated": "2026-12-01"
  }
 }

@@ -1,0 +1,48 @@
+{
+ "desk_title": "Ma-Indar Video Desk",
+ "round": {
+  "title": "Round 1: the first 82 seconds, picture first",
+  "asks": [
+   "Watch it once straight through as a viewer, then note any moment where your attention dropped, a shot stayed too long or too short, or something was unclear.",
+   "The look: a dark desk with printed news clippings, amber and red marker work, maps and big numbers. Does it feel right for Tarik Dante and for this story, or does it lean too much on screenshots?",
+   "Sound is bare on purpose (voice + the real Ma-Indar alert tone twice). Judge the picture; music, atmosphere and effects come next round, built on this cut."
+  ],
+  "locked": [
+   [
+    "Voice",
+    "v9 as signed off, unchanged."
+   ],
+   [
+    "Range",
+    "0:00 to 1:22 (the hook and 'always too late'), ending on «فثواني؟؟»."
+   ],
+   [
+    "Stand-in",
+    "0:28.6 'relief comes after' borrows the Ksar El Kebir rescue photo (it returns at 1:14). Wikimedia blocks this cloud machine; I will swap in Al Haouz photos when I can fetch them."
+   ]
+  ]
+ },
+ "tracks": [
+  {
+   "id": "cut_v1",
+   "label": "Picture v1 (0:00 to 1:22)",
+   "short": "v1",
+   "video": ".cache/renders/cut_v1.mp4"
+  }
+ ],
+ "shots": "rounds/video/shots_cut_v1.json",
+ "scenes": [
+  {
+   "n": 1,
+   "name": "The hook",
+   "t": 0
+  },
+  {
+   "n": 2,
+   "name": "Always too late",
+   "t": 20.31
+  }
+ ],
+ "words": "rounds/video/words_cut_v1.json",
+ "tests": []
+}

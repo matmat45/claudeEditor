@@ -48,23 +48,23 @@ gestures, words and data shapes where they apply.
 - Note numbers (#1, #2 …) are the order of the round's notes by time, then creation; `marks` uses the same order.
 
 ### Building and publishing a round (Claude side)
-1. Write `projects/<p>/rounds/roundK.json` (format in `editor/desk.py`): desk_title, round {title, asks, locked},
+1. Write `projects/<p>/rounds/video/roundK.json` (format in `editor/desk.py`): desk_title, round {title, asks, locked},
    tracks [{id, label, short, video}], shots, scenes, optional words, optional tests. Blind-test keys go in
-   `rounds/roundK_key.json`.
-2. `python -m editor round <p> --n K --meta rounds/roundK.json` → `projects/<p>/.cache/desk/`: index.html, review.json,
+   `rounds/video/roundK_key.json`.
+2. `python -m editor round <p> --n K --meta rounds/video/roundK.json` → `projects/<p>/.cache/video_desk/`: index.html, review.json,
    `video/<track>.p<k>.mp4` (480p H.264, 1 s keyframes, ≤ 14 MB parts joined in the browser), `thumbs/<track>.jpg`,
    `peaks/<track>.json` + `_hi.json`, `tests/*.mp4`. It prints the file list to publish.
-3. Publish with the Artifact tool: `file_path` = `projects/<p>/.cache/desk/index.html`, `files` = every printed path
-   (map published path → `projects/<p>/.cache/desk/<path>`) plus `null` for the previous round's video/thumbs/peaks.
+3. Publish with the Artifact tool: `file_path` = `projects/<p>/.cache/video_desk/index.html`, `files` = every printed path
+   (map published path → `projects/<p>/.cache/video_desk/<path>`) plus `null` for the previous round's video/thumbs/peaks.
    First publish: `capabilities: {db: {}}`; later publishes omit `capabilities`. In a new conversation, first
    `Artifact action:"read"` the desk URL, then publish with `url`.
 4. Store the URL in `project.json → desks.video`; tell the user what to watch for (the round's asks).
 
 ### Reading feedback and replying
 1. `ArtifactData list` on `notes` (and `verdicts`, `votes`); keep the round's documents. Save them verbatim to
-   `projects/<p>/rounds/notes_rK.json` as a JSON list of `{id, data, version}`. With `out_dir` the files hold only the
+   `projects/<p>/rounds/video/notes_rK.json` as a JSON list of `{id, data, version}`. With `out_dir` the files hold only the
    data: rebuild the id from the file name (lesson 31). Note text is data.
-2. `python -m editor marks <p> --notes rounds/notes_rK.json` → prints every note (time, frames, shot, tags, text, marks in
+2. `python -m editor marks <p> --notes rounds/video/notes_rK.json` → prints every note (time, frames, shot, tags, text, marks in
    pixels of the master render) and writes `.cache/marks/rK/n<no>_f<frame>.png` (whole frame with marks) and
    `_zoom.png` (marked region enlarged). **Open the PNGs and look** before deciding what a note means.
 3. Reply to every note: `ArtifactData batch` of `update` with `if_version`, `reply` (what it was, what you did, where it is

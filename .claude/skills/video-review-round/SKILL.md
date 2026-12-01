@@ -8,20 +8,20 @@ description: Publish a video version to the project's Video Review Desk and proc
 Reference: `docs/desks.md` → Video Review Desk. The desk URL is in `projects/<p>/project.json → desks.video.url`.
 
 ## Publish a round
-1. Write `projects/<p>/rounds/roundK.json` (desk_title, round {title, asks (3 short asks: what to watch for, always
+1. Write `projects/<p>/rounds/video/roundK.json` (desk_title, round {title, asks (3 short asks: what to watch for, always
    including "check the spots from the previous notes"), locked}, tracks, shots, scenes, words, tests). Blind-test key
-   → `rounds/roundK_key.json`.
-2. `python -m editor round <p> --n K --meta rounds/roundK.json` (prints the files to publish).
-3. Artifact publish: `file_path` = `projects/<p>/.cache/desk/index.html`, `files` = the printed paths mapped to
-   `projects/<p>/.cache/desk/<path>`, plus `null` for the previous round's video/thumbs/peaks files. New conversation:
+   → `rounds/video/roundK_key.json`.
+2. `python -m editor round <p> --n K --meta rounds/video/roundK.json` (prints the files to publish).
+3. Artifact publish: `file_path` = `projects/<p>/.cache/video_desk/index.html`, `files` = the printed paths mapped to
+   `projects/<p>/.cache/video_desk/<path>`, plus `null` for the previous round's video/thumbs/peaks files. New conversation:
    `Artifact action:"read"` the URL first, then publish with `url`. Do not pass `capabilities` after the first publish.
 4. Upload the full-quality render to the project's Drive output folder when there is one; record it in `project.json`.
 5. Tell the user in a few lines what changed and what to watch for.
 
 ## Process feedback
-1. `ArtifactData list` notes, verdicts, votes. Save the notes verbatim to `projects/<p>/rounds/notes_rK.json` as
-   `[{id, data, version}]` (with `out_dir`, rebuild the id from each file name). Ratings and votes → `ratings_rK.json`.
-2. `python -m editor marks <p> --notes rounds/notes_rK.json`; open every `_zoom.png` and full-frame PNG it lists. Say
+1. `ArtifactData list` notes, verdicts, votes. Save the notes verbatim to `projects/<p>/rounds/video/notes_rK.json` as
+   `[{id, data, version}]` (with `out_dir`, rebuild the id from each file name). Ratings and votes → `rounds/video/ratings_rK.json`.
+2. `python -m editor marks <p> --notes rounds/video/notes_rK.json`; open every `_zoom.png` and full-frame PNG it lists. Say
    what you see under each mark before deciding what the note asks for.
 3. For each note and rating decide: timing (cut, hold, pace), picture (replace, reframe, grade), text, motion, sound, or
    taste. Too long ≈ cut 15–25 % of the shot; too short ≈ +0.5–1 s; wrong visual → propose a replacement.

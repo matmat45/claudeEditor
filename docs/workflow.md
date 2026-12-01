@@ -48,17 +48,22 @@ the checkpoints.
    word, pause, scene and music room on the output timeline (`docs/voice/session-package.md`). It is the picture
    stage's input. Without a score it carries `music/BRIEF.md` (spotting map, rejected directions, mix numbers).
 
-## 2. Picture (`editor`; being built with the first real project)
-Planned, to be settled with the user on the first real video and recorded here as it is decided:
-1. **Shot plan from the voice session**: one entry per beat, anchored to words and markers (start/end word, scene,
-   job of the shot), with the visual idea and its source. Read the channel bible, the references and the library
-   first; vary per topic (anti-template rule).
-2. **Sources** (`docs/environment.md` → assets): archive and public domain (Wikimedia Commons, Internet Archive, NASA,
-   Library of Congress), stock (Pexels, Pixabay), code-made graphics, maps and type, AI-generated stills or clips when
-   the user wants them. Every asset logged with source, licence, credit.
-3. **Assembly in code**: an edit timeline as JSON (the decisions) rendered by code (Remotion is the planned engine;
-   heavy renders can move to Colab, `docs/environment.md` → rendering). 480p previews for rounds.
-4. **Rounds** (skill `video-review-round`, video desk): shot ratings, frame-accurate notes and drawn marks.
+## 2. Picture (`editor cut`, engine in `motion/`; knowledge in `docs/picture.md`)
+Order of work, chosen 2026-12-01 (the user: "chose best practices ... the order of making visuals or scoring first"):
+**picture first, cut to the signed-off voice; then sound on the approved picture** (music spotting, then atmospheres
+and effects, then the mix). Diegetic sounds that are part of the story (Ma-Indar: the real alert tone) ride with the
+picture from round 1. Work in short stretches (about a minute) with a desk round each, not the whole video at once.
+1. **Shot plan from the voice session** (`projects/<p>/picture/cut_vN.json`): one shot per beat, every time anchored to
+   a word of the voice (`"w12"`, `"w12e+0.3"`), each with its `beat` (what the narration says) and its source. Read the
+   channel bible, the research folder (the user's `YouTube Research/<project>/`: brief, script, shot list, asset log,
+   screenshots) and the library first; vary per topic (anti-template rule).
+2. **Sources**: the research folder first, then archives and stock (`docs/environment.md` → assets; lesson 35), then
+   code-made graphics (maps, numbers, diagrams, type). Every asset in `picture/assets.json` with source, licence and
+   credit; `python -m editor kit <p>` fetches them and the engine's fonts, map data and textures on any machine.
+3. **Render**: `python -m editor checkmarks <p> --ver vN` (highlight boxes on their crops), a 0.5-scale draft to check
+   frames (`--scale 0.5`, ~2.5 min per 80 s here), then `python -m editor cut <p> --ver vN` (720p, voice + clips mixed,
+   muxed; ~4 min per 80 s on 4 cores). Renders are caches; the full render goes to Drive `versions/picture_vN/`.
+4. **Rounds** (skill `video-review-round`, video desk): shot list from the cut, words, scenes; notes and drawn marks.
 
 ## 3. Sound, with the picture
 Score, atmospheres and SFX are spotted against the cut, not before it (lesson 27). Start from the project's
