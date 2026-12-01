@@ -47,6 +47,7 @@ Audio Review Desk: https://claude.ai/artifact/4gdXJD8e6a27nzUsp7vqHm (private to
 | round | version | what changed | the user's verdict |
 |---|---|---|---|
 | r1 | picture v1, 0:00–1:22 | first pass: 22 shots from the research folder (clippings, Ministry demo, maps, counters); voice v9 + the real alert tone; no music or effects yet | rejected whole, no notes: "looks amateurish, no premium taste at all ... just scrap this try" |
+| r2 | six direction stills (no render) | after studying reference set 1: real headlines rebuilt, the official alert rebuilt, real-terrain 3D Atlas at night, Wikimedia epicentre photo in an archive frame, home timeline | "it does actually feel cheap, the font of arabic feels cheap ... composition does not have texture or feel alive, images are flat and boring"; 3D too slow to iterate, parked |
 
 ## Decision-list format history
 - v1: `gaps` as `[after, before, target, kind, why]` pairs + `stretch` list (old renderer, not runnable with `pacer`).

@@ -125,6 +125,22 @@
    "topic": "score sketch 6 / the score step",
    "user_words": "well, I am still not happy, maybe because I am worried on how this will go in the editing phase, because these are stock tracks, it wont be easy to seamlessly adjust when the visuals dictate it. I will try with the editor ai agent first, and see how this will go, since it will compose the scoring it self and atmosphere tracks, sfx...etc. I will see what workflow is the best, so now give me the final without score. unless you have a better idea",
    "outcome": "delivered voice-only session v9 + music/BRIEF.md (spotting map, rejected directions, mix numbers) for the editing agent; score paused"
+  },
+  {
+   "date": "2026-12-01",
+   "context": "picture r2: six direction stills (https://claude.ai/artifact/RWeZ47TgtsgTxfpDvUi8i9, rounds/video/round2_stills.json)",
+   "user": [
+    "the 3D one took too long, its hard to iterate that currently, we will work with 3d later in another video maybe, but its good to know that you can handle blender.",
+    "a side note about youtube blocks, for some reason antigravity can do the job and does not get blocked, utilize it to research and get what needed, leave youtube and any tedious work for it as I mentioned earlier.",
+    "about the rest, it does actually feel cheap, the font of arabic feels cheap, its just default, the overall composition does not have texture or feel alive, images are flat and boring, you can broaden the taste and research how editors make visuals interesting and get inspired.",
+    "the 3d part, its better to leave it for now, figure out another approach"
+   ],
+   "read_as": [
+    "3D place shots parked (too slow to iterate on a 4-core CPU Studio, ~13 min/frame); keep Blender for a later video",
+    "Antigravity does YouTube + tedious research/labour",
+    "the r2 stills feel cheap: default-looking Arabic type (IBM Plex Sans Arabic), flat compositions without texture or life, photos presented flat; research how editors make visuals interesting, broaden taste"
+   ],
+   "kept": "not criticised: the use of real material (official headlines, the official alert, epicentre photos), the beat-by-beat ideas"
   }
  ]
 }

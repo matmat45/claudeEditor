@@ -75,8 +75,8 @@
   }
  },
  "status": {
-  "stage": "picture r2: direction as 6 stills published (no render), waiting for the user's verdict",
-  "next": "Read the user's reaction to https://claude.ai/artifact/RWeZ47TgtsgTxfpDvUi8i9 (rounds/video/round2_stills.json); if yes, animate the first minute in this direction (Remotion + Blender terrain moves), sound designed per beat; ask the user for TV-bulletin and flood clips (YouTube blocks automated downloads).",
+  "stage": "picture r2 stills judged cheap (Arabic type default, no texture/life, flat photos); 3D parked",
+  "next": "Research (delegated to Antigravity/Hydrogen): premium Arabic typefaces in video, how editors give frames texture and life, Moroccan footage on YouTube (bulletins, floods, Al Haouz) with timestamps. Then a type comparison and 2-3 re-treated stills for the user before any animation.",
   "updated": "2026-12-01"
  },
  "archive": {
