@@ -137,6 +137,9 @@ Who you work for and what they have decided. Quotes are verbatim. Update this fi
 - **Drive layout** (2026-12-01): asked for things to be "neat for this project and next projects" and to know "what folder
   i should never touch or delete" → `Studio/` with three user places (inbox, input, final) and a READ ME; everything else is
   the agent's.
+- **Channels share and differ**: "each channel might have different style, creative work and genre, but also channels
+  might share specific stuff ... the first channel is currently a blank slate ... second channel, its wont be efficient to
+  start from scratch" → inheritance layers and the new-channel kickoff (`channels/README.md`).
 - **Tools get better through real work**: on the video desk, "no need, its fine now, the only way to improve is when its
   put to real work."
 
