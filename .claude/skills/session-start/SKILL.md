@@ -22,5 +22,7 @@ description: Set up and orient in this repo at the start of any session, on any 
    - Colab (GPU): through the Colab CLI, driven by you; the user only signs in.
 5. **Rebuild caches** the next step needs, and only those (disk is a working set: `python -m editor cache`): e.g. `python -m pacer fetch <p>` then
    `python -m pacer prepare <p>` for the voice; the project README says what its stage needs.
-6. **Tell the user in a few lines**: what is set up, what is missing (and whether it blocks the next step), where each
+6. **Inbox**: once Drive is signed in, list `Studio/inbox/` (`studio.json → inbox`); if anything is there, process it
+   (`docs/inbox.md`) or say what is waiting.
+7. **Tell the user in a few lines**: what is set up, what is missing (and whether it blocks the next step), where each
    unfinished project stands, and the next step you propose. Then continue, step by step (`AGENTS.md` → how we work).

@@ -1,0 +1,33 @@
+# The inbox (Drive `Studio/inbox/`)
+
+The user's single drop point for anything they like or want used. The agent sorts, analyses, files and learns; the user
+never organises. Agreed with the user on 2026-12-01 ("I am just trying to understand my role ... so don't get confused").
+
+## What the user does
+- Drop anything: videos, pictures, sounds, music, code, screen recordings, transcripts, links in a text file, new takes.
+- A note is welcome but optional, and vague is fine. Ways to add one, any of them:
+  - a text file with the same name: `clip.mp4` + `clip.txt` (or `.md`);
+  - a folder for things made of several files: `nice-intro/` with the files and a `note.txt`;
+  - nothing in Drive, one line in chat instead ("dropped the clip, love the map move at 0:40").
+- What helps in a note (any part is enough): what you like about it; timestamps; which channel it is for (default: the
+  channel we are working on); **where it came from**, if it is meant to be used in a video (needed to check the licence).
+- No need to say whether it is a reference, an example or a library asset: the agent decides and says so.
+
+## What the agent does
+1. **When**: at the start of every session (the `session-start` skill lists the inbox) and whenever the user says "check
+   the inbox". Nothing watches the inbox between sessions: no agent runs then, and Drive sign-ins end with the machine.
+2. **Classify** each item, with the channel it serves (default: the active channel; ask only if it really matters):
+   - **reference**: a whole video, sequence or track the user admires → measured, `references/<kind>/` + the Drive copy in
+     `Studio/references/` (skill `add-reference`);
+   - **example**: one specific move or technique to adapt (a transition, a title animation, a code snippet) → a library
+     entry `kind: "example"`, status `trial`;
+   - **asset**: raw material to use in videos (footage, texture, sound, font, LUT) → `Studio/library/<type>/` + a catalog
+     entry with source and licence; without a usable licence it is filed as a reference only, and the user is told.
+   - **project input** (a script, a take) → `channels/<channel>/<project>/input/`.
+3. **Learn**: provisional rules in the channel bible, library entries, measured values (`docs/learning-loop.md`).
+4. **Clear the inbox**: every item is moved (never deleted) to its home; the note travels with it.
+5. **Report** in a few lines: what each item became, where it lives, what was learned, any licence problem.
+
+## Channels
+Every filed item records the channel(s) it serves (`channel(s)` in references, `channels` in the catalog). Items can be
+shared when they fit another channel (`channels/README.md` → inheritance).

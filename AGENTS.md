@@ -97,6 +97,7 @@ reuses it in minutes.
 | `docs/lessons.md` | mistakes and the rules they produced (1–27 voice and score, 28+ picture and desks) |
 | `docs/voice/` | pacing (values learned), treatment (cleaning, inhales, clicks, stretch, chain), upstream advice, session package |
 | `docs/sound/` | what six score attempts taught (2026) and the music brief method |
+| `docs/inbox.md` | the user's drop point: what they do, how the agent classifies (reference / example / asset / input), files and clears it |
 | `docs/desks.md` | both Review Desks: publishing, reading notes and marks, replying |
 | `docs/environment.md` | setup on any machine, credentials, Drive, asset sources, screenshots, rendering (local / Colab) |
 
