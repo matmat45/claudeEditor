@@ -1,0 +1,61 @@
+# Picture craft: rules for every cut (phone first)
+
+The user's brief (2026-12-01): "think as a pro editor with creative eye that takes the viewers attention map into
+consideration and optimize for small mobile screens ... reduce eye fatigue, and immerse viewers with good transitions,
+no frantic cuts ... with good pacing so watching and understanding feels effortless."
+Sources: Hydrogen research r3 (`projects/ma-indar/research/r3/attention_mobile.md`, `texture_life.md`,
+`photo_treatment.md`, `arabic_type.md`); reference set 1 (`references/picture/2026-12-01_set-1.md`). Marked
+**measured** where a study or spec gives the number, otherwise rule of thumb. Checked on every cut before the desk
+(`python -m editor` checks as they are built); a rule broken on purpose is named in the cut's notes.
+
+## Attention
+- **One active vector**: at any instant only one element moves fast or carries peak contrast. 3 elements per frame is
+  the phone ideal, 4 the norm (arrivals staggered 50–100 ms), 5 the ceiling.
+- **Eye-trace across cuts**: put shot B's point of interest where shot A's ended, or lead the eye there before the cut
+  (a line, a look, a moving object). An unguided jump costs ~350–750 ms of reorientation (**measured**) — half a short
+  shot. Crossing the eye on purpose only for shock.
+- **Keep anchors central** on fast stretches (the "crosshair" practice): consecutive focal points in the same zone.
+- **Progressive disclosure**: a label, highlight or number appears on the word that names it (signalling and
+  contiguity effects, **measured**), next to what it labels, not in a legend.
+
+## Pace
+- Visual change every 1.5–3 s on average (reference channels: medians 0.5–3.4 s; set 1), with 5–10+ s breathing shots
+  where the voice explains or the place matters. Hold longer on wide/cluttered frames, shorter on clean close-ups
+  (**measured**, Cutting).
+- No frantic stretch: fast cuts (< 1 s) come in short bursts with a reason (a montage, a list), then a long hold.
+- Fast voice (> 170 wpm) + < 1.5 s shots + busy graphics = fatigue on a phone: lower one of the three.
+
+## Transitions
+- Every transition is motivated: a match on text/object position, shape or colour; a push through space; a whip
+  (4–8 frames at 24/25 fps, peak speed on the cut); a light-wipe only at a chapter turn.
+- **Camera moves**: slow drift/push on stills (a frame width in ≥ 7 s); anything between 1 and 5 s per frame width
+  judders — go slower or whip. Gentle float, not shake.
+- **Luminance**: no dark→white hard cuts over large areas; 2–3 frame dissolves for big jumps; never > 3 flashes/s
+  (ITU-R BT.1702 / WCAG, **spec**); calm saturated reds in montages. Dark/matte grounds with local light.
+
+## Text on a phone
+- Body/caption type ≥ 5% of frame height (≥ 54 px on 1080p); titles much larger. Inner margin 5–10%; keep the bottom
+  15–20% and the bottom-right corner clear of key text (player UI, timestamp).
+- Reading time: ≤ 15–17 characters/s (**spec**, Netflix/BBC ceilings 20); lower-thirds of 2–7 words hold 2–3 s; title
+  cards 3–4 s; never under 1 s of fully readable time (animation in/out not counted).
+- Arabic: Western digits (0–9) for Moroccan viewers; never mix digit systems. No tracking on connected Arabic; animate
+  whole words (right to left), not letters. Arabic optically ~10–20% larger than an equivalent Latin/numeral label.
+- Display face with character for titles (1–4 words); a disciplined text face for labels; never a UI default as the
+  display face (r2: "the font of arabic feels cheap, its just default"). Candidates and licences:
+  `projects/ma-indar/research/r3/arabic_type.md`.
+
+## Surface (why frames feel alive, set 1 + r3)
+- Every frame has a material: paper/print texture on Multiply/Soft Light 15–30%, film grain (20–40% on Overlay),
+  subtle vignette, optional halation on highlights (15–35%), gate weave on archive. Textures move (stepped, 8–12 fps)
+  so they never read as frozen wallpaper.
+- Depth: stills separated into planes (depth map + segmentation + inpainted background) with a slow camera and shallow
+  depth of field; cut-outs carry soft contact shadows (opacity 35–60%, softness 30–60 px).
+- Light: a slow light sweep or lamp falloff across documents and prints; never evenly lit flat cards.
+- Photos are objects: a print on a surface, a cut-out on paper, an archive frame with its gate — never a rectangle
+  pasted on a flat colour.
+
+## Sound with the cut
+- J/L cuts: 0.5–1.5 s for ordinary scene changes, 2–5 s of ambience to bridge places or chapters.
+- Every visible arrival has its own small sound on the frame (paper, click, marker, whoosh); room tone under all edits;
+  risers of 2–4 s only into chapter turns, cut at the peak. Silence is a tool (Johnny Harris: 19–23% of an opening
+  with no bed).
