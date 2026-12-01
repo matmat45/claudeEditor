@@ -11,6 +11,18 @@ user never handles GitHub). Renders and downloads are caches: a new machine rebu
 the decisions in git plus the sources in Drive (`setup.sh`, then the step's commands). `python -m editor status` reads
 the checkpoints.
 
+## Versions, takes and undo
+- **Every version is kept, never overwritten.** Decisions are files per version (`edits/edits_vN.json`, later
+  `cuts/cut_vN.json`), renders carry the version in their name (`voice_vN.wav`), previews go to a versioned folder in
+  Drive (`output/…_vN/`). Alternatives for a blind test are takes side by side (`A`, `B`, with a key file).
+- **Git is the undo.** Every step is a commit: any decision, rule or code change can be compared with or rolled back to
+  an earlier one (`git log`, `git diff`, `git revert`, or rebuild an older version from its decision file). Renders are
+  deterministic (lesson 14), so an old version re-renders identically.
+- **Approved versions get a tag** (`<project>-<stage>-vN`, e.g. `ma-indar-voice-v9`): the restore point if later work
+  goes wrong. Tag at sign-off and push the tag.
+- **Debugging** starts from the logs each step writes (render logs, desk exports, `editor marks` output) and a diff with
+  the last good version; the fix goes in the code, the mistake in `docs/lessons.md`.
+
 ## 0. Channel and project
 - The project belongs to a channel (`project.json → channel`; `null` until the user names one, which means
   `channels/_default/`). Read the channel bible before any creative decision.
