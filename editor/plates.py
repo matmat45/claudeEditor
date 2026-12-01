@@ -1,7 +1,12 @@
 """Build a picture test from a plates spec: footage plates cut and finished in code, type on top (Remotion "Plates"),
 a final finish pass over everything, and the sound (voice + each plate's real sound, J/L offsets).
 
-    python -m editor.plates projects/<p>/picture/<spec>.json [--only-plates] [--skip-plates]
+    python -m editor.plates projects/<p>/picture/<spec>.json [--draft] [--gpu] [--only-plates] [--skip-plates]
+
+--draft   960x540 (the default for iteration; the user: "you should not render 1080p for preview"); 1080p only once the
+          direction is liked. Pixel amounts (grain, weave, parallax) scale with the width, so the look carries over.
+--gpu     plates, type and final finish on a Colab GPU in one pass (colab/render_job.py via editor/colab_gpu.py);
+          the machine is requested at the start, used once, and always stopped. Sound is mixed here meanwhile.
 
 Spec (times in the test's own seconds; `t0` = where the test starts on the voice timeline):
   {"t0": 37.6, "duration": 15.0, "fps": 25, "voice": ".cache/voice/voice_v9.wav",
@@ -13,9 +18,9 @@ Spec (times in the test's own seconds; `t0` = where the test starts on the voice
    "texts": [...], "counters": [...],                                # motion/src/plates.tsx
    "final": {"preset": "graphic", "set": {...}},
    "room": [{"start": 4.13, "end": 7.97, "gain_db": -42}]}           # quiet air (pink noise, low-passed) in code
-Outputs in projects/<p>/.cache/<spec name>/.
+Outputs in projects/<p>/.cache/<spec name>[_draft]/.
 """
-import argparse, json, os, subprocess, sys
+import argparse, json, os, shutil, subprocess, sys, threading, time
 from pathlib import Path
 import numpy as np
 import cv2
@@ -52,9 +57,18 @@ def plate_video(pl, pdir, out, fps, W=1920, H=1080):
     return i
 
 
-def plate_photo(pl, pdir, out, fps):
+def segment(pl, pdir, out, fps, n, W, H, crf=12):
+    """cut and cover-fit a video plate to exactly n frames at W x H (no finish): the GPU does the rest"""
+    c = pl.get('crop', {}); z = c.get('scale', 1.0); ax, ay = c.get('x', 0.5), c.get('y', 0.5)
+    vf = (f"scale=w='max({W}/iw,{H}/ih)*{z}*iw':h=-2,"
+          f"crop={W}:{H}:x='(iw-{W})*{ax}':y='(ih-{H})*{ay}',fps={fps}")
+    sh(['ffmpeg', '-v', 'error', '-y', '-ss', str(pl.get('from', 0)), '-t', str(n / fps + 0.5), '-i', str(pdir / pl['src']), '-vf', vf,
+        '-frames:v', str(n), '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', str(crf), '-pix_fmt', 'yuv420p', str(out)])
+
+
+def plate_photo(pl, pdir, out, fps, W=1920, H=1080):
     px = pl.get('parallax', {}); fin = pl.get('finish', {})
-    return PX.render(str(pdir / pl['photo']), str(pdir / pl['depth']), str(out), dur=pl['end'] - pl['start'] + pl.get('handle', 0.2), fps=fps,
+    return PX.render(str(pdir / pl['photo']), str(pdir / pl['depth']), str(out), dur=pl['end'] - pl['start'] + pl.get('handle', 0.2), fps=fps, W=W, H=H,
                      zoom=px.get('zoom', [1.03, 1.10]), shift=px.get('shift', [-8, 2]), focus=px.get('focus', 0.5), dof=px.get('dof', 7),
                      center=px.get('center', [0.5, 0.6]), zc=px.get('zc', [0.5, 0.5]), preset=fin.get('preset', 'photo'), finish_over=fin.get('set'))
 
@@ -85,17 +99,112 @@ def room_tone(dur, sr=48000, seed=5):
     return np.stack([b * env, np.roll(b, 37) * env], 1)
 
 
-def build(spec_path, only_plates=False, skip_plates=False):
+def build(spec_path, only_plates=False, skip_plates=False, draft=False, gpu=False):
     sp = Path(spec_path).resolve(); spec = json.load(open(sp))
     pdir = sp.parent.parent                       # projects/<p>
-    name = sp.stem; out = pdir / '.cache' / name; out.mkdir(parents=True, exist_ok=True)
-    fps = spec.get('fps', 25); dur = spec['duration']
+    W, H = (960, 540) if draft else (1920, 1080)
+    name = sp.stem + ('_draft' if draft else ''); out = pdir / '.cache' / name; out.mkdir(parents=True, exist_ok=True)
+    fps = spec.get('fps', 25); dur = spec['duration']; T = {}; t_start = time.time()
+    if gpu:
+        finished = build_gpu(spec, pdir, out, W, H, fps, dur, T)
+    else:
+        finished = build_cpu(spec, pdir, out, name, W, H, fps, dur, only_plates, skip_plates)
+        if finished is None:
+            return
+    t0 = time.time()
+    final = mix_and_mux(spec, pdir, out, name, dur, finished)
+    T['sound_and_mux'] = round(time.time() - t0, 1); T['total'] = round(time.time() - t_start, 1)
+    json.dump(T, open(out / 'timing.json', 'w'), indent=1); print('timing', T)
+    print(final)
+    return final
+
+
+def overlay_props(spec, fps, dur, overlay):
+    return {'fps': fps, 'width': 1920, 'height': 1080, 'duration': dur, 'plates': [], 'texts': spec.get('texts', []),
+            'counters': spec.get('counters', []), 'overlay': overlay,
+            'fonts': spec.get('fonts', [['Alexandria', 'fonts/Alexandria[wght].ttf', '100 900']])}
+
+
+def build_gpu(spec, pdir, out, W, H, fps, dur, T):
+    from . import colab_gpu as CG
+    N = int(round(dur * fps))
+    got = {}
+    def take():
+        try:
+            ctx = CG.gpu(spec.get('gpu_policy', 'draft')); got['name'], got['kind'] = ctx.__enter__(); got['ctx'] = ctx
+        except Exception as e:
+            got['err'] = e
+    th = threading.Thread(target=take); t0 = time.time(); th.start()       # the machine starts while we prepare
+    try:
+        job = out / 'job'
+        if job.exists():
+            shutil.rmtree(job)
+        (job / 'editor').mkdir(parents=True); (job / 'overlay').mkdir()
+        for f in ['finish.py', 'parallax.py', 'gpu_finish.py']:
+            shutil.copy(REPO / 'editor' / f, job / 'editor' / f)
+        (job / 'editor' / '__init__.py').write_text('')
+        shutil.copy(REPO / 'colab' / 'render_job.py', job / 'render_job.py')
+        plates = []; t1 = time.time()
+        for pl in spec['plates']:
+            f0, f1 = int(round(pl['start'] * fps)), int(round(pl['end'] * fps)); fin = pl.get('finish', {})
+            P = F.params_from(fin.get('preset', 'photo'), None, fin.get('set'))
+            e = {'id': pl['id'], 'f0': f0, 'f1': f1, 'finish': P, 'seed': fin.get('seed', 7)}
+            if 'photo' in pl:
+                shutil.copy(pdir / pl['photo'], job / f"{pl['id']}_photo{Path(pl['photo']).suffix}")
+                d = cv2.imread(str(pdir / pl['depth']), cv2.IMREAD_UNCHANGED)
+                k = min(1.0, 1.6 * W / d.shape[1])     # depth only needs about the frame's size
+                cv2.imwrite(str(job / f"{pl['id']}_depth.png"), cv2.resize(d, None, fx=k, fy=k, interpolation=cv2.INTER_AREA) if k < 1 else d)
+                e.update(kind='photo', photo=f"{pl['id']}_photo{Path(pl['photo']).suffix}", depth=f"{pl['id']}_depth.png",
+                         parallax=pl.get('parallax', {}), seed=fin.get('seed', 11),
+                         frames_total=int(round((pl['end'] - pl['start'] + pl.get('handle', 0.2)) * fps)))
+            else:
+                segment(pl, pdir, job / f"{pl['id']}.mp4", fps, f1 - f0, W, H, crf=12 if W >= 1920 else 17)
+                e.update(kind='video', file=f"{pl['id']}.mp4")
+            plates.append(e)
+        T['segments'] = round(time.time() - t1, 1); t1 = time.time()
+        pj = out / 'overlay_props.json'; json.dump(overlay_props(spec, fps, dur, True), open(pj, 'w'), ensure_ascii=False)
+        from .cut import _chromium
+        pub = out / 'pub'                       # the type layer needs only the fonts: a tiny public dir renders faster
+        pub.mkdir(exist_ok=True)
+        if not (pub / 'fonts').exists():
+            os.symlink(pdir / '.cache' / 'fonts', pub / 'fonts')
+        sh(['npx', 'remotion', 'render', 'src/index.ts', 'Plates', str(job / 'overlay'), '--sequence', '--image-format', 'png',
+            '--scale', str(W / 1920), '--props', str(pj), '--public-dir', str(pub), '--browser-executable', _chromium(),
+            '--log', 'warn'], cwd=MOTION)
+        kept = 0                                # frames with no type are not sent (the GPU job leaves them as they are)
+        for f in sorted((job / 'overlay').glob('*.png')):
+            a = cv2.imread(str(f), cv2.IMREAD_UNCHANGED)
+            if a is None or a.shape[2] < 4 or not a[..., 3].any():
+                f.unlink()
+            else:
+                kept += 1
+        T['type_frames'] = kept
+        T['type_layer'] = round(time.time() - t1, 1)
+        fin = spec.get('final', {'preset': 'graphic'})
+        enc = ['-c:v', 'h264_nvenc', '-preset', 'p5', '-tune', 'hq', '-rc', 'vbr', '-cq', '17' if W >= 1920 else '23', '-b:v', '0']
+        json.dump({'width': W, 'height': H, 'fps': fps, 'frames': N, 'plates': plates, 'final_seed': 3, 'encoder': enc,
+                   'final': F.params_from(fin.get('preset', 'graphic'), None, fin.get('set'))}, open(job / 'job.json', 'w'))
+        t1 = time.time(); th.join()
+        T['waited_for_gpu'] = round(time.time() - t1, 1); T['gpu_ready_after'] = round(time.time() - t0, 1)
+        if 'err' in got:
+            raise got['err']
+        T['gpu'] = got['kind']
+        T.update({'job_' + k: v for k, v in CG.run_job(got['name'], job, 'render_job.py').items()})
+        T['remote'] = json.load(open(job / 'out' / 'timing.json'))
+    finally:
+        th.join()
+        if 'ctx' in got:
+            got['ctx'].__exit__(None, None, None)
+    return job / 'out' / 'finished.mp4'
+
+
+def build_cpu(spec, pdir, out, name, W, H, fps, dur, only_plates, skip_plates):
     # 1. plates
     plates = []
     for pl in spec['plates']:
         f = out / f"plate_{pl['id']}.mp4"
         if not skip_plates or not f.exists():
-            (plate_photo if 'photo' in pl else plate_video)(pl, pdir, f, fps)
+            (plate_photo if 'photo' in pl else plate_video)(pl, pdir, f, fps, W=W, H=H)
             print('plate', pl['id'])
         plates.append({'src': f'{name}/plate_{pl["id"]}.mp4', 'start': pl['start'], 'end': pl['end'], 'from': 0})
     if only_plates:
@@ -107,11 +216,15 @@ def build(spec_path, only_plates=False, skip_plates=False):
     comp = out / 'comp.mp4'
     from .cut import _chromium
     sh(['npx', 'remotion', 'render', 'src/index.ts', 'Plates', str(comp), '--props', str(pj), '--public-dir', str(pdir / '.cache'),
-        '--browser-executable', _chromium(), '--codec', 'h264', '--crf', '12', '--log', 'warn'], cwd=MOTION)
+        '--browser-executable', _chromium(), '--codec', 'h264', '--crf', '12', '--scale', str(W / 1920), '--log', 'warn'], cwd=MOTION)
     # 3. final finish over everything (type included)
     fin = spec.get('final', {'preset': 'graphic'})
     finished = out / 'finished.mp4'
     F.video(str(comp), str(finished), F.params_from(fin.get('preset', 'graphic'), None, fin.get('set')), fps=fps, seed=3)
+    return finished
+
+
+def mix_and_mux(spec, pdir, out, name, dur, finished):
     # 4. sound: voice + plate sound (J/L) + room tone in code
     t0 = spec['t0']; sr = 48000
     mix = out / 'mix.wav'
@@ -145,12 +258,12 @@ def build(spec_path, only_plates=False, skip_plates=False):
     final = out / f'{name}.mp4'
     sh(['ffmpeg', '-v', 'error', '-y', '-i', str(finished), '-i', str(mix), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac',
         '-b:a', '256k', '-shortest', str(final)])
-    print(final)
     return final
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('spec'); ap.add_argument('--only-plates', action='store_true'); ap.add_argument('--skip-plates', action='store_true')
+    ap.add_argument('--draft', action='store_true', help='960x540 (iteration)'); ap.add_argument('--gpu', action='store_true', help='on a Colab GPU')
     a = ap.parse_args()
-    build(a.spec, a.only_plates, a.skip_plates)
+    build(a.spec, a.only_plates, a.skip_plates, a.draft, a.gpu)

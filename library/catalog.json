@@ -662,5 +662,26 @@
    }
   ],
   "used_in": []
+ },
+ {
+  "id": "tool.colab-gpu-plates",
+  "name": "Plates build on a Colab GPU (draft previews)",
+  "kind": "tool",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "what": "Footage plates, photo depth moves, type and the film finish built in one pass on a Colab GPU (T4/L4), 960x540 drafts by default; the machine is always stopped after the job",
+  "where": "editor/plates.py --draft --gpu, editor/colab_gpu.py, editor/gpu_finish.py, colab/render_job.py",
+  "licence": "own code; google-colab-cli Apache-2.0; PyTorch BSD",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "picture r4 test (2026-12-01)",
+    "result": "15 s test: 1 min 43 s total vs 3-6 min per CPU build at 1080p; GPU work 9 s (L4) / 11.5 s (T4); output matches the CPU finish (66-70 dB PSNR)"
+   }
+  ],
+  "used_in": [
+   "projects/ma-indar/picture/test_r4.json"
+  ]
  }
 ]

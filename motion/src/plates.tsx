@@ -11,7 +11,8 @@ export type TextLayer = {text: string; at: number; out?: number; font?: string; 
 export type CounterLayer = {value: number; from: number; to: number; out?: number; font?: string; weight?: number; size: number;
   label?: {text: string; at: number; size: number}; right?: number; left?: number; top: number; color?: string};
 export type PlatesProps = {fps: number; width: number; height: number; duration: number; plates: Plate[]; texts?: TextLayer[];
-  counters?: CounterLayer[]; fonts?: [string, string, string][]};
+  counters?: CounterLayer[]; fonts?: [string, string, string][];
+  overlay?: boolean};  // overlay: type only on a transparent frame (the plates are composited on the GPU, colab/render_job.py)
 
 const ease = Easing.bezier(0.22, 1, 0.36, 1);
 const ramp = (t: number, a: number, b: number) => interpolate(t, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
@@ -62,9 +63,9 @@ export const Plates: React.FC<PlatesProps> = (p) => {
   const {fps} = useVideoConfig();
   const t = f / fps;
   return (
-    <AbsoluteFill style={{background: '#000'}}>
+    <AbsoluteFill style={{background: p.overlay ? 'transparent' : '#000'}}>
       <Fonts list={p.fonts ?? [['Alexandria', 'fonts/Alexandria[wght].ttf', '100 900']]} />
-      {p.plates.map((pl, i) => (
+      {(p.overlay ? [] : p.plates).map((pl, i) => (
         <Sequence key={i} from={Math.round(pl.start * fps)} durationInFrames={Math.max(1, Math.round((pl.end - pl.start) * fps))}>
           <OffthreadVideo src={staticFile(pl.src)} startFrom={Math.round((pl.from ?? 0) * fps)} muted style={{width: p.width, height: p.height, objectFit: 'cover'}} />
         </Sequence>

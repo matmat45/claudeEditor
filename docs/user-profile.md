@@ -217,4 +217,9 @@ Who you work for and what they have decided. Quotes are verbatim. Update this fi
   code, so do it in code and dont be lazy. the brown wooden desk, its cliche, other stuff too. Alexandria font looks
   nice, for now at least." → Real scanned textures for surfaces; effects in code (controllable, animated); image
   generation for other creative work; avoid stock-documentary clichés. Display face: Alexandria (provisional).
-
+- Speed of iteration (2026-12-01): "what took so long to create only these few seconds ?" then "you should not render
+  1080p for preview, also i said earlier i can give you access to google colab, you should utilize what we have to the
+  fullest, for a fast workflow, l4 might be ideal ... make sure when you finish a job that requires to shut it down,
+  because it consumes compute units when idle ... we cant continue like this, it will take days at this pace to finish a
+  few min video since we are iterating and just experimenting and learning." → Draft previews (960×540), GPU builds on
+  Colab, machines stopped after every job (`docs/environment.md` → Colab). The user signed in to Colab the same day.

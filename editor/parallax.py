@@ -50,7 +50,8 @@ def render(photo, depth, out, dur=5.0, fps=25, W=1920, H=1080, zoom=(1.04, 1.12)
            center=(0.5, 0.6), preset='photo', seed=11, finish_over=None, zc=(0.5, 0.5)):
     im, d, x0, y0 = load(photo, depth, W, H, center)
     levels = 4
-    blurs = [im] + [cv2.GaussianBlur(im, (0, 0), 1.6 * k) for k in range(1, levels)]
+    s = W / 1920                                  # pixel amounts are for a 1920-wide frame
+    blurs = [im] + [cv2.GaussianBlur(im, (0, 0), 1.6 * k * s) for k in range(1, levels)]
     P = F.params_from(preset, None, finish_over)
     n = int(round(dur * fps))
     wr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(fps), '-i', '-',
@@ -59,7 +60,7 @@ def render(photo, depth, out, dur=5.0, fps=25, W=1920, H=1080, zoom=(1.04, 1.12)
         u = k / max(1, n - 1); e = u * u * (3 - 2 * u)
         z = zoom[0] + (zoom[1] - zoom[0]) * e
         sh = (shift[0] * e, shift[1] * e)
-        fr = frame(im, d, x0, y0, W, H, z, (sh[0] * 6, sh[1] * 6), focus, dof, blurs, zc)
+        fr = frame(im, d, x0, y0, W, H, z, (sh[0] * 6 * s, sh[1] * 6 * s), focus, dof, blurs, zc)
         fr8 = (np.clip(fr, 0, 1) * 255 + 0.5).astype(np.uint8)
         wr.stdin.write(F.finish(fr8, P, t=k / fps, frame=k, seed=seed).tobytes())
     wr.stdin.close(); wr.wait()
