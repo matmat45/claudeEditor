@@ -31,7 +31,7 @@ def shots(path, threshold):
 
 def loudness(path):
     """momentary loudness (LUFS, 400 ms) sampled per second, from ffmpeg's ebur128"""
-    p = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-vn', '-af', 'ebur128=framelog=verbose', '-f', 'null', '-'],
+    p = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-vn', '-af', 'ebur128=framelog=info', '-f', 'null', '-'],
                        capture_output=True, text=True)
     out, nxt = [], 0.0
     for line in p.stderr.splitlines():
