@@ -112,6 +112,17 @@ describing footage, transcribing, sorting asset searches, drafting shot lists to
 keeps the creative calls (taste, pacing, choreography) and checks everything delegated before it reaches the user.
 When the session *is* Antigravity, do the same work directly; nothing in this repo requires a particular agent.
 
+### Hydrogen on the Studio (verified 2026-12-01)
+- `agy` 1.5.21 on claudeArm, signed in with the user's Google AI Pro account ("generous quota, especially hydrogen").
+  `agy models` lists Gemini 4 Hydrogen / Carbon / Neon (low…xhigh), Orchestrators, Claude Opus/Sonnet 5.5.
+- Gemini 4 Hydrogen (model card, Nov 2026): text, image, **audio and video input**, 1M-token context (~45 min of video with
+  sound per request), made for fast agentic execution and as a sub-agent. It watches and listens to a local mp4 when
+  told to open it with its file viewer and not to run shell commands (headless mode soft-denies commands).
+- Headless: `agy --model gemini-4-hydrogen-high -p "<prompt>" --output-format json --json-schema '<schema>'` → the
+  envelope's `structured_output`. Separate `agy -p` processes run in parallel (6 at a time tested).
+- Cost of a look: a 40 s 480p clip ≈ 27k input tokens, ~90 s wall time. 5-minute pieces stay far below the context.
+- Use: `editor/hydro_refs.py` (reference shot logs + moments to study), copied to the Studio's `~/work/`.
+
 ## Lightning Studio (the user's extra machine; its network is not blocked like Claude cloud's)
 - Studio **claudeArm** (CPU, free tier) in teamspace `training-optimization-project`. The user's own account.
 - Agent access from a cloud session: `pip install lightning-sdk`, then `lightning login --no-browser --no-keychain`
