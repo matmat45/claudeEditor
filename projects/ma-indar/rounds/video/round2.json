@@ -1,0 +1,49 @@
+{
+ "desk_title": "Ma-Indar Video Desk",
+ "round": {
+  "title": "Round 2: a 15-second moving test (0:38 to 0:52)",
+  "asks": [
+   "Watch it on your phone first, then on a big screen: does it feel premium and alive now, and does it hold your attention without effort?",
+   "The finish is all code now (grain, glow, film weave, the photo's depth move, the wind). Mark anything that looks fake, too much or too little.",
+   "Sound: the narrator, the CCTV's own rumble and shouts, the rescuers' real voices (their channel's music removed), wind in code. Tell me what you hear that is wrong or missing."
+  ],
+  "locked": [
+   [
+    "Voice",
+    "v9, unchanged."
+   ],
+   [
+    "Range",
+    "0:37.6 to 0:52.6 of the voice, block 2.2 (Al Haouz)."
+   ],
+   [
+    "Type",
+    "Alexandria (your pick, provisional); credits are small on purpose."
+   ],
+   [
+    "Not yet",
+    "No music. The rest of the minute waits for this test."
+   ]
+  ]
+ },
+ "tracks": [
+  {
+   "id": "test_r4",
+   "label": "Moving test r4 (0:38 to 0:52)",
+   "short": "r4",
+   "video": ".cache/test_r4/test_r4_review.mp4",
+   "height": 1080,
+   "crf": 27
+  }
+ ],
+ "shots": "rounds/video/shots_test_r4.json",
+ "scenes": [
+  {
+   "n": 1,
+   "name": "Al Haouz",
+   "t": 0
+  }
+ ],
+ "words": "rounds/video/words_test_r4.json",
+ "tests": []
+}

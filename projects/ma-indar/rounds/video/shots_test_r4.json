@@ -1,0 +1,42 @@
+[
+ {
+  "id": "s01",
+  "n": 1,
+  "t": 0,
+  "t2": 4.13,
+  "label": "The moment: street CCTV, 23:13",
+  "kind": "plate",
+  "source": "CCTV via BBC News Arabic; finish: cctv preset in code",
+  "why": ""
+ },
+ {
+  "id": "s02",
+  "n": 2,
+  "t": 4.13,
+  "t2": 7.97,
+  "label": "Talat N'Yaaqoub, photo given depth",
+  "kind": "plate",
+  "source": "Wikimedia, Lucyin CC BY-SA 4.0; depth map + parallax + DOF in code",
+  "why": ""
+ },
+ {
+  "id": "s03",
+  "n": 3,
+  "t": 7.97,
+  "t2": 11.22,
+  "label": "Rescue in the rubble",
+  "kind": "plate",
+  "source": "Al Jazeera clip; rescuers' voices kept, channel music removed (Demucs)",
+  "why": ""
+ },
+ {
+  "id": "s04",
+  "n": 4,
+  "t": 11.22,
+  "t2": 15.0,
+  "label": "The flattened village from above",
+  "kind": "plate",
+  "source": "France 24 drone; reporter voice removed, wind built in code",
+  "why": ""
+ }
+]

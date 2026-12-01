@@ -3,6 +3,7 @@ import {AbsoluteFill, Composition, Sequence, useCurrentFrame, useVideoConfig} fr
 import {C, FONTS, FontLoader, Grain, lerp, ramp, useT} from './lib';
 import {BoardShot, ChainShot, CountShot, CounterShot, PhotoShot, Shot, TypeShot, VideoShot} from './shots';
 import {MapShot, TvShot} from './map';
+import {Plates} from './plates';
 
 type Cut = {fps: number; width: number; height: number; duration: number; shots: Shot[]; flashes?: number[]; fadeOut?: [number, number]; grain?: number};
 
@@ -81,6 +82,7 @@ export const CutComp: React.FC<Cut> = (cut) => {
 };
 
 export const Root: React.FC = () => (
+  <>
   <Composition
     id="Cut"
     component={CutComp as any}
@@ -91,4 +93,15 @@ export const Root: React.FC = () => (
     defaultProps={{fps: 30, width: 1920, height: 1080, duration: 10, shots: []} as any}
     calculateMetadata={({props}: any) => ({durationInFrames: Math.round(props.duration * props.fps), fps: props.fps, width: props.width, height: props.height})}
   />
+  <Composition
+    id="Plates"
+    component={Plates as any}
+    width={1920}
+    height={1080}
+    fps={25}
+    durationInFrames={250}
+    defaultProps={{fps: 25, width: 1920, height: 1080, duration: 10, plates: []} as any}
+    calculateMetadata={({props}: any) => ({durationInFrames: Math.round(props.duration * props.fps), fps: props.fps, width: props.width, height: props.height})}
+  />
+  </>
 );
