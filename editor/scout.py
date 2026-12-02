@@ -867,6 +867,14 @@ def running(port=8770):
 def write_link(port=8770, url=None):
     """on the Studio: the private link goes into the user's own Drive (Studio/Inbox scout link), never into chat or logs"""
     k = key(); urls, why = ([url] if url else []), ''
+    d = os.path.join(home(), 'work', 'scout')
+    if not urls and os.path.exists(os.path.join(d, 'tunnel.pid')):     # a link already open stays in the doc
+        try:
+            os.kill(int(open(os.path.join(d, 'tunnel.pid')).read().strip()), 0)
+            m = re.search(r'https://[a-z0-9-]+\.trycloudflare\.com', open(os.path.join(d, 'tunnel.log')).read())
+            urls = [m.group(0)] if m else []
+        except Exception:
+            pass
     if not urls:
         try:
             from lightning_sdk import Studio
