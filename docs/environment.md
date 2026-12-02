@@ -135,6 +135,12 @@ certain gpu might not be available, but you need to keep trying if waiting for i
   Drive → Colab directly. `colab drivemount` is not used: it asks for the user's consent in a browser on every new
   machine. Same Drive rules as everywhere (read input, write the output folder).
 - **Plain runtime**: `gpu([('CPU', 2)])` for I/O-only jobs (download, transcode); ready in 4 s.
+- **Big job packages go through Drive** (`colab_gpu.BIG_MB`, 30 MB): Colab's upload refused an 81 MB package (HTTP 500,
+  2026-12-02); the package goes to the bridge's transfer folder, the machine fetches it (40 MB in 0.8 s), the copy is
+  deleted. One `colab exec` stalled once: the fetch retries.
+- **Measured, Ma-Indar minute r5 (81.7 s, 23 plates, 960×540, T4)**: GPU work 49–59 s; total 1 min 50 s – 2 min with the
+  type layer reused, 5–6.5 min when the type changed (Remotion drawing 2,043 frames here + WebP: ~4 min, the slow part
+  now). The GPU is requested after the type layer so it never waits idle.
 - **Picture builds**: `python -m editor.plates <spec> --draft --gpu` (below, Rendering). Each new open-source tool gets
   a script under `colab/` and a library entry (`AGENTS.md` → extending the toolbox).
 

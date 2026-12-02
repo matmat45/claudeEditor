@@ -2,13 +2,13 @@
  "project": "ما-إنذار",
  "projectLatin": "Ma-Indar",
  "round": {
-  "id": "r2",
-  "n": 2,
-  "title": "Round 2: a 15-second moving test (0:38 to 0:52)",
+  "id": "r3",
+  "n": 3,
+  "title": "Round 3: the whole opening minute (0:00 to 1:22), draft",
   "asks": [
-   "Watch it on your phone first, then on a big screen: does it feel premium and alive now, and does it hold your attention without effort?",
-   "The finish is all code now (grain, glow, film weave, the photo's depth move, the wind). Mark anything that looks fake, too much or too little.",
-   "Sound: the narrator, the CCTV's own rumble and shouts, the rescuers' real voices (their channel's music removed), wind in code. Tell me what you hear that is wrong or missing."
+   "Watch it through once without stopping, on your phone: does the flow carry you, and where does your attention drop or feel rushed?",
+   "Mark any shot that feels wrong for what the narrator says, or that looks cheap next to the others.",
+   "Sound: the narrator always on top now, each clip's own sound under it, wind and room in code, a coded alert tone at 0:07. Tell me what feels off. And check the spots from the previous notes (the 0:38 to 0:52 part is the r4 test, unchanged)."
   ],
   "locked": [
    [
@@ -17,54 +17,59 @@
    ],
    [
     "Range",
-    "0:37.6 to 0:52.6 of the voice, block 2.2 (Al Haouz)."
+    "0:00 to 1:21.7, blocks 1.1 to 2.5, up to the question 'in seconds?'."
+   ],
+   [
+    "Draft",
+    "960x540 on purpose: a fast preview for flow and direction. Full 1080p once you like it."
    ],
    [
     "Type",
-    "Alexandria (your pick, provisional); credits are small on purpose."
+    "Alexandria; small source credits in the corners on purpose."
    ],
    [
     "Not yet",
-    "No music. The rest of the minute waits for this test."
+    "No music."
    ]
   ]
  },
  "tracks": [
   {
-   "id": "test_r4",
-   "label": "Moving test r4 (0:38 to 0:52)",
-   "short": "r4",
+   "id": "minute_r5",
+   "label": "Opening minute r5 (draft, 0:00 to 1:22)",
+   "short": "r5",
    "fps": 25.0,
    "fps_str": "25/1",
-   "w": 1920,
-   "h": 1080,
-   "duration": 15.0,
-   "frames": 375,
+   "w": 960,
+   "h": 540,
+   "duration": 81.72,
+   "frames": 2043,
    "video": {
     "parts": [
-     "video/test_r4.p0.mp4",
-     "video/test_r4.p1.mp4"
+     "video/minute_r5.p0.mp4",
+     "video/minute_r5.p1.mp4",
+     "video/minute_r5.p2.mp4"
     ],
-    "bytes": 18572734,
+    "bytes": 31270104,
     "type": "video/mp4"
    },
    "thumbs": {
-    "src": "thumbs/test_r4.jpg",
+    "src": "thumbs/minute_r5.jpg",
     "everyFrames": 25,
     "every": 1.0,
     "tw": 160,
     "th": 90,
     "cols": 20,
-    "count": 15
+    "count": 82
    },
-   "peaks": "peaks/test_r4.json",
-   "hi": "peaks/test_r4_hi.json",
+   "peaks": "peaks/minute_r5.json",
+   "hi": "peaks/minute_r5_hi.json",
    "hiRate": 1000,
    "master": {
-    "path": ".cache/test_r4/test_r4_review.mp4",
-    "w": 1920,
-    "h": 1080,
-    "frames": 375
+    "path": ".cache/minute_r5_draft/minute_r5_draft.mp4",
+    "w": 960,
+    "h": 540,
+    "frames": 2043
    }
   }
  ],
@@ -73,200 +78,1070 @@
    "id": "s01",
    "n": 1,
    "t": 0,
-   "t2": 4.13,
-   "label": "The moment: street CCTV, 23:13",
+   "t2": 2.9,
+   "label": "Polisario mobilisation, 13-day counter",
    "kind": "plate",
-   "source": "CCTV via BBC News Arabic; finish: cctv preset in code",
+   "source": "AL24 News clip; archive finish",
    "why": ""
   },
   {
    "id": "s02",
    "n": 2,
-   "t": 4.13,
-   "t2": 7.97,
-   "label": "Talat N'Yaaqoub, photo given depth",
+   "t": 2.9,
+   "t2": 5.55,
+   "label": "Anti-aircraft technical",
    "kind": "plate",
-   "source": "Wikimedia, Lucyin CC BY-SA 4.0; depth map + parallax + DOF in code",
+   "source": "AL24 News clip",
    "why": ""
   },
   {
    "id": "s03",
    "n": 3,
-   "t": 7.97,
-   "t2": 11.22,
-   "label": "Rescue in the rubble",
+   "t": 5.55,
+   "t2": 9.0,
+   "label": "The alert arrives (official demo)",
    "kind": "plate",
-   "source": "Al Jazeera clip; rescuers' voices kept, channel music removed (Demucs)",
+   "source": "Ministry of Interior demo; alert tone made in code (853+960 Hz)",
    "why": ""
   },
   {
    "id": "s04",
    "n": 4,
-   "t": 11.22,
-   "t2": 15.0,
-   "label": "The flattened village from above",
+   "t": 9.0,
+   "t2": 11.3,
+   "label": "MA-INDAR title, on the name",
    "kind": "plate",
-   "source": "France 24 drone; reporter voice removed, wind built in code",
+   "source": "official demo",
+   "why": ""
+  },
+  {
+   "id": "s05",
+   "n": 5,
+   "t": 11.3,
+   "t2": 14.2,
+   "label": "Africa at night, pulling back from Morocco",
+   "kind": "plate",
+   "source": "NASA Black Marble 2016 (public domain); outline drawn in code",
+   "why": ""
+  },
+  {
+   "id": "s06",
+   "n": 6,
+   "t": 14.2,
+   "t2": 19.3,
+   "label": "Tanks in the dust; the breath to black",
+   "kind": "plate",
+   "source": "AL24 News clip, 80% speed",
+   "why": ""
+  },
+  {
+   "id": "s07",
+   "n": 7,
+   "t": 19.8,
+   "t2": 23.0,
+   "label": "Guelmim floods, 2014",
+   "kind": "plate",
+   "source": "Hespress photo; depth move in code",
+   "why": ""
+  },
+  {
+   "id": "s08",
+   "n": 8,
+   "t": 23.0,
+   "t2": 26.0,
+   "label": "Tata flood bus, 2024",
+   "kind": "plate",
+   "source": "Hespress photo; depth move in code",
+   "why": ""
+  },
+  {
+   "id": "s09",
+   "n": 9,
+   "t": 26.0,
+   "t2": 28.55,
+   "label": "Disaster strikes: witness phone footage",
+   "kind": "plate",
+   "source": "SNRT News (Safi, Dec 2025); its own sound",
+   "why": ""
+  },
+  {
+   "id": "s10",
+   "n": 10,
+   "t": 28.55,
+   "t2": 30.5,
+   "label": "Relief comes after: Red Crescent at night",
+   "kind": "plate",
+   "source": "SNRT News; its own sound",
+   "why": ""
+  },
+  {
+   "id": "s11",
+   "n": 11,
+   "t": 30.5,
+   "t2": 34.5,
+   "label": "The warning stays on the TV bulletin",
+   "kind": "plate",
+   "source": "2M orange-alert studio shot",
+   "why": ""
+  },
+  {
+   "id": "s12",
+   "n": 12,
+   "t": 34.5,
+   "t2": 37.6,
+   "label": "...never reaches the douars",
+   "kind": "plate",
+   "source": "Ourika, Fathzer CC BY-SA 2.0; depth move",
+   "why": ""
+  },
+  {
+   "id": "s13",
+   "n": 13,
+   "t": 37.6,
+   "t2": 41.73,
+   "label": "Al Haouz: street CCTV, 23:13",
+   "kind": "plate",
+   "source": "r4 test, unchanged",
+   "why": ""
+  },
+  {
+   "id": "s14",
+   "n": 14,
+   "t": 41.73,
+   "t2": 45.57,
+   "label": "Talat N'Yaaqoub, 2960 martyrs",
+   "kind": "plate",
+   "source": "r4 test, unchanged",
+   "why": ""
+  },
+  {
+   "id": "s15",
+   "n": 15,
+   "t": 45.57,
+   "t2": 48.82,
+   "label": "Rescue in the rubble",
+   "kind": "plate",
+   "source": "r4 test, unchanged",
+   "why": ""
+  },
+  {
+   "id": "s16",
+   "n": 16,
+   "t": 48.82,
+   "t2": 52.6,
+   "label": "The flattened village",
+   "kind": "plate",
+   "source": "r4 test, unchanged",
+   "why": ""
+  },
+  {
+   "id": "s17",
+   "n": 17,
+   "t": 52.6,
+   "t2": 60.3,
+   "label": "Nassif's words over the dam's slowed water",
+   "kind": "plate",
+   "source": "2M clip, 55% speed, darkened",
+   "why": ""
+  },
+  {
+   "id": "s18",
+   "n": 18,
+   "t": 60.3,
+   "t2": 64.85,
+   "label": "Real planning begins: relief tents",
+   "kind": "plate",
+   "source": "2M clip (Ksar El Kebir)",
+   "why": ""
+  },
+  {
+   "id": "s19",
+   "n": 19,
+   "t": 64.85,
+   "t2": 69.4,
+   "label": "Morocco at night: 7.6 billion, 12 platforms",
+   "kind": "plate",
+   "source": "NASA Black Marble 2016; outline in code",
+   "why": ""
+  },
+  {
+   "id": "s20",
+   "n": 20,
+   "t": 69.4,
+   "t2": 73.75,
+   "label": "Safi, December 2025: the wrecked souk",
+   "kind": "plate",
+   "source": "SNRT News, 58% speed",
+   "why": ""
+  },
+  {
+   "id": "s21",
+   "n": 21,
+   "t": 73.75,
+   "t2": 78.3,
+   "label": "Ksar El Kebir, January 2026, from the air",
+   "kind": "plate",
+   "source": "2M drone shot",
+   "why": ""
+  },
+  {
+   "id": "s22",
+   "n": 22,
+   "t": 78.3,
+   "t2": 81.72,
+   "label": "In every citizen's hand, in seconds?",
+   "kind": "plate",
+   "source": "official demo, slowed, push-in, fade",
    "why": ""
   }
  ],
  "scenes": [
   {
    "n": 1,
-   "name": "Al Haouz",
+   "name": "The hook",
    "t": 0
+  },
+  {
+   "n": 2,
+   "name": "Always too late",
+   "t": 19.8
+  },
+  {
+   "n": 3,
+   "name": "Al Haouz",
+   "t": 37.6
+  },
+  {
+   "n": 4,
+   "name": "Planning",
+   "t": 52.6
+  },
+  {
+   "n": 5,
+   "name": "The missing link",
+   "t": 69.4
   }
  ],
  "words": [
   {
-   "w": "حتى",
-   "t": 0.42,
-   "t2": 0.485
+   "w": "13",
+   "t": 0.0,
+   "t2": 0.66
   },
   {
-   "w": "جا",
-   "t": 0.485,
-   "t2": 0.525
+   "w": "يوم",
+   "t": 0.66,
+   "t2": 0.84
   },
   {
-   "w": "زلزال",
-   "t": 0.56,
-   "t2": 0.945
-  },
-  {
-   "w": "الحوز",
-   "t": 0.965,
-   "t2": 1.365
-  },
-  {
-   "w": "فشتنبر",
-   "t": 1.425,
-   "t2": 1.965
-  },
-  {
-   "w": "2023..",
-   "t": 1.965,
-   "t2": 4.125
-  },
-  {
-   "w": "ديك",
-   "t": 4.125,
-   "t2": 4.285
-  },
-  {
-   "w": "الفاجعة",
-   "t": 4.345,
-   "t2": 4.885
-  },
-  {
-   "w": "اللي",
-   "t": 4.905,
-   "t2": 5.045
-  },
-  {
-   "w": "دّات",
-   "t": 5.165,
-   "t2": 5.345
-  },
-  {
-   "w": "2960",
-   "t": 5.345,
-   "t2": 6.845
-  },
-  {
-   "w": "شهيد",
-   "t": 6.845,
-   "t2": 7.23
-  },
-  {
-   "w": "كانت",
-   "t": 7.97,
-   "t2": 8.15
-  },
-  {
-   "w": "هي",
-   "t": 8.21,
-   "t2": 8.31
-  },
-  {
-   "w": "الصفعة",
-   "t": 8.33,
-   "t2": 8.69
-  },
-  {
-   "w": "اللي",
-   "t": 8.71,
-   "t2": 8.81
-  },
-  {
-   "w": "فيّقات",
-   "t": 8.85,
-   "t2": 9.19
-  },
-  {
-   "w": "الدولة",
-   "t": 9.25,
-   "t2": 9.53
-  },
-  {
-   "w": "على",
-   "t": 9.57,
-   "t2": 9.69
-  },
-  {
-   "w": "واقع",
-   "t": 9.75,
-   "t2": 10.03
-  },
-  {
-   "w": "مر::",
-   "t": 10.09,
-   "t2": 10.27
-  },
-  {
-   "w": "تدبير",
-   "t": 11.22,
-   "t2": 11.56
-  },
-  {
-   "w": "الأزمة",
-   "t": 11.58,
-   "t2": 11.92
+   "w": "بالضبط",
+   "t": 0.9,
+   "t2": 1.36
   },
   {
    "w": "من",
-   "t": 11.96,
-   "t2": 12.06
+   "t": 1.62,
+   "t2": 1.74
   },
   {
    "w": "مورا",
-   "t": 12.1,
-   "t2": 12.28
+   "t": 1.8,
+   "t2": 2.02
+  },
+  {
+   "w": "الإعلان",
+   "t": 2.04,
+   "t2": 2.42
+  },
+  {
+   "w": "ديال",
+   "t": 2.46,
+   "t2": 2.6
+  },
+  {
+   "w": "البوليساريو",
+   "t": 2.6,
+   "t2": 3.28
+  },
+  {
+   "w": "باستعدادها",
+   "t": 3.34,
+   "t2": 3.925
+  },
+  {
+   "w": "التام",
+   "t": 3.985,
+   "t2": 4.38
+  },
+  {
+   "w": "للحرب،",
+   "t": 4.465,
+   "t2": 4.865
+  },
+  {
+   "w": "المغرب",
+   "t": 5.59,
+   "t2": 6.03
+  },
+  {
+   "w": "كيعلن",
+   "t": 6.13,
+   "t2": 6.53
+  },
+  {
+   "w": "على",
+   "t": 6.57,
+   "t2": 6.71
+  },
+  {
+   "w": "إطلاق",
+   "t": 6.79,
+   "t2": 7.17
+  },
+  {
+   "w": "نظام",
+   "t": 7.25,
+   "t2": 7.59
+  },
+  {
+   "w": "طوارئ",
+   "t": 7.71,
+   "t2": 8.235
+  },
+  {
+   "w": "سميتو",
+   "t": 8.455,
+   "t2": 8.795
+  },
+  {
+   "w": "\"ما",
+   "t": 8.995,
+   "t2": 9.095
+  },
+  {
+   "w": "إنذار\".",
+   "t": 9.295,
+   "t2": 9.675
+  },
+  {
+   "w": "نظام",
+   "t": 10.64,
+   "t2": 10.98
+  },
+  {
+   "w": "من",
+   "t": 11.06,
+   "t2": 11.18
+  },
+  {
+   "w": "الأوائل",
+   "t": 11.2,
+   "t2": 11.82
+  },
+  {
+   "w": "من",
+   "t": 11.86,
+   "t2": 11.96
+  },
+  {
+   "w": "نوعه",
+   "t": 11.98,
+   "t2": 12.2
+  },
+  {
+   "w": "في",
+   "t": 12.24,
+   "t2": 12.3
+  },
+  {
+   "w": "إفريقيا",
+   "t": 12.34,
+   "t2": 12.705
+  },
+  {
+   "w": "كاملة.",
+   "t": 12.765,
+   "t2": 13.065
+  },
+  {
+   "w": "واش",
+   "t": 14.225,
+   "t2": 14.365
+  },
+  {
+   "w": "صدفة،",
+   "t": 14.405,
+   "t2": 14.665
+  },
+  {
+   "w": "ولا",
+   "t": 15.355,
+   "t2": 15.475
+  },
+  {
+   "w": "شي",
+   "t": 15.535,
+   "t2": 15.615
+  },
+  {
+   "w": "حاجة",
+   "t": 15.695,
+   "t2": 15.855
+  },
+  {
+   "w": "مخبيينها",
+   "t": 15.915,
+   "t2": 16.495
+  },
+  {
+   "w": "علينا؟",
+   "t": 16.515,
+   "t2": 16.815
+  },
+  {
+   "w": "المغرب",
+   "t": 20.32,
+   "t2": 20.72
+  },
+  {
+   "w": "كان",
+   "t": 20.76,
+   "t2": 20.92
+  },
+  {
+   "w": "ديما",
+   "t": 20.96,
+   "t2": 21.16
+  },
+  {
+   "w": "بطيء",
+   "t": 21.2,
+   "t2": 21.54
+  },
+  {
+   "w": "فالاستجابة",
+   "t": 21.56,
+   "t2": 22.12
+  },
+  {
+   "w": "للكوارث.",
+   "t": 22.12,
+   "t2": 22.7
+  },
+  {
+   "w": "لعقود،",
+   "t": 22.98,
+   "t2": 23.5
+  },
+  {
+   "w": "التعامل",
+   "t": 23.705,
+   "t2": 24.185
+  },
+  {
+   "w": "عندنا",
+   "t": 24.225,
+   "t2": 24.425
+  },
+  {
+   "w": "كان",
+   "t": 24.525,
+   "t2": 24.645
+  },
+  {
+   "w": "مبني",
+   "t": 24.685,
+   "t2": 24.905
+  },
+  {
+   "w": "غير",
+   "t": 24.985,
+   "t2": 25.125
+  },
+  {
+   "w": "على",
+   "t": 25.165,
+   "t2": 25.325
+  },
+  {
+   "w": "رد",
+   "t": 25.385,
+   "t2": 25.505
+  },
+  {
+   "w": "الفعل.",
+   "t": 25.625,
+   "t2": 25.945
+  },
+  {
+   "w": "الكارثة",
+   "t": 26.305,
+   "t2": 26.685
+  },
+  {
+   "w": "كتوقع،",
+   "t": 26.725,
+   "t2": 27.145
+  },
+  {
+   "w": "الناس",
+   "t": 27.485,
+   "t2": 27.705
+  },
+  {
+   "w": "كيتفاجؤو،",
+   "t": 27.745,
+   "t2": 28.23
+  },
+  {
+   "w": "وعاد",
+   "t": 28.57,
+   "t2": 28.85
+  },
+  {
+   "w": "كتجي",
+   "t": 28.91,
+   "t2": 29.13
+  },
+  {
+   "w": "الإغاثة",
+   "t": 29.15,
+   "t2": 29.55
+  },
+  {
+   "w": "من",
+   "t": 29.59,
+   "t2": 29.67
+  },
+  {
+   "w": "موراها.",
+   "t": 29.73,
+   "t2": 30.05
+  },
+  {
+   "w": "وحتى",
+   "t": 30.59,
+   "t2": 30.79
+  },
+  {
+   "w": "ملي",
+   "t": 30.83,
+   "t2": 30.95
+  },
+  {
+   "w": "كانت",
+   "t": 30.99,
+   "t2": 31.15
+  },
+  {
+   "w": "الأرصاد",
+   "t": 31.19,
+   "t2": 31.59
+  },
+  {
+   "w": "كتحذر،",
+   "t": 31.65,
+   "t2": 32.135
+  },
+  {
+   "w": "المعلومة",
+   "t": 32.435,
+   "t2": 32.835
+  },
+  {
+   "w": "كتبقى",
+   "t": 32.895,
+   "t2": 33.195
+  },
+  {
+   "w": "فالنشرة",
+   "t": 33.235,
+   "t2": 33.675
+  },
+  {
+   "w": "التلفزية",
+   "t": 33.695,
+   "t2": 34.255
   },
   {
    "w": "ما",
-   "t": 12.3,
-   "t2": 12.36
+   "t": 34.555,
+   "t2": 34.635
+  },
+  {
+   "w": "كتوصلش",
+   "t": 34.675,
+   "t2": 35.175
+  },
+  {
+   "w": "للي",
+   "t": 35.215,
+   "t2": 35.315
+  },
+  {
+   "w": "فالطريق",
+   "t": 35.335,
+   "t2": 35.755
+  },
+  {
+   "w": "ولا",
+   "t": 35.795,
+   "t2": 35.935
+  },
+  {
+   "w": "فالدواوير.",
+   "t": 35.955,
+   "t2": 36.435
+  },
+  {
+   "w": "حتى",
+   "t": 38.02,
+   "t2": 38.085
+  },
+  {
+   "w": "جا",
+   "t": 38.085,
+   "t2": 38.125
+  },
+  {
+   "w": "زلزال",
+   "t": 38.16,
+   "t2": 38.545
+  },
+  {
+   "w": "الحوز",
+   "t": 38.565,
+   "t2": 38.965
+  },
+  {
+   "w": "فشتنبر",
+   "t": 39.025,
+   "t2": 39.565
+  },
+  {
+   "w": "2023.",
+   "t": 39.565,
+   "t2": 41.725
+  },
+  {
+   "w": "ديك",
+   "t": 41.725,
+   "t2": 41.885
+  },
+  {
+   "w": "الفاجعة",
+   "t": 41.945,
+   "t2": 42.485
+  },
+  {
+   "w": "اللي",
+   "t": 42.505,
+   "t2": 42.645
+  },
+  {
+   "w": "دّات",
+   "t": 42.765,
+   "t2": 42.945
+  },
+  {
+   "w": "2960",
+   "t": 42.945,
+   "t2": 44.445
+  },
+  {
+   "w": "شهيد",
+   "t": 44.445,
+   "t2": 44.83
+  },
+  {
+   "w": "كانت",
+   "t": 45.57,
+   "t2": 45.75
+  },
+  {
+   "w": "هي",
+   "t": 45.81,
+   "t2": 45.91
+  },
+  {
+   "w": "الصفعة",
+   "t": 45.93,
+   "t2": 46.29
+  },
+  {
+   "w": "اللي",
+   "t": 46.31,
+   "t2": 46.41
+  },
+  {
+   "w": "فيّقات",
+   "t": 46.45,
+   "t2": 46.79
+  },
+  {
+   "w": "الدولة",
+   "t": 46.85,
+   "t2": 47.13
+  },
+  {
+   "w": "على",
+   "t": 47.17,
+   "t2": 47.29
+  },
+  {
+   "w": "واقع",
+   "t": 47.35,
+   "t2": 47.63
+  },
+  {
+   "w": "مر:",
+   "t": 47.69,
+   "t2": 47.87
+  },
+  {
+   "w": "تدبير",
+   "t": 48.82,
+   "t2": 49.16
+  },
+  {
+   "w": "الأزمة",
+   "t": 49.18,
+   "t2": 49.52
+  },
+  {
+   "w": "من",
+   "t": 49.56,
+   "t2": 49.66
+  },
+  {
+   "w": "مورا",
+   "t": 49.7,
+   "t2": 49.88
+  },
+  {
+   "w": "ما",
+   "t": 49.9,
+   "t2": 49.96
   },
   {
    "w": "توقع",
-   "t": 12.4,
-   "t2": 12.66
+   "t": 50.0,
+   "t2": 50.26
   },
   {
    "w": "ما",
-   "t": 13.2,
-   "t2": 13.26
+   "t": 50.8,
+   "t2": 50.86
   },
   {
    "w": "بقاش",
-   "t": 13.3,
-   "t2": 13.56
+   "t": 50.9,
+   "t2": 51.16
   },
   {
-   "w": "كافي..",
-   "t": 13.6,
-   "t2": 13.86
+   "w": "كافي.",
+   "t": 51.2,
+   "t2": 51.46
+  },
+  {
+   "w": "وكيف",
+   "t": 52.83,
+   "t2": 53.05
+  },
+  {
+   "w": "قال",
+   "t": 53.11,
+   "t2": 53.29
+  },
+  {
+   "w": "والي",
+   "t": 53.35,
+   "t2": 53.55
+  },
+  {
+   "w": "مديرية",
+   "t": 53.61,
+   "t2": 53.95
+  },
+  {
+   "w": "تدبير",
+   "t": 54.05,
+   "t2": 54.315
+  },
+  {
+   "w": "المخاطر",
+   "t": 54.335,
+   "t2": 54.775
+  },
+  {
+   "w": "الطبيعية",
+   "t": 54.795,
+   "t2": 55.235
+  },
+  {
+   "w": "عبد",
+   "t": 55.295,
+   "t2": 55.415
+  },
+  {
+   "w": "الله",
+   "t": 55.455,
+   "t2": 55.575
+  },
+  {
+   "w": "نصيف،",
+   "t": 55.615,
+   "t2": 55.955
+  },
+  {
+   "w": "المغرب",
+   "t": 56.48,
+   "t2": 56.88
+  },
+  {
+   "w": "خاصو",
+   "t": 56.92,
+   "t2": 57.18
+  },
+  {
+   "w": "ينتاقل",
+   "t": 57.22,
+   "t2": 57.56
+  },
+  {
+   "w": "لتدبير",
+   "t": 57.62,
+   "t2": 57.985
+  },
+  {
+   "w": "المخاطر",
+   "t": 58.025,
+   "t2": 58.505
+  },
+  {
+   "w": "قبل",
+   "t": 58.665,
+   "t2": 58.865
+  },
+  {
+   "w": "ما",
+   "t": 58.925,
+   "t2": 58.985
+  },
+  {
+   "w": "توقع.",
+   "t": 59.025,
+   "t2": 59.365
+  },
+  {
+   "w": "من",
+   "t": 60.34,
+   "t2": 60.44
+  },
+  {
+   "w": "ديك",
+   "t": 60.46,
+   "t2": 60.56
+  },
+  {
+   "w": "اللحظة",
+   "t": 60.6,
+   "t2": 60.92
+  },
+  {
+   "w": "بدا",
+   "t": 61.2,
+   "t2": 61.34
+  },
+  {
+   "w": "التخطيط",
+   "t": 61.36,
+   "t2": 61.7
+  },
+  {
+   "w": "الحقيقي.",
+   "t": 61.72,
+   "t2": 62.185
+  },
+  {
+   "w": "فماي",
+   "t": 62.705,
+   "t2": 62.965
+  },
+  {
+   "w": "2025،",
+   "t": 62.965,
+   "t2": 63.985
+  },
+  {
+   "w": "تطلق",
+   "t": 63.985,
+   "t2": 64.185
+  },
+  {
+   "w": "البرنامج",
+   "t": 64.225,
+   "t2": 64.685
+  },
+  {
+   "w": "الملكي",
+   "t": 64.73,
+   "t2": 65.11
+  },
+  {
+   "w": "ديال",
+   "t": 65.15,
+   "t2": 65.33
+  },
+  {
+   "w": "7.6",
+   "t": 65.33,
+   "t2": 66.17
+  },
+  {
+   "w": "مليار",
+   "t": 66.17,
+   "t2": 66.47
+  },
+  {
+   "w": "درهم",
+   "t": 66.51,
+   "t2": 66.75
+  },
+  {
+   "w": "ل",
+   "t": 67.175,
+   "t2": 67.195
+  },
+  {
+   "w": "12",
+   "t": 67.195,
+   "t2": 67.755
+  },
+  {
+   "w": "منصة",
+   "t": 67.755,
+   "t2": 68.015
+  },
+  {
+   "w": "إغاثة",
+   "t": 68.175,
+   "t2": 68.475
+  },
+  {
+   "w": "جهوية.",
+   "t": 68.535,
+   "t2": 68.975
+  },
+  {
+   "w": "ومن",
+   "t": 69.58,
+   "t2": 69.82
+  },
+  {
+   "w": "موراها",
+   "t": 69.84,
+   "t2": 70.18
+  },
+  {
+   "w": "مباشرة،",
+   "t": 70.22,
+   "t2": 70.76
+  },
+  {
+   "w": "فيضانات",
+   "t": 70.98,
+   "t2": 71.5
+  },
+  {
+   "w": "آسفي",
+   "t": 71.66,
+   "t2": 71.965
+  },
+  {
+   "w": "فدجنبر",
+   "t": 72.06,
+   "t2": 72.545
+  },
+  {
+   "w": "2025",
+   "t": 72.545,
+   "t2": 73.585
+  },
+  {
+   "w": "والقصر",
+   "t": 73.685,
+   "t2": 74.065
+  },
+  {
+   "w": "الكبير",
+   "t": 74.105,
+   "t2": 74.445
+  },
+  {
+   "w": "فبداية",
+   "t": 74.465,
+   "t2": 74.905
+  },
+  {
+   "w": "2026",
+   "t": 74.905,
+   "t2": 76.03
+  },
+  {
+   "w": "عرّات",
+   "t": 76.03,
+   "t2": 76.43
+  },
+  {
+   "w": "آخر",
+   "t": 76.57,
+   "t2": 76.87
+  },
+  {
+   "w": "حلقة",
+   "t": 76.93,
+   "t2": 77.17
+  },
+  {
+   "w": "ناقصة:",
+   "t": 77.23,
+   "t2": 77.49
+  },
+  {
+   "w": "كيفاش",
+   "t": 78.32,
+   "t2": 78.6
+  },
+  {
+   "w": "توصل",
+   "t": 78.62,
+   "t2": 78.88
+  },
+  {
+   "w": "الإنذار",
+   "t": 78.88,
+   "t2": 79.26
+  },
+  {
+   "w": "ليد",
+   "t": 79.32,
+   "t2": 79.54
+  },
+  {
+   "w": "كل",
+   "t": 79.64,
+   "t2": 79.78
+  },
+  {
+   "w": "مواطن",
+   "t": 79.9,
+   "t2": 80.24
+  },
+  {
+   "w": "فثواني؟",
+   "t": 80.3,
+   "t2": 80.78
   }
  ],
  "tests": []

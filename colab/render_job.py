@@ -48,12 +48,29 @@ with torch.no_grad():
                 timeline[f0 + k] = G.to_uint8(G.finish(x, P, t=k / fps, frame=k, seed=pl.get('seed', 11))); k += 1
         while 0 < k < n:                               # a short source holds its last frame
             timeline[f0 + k] = timeline[f0 + k - 1]; k += 1
+        pu, fi, fo = pl.get('push'), pl.get('fade_in', 0), pl.get('fade_out', 0)
+        if pu or fi or fo:                             # camera push (eased zoom) and fades, on the finished plate
+            for j in range(n):
+                x = G.to_tensor(timeline[f0 + j]); u = j / max(1, n - 1)
+                if pu:
+                    e = u * u * (3 - 2 * u); z = pu[0] + (pu[1] - pu[0]) * e
+                    tr = pl.get('push_track')            # [[x0, y0], [x1, y1]]: the frame centre travels from one point to the other
+                    if tr:
+                        cx = (tr[0][0] + (tr[1][0] - tr[0][0]) * e) * W; cy = (tr[0][1] + (tr[1][1] - tr[0][1]) * e) * H
+                        x = G.warp(x, z * (W / 2 - cx), z * (H / 2 - cy), z)
+                    else:                                # zoom about a fixed point of the frame
+                        c = pl.get('push_center') or [0.5, 0.5]
+                        x = G.warp(x, (c[0] - 0.5) * W * (1 - z), (c[1] - 0.5) * H * (1 - z), z)
+                a = 1.0
+                if fi: a = min(a, (j + 1) / (fi * fps))
+                if fo: a = min(a, (n - j) / (fo * fps))
+                timeline[f0 + j] = G.to_uint8(x * max(0.0, min(1.0, a)))
         torch.cuda.synchronize(); T['plate_' + pl['id']] = round(time.time() - t0, 2)
 
     # type layer (RGBA PNGs, one per frame) + final finish, streamed to NVENC
     t0 = time.time()
     import re                                   # only frames that carry type are sent; the index is in the name
-    over = {int(re.findall(r'(\d+)\.png$', f)[0]): f for f in glob.glob(os.path.join(JOB, 'overlay', '*.png'))}
+    over = {int(re.findall(r'(\d+)\.(?:png|webp)$', f)[0]): f for f in glob.glob(os.path.join(JOB, 'overlay', '*.*'))}
     enc = job.get('encoder', ['-c:v', 'h264_nvenc', '-preset', 'p5', '-tune', 'hq', '-rc', 'vbr', '-cq', '18', '-b:v', '0'])
     out = os.path.join(JOB, 'out', 'finished.mp4')
     wr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(fps), '-i', '-']

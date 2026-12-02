@@ -1,0 +1,73 @@
+{
+ "desk_title": "Ma-Indar Video Desk",
+ "round": {
+  "title": "Round 3: the whole opening minute (0:00 to 1:22), draft",
+  "asks": [
+   "Watch it through once without stopping, on your phone: does the flow carry you, and where does your attention drop or feel rushed?",
+   "Mark any shot that feels wrong for what the narrator says, or that looks cheap next to the others.",
+   "Sound: the narrator always on top now, each clip's own sound under it, wind and room in code, a coded alert tone at 0:07. Tell me what feels off. And check the spots from the previous notes (the 0:38 to 0:52 part is the r4 test, unchanged)."
+  ],
+  "locked": [
+   [
+    "Voice",
+    "v9, unchanged."
+   ],
+   [
+    "Range",
+    "0:00 to 1:21.7, blocks 1.1 to 2.5, up to the question 'in seconds?'."
+   ],
+   [
+    "Draft",
+    "960x540 on purpose: a fast preview for flow and direction. Full 1080p once you like it."
+   ],
+   [
+    "Type",
+    "Alexandria; small source credits in the corners on purpose."
+   ],
+   [
+    "Not yet",
+    "No music."
+   ]
+  ]
+ },
+ "tracks": [
+  {
+   "id": "minute_r5",
+   "label": "Opening minute r5 (draft, 0:00 to 1:22)",
+   "short": "r5",
+   "video": ".cache/minute_r5_draft/minute_r5_draft.mp4",
+   "height": 540,
+   "crf": 23
+  }
+ ],
+ "shots": "rounds/video/shots_minute_r5.json",
+ "scenes": [
+  {
+   "n": 1,
+   "name": "The hook",
+   "t": 0
+  },
+  {
+   "n": 2,
+   "name": "Always too late",
+   "t": 19.8
+  },
+  {
+   "n": 3,
+   "name": "Al Haouz",
+   "t": 37.6
+  },
+  {
+   "n": 4,
+   "name": "Planning",
+   "t": 52.6
+  },
+  {
+   "n": 5,
+   "name": "The missing link",
+   "t": 69.4
+  }
+ ],
+ "words": "rounds/video/words_minute_r5.json",
+ "tests": []
+}

@@ -56,7 +56,7 @@ def tone(x, p, t):
     x = lum + (x - lum) * sat
     x = (x - 0.5) * con + 0.5
     x = x * (1 - lift) + lift
-    return x * torch.tensor([1 + warm, 1, 1 - warm], device=x.device)
+    return x * torch.tensor([1 + warm, 1, 1 - warm], device=x.device) * val(p.get('gain', 1), t)
 
 
 def leak(x, p, t, seed):

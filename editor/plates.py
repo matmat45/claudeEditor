@@ -60,9 +60,10 @@ def plate_video(pl, pdir, out, fps, W=1920, H=1080):
 def segment(pl, pdir, out, fps, n, W, H, crf=12):
     """cut and cover-fit a video plate to exactly n frames at W x H (no finish): the GPU does the rest"""
     c = pl.get('crop', {}); z = c.get('scale', 1.0); ax, ay = c.get('x', 0.5), c.get('y', 0.5)
-    vf = (f"scale=w='max({W}/iw,{H}/ih)*{z}*iw':h=-2,"
+    sp = pl.get('speed', 1.0)                    # < 1: slow motion (frames are repeated/blended by fps)
+    vf = (f"setpts=PTS/{sp},scale=w='max({W}/iw,{H}/ih)*{z}*iw':h=-2,"
           f"crop={W}:{H}:x='(iw-{W})*{ax}':y='(ih-{H})*{ay}',fps={fps}")
-    sh(['ffmpeg', '-v', 'error', '-y', '-ss', str(pl.get('from', 0)), '-t', str(n / fps + 0.5), '-i', str(pdir / pl['src']), '-vf', vf,
+    sh(['ffmpeg', '-v', 'error', '-y', '-ss', str(pl.get('from', 0)), '-t', str(n / fps * sp + 0.5), '-i', str(pdir / pl['src']), '-vf', vf,
         '-frames:v', str(n), '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', str(crf), '-pix_fmt', 'yuv420p', str(out)])
 
 
@@ -87,6 +88,20 @@ def wind(dur, sr=48000, seed=9):
     x = np.stack(out, 1); x /= np.abs(x).max() + 1e-9
     env = np.clip(t / 0.8, 0, 1) * np.clip((dur - t) / 0.6, 0, 1)
     return x * env[:, None]
+
+
+def alert_tone(dur, sr=48000, seed=0):
+    """the public-warning attention signal in code: 853 Hz + 960 Hz together (as cell-broadcast alerts use), pulsed,
+    soft attack, a little room; meant to sit low under the voice"""
+    t = np.arange(int(dur * sr)) / sr
+    x = 0.5 * np.sin(2 * np.pi * 853 * t) + 0.5 * np.sin(2 * np.pi * 960 * t)
+    pulse = (np.sin(2 * np.pi * 2.0 * t - np.pi / 2) * 0.5 + 0.5) ** 0.6           # two pulses a second
+    env = np.clip(t / 0.03, 0, 1) * np.clip((dur - t) / 0.35, 0, 1)
+    x = x * pulse * env
+    k = np.zeros(int(0.09 * sr)); k[0] = 1; k[-1] = 0.25                          # a short early reflection
+    x = np.convolve(x, k)[:len(t)]
+    x /= np.abs(x).max() + 1e-9
+    return np.stack([x, np.roll(x, 11)], 1)
 
 
 def room_tone(dur, sr=48000, seed=5):
@@ -134,12 +149,12 @@ def build_gpu(spec, pdir, out, W, H, fps, dur, T):
             ctx = CG.gpu(spec.get('gpu_policy', 'draft')); got['name'], got['kind'] = ctx.__enter__(); got['ctx'] = ctx
         except Exception as e:
             got['err'] = e
-    th = threading.Thread(target=take); t0 = time.time(); th.start()       # the machine starts while we prepare
+    th = threading.Thread(target=take); t0 = time.time()   # started once the slow local step (the type layer) is done
     try:
         job = out / 'job'
         if job.exists():
             shutil.rmtree(job)
-        (job / 'editor').mkdir(parents=True); (job / 'overlay').mkdir()
+        (job / 'editor').mkdir(parents=True)
         for f in ['finish.py', 'parallax.py', 'gpu_finish.py']:
             shutil.copy(REPO / 'editor' / f, job / 'editor' / f)
         (job / 'editor' / '__init__.py').write_text('')
@@ -148,7 +163,8 @@ def build_gpu(spec, pdir, out, W, H, fps, dur, T):
         for pl in spec['plates']:
             f0, f1 = int(round(pl['start'] * fps)), int(round(pl['end'] * fps)); fin = pl.get('finish', {})
             P = F.params_from(fin.get('preset', 'photo'), None, fin.get('set'))
-            e = {'id': pl['id'], 'f0': f0, 'f1': f1, 'finish': P, 'seed': fin.get('seed', 7)}
+            e = {'id': pl['id'], 'f0': f0, 'f1': f1, 'finish': P, 'seed': fin.get('seed', 7),
+                 'push': pl.get('push'), 'push_center': pl.get('push_center'), 'push_track': pl.get('push_track'), 'fade_in': pl.get('fade_in', 0), 'fade_out': pl.get('fade_out', 0)}
             if 'photo' in pl:
                 shutil.copy(pdir / pl['photo'], job / f"{pl['id']}_photo{Path(pl['photo']).suffix}")
                 d = cv2.imread(str(pdir / pl['depth']), cv2.IMREAD_UNCHANGED)
@@ -162,24 +178,18 @@ def build_gpu(spec, pdir, out, W, H, fps, dur, T):
                 e.update(kind='video', file=f"{pl['id']}.mp4")
             plates.append(e)
         T['segments'] = round(time.time() - t1, 1); t1 = time.time()
-        pj = out / 'overlay_props.json'; json.dump(overlay_props(spec, fps, dur, True), open(pj, 'w'), ensure_ascii=False)
-        from .cut import _chromium
-        pub = out / 'pub'                       # the type layer needs only the fonts: a tiny public dir renders faster
-        pub.mkdir(exist_ok=True)
-        if not (pub / 'fonts').exists():
-            os.symlink(pdir / '.cache' / 'fonts', pub / 'fonts')
-        sh(['npx', 'remotion', 'render', 'src/index.ts', 'Plates', str(job / 'overlay'), '--sequence', '--image-format', 'png',
-            '--scale', str(W / 1920), '--props', str(pj), '--public-dir', str(pub), '--browser-executable', _chromium(),
-            '--log', 'warn'], cwd=MOTION)
-        kept = 0                                # frames with no type are not sent (the GPU job leaves them as they are)
-        for f in sorted((job / 'overlay').glob('*.png')):
-            a = cv2.imread(str(f), cv2.IMREAD_UNCHANGED)
-            if a is None or a.shape[2] < 4 or not a[..., 3].any():
-                f.unlink()
-            else:
-                kept += 1
-        T['type_frames'] = kept
-        T['type_layer'] = round(time.time() - t1, 1)
+        props = json.dumps(overlay_props(spec, fps, dur, True), ensure_ascii=False, sort_keys=True)
+        pj = out / 'overlay_props.json'; ov = out / 'overlay'                # kept between builds while the type is unchanged
+        same = pj.exists() and pj.read_text() == props and (ov / 'done').exists()
+        if not same:
+            render_overlay(pj, props, ov, pdir, out, W, T)
+        else:
+            T['type_layer'] = 'reused'
+        th.start()                              # a T4 is ready in seconds: no idle machine while the type renders
+        (job / 'overlay').mkdir()
+        for f in ov.glob('*.webp'):
+            os.link(f, job / 'overlay' / f.name)
+        T['type_frames'] = len(list((job / 'overlay').glob('*.webp')))
         fin = spec.get('final', {'preset': 'graphic'})
         enc = ['-c:v', 'h264_nvenc', '-preset', 'p5', '-tune', 'hq', '-rc', 'vbr', '-cq', '17' if W >= 1920 else '23', '-b:v', '0']
         json.dump({'width': W, 'height': H, 'fps': fps, 'frames': N, 'plates': plates, 'final_seed': 3, 'encoder': enc,
@@ -192,10 +202,35 @@ def build_gpu(spec, pdir, out, W, H, fps, dur, T):
         T.update({'job_' + k: v for k, v in CG.run_job(got['name'], job, 'render_job.py').items()})
         T['remote'] = json.load(open(job / 'out' / 'timing.json'))
     finally:
-        th.join()
+        if th.is_alive() or th.ident:
+            th.join()
         if 'ctx' in got:
             got['ctx'].__exit__(None, None, None)
     return job / 'out' / 'finished.mp4'
+
+
+def render_overlay(pj, props, ov, pdir, out, W, T):
+    """the type layer alone (Remotion, transparent), frames without type dropped, lossless WebP"""
+    t1 = time.time()
+    if ov.exists():
+        shutil.rmtree(ov)
+    ov.mkdir(parents=True); pj.write_text(props)
+    from .cut import _chromium
+    pub = out / 'pub'                       # the type layer needs only the fonts: a tiny public dir renders faster
+    pub.mkdir(exist_ok=True)
+    if not (pub / 'fonts').exists():
+        os.symlink(pdir / '.cache' / 'fonts', pub / 'fonts')
+    sh(['npx', 'remotion', 'render', 'src/index.ts', 'Plates', str(ov), '--sequence', '--image-format', 'png',
+        '--scale', str(W / 1920), '--props', str(pj), '--public-dir', str(pub), '--browser-executable', _chromium(),
+        '--log', 'warn'], cwd=MOTION)
+    kept = 0                                # frames with no type are not sent (the GPU job leaves them as they are)
+    for f in sorted(ov.glob('*.png')):
+        a = cv2.imread(str(f), cv2.IMREAD_UNCHANGED)
+        if a is None or a.shape[2] < 4 or not a[..., 3].any():
+            f.unlink()
+        else:                               # lossless WebP keeps alpha at about a third of the PNG's size
+            cv2.imwrite(str(f.with_suffix('.webp')), a, [cv2.IMWRITE_WEBP_QUALITY, 101]); f.unlink(); kept += 1
+    (ov / 'done').write_text(str(kept)); T['type_layer'] = round(time.time() - t1, 1)
 
 
 def build_cpu(spec, pdir, out, name, W, H, fps, dur, only_plates, skip_plates):
@@ -232,7 +267,7 @@ def mix_and_mux(spec, pdir, out, name, dur, finished):
     filt = ['[0:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=1.0[v]']; labels = ['[v]']; k = 1
     for pl in spec['plates']:
         s = pl.get('sound')
-        if not s or s.get('mute') or ('src' not in pl and 'audio' not in s):
+        if not s or s.get('mute') or ('src' not in pl and 'audio' not in s) or (pl.get('speed', 1) != 1 and 'audio' not in s):
             continue
         lead, tail = s.get('lead', 0), s.get('tail', 0.3)
         length = pl['end'] - pl['start'] + lead + tail
@@ -249,8 +284,24 @@ def mix_and_mux(spec, pdir, out, name, dur, finished):
         gen = wind if rm.get('kind') == 'wind' else room_tone
         f = out / f'room_{j}.wav'; sf.write(str(f), gen(rm['end'] - rm['start'], sr, 5 + j), sr)
         inputs += ['-i', str(f)]; delay = int(rm['start'] * 1000)
-        filt.append(f"[{k}:a]volume={rm.get('gain_db', -40)}dB,adelay={delay}|{delay}[a{k}]"); labels.append(f'[a{k}]'); k += 1
-    filt.append(''.join(labels) + f'amix=inputs={len(labels)}:normalize=0:duration=first,alimiter=limit=0.95[m]')
+        filt.append(f"[{k}:a]lowpass=f={rm.get('lowpass', 3500)},volume={rm.get('gain_db', -40)}dB,adelay={delay}|{delay}[a{k}]"); labels.append(f'[a{k}]'); k += 1
+    for j, fx in enumerate(spec.get('sfx', [])):          # sound made in code at a moment of the picture
+        import soundfile as sf
+        gen = {'alert': alert_tone}[fx['kind']]
+        f = out / f'sfx_{j}.wav'; sf.write(str(f), gen(fx['dur'], sr), sr)
+        inputs += ['-i', str(f)]; delay = int(fx['start'] * 1000)
+        filt.append(f"[{k}:a]volume={fx.get('gain_db', -24)}dB,adelay={delay}|{delay}[a{k}]"); labels.append(f'[a{k}]'); k += 1
+    # the voice leads: every other sound sits on one bus that ducks under it (sidechain), so clip sound, beds and
+    # effects never mask a word (Hydrogen QA r5: the CCTV rumble masked "حتى جا زلزال الحوز")
+    du = spec.get('duck', {'threshold': 0.03, 'ratio': 5, 'attack': 15, 'release': 350, 'makeup': 1})
+    fo = spec.get('end_fade', 0.5)
+    if len(labels) > 1:
+        filt.append(f"[v]asplit=2[vm][vk]")
+        filt.append(''.join(labels[1:]) + f"amix=inputs={len(labels) - 1}:normalize=0:duration=longest,apad[bus]")
+        filt.append(f"[bus][vk]sidechaincompress=threshold={du['threshold']}:ratio={du['ratio']}:attack={du['attack']}:release={du['release']}:makeup={du['makeup']}[busd]")
+        filt.append(f"[vm][busd]amix=inputs=2:normalize=0:duration=first,afade=t=out:st={max(0, dur - fo)}:d={fo},alimiter=limit=0.95[m]")
+    else:
+        filt.append(f"[v]afade=t=out:st={max(0, dur - fo)}:d={fo},alimiter=limit=0.95[m]")
     raw = out / 'mix_raw.wav'
     sh(['ffmpeg', '-v', 'error', '-y'] + inputs + ['-filter_complex', ';'.join(filt), '-map', '[m]', '-t', str(dur), str(raw)])
     # loudness: YouTube plays at about -14 LUFS; a preview goes to -15 with -1.5 dBTP headroom

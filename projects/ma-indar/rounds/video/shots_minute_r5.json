@@ -1,0 +1,222 @@
+[
+ {
+  "id": "s01",
+  "n": 1,
+  "t": 0,
+  "t2": 2.9,
+  "label": "Polisario mobilisation, 13-day counter",
+  "kind": "plate",
+  "source": "AL24 News clip; archive finish",
+  "why": ""
+ },
+ {
+  "id": "s02",
+  "n": 2,
+  "t": 2.9,
+  "t2": 5.55,
+  "label": "Anti-aircraft technical",
+  "kind": "plate",
+  "source": "AL24 News clip",
+  "why": ""
+ },
+ {
+  "id": "s03",
+  "n": 3,
+  "t": 5.55,
+  "t2": 9.0,
+  "label": "The alert arrives (official demo)",
+  "kind": "plate",
+  "source": "Ministry of Interior demo; alert tone made in code (853+960 Hz)",
+  "why": ""
+ },
+ {
+  "id": "s04",
+  "n": 4,
+  "t": 9.0,
+  "t2": 11.3,
+  "label": "MA-INDAR title, on the name",
+  "kind": "plate",
+  "source": "official demo",
+  "why": ""
+ },
+ {
+  "id": "s05",
+  "n": 5,
+  "t": 11.3,
+  "t2": 14.2,
+  "label": "Africa at night, pulling back from Morocco",
+  "kind": "plate",
+  "source": "NASA Black Marble 2016 (public domain); outline drawn in code",
+  "why": ""
+ },
+ {
+  "id": "s06",
+  "n": 6,
+  "t": 14.2,
+  "t2": 19.3,
+  "label": "Tanks in the dust; the breath to black",
+  "kind": "plate",
+  "source": "AL24 News clip, 80% speed",
+  "why": ""
+ },
+ {
+  "id": "s07",
+  "n": 7,
+  "t": 19.8,
+  "t2": 23.0,
+  "label": "Guelmim floods, 2014",
+  "kind": "plate",
+  "source": "Hespress photo; depth move in code",
+  "why": ""
+ },
+ {
+  "id": "s08",
+  "n": 8,
+  "t": 23.0,
+  "t2": 26.0,
+  "label": "Tata flood bus, 2024",
+  "kind": "plate",
+  "source": "Hespress photo; depth move in code",
+  "why": ""
+ },
+ {
+  "id": "s09",
+  "n": 9,
+  "t": 26.0,
+  "t2": 28.55,
+  "label": "Disaster strikes: witness phone footage",
+  "kind": "plate",
+  "source": "SNRT News (Safi, Dec 2025); its own sound",
+  "why": ""
+ },
+ {
+  "id": "s10",
+  "n": 10,
+  "t": 28.55,
+  "t2": 30.5,
+  "label": "Relief comes after: Red Crescent at night",
+  "kind": "plate",
+  "source": "SNRT News; its own sound",
+  "why": ""
+ },
+ {
+  "id": "s11",
+  "n": 11,
+  "t": 30.5,
+  "t2": 34.5,
+  "label": "The warning stays on the TV bulletin",
+  "kind": "plate",
+  "source": "2M orange-alert studio shot",
+  "why": ""
+ },
+ {
+  "id": "s12",
+  "n": 12,
+  "t": 34.5,
+  "t2": 37.6,
+  "label": "...never reaches the douars",
+  "kind": "plate",
+  "source": "Ourika, Fathzer CC BY-SA 2.0; depth move",
+  "why": ""
+ },
+ {
+  "id": "s13",
+  "n": 13,
+  "t": 37.6,
+  "t2": 41.73,
+  "label": "Al Haouz: street CCTV, 23:13",
+  "kind": "plate",
+  "source": "r4 test, unchanged",
+  "why": ""
+ },
+ {
+  "id": "s14",
+  "n": 14,
+  "t": 41.73,
+  "t2": 45.57,
+  "label": "Talat N'Yaaqoub, 2960 martyrs",
+  "kind": "plate",
+  "source": "r4 test, unchanged",
+  "why": ""
+ },
+ {
+  "id": "s15",
+  "n": 15,
+  "t": 45.57,
+  "t2": 48.82,
+  "label": "Rescue in the rubble",
+  "kind": "plate",
+  "source": "r4 test, unchanged",
+  "why": ""
+ },
+ {
+  "id": "s16",
+  "n": 16,
+  "t": 48.82,
+  "t2": 52.6,
+  "label": "The flattened village",
+  "kind": "plate",
+  "source": "r4 test, unchanged",
+  "why": ""
+ },
+ {
+  "id": "s17",
+  "n": 17,
+  "t": 52.6,
+  "t2": 60.3,
+  "label": "Nassif's words over the dam's slowed water",
+  "kind": "plate",
+  "source": "2M clip, 55% speed, darkened",
+  "why": ""
+ },
+ {
+  "id": "s18",
+  "n": 18,
+  "t": 60.3,
+  "t2": 64.85,
+  "label": "Real planning begins: relief tents",
+  "kind": "plate",
+  "source": "2M clip (Ksar El Kebir)",
+  "why": ""
+ },
+ {
+  "id": "s19",
+  "n": 19,
+  "t": 64.85,
+  "t2": 69.4,
+  "label": "Morocco at night: 7.6 billion, 12 platforms",
+  "kind": "plate",
+  "source": "NASA Black Marble 2016; outline in code",
+  "why": ""
+ },
+ {
+  "id": "s20",
+  "n": 20,
+  "t": 69.4,
+  "t2": 73.75,
+  "label": "Safi, December 2025: the wrecked souk",
+  "kind": "plate",
+  "source": "SNRT News, 58% speed",
+  "why": ""
+ },
+ {
+  "id": "s21",
+  "n": 21,
+  "t": 73.75,
+  "t2": 78.3,
+  "label": "Ksar El Kebir, January 2026, from the air",
+  "kind": "plate",
+  "source": "2M drone shot",
+  "why": ""
+ },
+ {
+  "id": "s22",
+  "n": 22,
+  "t": 78.3,
+  "t2": 81.72,
+  "label": "In every citizen's hand, in seconds?",
+  "kind": "plate",
+  "source": "official demo, slowed, push-in, fade",
+  "why": ""
+ }
+]

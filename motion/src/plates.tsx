@@ -7,9 +7,11 @@ import {AbsoluteFill, OffthreadVideo, Sequence, continueRender, delayRender, sta
 export type Plate = {src: string; start: number; end: number; from?: number};
 export type TextLayer = {text: string; at: number; out?: number; font?: string; weight?: number; size: number; color?: string;
   x?: number; y?: number; right?: number; bottom?: number; left?: number; top?: number; align?: 'left' | 'right' | 'center';
-  mono?: boolean; tracking?: number; shadow?: boolean; rise?: number; dir?: 'rtl' | 'ltr'};
+  mono?: boolean; tracking?: number; shadow?: boolean | 'strong'; rise?: number; dir?: 'rtl' | 'ltr'; scrim?: boolean};
+// 'strong': for type over bright footage (sand, concrete): a tight dark halo plus a wide soft one, readable on a phone
+const STRONG = '0 0 3px rgba(0,0,0,0.55), 0 2px 10px rgba(0,0,0,0.7), 0 0 42px rgba(0,0,0,0.6)';
 export type CounterLayer = {value: number; from: number; to: number; out?: number; font?: string; weight?: number; size: number;
-  label?: {text: string; at: number; size: number}; right?: number; left?: number; top: number; color?: string};
+  label?: {text: string; at: number; size: number}; right?: number; left?: number; top: number; color?: string; decimals?: number};
 export type PlatesProps = {fps: number; width: number; height: number; duration: number; plates: Plate[]; texts?: TextLayer[];
   counters?: CounterLayer[]; fonts?: [string, string, string][];
   overlay?: boolean};  // overlay: type only on a transparent frame (the plates are composited on the GPU, colab/render_job.py)
@@ -36,7 +38,9 @@ const Text: React.FC<{l: TextLayer; t: number}> = ({l, t}) => {
     <div style={{...pos, direction: l.dir ?? (l.mono ? 'ltr' : 'rtl'), textAlign: l.align ?? 'right', opacity: a, transform: `translateY(${rise}px)`,
       fontFamily: l.mono ? '"DejaVu Sans Mono", monospace' : l.font ?? 'Alexandria', fontWeight: l.weight ?? 700, fontSize: l.size, lineHeight: 1.1,
       color: l.color ?? '#f1ede6', letterSpacing: l.tracking ? `${l.tracking}em` : undefined, whiteSpace: 'pre',
-      textShadow: l.shadow === false ? undefined : '0 6px 36px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.4)'}}>
+      textShadow: l.shadow === false ? undefined : l.shadow === 'strong' ? STRONG : '0 6px 36px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.4)',
+      // scrim: a soft dark pool of light behind a label over bright footage (no box edge)
+      ...(l.scrim ? {padding: '0.5em 0.9em', margin: '-0.5em -0.9em', background: 'radial-gradient(ellipse at center, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.28) 45%, rgba(0,0,0,0) 72%)'} : {})}}>
       {l.text}
     </div>
   );
@@ -44,12 +48,13 @@ const Text: React.FC<{l: TextLayer; t: number}> = ({l, t}) => {
 
 const Counter: React.FC<{c: CounterLayer; t: number}> = ({c, t}) => {
   if (t < c.from - 0.01) return null;
-  const v = Math.round(c.value * interpolate(t, [c.from, c.to], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)}));
+  const raw = c.value * interpolate(t, [c.from, c.to], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+  const v = (c.decimals ?? 0) > 0 ? raw.toFixed(c.decimals) : String(Math.round(raw));
   const a = ramp(t, c.from, c.from + 0.25) * (c.out ? 1 - ramp(t, c.out, c.out + 0.4) : 1);
   const pos: React.CSSProperties = {position: 'absolute', top: c.top};
   if (c.right !== undefined) pos.right = c.right; if (c.left !== undefined) pos.left = c.left;
   return (
-    <div style={{...pos, opacity: a, textAlign: 'center', color: c.color ?? '#f1ede6', textShadow: '0 8px 40px rgba(0,0,0,0.6)'}}>
+    <div style={{...pos, opacity: a, textAlign: 'center', color: c.color ?? '#f1ede6', textShadow: STRONG}}>
       <div style={{fontFamily: c.font ?? 'Alexandria', fontWeight: c.weight ?? 800, fontSize: c.size, lineHeight: 1, fontVariantNumeric: 'tabular-nums'}}>{v}</div>
       {c.label && t >= c.label.at ? (
         <div style={{fontFamily: c.font ?? 'Alexandria', fontWeight: 600, fontSize: c.label.size, direction: 'rtl', marginTop: 8, opacity: ramp(t, c.label.at, c.label.at + 0.35)}}>{c.label.text}</div>
