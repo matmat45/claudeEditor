@@ -82,9 +82,10 @@ Sources: Hydrogen research r3 (`projects/ma-indar/research/r3/attention_mobile.m
 - **Satellite imagery is graded**: near-black, slightly cool land, warm sodium lights, a fine warm outline; no source tint.
 - **Title blocks**: Arabic titles align right; a kicker (date) sits above the title with a gap of at least 0.3 em, never
   below where descenders reach.
-- **Music from the first full draft**: the user wants it to feel pacing. Sparse tracks under the voice (≤ 2.5 onsets/s),
-  ≈ 19 dB under the voice, a softer duck than the effects bus; a hard stop before an impact lands as weight
-  (Hydrogen QA r6).
+- **Music from the first full draft**: the user wants it to feel pacing. Music under the voice stays sparse (≤ 2.5
+  onsets/s), about 19 dB under the voice, with a softer duck than the effects bus. *Superseded in round 4:* the stock
+  tracks were retired (scores are composed in code), and "a hard stop before an impact lands as weight" (a Hydrogen
+  claim) was wrong: the user found the stop "weird and frantic" (below).
 
 ## From video round 4 (Ma-Indar, 2026-12-02, provisional)
 - **No PowerPoint**: no counting numbers, no title slides, no typed quotes the narrator is saying. Text only for what

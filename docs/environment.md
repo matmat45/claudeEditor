@@ -52,12 +52,24 @@ using gcloud, google colab, any sites that need api ... I can authenticate you s
   after a fresh sign-in, `save-token`. Drive and Antigravity still ask in a new container.
 
 ### Which machine am I on (the user, 2026-12-01: "the studio workflow is unique to you")
+`python -m editor doctor` prints it on its first line. It reports one of:
+- `claude-cloud`: a Claude Code cloud container;
+- `lightning-studio`: the user's Studio;
+- `persistent`: anything else, such as the user's computer.
+
+It also prints which agent features apply: Claude's artifacts, or the local desk.
 - **A Claude cloud session** (fresh container each time, network limited): the Studio bridge, the Studio's Antigravity
   CLI, and the Colab sign-in copy on the Studio exist for this case only.
 - **A persistent machine** (the user's computer with Antigravity, the Studio itself, any lasting server): no bridge and
   no sign-in copies. Run everything here: `bash setup.sh`, sign in once per service (it lasts), call Colab, Drive and
   YouTube directly. When the agent *is* Antigravity, Hydrogen work is done directly, not through `agy -p`. On a desktop
   the Colab CLI uses the system keyring (`editor/colab_gpu.py → file_keyring()`).
+  - **Review Desks**: `python -m editor desk serve <p>` (`docs/desks.md`); claude.ai artifacts are Claude-only.
+  - **Score libraries**: `python -m score.libs` once (about 6.4 GB; the Studio already has them).
+  - **Skills**: Antigravity reads `AGENTS.md` and `.agents/skills/` (verified in its docs, 2026-12-02);
+    `.agents/skills` is a link to `.claude/skills`. A Windows checkout without symlink support turns the link into a
+    small text file. `bash setup.sh` (Git Bash or WSL) or `python -m editor selftest --fix` replaces it with a copy, and
+    `selftest` reports any drift between the two.
 
 ## Google Drive
 Inputs, archive, assets and deliverables live in the user's Drive; `project.json → drive` holds the folder ids.

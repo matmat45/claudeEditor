@@ -21,15 +21,49 @@ provisional until a Tarik Dante video confirms it.
    r3 stills (2026-12-01) "close, but not quite": real footage + surface + one focus point is the right road. Display
    face: **Alexandria** (OFL, provisional, the user: "looks nice, for now at least"). Surfaces from real scanned
    textures; grain, halation, leaks, weave, vignette built in code.
+   **Where the look stands after video rounds 2–5** (Ma-Indar, 2026-12-01/02; provisional until the user approves a
+   minute):
+   - real footage and photos carry the film, each plate finished in code;
+   - photos move with depth parallax;
+   - institutional material is remastered in our type: the alert card keeps the official words, without device chrome
+     or badges;
+   - satellite night maps are graded to the film (graphite land, warm sodium lights, a thin warm outline);
+   - big camera moves get time: one 8.6 s pull-back instead of a 2.9 s zoom;
+   - Arabic text is right-aligned in Alexandria, with a strong shadow and a soft scrim over bright footage, never a box;
+   - source credits are small, bottom-left;
+   - on-screen text only says what the picture cannot (a place and date, a name and role).
 3b. **Viewing (the user's brief, 2026-12-01)**: edit for the viewer's attention map (where the eye is at the cut, where
    it must go next) and for small phone screens (big, few elements; text readable at phone size); low eye fatigue;
    immersive transitions; no frantic cuts; pacing that makes understanding effortless. Footage gets the same care as
    stills. Custom assets may be generated (Antigravity image generation, reference-guided) when real material is missing.
 4. **Sound**: designed with the picture. Premium and modern; thinking music under information, feeling music only where
-   earned; no constant bed, no drone, no frantic stops, not orchestral; sound candy at turns
-   (`docs/sound/score-attempts-2026.md`, `music/BRIEF.md` in each voice session).
+   earned; no constant bed, no drone, no frantic stops; sound candy at turns (`docs/sound/score-attempts-2026.md`,
+   `music/BRIEF.md` in each voice session).
+   - **Every sound but the narrator ducks under the voice.** Each plate's own sound is used (J/L). Rooms and beds are
+     quiet and low-passed.
+   - **Scores are composed in code to the picture** (round 4, the user: "you try composing yourself with code ...
+     without ai generation music for now ... a premium way must exist"). Stock tracks are retired: "it does not offer
+     freedom for a true contextual premium experience. it feels off and abrubt".
+   - **Open question, watch it in round 5:** the r12 words "other than this orchestra stuff, it feels too classic for
+     me" (Scott Buckley's cinematic orchestra) still stand. The r7 score uses recorded strings and a grand piano,
+     written as a small, close, modern-leaning palette, but it is still strings and piano.
+     - If the user hears "classic", move to a modern palette: felt or processed piano, textured and granular strings,
+       pulses, sound design from recorded sources.
+     - The rule until then: no big romantic orchestra, no film-trailer clichés.
 5. **Structure**: from the script (the user writes it with a listener map).
 6. **References**: set 1 (7 videos, 2026-12-01): Long Haul, Johnny Harris ×3, Moon, Sam Ellis, Hoog (`references/picture/`).
-7. **Don'ts**: anything that looks templated; a UI sans as the Arabic display face (r2: "the font of arabic feels cheap, its just default"); generated images for textures or light effects, and stock overlay packs for effects code can do (r3); the brown wooden desk and other stock-doc clichés (photo-print-on-desk, polaroids, generic dust-and-scratches, cork boards with string) (r3); flat layers on a flat matte with no surface or light (r2); the v1 look (code-drawn screenshots on a desk, flat vector maps, big plain numbers, a TV drawn in CSS) — amateurish; music synthesised from scratch; music that stops abruptly.
+7. **Don'ts**: counting numbers, title slides and typed quotes ("PowerPoint", video r4); animating a number the narrator
+   says (r4); official clips shown as they are (r3: "they dont use good editors or fund good aesthetics, its ugly");
+   fast zooms over a tinted satellite map (r3: "frantic, not seamless"); a kicker or date touching a title (r3); stock
+   music tracks (r4); a silence before an impact with nothing carrying it (r4: "the sudden silence feels weird and
+   frantic"); anything that looks templated; a UI sans as the Arabic display face (r2: "the font of arabic feels cheap, its just default"); generated images for textures or light effects, and stock overlay packs for effects code can do (r3); the brown wooden desk and other stock-doc clichés (photo-print-on-desk, polaroids, generic dust-and-scratches, cork boards with string) (r3); flat layers on a flat matte with no surface or light (r2); the v1 look (code-drawn screenshots on a desk, flat vector maps, big plain numbers, a TV drawn in CSS) — amateurish; music synthesised from scratch; music that stops abruptly.
 8. **Evidence log**: 2026-12-01 channel named by the user; bible started from the studio defaults; Ma-Indar is its first video.
    2026-12-01 picture r2 stills: "feel cheap" (type, texture, flat images); 3D parked (lesson 40).
+   2026-12-01 picture r3 stills: "close, but not quite": Alexandria, effects in code, no generated textures (lesson 41).
+   2026-12-01 r4 test (15 s, desk round 2): too short to judge the flow → build the whole minute.
+   2026-12-02 r5 minute (desk round 3): no ministry clips; the map was frantic and its look wrong; the title block
+   overlapped (lesson 43).
+   2026-12-02 r6 (desk round 4): counters, slide text and typed quotes are "PowerPoint"; stock music "off and abrupt";
+   the dead air before the quake (lesson 44). The music route: composed in code.
+   2026-12-02 r7 (desk round 5): no PowerPoint; an original score in code (strings and piano); waiting for the notes.
+   2026-12-02 audit: this bible had fallen two rounds behind the project; `python -m editor selftest` now flags that.

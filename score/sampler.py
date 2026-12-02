@@ -3,8 +3,9 @@
 This is how a DAW producer "plays strings": recorded single notes (velocity layers, round robins) triggered from note
 events. Composition, voicing, timing, envelopes and processing stay in our code.
 
-Libraries live outside git (audio never goes into the repo): `$PACER_LIBS` or `~/.cache/pacer/libs`. Fetch them with
-`python -m pacer libs` (see `pacer/score/library.py` for sources and licences).
+Libraries live outside git (audio never goes into the repo): `$SCORE_LIBS`, default `~/work/score/libs`. Install or
+check them with `python -m score.libs` (sources and licences there). Plays round robins (`seq_position`); skips
+release-trigger samples; no crossfades between velocity layers yet (`improve/backlog.json` → sound.sfizz-player).
 """
 import os, re, functools
 from fractions import Fraction

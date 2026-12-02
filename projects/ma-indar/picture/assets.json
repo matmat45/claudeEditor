@@ -1,5 +1,5 @@
 {
- "what": "every external asset used by the picture cuts: source, licence, credit, where the file lives. Files are fetched into projects/ma-indar/.cache/ by python -m editor kit ma-indar.",
+ "what": "every external asset used by the picture cuts: source, licence, credit, where the file lives. Files are fetched into projects/ma-indar/.cache/ by python -m editor kit ma-indar. Updated 2026-12-02 (audit): the clips, maps, photos, fonts and score libraries used since r4 were missing.",
  "research_log": "Drive: YouTube Research/ma-indar/asset_log.csv (the research tool's full log)",
  "assets": [
   {
@@ -146,6 +146,163 @@
    "credit": "Ourika berbere village by Fathzer / Jean-Marc Astesana from Bretonneux, France, CC BY-SA 2.0, via Wikimedia Commons",
    "drive_path": "Studio/channels/Tarik Dante/ma-indar/work/assets/X07_ourika_village.jpg",
    "caution": "CC BY-SA (share-alike): prefer a CC BY / CC0 / public-domain replacement before publishing; if kept, credit it in the description."
+  },
+  {
+   "id": "C_AmU7ULVMPSY",
+   "file": ".cache/clips/09_e_polisario_al24_AmU7ULVMPSY.mp4",
+   "what": "Polisario declares general mobilization",
+   "source": "AL24news (قناة الجزائر الدولية)",
+   "source_url": "https://www.youtube.com/watch?v=AmU7ULVMPSY",
+   "uploaded": "2026-11-10",
+   "licence": "fair-use candidate: news footage, short excerpts inside commentary, credited on screen. Not a licence; Content ID can still claim it. Review the list with the user before the public upload",
+   "credit_on_screen": "AL24 NEWS",
+   "used": "minute r5-r7: pol1, pol2, tanks (0:00-0:19.5)",
+   "fetched": "Antigravity on the Studio (yt-dlp), research/r3/morocco_footage.md",
+   "drive_path": "Studio ~/work/mi/yt/clips (and the project .cache)"
+  },
+  {
+   "id": "C_18vaUneWHbc",
+   "file": ".cache/clips/05_c_safi_floods_snrt_18vaUneWHbc.mp4",
+   "what": "Safi floods: streets, night rescue, aftermath",
+   "source": "SNRTnews",
+   "source_url": "https://www.youtube.com/watch?v=18vaUneWHbc",
+   "uploaded": "2025-12-15",
+   "licence": "fair-use candidate: news footage, short excerpts inside commentary, credited on screen. Not a licence; Content ID can still claim it. Review the list with the user before the public upload",
+   "credit_on_screen": "SNRT NEWS",
+   "used": "minute r5-r7: safi_flood, crescent, souk",
+   "fetched": "Antigravity on the Studio (yt-dlp), research/r3/morocco_footage.md",
+   "drive_path": "Studio ~/work/mi/yt/clips (and the project .cache)"
+  },
+  {
+   "id": "C_ljNLqOKqGU4",
+   "file": ".cache/clips/02_a_2m_orange_warning_ljNLqOKqGU4.mp4",
+   "what": "Orange alert weather bulletin",
+   "source": "2MTV",
+   "source_url": "https://www.youtube.com/watch?v=ljNLqOKqGU4",
+   "uploaded": "2022-02-26",
+   "licence": "fair-use candidate: news footage, short excerpts inside commentary, credited on screen. Not a licence; Content ID can still claim it. Review the list with the user before the public upload",
+   "credit_on_screen": "2M",
+   "used": "minute r5-r7: bulletin (0:30.5-0:34.5)",
+   "fetched": "Antigravity on the Studio (yt-dlp), research/r3/morocco_footage.md",
+   "drive_path": "Studio ~/work/mi/yt/clips (and the project .cache)"
+  },
+  {
+   "id": "C_XpFQLS99cFQ",
+   "file": ".cache/clips/03_b_haouz_cctv_bbc_XpFQLS99cFQ.mp4",
+   "what": "Night CCTV of the moment the Al Haouz earthquake struck",
+   "source": "BBC News عربي",
+   "source_url": "https://www.youtube.com/watch?v=XpFQLS99cFQ",
+   "uploaded": "2023-09-10",
+   "licence": "fair-use candidate: news footage, short excerpts inside commentary, credited on screen. Not a licence; Content ID can still claim it. Review the list with the user before the public upload",
+   "credit_on_screen": "CCTV · VIA BBC NEWS ARABIC",
+   "used": "minute r5-r7: cctv (0:37.6-0:41.7)",
+   "fetched": "Antigravity on the Studio (yt-dlp), research/r3/morocco_footage.md",
+   "drive_path": "Studio ~/work/mi/yt/clips (and the project .cache)"
+  },
+  {
+   "id": "C_2w5bpQJpawM",
+   "file": ".cache/clips/04_b_haouz_rubble_rescue_2w5bpQJpawM.mp4",
+   "what": "Rescuers extracting victims from rubble, Al Haouz",
+   "source": "Al Jazeera Arabic",
+   "source_url": "https://www.youtube.com/watch?v=2w5bpQJpawM",
+   "uploaded": "2023-09-09",
+   "licence": "fair-use candidate: news footage, short excerpts inside commentary, credited on screen. Not a licence; Content ID can still claim it. Review the list with the user before the public upload",
+   "credit_on_screen": "AL JAZEERA",
+   "used": "minute r5-r7: rescue (0:45.6-0:48.8)",
+   "fetched": "Antigravity on the Studio (yt-dlp), research/r3/morocco_footage.md",
+   "drive_path": "Studio ~/work/mi/yt/clips (and the project .cache)"
+  },
+  {
+   "id": "C_xmarTgk-8XM",
+   "file": ".cache/clips/10_b_moulay_brahim_f24_xmarTgk-8XM.mp4",
+   "what": "Moulay Brahim, Amizmiz and High Atlas villages after the quake",
+   "source": "FRANCE 24 Arabic",
+   "source_url": "https://www.youtube.com/watch?v=xmarTgk-8XM",
+   "uploaded": "2023-09-09",
+   "licence": "fair-use candidate: news footage, short excerpts inside commentary, credited on screen. Not a licence; Content ID can still claim it. Review the list with the user before the public upload",
+   "credit_on_screen": "FRANCE 24",
+   "used": "minute r5-r7: aerial (0:48.8-0:52.6)",
+   "fetched": "Antigravity on the Studio (yt-dlp), research/r3/morocco_footage.md",
+   "drive_path": "Studio ~/work/mi/yt/clips (and the project .cache)"
+  },
+  {
+   "id": "C_2zgSFNfB_sU",
+   "file": ".cache/clips/06_c_ksar_el_kebir_2m_2zgSFNfB_sU.mp4",
+   "what": "Ksar El Kebir floods: evacuations, drone overview, Oued El Makhazine dam",
+   "source": "2MTV",
+   "source_url": "https://www.youtube.com/watch?v=2zgSFNfB_sU",
+   "uploaded": "2026-01-30",
+   "licence": "fair-use candidate: news footage, short excerpts inside commentary, credited on screen. Not a licence; Content ID can still claim it. Review the list with the user before the public upload",
+   "credit_on_screen": "2M",
+   "used": "minute r5-r7: dam, tents1, ksar (0:52.6-1:18.3)",
+   "fetched": "Antigravity on the Studio (yt-dlp), research/r3/morocco_footage.md",
+   "drive_path": "Studio ~/work/mi/yt/clips (and the project .cache)"
+  },
+  {
+   "id": "M_black_marble_2016",
+   "file": ".cache/maps/africa_night.jpg, .cache/maps/morocco_night.jpg",
+   "what": "Night lights of Africa and Morocco",
+   "source": "NASA Earth Observatory, Black Marble 2016",
+   "source_url": "https://earthobservatory.nasa.gov/features/NightLights",
+   "licence": "public domain (NASA imagery); credit requested",
+   "credit_on_screen": "NASA EARTH OBSERVATORY · BLACK MARBLE 2016",
+   "used": "minute r6-r7: night (0:05.5-0:14.2), morocco, night_end",
+   "note": "graded in code by editor/nightmap.py; the outline from Natural Earth (public domain, Morocco view)"
+  },
+  {
+   "id": "P_talat_lucyin",
+   "file": ".cache/photos/talat.jpg",
+   "what": "Talat N'Yaaqoub after the earthquake",
+   "source": "Wikimedia Commons, photographer Lucyin",
+   "source_url": "see Studio ~/work/mi/commons/credits.json (the batch of 13 Lucyin photos)",
+   "licence": "CC BY-SA 4.0",
+   "caution": "share-alike: the photo with our depth move is an adaptation; credit and licence in the video description, and keep the on-screen credit",
+   "credit_on_screen": "TALAT N'YAAQOUB · PHOTO LUCYIN · CC BY-SA 4.0",
+   "used": "minute r5-r7: talat (0:41.7-0:45.6)"
+  },
+  {
+   "id": "P_guelmim_tata_hespress",
+   "file": ".cache/photos/guelmim.jpg, .cache/photos/tata.jpg",
+   "what": "Guelmim 2014 floods, Tata 2024 flood bus (press photos)",
+   "source": "Hespress articles (see A047, A044)",
+   "licence": "fair-use candidate (press photos, short, credited on screen); not a licence",
+   "credit_on_screen": "HESPRESS",
+   "used": "minute r5-r7: guelmim, tata (0:19.8-0:26.0)"
+  },
+  {
+   "id": "F_alexandria",
+   "file": "projects/ma-indar/.cache/fonts/Alexandria[wght].ttf",
+   "what": "display face (Arabic + Latin)",
+   "source": "Google Fonts",
+   "licence": "SIL OFL 1.1",
+   "credit": "not required"
+  },
+  {
+   "id": "F_noto_kufi_arabic",
+   "file": "projects/ma-indar/.cache/fonts/NotoKufiArabic[wght].ttf",
+   "what": "the alert card body face",
+   "source": "Google Fonts (Noto)",
+   "licence": "SIL OFL 1.1",
+   "credit": "not required"
+  },
+  {
+   "id": "S_vsco2ce",
+   "what": "orchestral samples (strings, upright piano) for the score",
+   "source": "VSCO 2 Community Edition, Versilian Studios",
+   "source_url": "https://github.com/sgossner/VSCO-2-CE",
+   "licence": "CC0 (credit requested)",
+   "credit": "VSCO 2 Community Edition by Versilian Studios (Sam Gossner) and Ivy Audio (Simon Dalzell)",
+   "used": "score r7 (score/ma_indar_r7.py)"
+  },
+  {
+   "id": "S_salamander",
+   "what": "concert grand piano samples for the score",
+   "source": "Salamander Grand Piano V3, Alexander Holm",
+   "source_url": "https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html",
+   "licence": "CC BY 3.0",
+   "credit": "Salamander Grand Piano by Alexander Holm, CC BY 3.0",
+   "used": "score r7"
   }
- ]
+ ],
+ "publish_checklist": "Before the public upload: every CC BY / CC BY-SA credit and each library credit in the description; the news excerpts reviewed with the user (fair use is a judgement, not a licence: keep each excerpt short, transformed and credited)."
 }

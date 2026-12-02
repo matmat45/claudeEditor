@@ -293,7 +293,7 @@
   "name": "Picture engine: cut as data, Remotion render",
   "kind": "method",
   "domain": "picture",
-  "status": "trial",
+  "status": "retired",
   "channels": [],
   "what": "cut_vN.json with word anchors -> props -> Remotion (headless Chrome) -> Python mix -> mux; 720p 81.7 s in ~4 min on 4 cores",
   "where": "motion/; editor/cut.py; docs/picture.md",
@@ -317,7 +317,8 @@
     "date": "2026-12",
     "how it was adapted": "first build"
    }
-  ]
+  ],
+  "retired_because": "As a look: the v1 shot kinds (board, count, type, tv, chain) produced the round 1 cut the user rejected whole ('amateurish'). The Remotion project itself lives on as the type layer of plates builds (motion/src/plates.tsx, tool.colab-gpu-plates)."
  },
  {
   "id": "recipe.clipping-desk",
@@ -604,9 +605,21 @@
    {
     "reference": "references/picture/2026-12-01_sam-ellis_iran-miscalculation.md",
     "result": "seen in a reference the user picked (set 1), not yet tried by us"
+   },
+   {
+    "project": "ma-indar",
+    "round": "video round 3 (2026-12-02)",
+    "result": "asked for by the user: 'remastering that ma-indar message, will still look like original but just better with no clutter'; verdict on the result pending (round 5)"
    }
   ],
-  "used_in": []
+  "used_in": [
+   {
+    "project": "ma-indar",
+    "channel": "tarik-dante",
+    "date": "2026-12-02",
+    "how": "the official MA-INDAR alert rebuilt as a white card in our type (Noto Kufi Arabic), the official words kept, no phone chrome; r6-r7"
+   }
+  ]
  },
  {
   "id": "recipe.real-3d-place",
@@ -634,7 +647,7 @@
   "name": "Typed quote with the archive voice",
   "kind": "example",
   "domain": "picture",
-  "status": "trial",
+  "status": "retired",
   "channels": [],
   "what": "Small framed portrait centred on black, the quote types out in mono while the person's real recorded voice plays",
   "where": "references/picture/ (set 1)",
@@ -642,16 +655,22 @@
    {
     "reference": "references/picture/2026-12-01_hoog_madrid-metro.md",
     "result": "seen in a reference the user picked (set 1), not yet tried by us"
+   },
+   {
+    "project": "ma-indar",
+    "round": "video round 4 (2026-12-02)",
+    "result": "rejected with the PowerPoint feel"
    }
   ],
-  "used_in": []
+  "used_in": [],
+  "retired_because": "Tarik Dante, video round 4: typed quotes were part of what the user called 'a lot of powerpoint stuff' in one minute (lesson 44). A speaker's name and role stay on screen; the quote stays in the voice."
  },
  {
   "id": "recipe.counter-with-growth",
   "name": "Counter with growth",
   "kind": "example",
   "domain": "picture",
-  "status": "trial",
+  "status": "retired",
   "channels": [],
   "what": "A year/number counter runs while the thing it measures grows on screen in step, on mechanical ticks",
   "where": "references/picture/ (set 1)",
@@ -659,9 +678,15 @@
    {
     "reference": "references/picture/2026-12-01_hoog_madrid-metro.md",
     "result": "seen in a reference the user picked (set 1), not yet tried by us"
+   },
+   {
+    "project": "ma-indar",
+    "round": "video round 4 (2026-12-02)",
+    "result": "rejected: counters read as PowerPoint"
    }
   ],
-  "used_in": []
+  "used_in": [],
+  "retired_because": "Tarik Dante, video round 4: 'this number in creasing, it just feels cliche in this context' / 'no powerpoint presentation cliches please'. Rule (lesson 44): never animate a number the narrator says. Another channel may revisit it only if its bible asks for it."
  },
  {
   "id": "tool.colab-gpu-plates",
@@ -670,7 +695,7 @@
   "domain": "picture",
   "status": "trial",
   "channels": [],
-  "what": "Footage plates, photo depth moves, type and the film finish built in one pass on a Colab GPU (T4/L4), 960x540 drafts by default; the machine is always stopped after the job",
+  "what": "Footage plates, photo depth moves, type and the film finish built in one pass on a Colab GPU (T4/L4), 960x540 drafts by default; the machine waits 5 min for the next build, then stops (reaper + watchdog)",
   "where": "editor/plates.py --draft --gpu, editor/colab_gpu.py, editor/gpu_finish.py, colab/render_job.py",
   "licence": "own code; google-colab-cli Apache-2.0; PyTorch BSD",
   "evidence": [
@@ -681,7 +706,148 @@
    }
   ],
   "used_in": [
-   "projects/ma-indar/picture/test_r4.json"
+   {
+    "project": "ma-indar",
+    "channel": "tarik-dante",
+    "date": "2026-12-01",
+    "how": "r4 test, 15 s"
+   },
+   {
+    "project": "ma-indar",
+    "channel": "tarik-dante",
+    "date": "2026-12-02",
+    "how": "the opening minute r5-r7, 23 plates, 3-6.5 min a build"
+   }
   ]
+ },
+ {
+  "id": "recipe.night-map-cinematic",
+  "name": "Night map graded to the film",
+  "kind": "recipe",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "what": "NASA Black Marble night lights graded to the film: graphite, slightly cool land; warm sodium lights; a thin warm country outline drawn in code; one slow pull-back (push_track: the frame centre travels) carrying several text beats, instead of cuts or a fast zoom",
+  "where": "editor/nightmap.py; spec plate with push + push_track (projects/ma-indar/picture/minute_r7.json → night, night_end)",
+  "licence": "NASA Black Marble: public domain; Natural Earth / geoBoundaries outlines (see the project asset list)",
+  "credit": "NASA Earth Observatory",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "video round 3 (2026-12-02)",
+    "result": "the first version was 'frantic, not seamless, the aesthetics of the map does not feel right'; regraded and slowed in r6; no complaint in round 4; verdict pending"
+   }
+  ],
+  "used_in": [
+   {
+    "project": "ma-indar",
+    "channel": "tarik-dante",
+    "date": "2026-12-02",
+    "how": "0:05.5-0:14.2 Morocco → Africa pull-back under the alert; the closing Morocco plate"
+   }
+  ],
+  "function": "place and scale: where we are, how big",
+  "when": "a country- or continent-scale beat under narration",
+  "avoid": "more than one map move a minute; fast zooms (under ~5 s for 2x)",
+  "knobs": "glow colour, terrain lift, outline width/halo, push range and track",
+  "adapt": "grade to the film’s palette; the outline colour from the channel accent"
+ },
+ {
+  "id": "recipe.institutional-remaster",
+  "name": "Institutional message remastered",
+  "kind": "recipe",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "what": "An official alert, communiqué or slide rebuilt in our type with the exact official words and structure, no device chrome, badges or clutter; a soft pulse and glow, enters and leaves with a drift",
+  "where": "motion/src/plates.tsx → Alert (spec `alerts`)",
+  "licence": "own code; the words are quoted from the public alert",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "video round 3 (2026-12-02)",
+    "result": "the user: 'dont use any official clips from the ministery ... remastering that ma-indar message, will still look like original but just better with no clutter'; verdict on the remaster pending"
+   }
+  ],
+  "used_in": [
+   {
+    "project": "ma-indar",
+    "channel": "tarik-dante",
+    "date": "2026-12-02",
+    "how": "the MA-INDAR test alert at 0:05.6 and at the end, over the night map"
+   }
+  ],
+  "function": "show the real document without its ugliness",
+  "when": "a story beat is an official message",
+  "avoid": "screenshots of official apps or slides as they are",
+  "knobs": "card width, body size, pulse, colours",
+  "adapt": "the channel’s type; keep the official words verbatim"
+ },
+ {
+  "id": "method.score-in-code",
+  "name": "Score composed in code to the picture",
+  "kind": "method",
+  "domain": "sound",
+  "status": "trial",
+  "channels": [],
+  "what": "A cue written like a DAW session in Python: sections on a tempo map placed on the cut list (cuts land on downbeats), one motif developed, recorded instruments from SFZ libraries, performance (timing, velocity, expression, bow breathing, doubled sections), buses with hall and room, a pocket for the narrator, limiter",
+  "where": "score/engine.py, score/sampler.py, score/ma_indar_r7.py; libraries: python -m score.libs; docs/sound/scoring-in-code.md",
+  "licence": "own code; VSCO 2 CE CC0 (credit requested); Salamander Grand CC BY 3.0 (credit in the description)",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "video round 4 (2026-12-02)",
+    "result": "the user chose it: 'you try composing yourself with code ... without ai generation music for now'"
+   },
+   {
+    "project": "ma-indar",
+    "round": "Hydrogen QA r7c",
+    "result": "'real leap in cohesion'; remaining tells: even short-note pulses, thin high sustains"
+   }
+  ],
+  "used_in": [
+   {
+    "project": "ma-indar",
+    "channel": "tarik-dante",
+    "date": "2026-12-02",
+    "how": "the opening minute, 302 notes, D minor, motif D-F-E-A, 12 tempo sections"
+   }
+  ],
+  "function": "music that is written for this picture",
+  "when": "every cue",
+  "avoid": "a big romantic orchestra for this channel (r12: too classic)",
+  "knobs": "tempo map, palette, density under the voice, motif",
+  "adapt": "palette and density per channel bible"
+ },
+ {
+  "id": "method.sound-under-voice-buses",
+  "name": "Two buses under the narrator",
+  "kind": "method",
+  "domain": "sound",
+  "status": "trial",
+  "channels": [],
+  "what": "Everything that is not the narrator rides a sidechain bus that ducks under the voice (plate sound, beds, effects); the score rides its own music bus with a gentler duck; beds low-passed at 3.5 kHz; a 0.6 s end fade; drafts normalised to -15 LUFS",
+  "where": "editor/plates.py → mix_and_mux (spec duck, music_duck, room, sfx, score, end_fade, lufs)",
+  "licence": "own code",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "Hydrogen QA r5b",
+    "result": "the CCTV rumble masked a line until the duck bus; the second pass was clean"
+   }
+  ],
+  "used_in": [
+   {
+    "project": "ma-indar",
+    "channel": "tarik-dante",
+    "date": "2026-12-02",
+    "how": "r5-r7 drafts"
+   }
+  ],
+  "function": "the voice always reads",
+  "when": "always",
+  "avoid": "stopping the music before an impact with nothing carrying it (r4)",
+  "knobs": "duck depth, attack/release, bed level",
+  "adapt": "per mix"
  }
 ]

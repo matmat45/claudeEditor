@@ -10,8 +10,8 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 class Project:
     def __init__(self, name):
-        self.name = name
-        self.dir = os.path.join(REPO, 'projects', name)
+        self.name = name                     # 'practice' is the practice drills' folder (practice/README.md)
+        self.dir = os.path.join(REPO, 'practice') if name == 'practice' else os.path.join(REPO, 'projects', name)
         if not os.path.isdir(self.dir):
             raise SystemExit(f'no project folder {self.dir}')
         pj = os.path.join(self.dir, 'project.json')

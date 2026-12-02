@@ -77,9 +77,31 @@ def cache(project=None, clean=False):
     print(f'free: {shutil.disk_usage(REPO).free / 1e9:.0f} GB')
 
 
+def machine():
+    """where this runs: 'claude-cloud' (a fresh Claude Code container, the Studio bridge exists for it),
+    'lightning-studio' (the user's Studio) or 'persistent' (the user's computer or any lasting machine)"""
+    if os.environ.get('CCR_AGENT_PROXY_ENABLED') or os.path.isdir('/root/.ccr'):
+        return 'claude-cloud'
+    if any(k.startswith('LIGHTNING_CLOUD') for k in os.environ) or os.path.isdir('/teamspace/studios'):
+        return 'lightning-studio'
+    return 'persistent'
+
+
+def is_claude():
+    """Claude Code has the Artifact tools (claude.ai desks); other agents use the local desk"""
+    return bool(os.environ.get('CLAUDECODE') or any(k.startswith('CLAUDE_CODE_') for k in os.environ))
+
+
 def doctor(online=False):
     load_env(); have = {}
     line = lambda ok, name, note='': print(f"  {'ok  ' if ok else 'MISS'} {name}" + (f"  — {note}" if note else ''))
+    m = machine(); claude = is_claude()
+    print(f"== machine: {m}; agent: {'Claude Code' if claude else 'not Claude (Antigravity or another agent)'}"
+          f"  (docs/environment.md → which machine am I on)")
+    if m == 'claude-cloud':
+        print('   fresh container: the Studio bridge, the Studio\'s Antigravity and the Colab sign-in copy apply here')
+    else:
+        print('   persistent machine: no bridge; sign in once per service; run everything here')
     print('== tools')
     for t, why in [('ffmpeg', 'every stage'), ('ffprobe', 'every stage'), ('git', 'the brain lives in git'),
                    ('node', 'picture stage (Remotion), desk checks'), ('gcloud', 'Google Drive access')]:
@@ -150,10 +172,27 @@ def doctor(online=False):
         ('  … public-domain / CC archives (Wikimedia, Internet Archive, NASA, LoC)', True),
         ('sound: CC sound effects', have['FREESOUND_API_KEY'] or have['PIXABAY_API_KEY']),
         ('GPU renders and open models on Colab (editor/colab_gpu.py)', have['colab']),
-        ('review desks (claude.ai artifacts)', True),
+        ('review desks: ' + ('claude.ai artifacts' if claude else 'local, python -m editor desk serve <p> (docs/desks.md)'), True),
     ]
+    if m == 'claude-cloud':
+        stages.append(('score renders: on the Studio (libraries there; docs/sound/scoring-in-code.md)', True))
+    else:
+        try:
+            import io, contextlib
+            from score import libs as SL
+            with contextlib.redirect_stdout(io.StringIO()):
+                ok = SL.check()
+        except Exception:
+            ok = False
+        stages.append(('score renders here' + ('' if ok else ' — install the libraries once: python -m score.libs'), ok))
     for name, ok in stages:
         line(ok, name)
+    try:                                    # repo health: stale docs, broken paths, skills link, privacy (docs/health.md)
+        from . import selftest
+        probs = selftest.run(quick=True)
+        line(not probs, 'repo health (selftest --quick)', '' if not probs else f'{len(probs)} problem(s) → python -m editor selftest')
+    except Exception as e:                  # noqa: BLE001
+        line(False, 'repo health', str(e)[:100])
     print('\nNext: ask the user only for what the current task needs (docs/environment.md). Then `python -m editor status`.')
 
 
@@ -173,6 +212,13 @@ def status():
         print(f"   next:  {st.get('next', '—')}")
         for k, u in desks.items():
             print(f"   {k}: {u}")
+    try:                                    # practice drills (practice/README.md)
+        from .practice import summary
+        sm = summary()
+        print(f"■ practice: {sm or 'no drills yet'}  →  python -m editor practice list" if sm else
+              "■ practice: no drills yet (the user names a technique to learn: skill practice)")
+    except Exception:                       # noqa: BLE001
+        pass
     try:                                    # the improvement loop (docs/improve.md): what is worth trying next
         from .improve import items, value, OPEN
         op = sorted([b for b in items() if b.get('status') in OPEN], key=lambda b: (b.get('status') != 'trying', -value(b)))

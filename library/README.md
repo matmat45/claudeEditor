@@ -7,7 +7,7 @@ from when creating stuff, or trying to one shot stuff". The catalog is in git (`
 
 ## Entry (`catalog.json`, a list)
 ```
-{ "id": "kind.short-name",             kind: method | code | preset | asset | example
+{ "id": "kind.short-name",             kind: method | recipe | technique | code | tool | preset | asset | example
   "name": "...", "what": "one line",
   "status": "proven" | "trial" | "retired",
   "domain": "voice" | "picture" | "sound" | "workflow",
@@ -16,8 +16,15 @@ from when creating stuff, or trying to one shot stuff". The catalog is in git (`
   "licence": "...", "credit": "...",   assets only: exact licence and credit line
   "evidence": [ {"project", "round", "result", "words"} ],
   "used_in": [ {"project", "channel", "date", "how it was adapted"} ],
-  "retired_because": "..." }            retired only
+  "retired_because": "...",             retired only
+  "function": "...",  "when": "...",  "avoid": "...",  "knobs": "...",  "adapt": "...",  "pairs_with": "..."
+}                                       the technique card fields (below), for picture and sound techniques
 ```
+**Technique cards** (every picture or sound technique, and every practice drill that passes): what it does for the
+viewer (`function`, for example a reveal, a jump in time, scale, emphasis, tension or release); `when` to use it;
+`avoid` (when not to, and how often at most); its `knobs` and their safe ranges; how to `adapt` it to a project's look
+(palette, grain, type, easing, speed); `pairs_with` (sound, pacing) and what it clashes with. Choose techniques by
+*function* for the moment, then tune them to the project's look grammar (`practice/README.md` → one hand).
 - **proven**: the user approved it in a round (cite it). **trial**: not judged yet, or judged only on a test clip.
   **retired**: failed or the user turned away from it; the entry stays with the reason.
 - **examples** are things other creators did that the user liked (from `references/`), filed as ideas to adapt.

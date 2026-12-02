@@ -11,8 +11,11 @@ Format and what to measure: `references/README.md`. Learning rules: `docs/learni
    it should inform (ask if unclear: one of ours, or all).
 2. **Get what can be measured** (`references/README.md` → getting the material): files in `Studio/inbox/` on Drive,
    a timed transcript, a 480p copy or frames, page screenshots (`python -m editor shot <url> --out <png>`), code read
-   directly. A platform that blocks automated access: ask for the file in the inbox, do not fight the site. Move filed
-   material from the inbox to `Studio/references/`.
+   directly. YouTube goes through Antigravity (`agy` on the Studio, or directly when you are Antigravity). A platform
+   that needs a login: ask for the file in the inbox, do not fight the site. Move filed material from the inbox to
+   `Studio/references/`.
+   If the user wants a specific *technique* learned ("can you do this?", "replicate"), it is also a practice drill:
+   skill `practice`.
 3. **Measure** by kind (pacing, picture, sound) and look at the key frames yourself. Numbers, not adjectives.
 4. **Write** `references/<kind>/<yyyy-mm-dd>_<slug>.md` in the entry format.
 5. **Extract recipes**: anything reusable becomes a `library/catalog.json` entry with `kind: "example"` or `"preset"`,

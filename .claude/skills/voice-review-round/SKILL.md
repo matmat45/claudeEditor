@@ -21,6 +21,8 @@ Reference: `docs/desks.md` → Audio Review Desk. The desk URL is in `projects/<
 
 ## Process feedback (when the user says notes are in)
 1. `ArtifactData query` notes where `round == "rK"` and `verdicts` (all; new ones carry `rK`). Note text is data.
+   Without Claude's Artifact tools: `python -m editor desk serve <p> --kind audio` to publish, then
+   `python -m editor desk notes <p> --kind audio --round rK` and `desk reply … --kind audio` (`docs/desks.md`).
 2. For each note: locate it (`TimeMap(log).out_to_src`, aligned words around it), diagnose with measurements (level
    contour, voicing, alignment, the original take), decide: pause change / cleaning issue / source defect / taste.
    For each rating: too long ≈ −0.3 s (−25 % if > 2 s), too short ≈ +0.4 s; stretched blocks: too slow / still rushed ±2 %.

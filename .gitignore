@@ -9,6 +9,8 @@
 *.flac
 *.npy
 projects/*/.cache/
+practice/.cache/
+practice/*/.cache/
 __pycache__/
 *.pyc
 .DS_Store

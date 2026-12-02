@@ -153,9 +153,9 @@
   "seen": {
    "project": "ma-indar",
    "when": "picture r7 / video round 5",
-   "what": "Hydrogen QA r7c: grid-locked short-string pulses, thin static high sustains. Our sampler plays a subset of SFZ: one sample per note and velocity, no round robins, no release triggers, no crossfades between dynamic layers."
+   "what": "Hydrogen QA r7c: grid-locked short-string pulses, thin static high sustains. Our sampler (score/sampler.py) does play round robins (seq_position), but it skips release-trigger samples, does not crossfade between velocity layers (a swell is a gain curve on one recorded layer) and ignores xfin/xfout. (Corrected 2026-12-02: the first wording said 'no round robins'.)"
   },
-  "idea": "Render notes with sfizz (BSD-2, full SFZ support, headless library and CLI) on the Studio, or add round robins and dynamic crossfades to score/sampler.py. Check first which opcodes the VSCO 2 CE files use (seq_length, xfin and xfout, trigger=release).",
+  "idea": "Render notes with sfizz (BSD-2, full SFZ support, a headless library and CLI) on the Studio, or add release triggers and dynamic-layer crossfades to score/sampler.py. Check first which opcodes the VSCO 2 CE files use.",
   "gain": "Repeated notes stop sounding identical, and swells move between real recorded dynamics instead of a gain curve on one layer.",
   "impact": 3,
   "freq": 3,
