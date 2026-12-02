@@ -101,7 +101,7 @@ const el = (t, a = {}, ...k) => { const e = document.createElement(t);
   for (const c of k) if (c != null) e.append(c); return e; };
 const INTENTS = [['reference', 'Reference', 'I like the style, pacing or sound'], ['practice', 'Practice', 'learn to do this'],
   ['use', 'Use it', 'material for a video'], ['tutorial', 'Tutorial', 'learn from what they explain'], ['sharing', 'Just sharing', '']];
-const STATUS = { queued: ['waiting', 'busy'], fetching: ['fetching', 'busy'], preparing: ['preparing', 'busy'], ready: ['ready to mark', ''],
+const STATUS = { uploading: ['uploading', 'busy'], queued: ['waiting', 'busy'], fetching: ['fetching', 'busy'], preparing: ['preparing', 'busy'], ready: ['ready to mark', ''],
   sending: ['sending', 'busy'], sent: ['in the inbox', 'ok'], error: ['problem', 'bad'] };
 let items = [], projects = [], open = new Set((location.hash.match(/send=([\w-]+)/) || [])[1] ? [(location.hash.match(/send=([\w-]+)/))[1]] : []);
 const fmtT = s => s == null ? '' : `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
@@ -154,20 +154,35 @@ function render() {
   const L = $('list'); if (!items.length) { L.replaceChildren(el('div', { class: 'card empty', text: 'Nothing yet. Paste a link above.' })); $('sum').textContent = ''; return; }
   const ae = document.activeElement; if (ae && (ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) return;   // never redraw under the user's typing
   L.replaceChildren(...items.map(card));
-  const busy = items.filter(i => ['queued', 'fetching', 'preparing', 'sending'].includes(i.status)).length;
+  const busy = items.filter(i => ['uploading', 'queued', 'fetching', 'preparing', 'sending'].includes(i.status)).length;
   $('sum').textContent = `${items.length} item${items.length > 1 ? 's' : ''}` + (busy ? ` · ${busy} working` : '');
 }
 async function refresh() { try { items = await api('api/items'); render(); } catch (e) { $('addMsg').textContent = 'The scout is not answering: ' + e.message; } }
 
 $('urlForm').addEventListener('submit', async e => { e.preventDefault(); $('addMsg').textContent = '';
   try { await api('api/add', { url: $('url').value.trim() }); $('url').value = ''; refresh(); } catch (er) { $('addMsg').textContent = er.message; } });
-function upload(f) {
-  $('addMsg').textContent = ''; const bar = $('upBar'); bar.hidden = false; bar.firstElementChild.style.width = '0';
-  const x = new XMLHttpRequest(); x.open('POST', 'api/upload?name=' + encodeURIComponent(f.name));
-  x.upload.onprogress = e => { if (e.lengthComputable) bar.firstElementChild.style.width = (100 * e.loaded / e.total).toFixed(1) + '%'; };
-  x.onload = () => { bar.hidden = true; if (x.status >= 300) { try { $('addMsg').textContent = JSON.parse(x.responseText).error; } catch (_) { $('addMsg').textContent = 'Upload failed'; } } refresh(); };
-  x.onerror = () => { bar.hidden = true; $('addMsg').textContent = 'Upload failed (connection).'; };
-  x.send(f);
+// Uploads go in 32 MB pieces: a public link through Cloudflare refuses bodies over 100 MB, and a failed piece is resent.
+const PIECE = 32 * 1024 * 1024;
+function sendPiece(id, off, blob, onProgress) {
+  return new Promise((ok, fail) => { const x = new XMLHttpRequest();
+    x.open('POST', `api/upload/${id}/chunk?offset=${off}`);
+    x.upload.onprogress = e => { if (e.lengthComputable) onProgress(e.loaded); };
+    x.onload = () => x.status < 300 ? ok() : fail(new Error((() => { try { return JSON.parse(x.responseText).error; } catch (_) { return 'HTTP ' + x.status; } })()));
+    x.onerror = () => fail(new Error('connection lost')); x.send(blob); }); }
+async function upload(f) {
+  $('addMsg').textContent = ''; const bar = $('upBar'), fill = bar.firstElementChild; bar.hidden = false; fill.style.width = '0';
+  try {
+    const it = await api(`api/upload/start?name=${encodeURIComponent(f.name)}&size=${f.size}`, {}); refresh();
+    for (let off = 0; off < f.size; off += PIECE) {
+      const blob = f.slice(off, Math.min(f.size, off + PIECE));
+      for (let tries = 1; ; tries++) {
+        try { await sendPiece(it.id, off, blob, n => { fill.style.width = (100 * (off + n) / f.size).toFixed(1) + '%'; }); break; }
+        catch (e) { if (tries >= 4) throw e; await new Promise(r => setTimeout(r, 2000 * tries)); }
+      }
+    }
+    await api(`api/upload/${it.id}/done`, {});
+  } catch (e) { $('addMsg').textContent = 'Upload failed: ' + e.message; }
+  bar.hidden = true; refresh();
 }
 $('pick').onclick = () => $('file').click();
 $('file').onchange = () => { if ($('file').files[0]) upload($('file').files[0]); $('file').value = ''; };
@@ -178,7 +193,7 @@ drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) u
 
 (async () => { try { projects = await api('api/projects'); } catch (_) {} await refresh();
   const target = [...open][0]; if (target) { const n = document.getElementById('i-' + target); if (n) n.scrollIntoView({ block: 'center' }); }
-  setInterval(() => { if (items.some(i => ['queued', 'fetching', 'preparing', 'sending'].includes(i.status))) refresh(); }, 2000); })();
+  setInterval(() => { if (items.some(i => ['uploading', 'queued', 'fetching', 'preparing', 'sending'].includes(i.status))) refresh(); }, 2000); })();
 })();
 </script>
 </body>
