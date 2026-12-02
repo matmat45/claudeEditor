@@ -25,6 +25,9 @@ when the container goes away.
    - `library/catalog.json`: promote (`trial` → `proven`) or retire reusables the round judged; log uses in `used_in`.
    - `docs/desks.md` / `review-desk/*.html`: UX feedback.
    - `docs/sound/`: anything about music and sound design.
+   - `looks/`: when the user approves a video, or says a look is right, save its look as a candidate
+     (`python -m editor.looks capture <p> --spec picture/<spec>.json --name "<a short evocative name>" --words "<their words>"`)
+     and tell them in one line. Never from rejected work (`looks/README.md`).
    - `improve/backlog.json`: when a note shows a slow or weak *method* (not only a taste call), add an item, and
      close the items this round judged (`docs/improve.md`). At the end of a video, write `projects/<p>/retro.md`.
 3. **Re-validate** if detection or rendering code changed: run the regression set (old user marks) and `pacer check`;

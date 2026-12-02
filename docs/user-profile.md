@@ -123,6 +123,14 @@ voice session is the picture stage's own input.
   I like, annotate on a frame or multiple frames ... rate sections ... without wasting much tokens ... downloaded
   videos ... images, sound tracks ... any ratios ... facebook reels ... youtube shorts" → `editor/scout.py` on the
   Studio. The own Drive client for the quota: "yes sure".
+- **Slips and complexity** (2026-12-02), after the Drive READ ME missed `bridge/`: "what if this behavior is present
+  through all the repo ... does it catch it anyways in next runs or the slips are consolidated ... as it improves, will
+  grow ... more complex, and that complexity is what I am afraid that might break" → one source of truth and generated
+  copies, coupled checks, the ratchet (`docs/health.md`), rule 9, lesson 47.
+- **A looks catalogue** (2026-12-02): "a curated catalogue we build and evolve, for each channel/genre ... the brain
+  works normally for any project without it, unless I prompt it to get inspired by a vibe we made, 'inspired' not copy
+  paste ... and also can delete what I dont like anymore" → `looks/` (approved looks only; used on request; kept vs
+  re-derived in the brief; the user curates).
 - **A setup conversation and a guide** (2026-12-02): "a dedicated chat to open and ask for the setup, and it guides me
   and makes sure everything is ready, so I can open another chat and start working normally with the brain", and "a
   user friendly guide ... a setup guide, a usage guide and what to expect, how my user journey should look like,

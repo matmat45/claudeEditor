@@ -107,6 +107,14 @@ def items():
     for k, what, how, _ in D.CREDS:
         add('optional', bool(os.environ.get(k)), k.replace('_API_KEY', '').title() + ' key', what,
             'asked when a step needs it' + (' (secure form, never chat)' if claude else ' (.env on this machine)') + f'; get it: {how}')
+    if drive:
+        try:
+            from . import studio_layout as SL
+            extra, missing = SL.check(); fine = not extra and not missing
+        except Exception:
+            fine, extra, missing = False, ['(could not read Drive)'], []
+        add('now', fine, 'your Drive Studio folder matches its READ ME', 'every folder there is explained to you and to any agent',
+            f"me: describe {extra or missing} in editor/studio_layout.py, then python -m editor.studio_layout write")
     try:
         from pacer import drive_auth
         own = os.path.exists(drive_auth.TOKEN)

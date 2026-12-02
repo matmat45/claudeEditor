@@ -117,16 +117,23 @@ Inputs, archive, assets and deliverables live in the user's Drive; `project.json
   project's input folder, write only to its output folder. After an upload, list the target folder (lesson 23).
 
 ## Drive layout (built 2026-12-01; ids in `studio.json`, per project in `project.json → drive`)
+The single source of truth for what each top-level item is for is `editor/studio_layout.py`. The READ ME is generated
+from it (`python -m editor.studio_layout write`), and the doctor compares it with what is really in Drive at every
+session start (2026-12-02: `bridge/` and the scout link had been added without updating the READ ME).
 ```
 Studio/
-  READ ME                                 the user's guide to this layout (a Google Doc; keep it in sync with this section)
+  READ ME                                 the user's guide to this layout (a Google Doc, generated from editor/studio_layout.py)
   inbox/                                  USER: drops anything (references, examples, assets, takes); the agent files it
+  Inbox scout link                        USER: the private link to the inbox scout (a Google Doc the agent rewrites)
   channels/<Channel Name>/<project>/input/     USER: script, take, transcript (Ma-Indar: links to the originals in rvc_project)
   channels/<Channel Name>/<project>/final/     USER: the finished video, ready to upload
   channels/<Channel Name>/<project>/versions/  agent: every round's previews, versioned, never overwritten
   channels/<Channel Name>/<project>/work/      agent: working files during the project; cleaned when it is done
   library/{footage,photos,textures,sounds,music,fonts,luts,models}/   agent: curated assets (catalogued in library/catalog.json)
   references/                             agent: reference material the user sent, filed
+  looks/                                  agent: the looks catalogue (stills and notes), created with the first look kept
+  practice/                               agent: practice drills' media, created with the first drill that needs it
+  bridge/                                 agent: the Studio bridge (Claude cloud ↔ the user's Studio), cleared after use
 ```
 Projects sit under their channel's folder so the user sees the same grouping as the repo (`channels/`); a project
 without a channel yet sits in `channels/_unassigned/` and is moved (`drive.move`, ids stay valid) when the channel is

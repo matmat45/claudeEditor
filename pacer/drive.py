@@ -175,3 +175,9 @@ def delete(file_id):
     """permanently remove a file the agent created itself (bridge transfer copies); never the user's files"""
     req = urllib.request.Request(f'{API}/{file_id}', method='DELETE', headers={'Authorization': 'Bearer ' + token()})
     _urlopen(req).close()
+
+
+def trash(file_id):
+    """move a file or folder the agent created to the Drive trash (recoverable for 30 days); used only when the user
+    asks for something of ours to go (a look, a drill)"""
+    return _patch(file_id, {'trashed': True})
