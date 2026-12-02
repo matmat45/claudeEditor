@@ -183,4 +183,10 @@ music work. 28 onwards: picture, desks and tooling.
     called it an impact: a model's ear is not the user's). → On-screen text only where the picture cannot say it
     (place and date, a name); never animate a number the narrator says; a drop is short and earned by a build, and a tail
     or pedal carries it. Stock tracks are retired for this channel: scores are composed to the picture.
-
+45. **Every rebuild re-uploaded the previous build's result** (found 2026-12-02 while testing the warm GPU window). The
+    job packer in `editor/colab_gpu.py` skipped the `out/` folder but not `out.tar`, the downloaded result (37 MB in
+    `minute_r7_draft/job`), so each rebuild sent 49 MB instead of about 12 MB. That pushed the r6 and r7 builds onto
+    the slower Drive route (over `BIG_MB`) and cost about 25 s each time. The ledger showed `job_upload_mb` at 45-54
+    for every build, and I did not ask why a few changed labels needed 50 MB. → A job package holds only inputs
+    (`out.tar` is excluded). Read the ledger's sizes as well as its times: a number that does not match the work is a
+    bug.

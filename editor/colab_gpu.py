@@ -7,6 +7,10 @@ lesser available one."
 
 Rules built in:
 - Every machine is stopped when its job ends, also when the job fails (`with gpu(...)`); `sweep` stops strays.
+  Build machines (policies draft and render) stay warm for WARM_S (5 min) after a job so the next build in a fix-and-
+  rebuild loop reuses them (the user agreed 2026-12-02: "yes"; a T4 warm window costs about 0.1 units). Two guards stop
+  them: a detached reaper here (`reap`), and a watchdog on the machine itself that releases it (runtime.unassign) when
+  its lease is older than WARM_S + 60 s, so a vanished container can never leave a machine burning units.
 - At most 3 machines at once (Colab's limit); a new request waits for a free slot.
 - GPU choice per job: a preference list and how long the first choice is worth waiting for (POLICIES), then the next.
 - Sign-in: on a server or container `colab` keeps its token in a file keyring (file_keyring()); Claude cloud sessions
@@ -14,9 +18,9 @@ Rules built in:
   machine (the Studio, the user's computer with Antigravity) signs in once and keeps it.
 - Drive on a Colab machine: `run_job(..., drive=True)` (colab/drive_io.py), no sign-in link.
 
-    python -m editor.colab_gpu usage | sessions | sweep | probe [--gpu L4] | save-token | load-token
+    python -m editor.colab_gpu usage | sessions | sweep | warm | probe [--gpu L4] | save-token | load-token
 """
-import argparse, contextlib, json, os, shutil, subprocess, sys, tarfile, time, uuid
+import argparse, contextlib, fcntl, json, os, shutil, subprocess, sys, tarfile, time, uuid
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -30,6 +34,37 @@ POLICIES = {
     'render': [('T4', 3), ('L4', 3), ('A100', 2)],
     'model': [('L4', 10), ('A100', 5), ('T4', 5)],
 }
+
+
+WARM_S = int(os.environ.get('CLAUDE_COLAB_WARM_S', 300))   # idle seconds a build machine waits for the next build
+WARM_POLICIES = ('draft', 'render')  # model jobs (L4/A100, dearer) stop at once
+WARM_FILE = Path.home() / '.cache' / 'claude-colab' / 'warm.json'
+# runs inside the machine's kernel (threads persist between `colab exec` calls; tested 2026-12-02: the machine released
+# itself, usage fell to 0.00/h). A job marks /content/.busy while it runs and touches /content/.lease when it ends.
+WATCHDOG = '''
+import os, threading, time
+def _claude_watchdog(grace):
+    from google.colab import runtime
+    while True:
+        time.sleep(20)
+        try:                         # a job marked busy is left alone, unless it has hung for 45 min
+            if time.time() - os.path.getmtime('/content/.busy') < 2700:
+                continue
+        except OSError:
+            pass
+        try:
+            last = os.path.getmtime('/content/.lease')
+        except OSError:
+            last = _CLAUDE_WD_START
+        if time.time() - last > grace:
+            print('watchdog: idle, releasing the machine', flush=True); runtime.unassign(); return
+if not globals().get('_CLAUDE_WD'):
+    _CLAUDE_WD_START = time.time(); open('/content/.lease', 'w').write('start')
+    _CLAUDE_WD = threading.Thread(target=_claude_watchdog, args=(%d,), daemon=True); _CLAUDE_WD.start()
+else:
+    open('/content/.lease', 'w').write('touch')
+print('WATCHDOG_OK', flush=True)
+''' % (WARM_S + 60)
 
 
 def file_keyring():
@@ -131,6 +166,78 @@ def stop(name):
 def sweep():
     for n in sessions():
         print('stopping', n); stop(n)
+    with _warm() as w:
+        w.clear()
+
+
+# ---- the warm window: build machines wait WARM_S for the next build, then stop ----
+@contextlib.contextmanager
+def _warm():
+    """the warm machines {name: {kind, policy, released}}, locked while changed"""
+    WARM_FILE.parent.mkdir(parents=True, exist_ok=True)
+    with open(WARM_FILE.with_suffix('.lock'), 'w') as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        w = json.loads(WARM_FILE.read_text()) if WARM_FILE.exists() else {}
+        yield w
+        WARM_FILE.write_text(json.dumps(w))
+
+
+def lease(name):
+    """start the machine's watchdog (first call) or renew its lease; False if the machine is gone"""
+    f = REPO / f'.cache_wd_{name}.py'; f.write_text(WATCHDOG)
+    try:
+        return 'WATCHDOG_OK' in colab('exec', '-s', name, '-f', str(f), '--timeout', '60', timeout=120, check=False, quiet=True)
+    except Exception:
+        return False
+    finally:
+        f.unlink(missing_ok=True)
+
+
+def claim(policy):
+    """a warm machine that fits the policy, taken off the warm list; None if there is none alive"""
+    kinds = [g for g, _ in (POLICIES[policy] if isinstance(policy, str) else policy)]
+    with _warm() as w:
+        live = set(sessions()) if w else set()
+        for n in [n for n in w if n not in live]:
+            w.pop(n)                                      # released by its watchdog or stopped elsewhere
+        pick = sorted((kinds.index(v['kind']), n) for n, v in w.items() if v['kind'] in kinds)
+        if not pick:
+            return None
+        name = pick[0][1]; kind = w.pop(name)['kind']
+    if lease(name):
+        print(f'reusing warm {kind} {name}')
+        return name, kind
+    stop(name)
+    return None
+
+
+def release(name, kind, policy):
+    """keep the machine warm for WARM_S, with a detached reaper that stops it unless a build claims it first"""
+    t = time.time()
+    with _warm() as w:
+        w[name] = dict(kind=kind, policy=policy if isinstance(policy, str) else 'custom', released=t)
+    log = WARM_FILE.parent / 'reaper.log'
+    subprocess.Popen([sys.executable, '-m', 'editor.colab_gpu', 'reap', '--name', name, '--released', str(t)],
+                     cwd=str(REPO), stdin=subprocess.DEVNULL, stdout=open(log, 'a'), stderr=subprocess.STDOUT,
+                     start_new_session=True)
+    print(f'{kind} {name} kept warm for {WARM_S // 60} min (then stopped)')
+
+
+def reap(name, released):
+    time.sleep(max(0.0, released + WARM_S - time.time()))
+    with _warm() as w:
+        mine = name in w and abs(w[name]['released'] - released) < 1e-3
+        if mine:
+            w.pop(name)
+    if mine:
+        print(time.strftime('%H:%M:%S'), 'warm window over: stopping', name, 'ok' if stop(name) else 'FAILED', flush=True)
+
+
+def stop_warm():
+    with _warm() as w:
+        names = list(w); w.clear()
+    for n in names:
+        print('stopping warm', n); stop(n)
 
 
 def acquire(name, policy='draft'):
@@ -140,6 +247,8 @@ def acquire(name, policy='draft'):
         deadline = time.time() + minutes * 60; tries = 0
         while True:
             while len(sessions()) >= MAX_SESSIONS:
+                if WARM_FILE.exists() and json.loads(WARM_FILE.read_text() or '{}'):
+                    stop_warm(); continue                  # idle warm machines give their slot to real work
                 print('3 Colab machines busy; waiting for a slot'); time.sleep(30)
             tries += 1
             try:
@@ -158,15 +267,23 @@ def acquire(name, policy='draft'):
 
 
 @contextlib.contextmanager
-def gpu(policy='draft', name=None):
-    """with gpu('draft') as (name, kind): ...  — the machine is always stopped afterwards"""
-    name = name or 'job-' + uuid.uuid4().hex[:6]
-    kind = None
+def gpu(policy='draft', name=None, warm=None):
+    """with gpu('draft') as (name, kind): ...  — afterwards the machine is stopped, or (build policies) kept warm for
+    WARM_S and then stopped; a warm machine is reused by the next build"""
+    warm = (policy in WARM_POLICIES) if warm is None else warm
+    got = claim(policy) if warm else None
+    name, kind = got if got else (name or 'job-' + uuid.uuid4().hex[:6], None)
     try:
-        kind = acquire(name, policy)
+        if not got:
+            kind = acquire(name, policy)
+            if not lease(name):
+                print('watchdog not started on', name, '(the machine is still stopped after the job)')
+                warm = False
         yield name, kind
     finally:
-        if kind is not None or name in sessions():
+        if kind is not None and warm and name in sessions():
+            release(name, kind, policy)
+        elif kind is not None or name in sessions():
             print('stopping', name, '(stopped)' if stop(name) else '(STOP FAILED: run python -m editor.colab_gpu sweep)')
 
 
@@ -189,7 +306,8 @@ def run_job(name, jobdir, script, remote='/content/job', timeout_s=1800, drive=F
     tar = jobdir.with_suffix('.tar'); t0 = time.time()
     with tarfile.open(tar, 'w') as tf:
         for p in sorted(jobdir.rglob('*')):
-            if p.is_file() and 'out' not in p.relative_to(jobdir).parts:
+            rel = p.relative_to(jobdir)              # never the last job's results (out/, out.tar) back up again
+            if p.is_file() and 'out' not in rel.parts and rel.name != 'out.tar':
                 tf.add(p, arcname=str(p.relative_to(jobdir)))
     T['pack'] = time.time() - t0; t0 = time.time()
     mb = tar.stat().st_size / 1e6; via_drive = None
@@ -222,12 +340,14 @@ def run_job(name, jobdir, script, remote='/content/job', timeout_s=1800, drive=F
     else:
         colab('upload', '-s', name, str(tar), '/content/job.tar', timeout=timeout_s)
     T['upload_mb'] = round(mb, 1); T['upload'] = time.time() - t0; T['via_drive'] = bool(via_drive); t0 = time.time()
-    code = (f"import os, subprocess, tarfile\nos.makedirs('{remote}', exist_ok=True)\n"
+    code = (f"import os, shutil, subprocess, tarfile\nopen('/content/.busy', 'w').write('job')\n"
+            f"shutil.rmtree('{remote}', ignore_errors=True)\nos.makedirs('{remote}', exist_ok=True)\n"   # a warm machine keeps the last job's files
             f"tarfile.open('/content/job.tar').extractall('{remote}', filter='data')\n"
             f"p = subprocess.Popen(['python', '-u', '{remote}/{script}', '{remote}'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)\n"
             f"for l in p.stdout: print(l, end='', flush=True)\n"
             f"p.wait(); print('EXIT', p.returncode)\n"
-            f"subprocess.run(['tar', '-cf', '/content/out.tar', '-C', '{remote}', 'out'])\n")
+            f"subprocess.run(['tar', '-cf', '/content/out.tar', '-C', '{remote}', 'out'])\n"
+            f"os.remove('/content/.busy'); open('/content/.lease', 'w').write('job done')\n")
     cf = jobdir.parent / (jobdir.name + '_exec.py'); cf.write_text(code)
     out = colab('exec', '-s', name, '-f', str(cf), '--timeout', '900', timeout=timeout_s)
     T['remote'] = time.time() - t0
@@ -243,8 +363,8 @@ def run_job(name, jobdir, script, remote='/content/job', timeout_s=1800, drive=F
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['usage', 'sessions', 'sweep', 'probe', 'save-token', 'load-token'])
-    ap.add_argument('--gpu', default='L4')
+    ap.add_argument('cmd', choices=['usage', 'sessions', 'sweep', 'probe', 'save-token', 'load-token', 'reap', 'warm'])
+    ap.add_argument('--gpu', default='L4'); ap.add_argument('--name'); ap.add_argument('--released', type=float)
     a = ap.parse_args()
     if a.cmd == 'usage':
         colab('usage')
@@ -252,6 +372,10 @@ def main():
         print(sessions())
     elif a.cmd == 'sweep':
         sweep()
+    elif a.cmd == 'reap':
+        reap(a.name, a.released)
+    elif a.cmd == 'warm':
+        print(json.loads(WARM_FILE.read_text()) if WARM_FILE.exists() else {})
     elif a.cmd == 'save-token':
         save_token()
     elif a.cmd == 'load-token':

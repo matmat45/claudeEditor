@@ -25,17 +25,40 @@
   "created": "2026-12-02"
  },
  {
+  "id": "picture.job-package-bug",
+  "kind": "speed",
+  "status": "adopted",
+  "seen": {
+   "project": "ma-indar",
+   "when": "warm-window test, 2026-12-02",
+   "what": "The job packer skipped out/ but not out.tar, the previous build's result (37 MB in minute_r7_draft/job). Every rebuild re-uploaded it: 49 MB sent where 12 MB was needed."
+  },
+  "idea": "Never pack out.tar.",
+  "gain": "Upload about 49 MB down to about 12 MB, saving about 25 s per rebuild (it also kept r6 and r7 on the slower Drive route).",
+  "impact": 2,
+  "freq": 3,
+  "cost": "S",
+  "try_when": [
+   "build",
+   "colab",
+   "upload"
+  ],
+  "test": "The next build shows job_upload_mb around 12 in the ledger.",
+  "result": "Fixed in editor/colab_gpu.py run_job (2026-12-02); waiting for the next build to confirm in the ledger.",
+  "created": "2026-12-02"
+ },
+ {
   "id": "picture.plate-upload-cache",
   "kind": "speed",
   "status": "idea",
   "seen": {
    "project": "ma-indar",
    "when": "picture r7 / video round 5",
-   "what": "Each minute build uploads all segments again (45-54 MB via Drive, 24-34 s), even when only the type or the sound changed (r7)."
+   "what": "Each minute build uploads all segments again (45-54 MB via Drive, 24-34 s), even when only the type or the sound changed (r7). Update 2026-12-02: 37 MB of r7's 49 MB was the previous build's out.tar being re-sent (a packing bug, fixed; lesson 45). The real package is about 12 MB, so this item is now worth less."
   },
   "idea": "Keep segments in the Drive transfer folder keyed by a content hash; the job lists what is already there and fetches only new or changed segments.",
-  "gain": "About 30 s less per build when the plates are unchanged.",
-  "impact": 2,
+  "gain": "About 10 s per build once the bug fix is in (it was about 30 s).",
+  "impact": 1,
   "freq": 3,
   "cost": "M",
   "try_when": [
@@ -51,7 +74,7 @@
  {
   "id": "workflow.gpu-warm-window",
   "kind": "speed",
-  "status": "ask-user",
+  "status": "adopted",
   "seen": {
    "project": "ma-indar",
    "when": "picture r7 / video round 5",
@@ -68,7 +91,7 @@
    "gpu"
   ],
   "test": "Ledger waited_for_gpu; compute units used per session (colab usage).",
-  "result": "",
+  "result": "2026-12-02, the user: 'yes'. editor/colab_gpu.py: claim / release / reap and a watchdog on the machine. Tested on a plain runtime (GPUs unavailable that day): reuse ready in 2.9 s against 9.7 s new; the reaper stopped the machine on time; with the reaper killed, the machine released itself about 2 min after its last job. The GPU number is still to be confirmed in the ledger (gpu_ready_after on back-to-back builds).",
   "created": "2026-12-02"
  },
  {
@@ -365,6 +388,34 @@
    "picture"
   ],
   "test": "On the r5 and r6 drafts it flags the round 3-4 spots (the frantic pull-back, the dead air at 0:37) and stays quiet on the approved r4 test.",
+  "result": "",
+  "created": "2026-12-02"
+ },
+ {
+  "id": "workflow.parallel-machines",
+  "kind": "engineer",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "2026-12-02, the user",
+   "what": "'leveraging multiple instances at once, cause colab allow to run up to 3 ... it costs the same as doing with one'. Ledger: in a 190 s minute build, the GPU part is about 60 s; the slow part (252 s when the type changes) runs on this container's CPU. On 2026-12-02 both T4 and L4 refused for over 3 minutes."
+  },
+  "idea": "Split a render into chunks of about 10 s at plate boundaries. Each machine renders its chunks end to end (plates, type, final finish, encode); the chunks are joined without re-encoding (ffmpeg concat; each chunk starts on a keyframe). Work-stealing: the first machine starts at once, and machines that arrive later take the next chunk. Never wait for a second or third machine. Only one machine stays warm afterwards. Units are billed per machine while assigned, so three machines for a third of the time cost about the same, plus each extra machine's start-up (about 5-40 s).",
+  "gain": "Draft: about 60 s of GPU work down to about 25 s (saves about 35 s of a 190 s build). 1080p final (4x the pixels): about 4 min down to about 1.5 min. Model jobs over many shots (depth, upscaling, interpolation): close to 3x faster. Independent jobs (depth, plates, the Studio's score) can always run side by side.",
+  "impact": 2,
+  "freq": 2,
+  "cost": "M",
+  "try_when": [
+   "build",
+   "render",
+   "1080p",
+   "final",
+   "colab",
+   "model",
+   "depth",
+   "gpu"
+  ],
+  "test": "Identical frames to a single-machine render (PSNR); ledger times; units per build from colab usage.",
   "result": "",
   "created": "2026-12-02"
  }

@@ -104,6 +104,9 @@ Who you work for and what they have decided. Quotes are verbatim. Update this fi
   deliver a pro level results faster with few or no required iterations." And: "not just search but obviously engineer,
   cause the web does not have the la cream de la cream for everything". → `docs/improve.md`, `improve/` (backlog,
   ledger), `AGENTS.md` → how we work, rule 7.
+- **Warm GPU window** (2026-12-02): asked whether to keep a GPU for up to 5 min between back-to-back builds (about
+  0.1 units each time), they said "yes". On using all 3 Colab machines at once: "you decide the best"
+  (`improve/backlog.json` → workflow.parallel-machines).
 - **All domains**: "its not only for visuals, but also for improving pacing too, cause I might give transcripts from
   videos I like their pacing, scoring and the audio side too. everything."
 - **Assets on Drive**: "a library of assets that can be used and will live maybe on my drive, like textures, curated

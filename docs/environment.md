@@ -124,6 +124,24 @@ certain gpu might not be available, but you need to keep trying if waiting for i
   stops the machine** when the block ends, also on failure; at most 3 machines at once; `run_job` packs a folder,
   uploads it, runs a script on the GPU and fetches `out/`. `python -m editor.colab_gpu usage | sessions | sweep` —
   `sweep` stops anything left running; the doctor lists running machines.
+- **Warm window for builds** (the user, 2026-12-02: "yes" to keeping a GPU for up to 5 min between back-to-back
+  builds). After a `draft` or `render` job the machine is kept for `WARM_S` (300 s), and the next build in that window
+  reuses it (`claim`). Model jobs (L4/A100) still stop at once. Two guards stop it:
+  - **A detached reaper here** (`python -m editor.colab_gpu reap`) stops the machine when the window ends, unless a
+    build has claimed it.
+  - **A watchdog thread in the machine's own kernel** releases the machine (`google.colab.runtime.unassign()`) once its
+    lease is older than `WARM_S` + 60 s. A job marks `/content/.busy` while it runs (the watchdog gives up after 45 min
+    of busy), then renews the lease when it ends. This covers a cloud container that disappears: nothing on the user's
+    account stays billed.
+
+  Tested 2026-12-02 on a plain runtime, because T4 and L4 both answered "Service Unavailable" for over 3 minutes that
+  day:
+  - a warm reuse was ready in 2.9 s, against 9.7 s for a new machine;
+  - the reaper stopped the machine at the end of the window;
+  - with the reaper killed, the machine released itself about 2 min after its last job (usage 0.00/h).
+
+  A reused machine's job folder is cleared before each job. `python -m editor.colab_gpu warm` lists warm machines.
+  `CLAUDE_COLAB_WARM_S` changes the window (tests only).
 - **GPU choice** (`POLICIES`, measured 2026-12-01): an L4 was ready in 44 s and costs 2.33 units/h; once it was refused
   ("Service Unavailable") after a 3-minute wait. A T4 was ready in 4 s and did the 15 s finish job in 11.5 s against
   the L4's 8.9 s. So drafts and finishes take a T4 first (an L4 adds nothing there); open-source models wait up to 10
