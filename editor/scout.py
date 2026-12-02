@@ -617,10 +617,8 @@ class H(http.server.BaseHTTPRequestHandler):
             return self._send(400, {'error': str(e)[:300]})
 
 
-def serve(port=8770, host='0.0.0.0', root=None, no_drive=False, no_key=False):
+def serve(port=8770, host='0.0.0.0', root=None, no_drive=False):
     global ROOT, NO_DRIVE
-    if no_key and host not in ('127.0.0.1', 'localhost'):
-        raise SystemExit('--no-key only on 127.0.0.1 (this computer alone can reach it)')
     ROOT = os.path.expanduser(root or ROOT); NO_DRIVE = no_drive
     os.makedirs(os.path.join(ROOT, 'items'), exist_ok=True)
     for f in os.listdir(os.path.join(ROOT, 'items')):            # a restart interrupts jobs: say so instead of spinning forever
@@ -631,12 +629,7 @@ def serve(port=8770, host='0.0.0.0', root=None, no_drive=False, no_key=False):
         except Exception:
             pass
     srv = http.server.ThreadingHTTPServer((host, port), H); srv.key = key(); srv.daemon_threads = True
-    srv.local_only = bool(no_key)
-    marker = os.path.join(CONF, 'nokey')
-    if no_key:
-        os.makedirs(CONF, exist_ok=True); open(marker, 'w').write('1')   # `tunnel` refuses to expose a keyless scout
-    elif os.path.exists(marker):
-        os.remove(marker)
+    srv.local_only = host in ('127.0.0.1', 'localhost')
     print(f'inbox scout on {host}:{port}, items in {ROOT}', flush=True)
 
     def idle_exit():
@@ -644,7 +637,6 @@ def serve(port=8770, host='0.0.0.0', root=None, no_drive=False, no_key=False):
             time.sleep(30)
             if ACTIVE['jobs'] == 0 and time.time() - ACTIVE['last'] > IDLE_EXIT_MIN * 60:
                 print(f'idle for {IDLE_EXIT_MIN:g} min: leaving so the Studio can sleep (it starts again with the Studio)', flush=True)
-                tunnel(stop=True, quiet=True)
                 os._exit(0)
     threading.Thread(target=idle_exit, daemon=True).start()
     srv.serve_forever()
@@ -676,15 +668,6 @@ setsid nohup python3 -m editor.scout serve --port 8770 --host 0.0.0.0 > $H/work/
 echo $! > $H/work/scout/server.pid
 S
 chmod +x $H/work/scout/start.sh
-cat > $H/work/scout/link.sh <<'S'
-#!/bin/bash
-# your private link to the inbox scout: a Cloudflare quick tunnel, a new address each time; the key still guards it
-H=/teamspace/studios/this_studio; [ -d $H ] || H=$HOME
-cd $H/work/scout/app
-[ -x $H/google-cloud-sdk/bin/gcloud ] && export PATH=$H/google-cloud-sdk/bin:$PATH && export CLOUDSDK_CONFIG=$H/.gcloud
-python3 -m editor.scout tunnel "$@"
-S
-chmod +x $H/work/scout/link.sh
 OS=$H/.lightning_studio/on_start.sh
 if [ -f $OS ] && ! grep -q 'work/scout/start.sh' $OS; then printf '\n# inbox scout (claudeEditor)\n[ -x %s/work/scout/start.sh ] && %s/work/scout/start.sh\n' $H $H >> $OS; fi
 $H/work/scout/start.sh; sleep 3
@@ -735,19 +718,10 @@ def install(port=8770):
 H={H}; cd {REPO}
 [ -x $H/google-cloud-sdk/bin/gcloud ] && export PATH=$H/google-cloud-sdk/bin:$PATH && export CLOUDSDK_CONFIG=$H/.gcloud
 if [ -f $H/work/scout/server.pid ] && kill -0 "$(cat $H/work/scout/server.pid)" 2>/dev/null; then kill "$(cat $H/work/scout/server.pid)"; sleep 1; fi
-setsid nohup {sys.executable} -m editor.scout serve --port {port} --host {host}{'' if studio else ' --no-key'} > $H/work/scout/server.log 2>&1 < /dev/null &
+setsid nohup {sys.executable} -m editor.scout serve --port {port} --host {host} > $H/work/scout/server.log 2>&1 < /dev/null &
 echo $! > $H/work/scout/server.pid
 ''')
     os.chmod(start, 0o755)
-    if studio:                                               # the link command (a quick tunnel), for when Lightning's port plugin is unavailable
-        link = os.path.join(H, 'work', 'scout', 'link.sh')
-        open(link, 'w').write(f'''#!/bin/bash
-# your private link to the inbox scout: a Cloudflare quick tunnel, a new address each time; the key still guards it
-H={H}; cd {REPO}
-[ -x $H/google-cloud-sdk/bin/gcloud ] && export PATH=$H/google-cloud-sdk/bin:$PATH && export CLOUDSDK_CONFIG=$H/.gcloud
-{sys.executable} -m editor.scout tunnel "$@"
-''')
-        os.chmod(link, 0o755)
     hook = os.path.join(H, '.lightning_studio', 'on_start.sh')
     if studio and os.path.exists(hook) and 'work/scout/start.sh' not in open(hook).read():
         open(hook, 'a').write(f'\n# inbox scout (claudeEditor)\n[ -x {start} ] && {start}\n')
@@ -759,58 +733,6 @@ H={H}; cd {REPO}
           else f'http://localhost:{port}/ (on this computer only)')
 
 
-def home():
-    return '/teamspace/studios/this_studio' if os.path.isdir('/teamspace/studios/this_studio') else os.path.expanduser('~')
-
-
-def tunnel(port=8770, stop=False, quiet=False):
-    """a link for the scout through Cloudflare's free quick tunnel, for when Lightning's port plugin is unavailable
-    (2026-12-02: its + menu said "temporarily unavailable"). The address is random and changes every time; every request
-    still needs the private key. Run by the user in the Studio's terminal (`bash ~/work/scout/link.sh`): the full link is
-    printed there and written to their Drive (Studio/Inbox scout link). Stops with the scout after 15 idle minutes."""
-    d = os.path.join(home(), 'work', 'scout'); os.makedirs(d, exist_ok=True)
-    pidf, logf = os.path.join(d, 'tunnel.pid'), os.path.join(d, 'tunnel.log')
-    if os.path.exists(pidf):
-        try:
-            os.kill(int(open(pidf).read().strip()), 15)
-        except Exception:
-            pass
-        os.remove(pidf)
-    if stop:
-        return quiet or print('tunnel stopped')
-    if os.path.exists(os.path.join(CONF, 'nokey')):
-        raise SystemExit('the scout runs without a key (--no-key): it must never get a public address')
-    if not running(port):
-        st = os.path.join(d, 'start.sh')
-        if not os.path.exists(st):
-            raise SystemExit('the scout is not installed here: python -m editor.scout install')
-        subprocess.run(['bash', st], check=True); time.sleep(3)
-    exe = shutil.which('cloudflared') or os.path.join(d, 'bin', 'cloudflared')
-    if not os.path.exists(exe):
-        import platform, urllib.request
-        arch = {'x86_64': 'amd64', 'aarch64': 'arm64', 'arm64': 'arm64'}.get(platform.machine(), 'amd64')
-        os.makedirs(os.path.dirname(exe), exist_ok=True)
-        urllib.request.urlretrieve(f'https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-{arch}', exe)
-        os.chmod(exe, 0o755)
-    p = subprocess.Popen([exe, 'tunnel', '--no-autoupdate', '--url', f'http://127.0.0.1:{port}'], stdout=open(logf, 'w'),
-                         stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
-    open(pidf, 'w').write(str(p.pid))
-    url = None
-    for _ in range(60):
-        time.sleep(1)
-        m = re.search(r'https://[a-z0-9-]+\.trycloudflare\.com', open(logf).read())
-        if m:
-            url = m.group(0); break
-    if not url:
-        raise SystemExit('the tunnel did not start: ' + open(logf).read()[-400:])
-    write_link(port, url=url)
-    if sys.stdout.isatty():                                  # the user's own terminal: show the link to copy
-        print('\nYour private link (open it in the browser; it changes each time you run this):\n\n  ' + url + '/?k=' + key() + '\n')
-    else:                                                    # an agent's log: never the key
-        print('tunnel up at', url, '(the full private link is in Drive: Studio/Inbox scout link)')
-    return url
-
-
 def running(port=8770):
     import socket
     try:
@@ -820,25 +742,22 @@ def running(port=8770):
         return False
 
 
-def write_link(port=8770, url=None):
+def write_link(port=8770):
     """on the Studio: the private link goes into the user's own Drive (Studio/Inbox scout link), never into chat or logs"""
-    k = key(); urls, why = ([url] if url else []), ''
-    if not urls:
-        try:
-            from lightning_sdk import Studio
-            urls = [u for e in Studio().add_ports(port) for u in (getattr(e, 'urls', None) or [])]
-        except Exception as e:                               # noqa: BLE001
-            why = type(e).__name__
+    k = key(); urls, why = [], ''
+    try:
+        from lightning_sdk import Studio
+        urls = [u for e in Studio().add_ports(port) for u in (getattr(e, 'urls', None) or [])]
+    except Exception as e:                                   # noqa: BLE001
+        why = type(e).__name__
     full = [u.rstrip('/') + '/?k=' + k for u in urls]
     text = ('Inbox scout: your private link (keep it to yourself)\n\n'
             + (('Open:\n' + '\n'.join(full) + '\n\n') if full else '')
-            + 'Each time you want the scout (the link above changes every time):\n'
-            + '1. Open your Studio on lightning.ai (start it if it is asleep).\n'
-            + '2. In its terminal run:  bash ~/work/scout/link.sh\n'
-            + '3. Open the link it prints (it is also written here).\n\n'
-            + f'Another way, when Lightning\'s plugins are available: open port {port} with its Port viewer, or in the Studio\'s VS Code '
-            + f'(PORTS tab, Forward a Port, {port}), and paste this key when the page asks:\n' + k + '\n\n'
-            + 'After the first visit the browser remembers the key for a year.\n'
+            + 'If there is no link above, or it stops working:\n'
+            + '1. Open your Studio on lightning.ai (start it if it is asleep; the scout starts with it).\n'
+            + f'2. Open the Port viewer (in the Studio\'s plugins; install it once if it is not there) and add port {port}.\n'
+            + '3. Open the link it shows. When the page asks for a key, paste this one:\n' + k + '\n\n'
+            + 'After the first visit the browser remembers the key for a year: bookmark the page.\n'
             + 'The Studio sleeps after 10 idle minutes; if the page does not load, start the Studio and wait a minute.\n')
     sys.path.insert(0, REPO)
     from pacer import drive
@@ -848,14 +767,11 @@ def write_link(port=8770, url=None):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='python -m editor.scout')
-    ap.add_argument('action', choices=['serve', 'deploy', 'link', 'install', 'check', 'tunnel']); ap.add_argument('--port', type=int, default=8770)
-    ap.add_argument('--no-key', action='store_true', help='127.0.0.1 only: no key (the user\'s own computer)'); ap.add_argument('--stop', action='store_true')
+    ap.add_argument('action', choices=['serve', 'deploy', 'link', 'install', 'check']); ap.add_argument('--port', type=int, default=8770)
     ap.add_argument('--host', default='0.0.0.0'); ap.add_argument('--root'); ap.add_argument('--no-drive', action='store_true')
     a = ap.parse_args(argv)
     if a.action == 'serve':
-        return serve(a.port, a.host, a.root, a.no_drive, a.no_key)
-    if a.action == 'tunnel':
-        return tunnel(a.port, a.stop)
+        return serve(a.port, a.host, a.root, a.no_drive)
     if a.action == 'link':
         return write_link(a.port)
     if a.action == 'install':

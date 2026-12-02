@@ -223,13 +223,7 @@ The user's tool for preparing inbox items (2026-12-02): paste a link or upload a
 - **Access**: such an address may be public, so the scout needs a key (`~/.config/claude-scout/key`, mode 600). The key
   and the steps are in the user's Drive, `Studio/Inbox scout link`, written by the Studio itself: the key never passes
   through chat, git or logs. The browser keeps it in a cookie for a year. On the user's own computer the scout listens
-  on localhost only and needs no key (`python -m editor.scout serve --host 127.0.0.1 --no-key`, then
-  http://localhost:8770); a keyless scout refuses to get a public address.
-- **When Lightning's plugins are unavailable** (2026-12-02: its + menu said "temporarily unavailable", and the API
-  refuses ports): the user runs `bash ~/work/scout/link.sh` in the Studio's terminal. This opens a Cloudflare quick
-  tunnel, a free public address that is random and new each time, starting the scout if needed. It prints the private
-  link (address + key) in their terminal and writes it to the Drive doc. Every request still needs the key. The
-  tunnel stops with the scout after 15 idle minutes. An agent running it sees only the address, never the key.
+  on localhost only and needs no key (`python -m editor.scout serve --host 127.0.0.1`, then http://localhost:8770).
 - **Keeping it current**: `deploy` and `install` write a version stamp (`~/work/scout/VERSION`, a hash of its files).
   `python -m editor doctor` compares it with the repo when the Studio is awake (never waking it). When it is out of
   date: `python -m editor.scout deploy` from a Claude cloud session, or `python -m editor.scout install` on the Studio

@@ -30,10 +30,10 @@ def token():
     return _TOK['v']
 
 
-def _urlopen(req, tries=8):
+def _urlopen(req, tries=6):
     """urlopen with back-off. gcloud's sign-in uses Google's shared OAuth client, whose Drive quota ("Queries per
     minute") is shared and runs out at busy moments (403 "Quota exceeded", seen 2026-12-02); 429 and 5xx are transient
-    too. Waits 2, 4, 8, 16, 32, 60, 60 s (with jitter), about 3 minutes, before giving up."""
+    too. Waits 2, 4, 8, 16, 32 s (with jitter) before giving up."""
     for k in range(tries):
         try:
             return urllib.request.urlopen(req)
@@ -53,7 +53,7 @@ def _urlopen(req, tries=8):
                 continue
             if not (quota or e.code in (429, 500, 502, 503, 504)) or k == tries - 1:
                 raise urllib.error.HTTPError(e.url, e.code, f'{e.msg}: {body[:300]}', e.headers, None) from None
-            time.sleep(min(60, 2 ** (k + 1)) * (0.8 + 0.4 * random.random()))   # 2, 4 … 60 s: about 3 min in all
+            time.sleep(2 ** (k + 1) * (0.8 + 0.4 * random.random()))
 
 
 def _get(url, params=None):

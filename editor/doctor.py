@@ -179,7 +179,7 @@ def doctor(online=False):
             up = SC.running()
             line(up, 'inbox scout', 'running on port 8770' if up else
                  ('python -m editor.scout install (it then starts with the Studio)' if where == 'lightning-studio'
-                  else 'start it when wanted: python -m editor.scout serve --host 127.0.0.1 --no-key, then open http://localhost:8770'))
+                  else 'start it when wanted: python -m editor.scout serve --host 127.0.0.1, then open http://localhost:8770'))
     except Exception as e:                  # noqa: BLE001
         line(False, 'inbox scout', str(e)[:100])
     print('== what this machine can do now')
