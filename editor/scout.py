@@ -594,6 +594,36 @@ class H(http.server.BaseHTTPRequestHandler):
                             break
                         f.write(chunk); left -= len(chunk)
                 it['src'] = 'src' + ext; save(it); POOL.submit(job(prepare), it['id']); return self._send(200, it)
+            # uploads in pieces: a public link through Cloudflare refuses request bodies over 100 MB
+            if path == '/api/upload/start':
+                q = urllib.parse.parse_qs(p.query)
+                name = os.path.basename(q.get('name', ['upload'])[0])[:120] or 'upload'; size = int(q.get('size', ['0'])[0])
+                if size <= 0 or size > MAX_UPLOAD:
+                    return self._send(400, {'error': 'empty or larger than 4 GB'})
+                ext = os.path.splitext(name)[1].lower()[:8] or '.bin'
+                it = new_item('file', filename=name, title=os.path.splitext(name)[0], size=size, src='src' + ext)
+                open(idir(it['id'], it['src']), 'wb').close(); status(it, 'uploading', '0 %'); return self._send(200, it)
+            m = re.match(r'^/api/upload/([\w-]+)/(chunk|done)$', path)
+            if m and os.path.isdir(idir(m.group(1))):
+                it = load(m.group(1)); dst = idir(it['id'], it['src'])
+                if it.get('status') != 'uploading':
+                    return self._send(409, {'error': 'this upload is closed'})
+                if m.group(2) == 'chunk':
+                    off = int(urllib.parse.parse_qs(p.query).get('offset', ['0'])[0]); n = int(self.headers.get('Content-Length') or 0)
+                    if n <= 0 or n > 64 * 1024 ** 2 or off > os.path.getsize(dst) or off + n > it['size']:
+                        return self._send(400, {'error': 'bad piece'})
+                    with open(dst, 'r+b') as f:                  # a piece sent again after a failure overwrites from its offset
+                        f.truncate(off); f.seek(off); left = n
+                        while left > 0:
+                            chunk = self.rfile.read(min(1 << 20, left))
+                            if not chunk:
+                                break
+                            f.write(chunk); left -= len(chunk)
+                    got = os.path.getsize(dst); it['message'] = f"{100 * got // it['size']} %"; save(it)
+                    return self._send(200, {'ok': True, 'received': got})
+                if os.path.getsize(dst) != it['size']:
+                    return self._send(400, {'error': f"incomplete: {os.path.getsize(dst)} of {it['size']} bytes"})
+                status(it, 'queued', ''); POOL.submit(job(prepare), it['id']); return self._send(200, it)
             m = re.match(r'^/item/([\w-]+)/__db$', path)
             if m and os.path.isdir(idir(m.group(1))):
                 ids = store(m.group(1)).apply(self._body(20_000_000)); return self._send(200, {'ok': True, 'ids': ids})
@@ -626,12 +656,17 @@ def serve(port=8770, host='0.0.0.0', root=None, no_drive=False, no_key=False):
     for f in os.listdir(os.path.join(ROOT, 'items')):            # a restart interrupts jobs: say so instead of spinning forever
         try:
             it = load(f)
-            if it['status'] in ('queued', 'fetching', 'preparing', 'sending'):
-                status(it, 'error', 'interrupted by a restart: remove it and add it again' if it['status'] != 'sending' else 'interrupted: press Send again')
+            if it['status'] in ('queued', 'fetching', 'preparing', 'sending', 'uploading'):
+                status(it, 'error', 'interrupted: press Send again' if it['status'] == 'sending' else 'interrupted by a restart: remove it and add it again')
         except Exception:
             pass
     srv = http.server.ThreadingHTTPServer((host, port), H); srv.key = key(); srv.daemon_threads = True
     srv.local_only = bool(no_key)                      # only by explicit choice, and only on 127.0.0.1
+    marker = os.path.join(CONF, 'nokey')               # `tunnel` refuses to give a keyless scout a public address
+    if no_key:
+        os.makedirs(CONF, exist_ok=True); open(marker, 'w').write('1')
+    elif os.path.exists(marker):
+        os.remove(marker)
     print(f'inbox scout on {host}:{port}, items in {ROOT}', flush=True)
 
     def idle_exit():
@@ -639,6 +674,7 @@ def serve(port=8770, host='0.0.0.0', root=None, no_drive=False, no_key=False):
             time.sleep(30)
             if ACTIVE['jobs'] == 0 and time.time() - ACTIVE['last'] > IDLE_EXIT_MIN * 60:
                 print(f'idle for {IDLE_EXIT_MIN:g} min: leaving so the Studio can sleep (it starts again with the Studio)', flush=True)
+                tunnel(stop=True, quiet=True)                     # the public link goes with it
                 os._exit(0)
     threading.Thread(target=idle_exit, daemon=True).start()
     srv.serve_forever()
@@ -672,6 +708,15 @@ setsid nohup python3 -m editor.scout serve --port 8770 --host 0.0.0.0 > $H/work/
 echo $! > $H/work/scout/server.pid
 S
 chmod +x $H/work/scout/start.sh
+cat > $H/work/scout/link.sh <<'S'
+#!/bin/bash
+# your private link to the inbox scout: a Cloudflare quick tunnel, a new address each time; the key still guards it
+H=/teamspace/studios/this_studio; [ -d $H ] || H=$HOME
+cd $H/work/scout/app
+[ -x $H/google-cloud-sdk/bin/gcloud ] && export PATH=$H/google-cloud-sdk/bin:$PATH && export CLOUDSDK_CONFIG=$H/.gcloud
+python3 -m editor.scout tunnel "$@"
+S
+chmod +x $H/work/scout/link.sh
 OS=$H/.lightning_studio/on_start.sh
 if [ -f $OS ] && ! grep -q 'work/scout/start.sh' $OS; then printf '\n# inbox scout (claudeEditor)\n[ -x %s/work/scout/start.sh ] && %s/work/scout/start.sh\n' $H $H >> $OS; fi
 $H/work/scout/start.sh; sleep 4
@@ -728,6 +773,15 @@ setsid nohup {sys.executable} -m editor.scout serve --port {port} --host {host}{
 echo $! > $H/work/scout/server.pid
 ''')
     os.chmod(start, 0o755)
+    if studio:                                               # the link command (a quick tunnel), while Lightning's port plugin is unavailable
+        link = os.path.join(H, 'work', 'scout', 'link.sh')
+        open(link, 'w').write(f'''#!/bin/bash
+# your private link to the inbox scout: a Cloudflare quick tunnel, a new address each time; the key still guards it
+H={H}; cd {REPO}
+[ -x $H/google-cloud-sdk/bin/gcloud ] && export PATH=$H/google-cloud-sdk/bin:$PATH && export CLOUDSDK_CONFIG=$H/.gcloud
+{sys.executable} -m editor.scout tunnel "$@"
+''')
+        os.chmod(link, 0o755)
     hook = os.path.join(H, '.lightning_studio', 'on_start.sh')
     if studio and os.path.exists(hook) and 'work/scout/start.sh' not in open(hook).read():
         open(hook, 'a').write(f'\n# inbox scout (claudeEditor)\n[ -x {start} ] && {start}\n')
@@ -739,6 +793,60 @@ echo $! > $H/work/scout/server.pid
           else f'http://localhost:{port}/ (on this computer only)')
 
 
+def home():
+    return '/teamspace/studios/this_studio' if os.path.isdir('/teamspace/studios/this_studio') else os.path.expanduser('~')
+
+
+def tunnel(port=8770, stop=False, quiet=False):
+    """a link for the scout through Cloudflare's free quick tunnel. Lightning's port plugin was unavailable (its + menu
+    said "temporarily unavailable", its API refuses ports, its own port view stayed blank), and the user chose this
+    route (2026-12-02: "I plainly allow you to setup for me the one-command link"). The address is random and changes
+    each time; every request still needs the private key. `bash ~/work/scout/link.sh` in the Studio's terminal prints the
+    full link there; it also goes into the user's Drive (Studio/Inbox scout link). It stops with the scout after 15 idle
+    minutes. Uploads go in pieces (Cloudflare refuses request bodies over 100 MB)."""
+    d = os.path.join(home(), 'work', 'scout'); os.makedirs(d, exist_ok=True)
+    pidf, logf = os.path.join(d, 'tunnel.pid'), os.path.join(d, 'tunnel.log')
+    if os.path.exists(pidf):
+        try:
+            os.killpg(int(open(pidf).read().strip()), 15)
+        except Exception:
+            pass
+        os.remove(pidf)
+    if stop:
+        return None if quiet else print('link stopped')
+    if os.path.exists(os.path.join(CONF, 'nokey')):
+        raise SystemExit('this scout runs without a key (--no-key): it must never get a public address')
+    if not running(port):
+        st = os.path.join(d, 'start.sh')
+        if not os.path.exists(st):
+            raise SystemExit('the scout is not installed here: python -m editor.scout install')
+        subprocess.run(['bash', st], check=True); time.sleep(4)
+    exe = shutil.which('cloudflared') or os.path.join(d, 'bin', 'cloudflared')
+    if not os.path.exists(exe):
+        import platform, urllib.request
+        arch = {'x86_64': 'amd64', 'aarch64': 'arm64', 'arm64': 'arm64'}.get(platform.machine(), 'amd64')
+        os.makedirs(os.path.dirname(exe), exist_ok=True)
+        urllib.request.urlretrieve(f'https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-{arch}', exe)
+        os.chmod(exe, 0o755)
+    p = subprocess.Popen([exe, 'tunnel', '--no-autoupdate', '--url', f'http://127.0.0.1:{port}'], stdout=open(logf, 'w'),
+                         stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
+    open(pidf, 'w').write(str(p.pid))
+    url = None
+    for _ in range(60):
+        time.sleep(1)
+        m = re.search(r'https://[a-z0-9-]+\.trycloudflare\.com', open(logf).read())
+        if m:
+            url = m.group(0); break
+    if not url:
+        raise SystemExit('the link did not start: ' + open(logf).read()[-400:])
+    write_link(port, url=url)
+    if sys.stdout.isatty():                                  # the user's own terminal: the link to copy
+        print('\nYour private link (it changes each time you run this):\n\n  ' + url + '/?k=' + key() + '\n')
+    else:                                                    # an agent's log: never the key
+        print('link up at', url, '(the full private link is in Drive: Studio/Inbox scout link)')
+    return url
+
+
 def running(port=8770):
     import socket
     try:
@@ -748,23 +856,24 @@ def running(port=8770):
         return False
 
 
-def write_link(port=8770):
+def write_link(port=8770, url=None):
     """on the Studio: the private link goes into the user's own Drive (Studio/Inbox scout link), never into chat or logs"""
-    k = key(); urls, why = [], ''
-    try:
-        from lightning_sdk import Studio
-        urls = [u for e in Studio().add_ports(port) for u in (getattr(e, 'urls', None) or [])]
-    except Exception as e:                                   # noqa: BLE001
-        why = type(e).__name__
+    k = key(); urls, why = ([url] if url else []), ''
+    if not urls:
+        try:
+            from lightning_sdk import Studio
+            urls = [u for e in Studio().add_ports(port) for u in (getattr(e, 'urls', None) or [])]
+        except Exception as e:                               # noqa: BLE001
+            why = type(e).__name__
     full = [u.rstrip('/') + '/?k=' + k for u in urls]
     text = ('Inbox scout: your private link (keep it to yourself)\n\n'
-            + (('Open:\n' + '\n'.join(full) + '\n\n') if full else '')
-            + 'If there is no link above, or it stops working:\n'
-            + '1. Open your Studio on lightning.ai (start it if it is asleep; the scout starts with it).\n'
-            + f'2. Open the Port viewer (in the Studio\'s plugins; install it once if it is not there) and add port {port}.\n'
-            + '3. Open the link it shows. When the page asks for a key, paste this one:\n' + k + '\n\n'
-            + 'After the first visit the browser remembers the key for a year: bookmark the page.\n'
-            + 'The Studio sleeps after 10 idle minutes; if the page does not load, start the Studio and wait a minute.\n')
+            + (('Open (works until the scout has been unused for 15 minutes):\n' + '\n'.join(full) + '\n\n') if full else '')
+            + 'Each time you want the scout (the address changes every time):\n'
+            + '1. Open your Studio on lightning.ai (start it if it is asleep).\n'
+            + '2. In its terminal run:   bash ~/work/scout/link.sh\n'
+            + '3. Open the link it prints (it is also written here, above).\n\n'
+            + f'When Lightning\'s plugins work again, port {port} can also be opened there; the page then asks for this key:\n' + k + '\n\n'
+            + 'The browser remembers the key for a year. The scout switches off after 15 unused minutes so the Studio can sleep.\n')
     sys.path.insert(0, REPO)
     from pacer import drive
     drive.write_doc('Inbox scout link', json.load(open(os.path.join(REPO, 'studio.json')))['studio'], text)
@@ -773,12 +882,15 @@ def write_link(port=8770):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='python -m editor.scout')
-    ap.add_argument('action', choices=['serve', 'deploy', 'link', 'install', 'check']); ap.add_argument('--port', type=int, default=8770)
+    ap.add_argument('action', choices=['serve', 'deploy', 'link', 'install', 'check', 'tunnel']); ap.add_argument('--port', type=int, default=8770)
     ap.add_argument('--no-key', action='store_true', help='127.0.0.1 only: no key (the user\'s own computer)')
+    ap.add_argument('--stop', action='store_true', help='tunnel: close the public link')
     ap.add_argument('--host', default='0.0.0.0'); ap.add_argument('--root'); ap.add_argument('--no-drive', action='store_true')
     a = ap.parse_args(argv)
     if a.action == 'serve':
         return serve(a.port, a.host, a.root, a.no_drive, a.no_key)
+    if a.action == 'tunnel':
+        return tunnel(a.port, a.stop)
     if a.action == 'link':
         return write_link(a.port)
     if a.action == 'install':

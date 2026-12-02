@@ -212,9 +212,17 @@ The user's tool for preparing inbox items (2026-12-02): paste a link or upload a
   `~/work/scout/start.sh` starts it, and `.lightning_studio/on_start.sh` calls that script on every Studio start.
   Update it with `python -m editor.scout deploy` (Claude cloud, through the bridge). On a persistent machine, run
   `python -m editor.scout serve` from the repo.
-- **Open question (2026-12-02)**: Lightning's + menu showed "temporarily unavailable" and its API refuses ports, so the
-  user could not open 8770. A public quick tunnel around that lockdown was built, then stopped by Claude's safety check
-  as the user's decision to make. It stays out of the repo until the user chooses a route (commit 2ff03c7 holds it).
+- **The link while Lightning's plugins are locked (the user's choice, 2026-12-02)**: Lightning's + menu showed
+  "temporarily unavailable", its API refuses ports, and its own port view (`…/studios/<studio>/web-ui?port=8770`) stayed
+  blank. Claude's safety check first stopped a public link as the user's decision; the user then chose it ("I plainly
+  allow you to setup for me the one-command link").
+  - `bash ~/work/scout/link.sh` in the Studio's terminal opens a Cloudflare quick tunnel: a free public address,
+    random and new each time. It starts the scout if needed.
+  - The full private link is printed in the user's terminal and written to the Drive doc. An agent running it sees
+    only the address, never the key. Every request still needs the key.
+  - The link closes with the scout after 15 unused minutes.
+  - Cloudflare refuses request bodies over 100 MB, so uploads go in 32 MB pieces (a 68 MB video tested).
+  - A scout started with `--no-key` refuses a public link.
 - **Opening it**: port 8770 needs an address in the browser. Lightning's API cannot open it for us: `add_ports` and
   `list_ports` both answer 403 (its API lockdown, 2026-12-02). So the user opens it once in the Studio's own screen;
   the name differs between Lightning versions.
