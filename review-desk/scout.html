@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox Scout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* The inbox scout's front page: add things (a link or a file), see them being prepared, open one on the desk to mark
+   what you like, then say what it is for and send it to the Drive inbox. Same tokens as the Review Desks. */
+:root{
+  --bg:#edf1f1; --surface:#ffffff; --surface-2:#e2e9ea; --line:#cdd7d9; --ink:#13202a; --ink-2:#4b5c65; --ink-3:#71838b;
+  --accent:#0c676c; --accent-ink:#ffffff; --accent-soft:#d4e8e7; --ok:#2e7a33; --warn:#b9730b; --bad:#bb3628;
+  --f-ui:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-head:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace; --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1416; --surface:#151f23; --surface-2:#1c292e; --line:#2a3a40; --ink:#e3ebed; --ink-2:#a0b3b9; --ink-3:#7c9097;
+  --accent:#3bb3ac; --accent-ink:#04201e; --accent-soft:#173b3b; --ok:#70c274; --warn:#e6a53f; --bad:#ff7c64; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1416; --surface:#151f23; --surface-2:#1c292e; --line:#2a3a40; --ink:#e3ebed; --ink-2:#a0b3b9; --ink-3:#7c9097;
+  --accent:#3bb3ac; --accent-ink:#04201e; --accent-soft:#173b3b; --ok:#70c274; --warn:#e6a53f; --bad:#ff7c64; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-ui);padding:20px max(16px,env(safe-area-inset-left,0px)) 40px}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.eyebrow{font:600 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+h1{font:600 28px/1.15 var(--f-head);margin:6px 0 0}
+h2{font:600 18px/1.2 var(--f-head);margin:0}
+p.lead{margin:6px 0 0;color:var(--ink-2);max-width:60ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.add{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=url],select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+input[type=url]{flex:1 1 320px}
+textarea{width:100%;min-height:86px;resize:vertical}
+button,.btn{font:500 14px/1 var(--f-ui);border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);padding:10px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+button.primary,.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button:disabled{opacity:.5;cursor:default}
+button.link{background:none;border:none;padding:6px 4px;color:var(--ink-2)}
+.drop{border:1.5px dashed var(--line);border-radius:var(--r);padding:18px;text-align:center;color:var(--ink-2)}
+.drop.on{border-color:var(--accent);background:var(--accent-soft)}
+.hint{font-size:13px;color:var(--ink-3)}
+.msg{font-size:13.5px;color:var(--bad)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:start}
+.thumb{width:120px;aspect-ratio:16/9;border-radius:8px;background:#06090a center/contain no-repeat;border:1px solid var(--line)}
+.title{font-weight:600;overflow-wrap:anywhere}
+.meta{font:13px/1.4 var(--f-mono);color:var(--ink-3);margin-top:2px;overflow-wrap:anywhere}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;background:var(--surface-2);font-size:12.5px;color:var(--ink-2)}
+.chip.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.chip.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.chip.busy{background:var(--accent-soft);color:var(--accent)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.send{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:10px}
+.intents{display:flex;gap:8px;flex-wrap:wrap}
+.intents button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.counts{font-size:13.5px;color:var(--ink-2)}
+.empty{color:var(--ink-3);text-align:center;padding:26px}
+.bar{height:4px;background:var(--surface-2);border-radius:2px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);width:0}
+@media (max-width:560px){ .item{grid-template-columns:1fr} .thumb{width:100%} h1{font-size:24px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Inbox scout</div>
+    <h1>What did you find?</h1>
+    <p class="lead">Paste a link or add a file. Open it to mark what you like (moments, sections, drawings on frames, quick ratings), say what it is for, then send it to the inbox. Only the parts you mark travel.</p>
+  </header>
+
+  <section class="card add" aria-label="Add something">
+    <form class="row" id="urlForm">
+      <input type="url" id="url" placeholder="A link: YouTube, Shorts, Facebook reel, Instagram, TikTok, Vimeo…" autocomplete="off" required>
+      <button class="primary" type="submit">Fetch</button>
+    </form>
+    <div class="drop" id="drop">
+      <div>Drop a video, picture or sound here, or <button class="link" id="pick" type="button">choose a file</button></div>
+      <div class="hint">Any shape: wide, vertical, square. Up to 4 GB.</div>
+      <input type="file" id="file" accept="video/*,image/*,audio/*" hidden>
+      <div class="bar" id="upBar" hidden><i></i></div>
+    </div>
+    <div class="msg" id="addMsg" role="status"></div>
+  </section>
+
+  <section aria-label="Your items">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px"><h2>Your items</h2><span class="hint" id="sum"></span></div>
+    <div class="list" id="list"><div class="card empty">Nothing yet. Paste a link above.</div></div>
+  </section>
+</div>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const el = (t, a = {}, ...k) => { const e = document.createElement(t);
+  for (const [n, v] of Object.entries(a)) { if (v == null) continue; if (n === 'class') e.className = v; else if (n === 'text') e.textContent = v;
+    else if (n.startsWith('on')) e.addEventListener(n.slice(2), v); else e.setAttribute(n, v); }
+  for (const c of k) if (c != null) e.append(c); return e; };
+const INTENTS = [['reference', 'Reference', 'I like the style, pacing or sound'], ['practice', 'Practice', 'learn to do this'],
+  ['use', 'Use it', 'material for a video'], ['tutorial', 'Tutorial', 'learn from what they explain'], ['sharing', 'Just sharing', '']];
+const STATUS = { queued: ['waiting', 'busy'], fetching: ['fetching', 'busy'], preparing: ['preparing', 'busy'], ready: ['ready to mark', ''],
+  sending: ['sending', 'busy'], sent: ['in the inbox', 'ok'], error: ['problem', 'bad'] };
+let items = [], projects = [], open = new Set((location.hash.match(/send=([\w-]+)/) || [])[1] ? [(location.hash.match(/send=([\w-]+)/))[1]] : []);
+const fmtT = s => s == null ? '' : `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status)); return j; }
+
+function card(it) {
+  const [label, cls] = STATUS[it.status] || [it.status, ''];
+  const c = it.counts || {}; const ready = ['ready', 'sent', 'error'].includes(it.status) && it.shots;
+  const meta = [it.kind, it.duration ? fmtT(it.duration) : null, it.w ? `${it.w}×${it.h}` : null, it.url ? new URL(it.url).hostname.replace(/^www\./, '') : it.filename].filter(Boolean).join(' · ');
+  const th = el('div', { class: 'thumb', style: ready ? `background-image:url(item/${it.id}/poster.jpg)` : null });
+  const acts = el('div', { class: 'acts' },
+    ready ? el('a', { class: 'btn primary', href: `item/${it.id}/` }, 'Open and mark') : null,
+    ready ? el('button', { onclick: () => { open.has(it.id) ? open.delete(it.id) : open.add(it.id); render(); } }, open.has(it.id) ? 'Hide' : 'Send to inbox…') : null,
+    el('button', { class: 'link', onclick: async () => { if (!confirm('Remove this item from the scout? (Anything already sent stays in the inbox.)')) return; await api(`/api/item/${it.id}/delete`, {}); refresh(); } }, 'Remove'));
+  const body = el('div', {},
+    el('div', { class: 'title', dir: 'auto', text: it.title || it.url || it.filename }),
+    el('div', { class: 'meta', text: meta }),
+    el('div', { class: 'row', style: 'margin-top:6px' }, el('span', { class: 'chip ' + cls, text: label }),
+      it.message ? el('span', { class: 'hint', text: it.message }) : null,
+      it.sent && it.sent.folder ? el('span', { class: 'hint', text: it.sent.folder }) : null),
+    ready ? el('div', { class: 'counts', text: `${c.notes || 0} notes (${c.sections || 0} sections, ${c.moments || 0} moments, ${c.drawn_frames || 0} drawn frames) · ${c.ratings || 0} shot ratings` }) : null,
+    acts, open.has(it.id) && ready ? sendPanel(it) : null);
+  return el('article', { class: 'card item', id: 'i-' + it.id }, th, body);
+}
+
+function sendPanel(it) {
+  const st = { intent: it.intent, project: it.project || '', note: it.note || '' };
+  const msg = el('div', { class: 'msg', role: 'status' });
+  const ib = el('div', { class: 'intents', role: 'group', 'aria-label': 'What is it for?' }, ...INTENTS.map(([k, l, h]) =>
+    el('button', { 'aria-pressed': String(st.intent === k), title: h, onclick: e => { st.intent = k; [...ib.children].forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); } }, l)));
+  const sel = el('select', { 'aria-label': 'For which project' }, el('option', { value: '', text: 'Any project / channel' }), ...projects.map(p => el('option', { value: p, text: p })));
+  sel.value = st.project;
+  const ta = el('textarea', { placeholder: 'Anything to add about the whole thing? (optional: what you like, which channel, what to try)', dir: 'auto' }); ta.value = st.note;
+  const go = el('button', { class: 'primary', onclick: async () => {
+    msg.textContent = ''; go.disabled = true;
+    try { await api(`/api/item/${it.id}/meta`, { intent: st.intent || null, project: sel.value || null, note: ta.value });
+      await api(`/api/item/${it.id}/send`, {}); open.delete(it.id); refresh(); }
+    catch (e) { msg.textContent = e.message; go.disabled = false; } } }, it.status === 'sent' ? 'Send again' : 'Send to inbox');
+  const c = it.counts || {};
+  return el('div', { class: 'send' },
+    el('div', { class: 'hint', text: 'What is it for? (optional, helps the brain)' }), ib,
+    el('div', { class: 'row' }, sel), ta,
+    c.notes ? null : el('div', { class: 'hint', text: 'No notes yet: open it and mark what you like, or send it as it is.' }),
+    el('div', { class: 'row' }, go, msg));
+}
+
+function render() {
+  const L = $('list'); if (!items.length) { L.replaceChildren(el('div', { class: 'card empty', text: 'Nothing yet. Paste a link above.' })); $('sum').textContent = ''; return; }
+  const ae = document.activeElement; if (ae && (ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) return;   // never redraw under the user's typing
+  L.replaceChildren(...items.map(card));
+  const busy = items.filter(i => ['queued', 'fetching', 'preparing', 'sending'].includes(i.status)).length;
+  $('sum').textContent = `${items.length} item${items.length > 1 ? 's' : ''}` + (busy ? ` · ${busy} working` : '');
+}
+async function refresh() { try { items = await api('/api/items'); render(); } catch (e) { $('addMsg').textContent = 'The scout is not answering: ' + e.message; } }
+
+$('urlForm').addEventListener('submit', async e => { e.preventDefault(); $('addMsg').textContent = '';
+  try { await api('/api/add', { url: $('url').value.trim() }); $('url').value = ''; refresh(); } catch (er) { $('addMsg').textContent = er.message; } });
+function upload(f) {
+  $('addMsg').textContent = ''; const bar = $('upBar'); bar.hidden = false; bar.firstElementChild.style.width = '0';
+  const x = new XMLHttpRequest(); x.open('POST', '/api/upload?name=' + encodeURIComponent(f.name));
+  x.upload.onprogress = e => { if (e.lengthComputable) bar.firstElementChild.style.width = (100 * e.loaded / e.total).toFixed(1) + '%'; };
+  x.onload = () => { bar.hidden = true; if (x.status >= 300) { try { $('addMsg').textContent = JSON.parse(x.responseText).error; } catch (_) { $('addMsg').textContent = 'Upload failed'; } } refresh(); };
+  x.onerror = () => { bar.hidden = true; $('addMsg').textContent = 'Upload failed (connection).'; };
+  x.send(f);
+}
+$('pick').onclick = () => $('file').click();
+$('file').onchange = () => { if ($('file').files[0]) upload($('file').files[0]); $('file').value = ''; };
+const drop = $('drop');
+['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('on'); }));
+['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('on'); }));
+drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) upload(f); });
+
+(async () => { try { projects = await api('/api/projects'); } catch (_) {} await refresh();
+  const target = [...open][0]; if (target) { const n = document.getElementById('i-' + target); if (n) n.scrollIntoView({ block: 'center' }); }
+  setInterval(() => { if (items.some(i => ['queued', 'fetching', 'preparing', 'sending'].includes(i.status))) refresh(); }, 2000); })();
+})();
+</script>
+</body>
+</html>
