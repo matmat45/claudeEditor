@@ -164,3 +164,16 @@ music work. 28 onwards: picture, desks and tooling.
     per-frame work runs on a Colab GPU (`editor/plates.py --draft --gpu`, `editor/colab_gpu.py`), measured at 1 min 43 s
     for the same test with 9 s of GPU work; machines are stopped after every job. Before a new pipeline, ask how long
     one iteration will take and make that number small first.
+43. **Official footage made the opening look cheap, and a fast zoom over a tinted map read as frantic** (Ma-Indar video
+    round 3, 2026-12-02). I used the Ministry's own MA-INDAR demo (a blue slide, an iPhone home screen with badges) and a
+    2.9 s zoom-out from 2.3× over NASA's purple-blue Black Marble with a hard yellow outline. The user: "dont use any
+    official clips from the ministery, they dont use good editors or fund good aesthetics, its ugly ... remastering that
+    ma-indar message, will still look like original but just better with no clutter"; "this feels frantic, not
+    seamless, the aesthetics of the map does not feel right". And at 0:40 the date kicker sat on the title's descenders:
+    "the yellow text is over the white one. and the overall layout feels wrong". → Institutional material is rebuilt,
+    not shown: keep its words and structure, set it in our type, without device chrome (`motion/src/plates.tsx` →
+    Alert). Big camera moves get time (a pull-back ≈ 8 s, not 3) and run under the text beats as one shot rather than as
+    separate cuts. Satellite imagery is graded to the film (near-black land, warm lights), never left in its source tint.
+    Title blocks: one block, aligned to the reading direction (Arabic → right), kicker above with a clear gap. Hydrogen
+    QA invented two problems this round (a rotated label, a burned-in timestamp): check its claims on the frame.
+

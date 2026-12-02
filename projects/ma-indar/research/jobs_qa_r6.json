@@ -1,0 +1,8 @@
+[
+ {
+  "name": "qa_minute_r6",
+  "prompt": "Open ./minute_r6_qa.mp4 with your file viewer and WATCH AND LISTEN to all of it (82 s draft, opening minute of a Moroccan Darija documentary about MA-INDAR, the national mobile alert system; do not run shell commands). Small Latin source credits bottom-left are intentional. The alert card's Arabic is the Ministry's official wording; ignore its grammar.\nNew in this version: (a) a draft MUSIC score (three tracks by one composer: a sparse pulse 0:00-0:37 that stops just before the earthquake CCTV at 0:37.6, a low drone 0:43.5-0:52.6, a slow spacious track 0:52.4-end); (b) the official alert recreated as a clean card over a night satellite map, then the MA-INDAR title, then one slow camera pull-back from Morocco to Africa (0:05.5-0:14.2); (c) a right-aligned title block at 0:39 (date above, title below).\nReport with exact timestamps:\n1. MUSIC: does it serve the pacing and tension or fight the narrator? Too loud/quiet anywhere? Does the stop before 0:37.6 land as an impact or feel like a dropout? Do the entries/exits feel abrupt? Mood mismatches? Any moment that feels cheap or generic?\n2. The 0:05.5-0:14.2 sequence: does it feel seamless and premium now, or still frantic? Is the card readable on a phone?\n3. Anything else that breaks the flow (picture, text, sound).\nMarkdown, terse: '- mm:ss.s — issue — fix'. End with a 2-sentence verdict.",
+  "cwd": "~/work/mi/qa",
+  "timeout": "20m"
+ }
+]

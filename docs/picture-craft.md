@@ -72,3 +72,17 @@ Sources: Hydrogen research r3 (`projects/ma-indar/research/r3/attention_mobile.m
 - Beds are low-passed (3.5 kHz) and quiet (−37 to −43 dB): on phone speakers a bright bed reads as hiss.
 - The mix fades out over the last 0.6 s instead of stopping on the last word.
 - Labels over bright footage (sand, concrete, mist) get a strong shadow and a soft radial scrim, never a box.
+
+## From video round 3 (Ma-Indar, 2026-12-02, provisional)
+- **Institutional material is remastered, not shown**: an official alert, a communiqué, a slide → rebuilt in our type,
+  same words and structure, no device chrome or badges (the user: "will still look like original but just better with
+  no clutter").
+- **Big moves get time**: a map pull-back of 2.4× runs ~8.6 s under the alert and the title as one shot; 2.3× in 2.9 s
+  read as "frantic, not seamless".
+- **Satellite imagery is graded**: near-black, slightly cool land, warm sodium lights, a fine warm outline; no source tint.
+- **Title blocks**: Arabic titles align right; a kicker (date) sits above the title with a gap of at least 0.3 em, never
+  below where descenders reach.
+- **Music from the first full draft**: the user wants it to feel pacing. Sparse tracks under the voice (≤ 2.5 onsets/s),
+  ≈ 19 dB under the voice, a softer duck than the effects bus; a hard stop before an impact lands as weight
+  (Hydrogen QA r6).
+

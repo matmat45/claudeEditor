@@ -1,0 +1,69 @@
+{
+ "desk_title": "Ma-Indar Video Desk",
+ "round": {
+  "title": "Round 4: the opening minute with your notes applied, and a first music draft",
+  "asks": [
+   "Watch it once through on your phone: with the music, does the pacing carry you now? Where does it drag or rush?",
+   "0:05 to 0:14: the alert remastered (no Ministry footage), the name, then one slow pull-back over Morocco and Africa at night. Does it feel premium and seamless now?",
+   "Music is a first draft (Chris Zabriskie, CC BY): say what mood is wrong or right, and check the spots from the previous notes (the alert, the map, the 0:39 title block)."
+  ],
+  "locked": [
+   [
+    "Voice",
+    "v9, unchanged."
+   ],
+   [
+    "Range",
+    "0:00 to 1:21.7."
+   ],
+   [
+    "Draft",
+    "960x540 on purpose; 1080p once the direction is liked."
+   ],
+   [
+    "Music",
+    "Draft only: three tracks by one composer, cut to the picture, ducked under the voice; credits go in the description."
+   ]
+  ]
+ },
+ "tracks": [
+  {
+   "id": "minute_r6",
+   "label": "Opening minute r6 (draft, with music)",
+   "short": "r6",
+   "video": ".cache/minute_r6_draft/minute_r6_draft.mp4",
+   "height": 540,
+   "crf": 25
+  }
+ ],
+ "shots": "rounds/video/shots_minute_r6.json",
+ "scenes": [
+  {
+   "n": 1,
+   "name": "The hook",
+   "t": 0
+  },
+  {
+   "n": 2,
+   "name": "Always too late",
+   "t": 19.8
+  },
+  {
+   "n": 3,
+   "name": "Al Haouz",
+   "t": 37.6
+  },
+  {
+   "n": 4,
+   "name": "Planning",
+   "t": 52.6
+  },
+  {
+   "n": 5,
+   "name": "The missing link",
+   "t": 69.4
+  }
+ ],
+ "words": "rounds/video/words_minute_r5.json",
+ "tests": []
+}

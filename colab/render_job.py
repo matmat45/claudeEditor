@@ -65,7 +65,7 @@ with torch.no_grad():
                 if fi: a = min(a, (j + 1) / (fi * fps))
                 if fo: a = min(a, (n - j) / (fo * fps))
                 timeline[f0 + j] = G.to_uint8(x * max(0.0, min(1.0, a)))
-        torch.cuda.synchronize(); T['plate_' + pl['id']] = round(time.time() - t0, 2)
+        (torch.cuda.synchronize() if torch.cuda.is_available() else None); T['plate_' + pl['id']] = round(time.time() - t0, 2)
 
     # type layer (RGBA PNGs, one per frame) + final finish, streamed to NVENC
     t0 = time.time()

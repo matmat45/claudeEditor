@@ -71,12 +71,12 @@
   },
   "video": {
    "url": "https://claude.ai/artifact/GMdftcNEwT1hqabwQDzHHv",
-   "rounds": 3
+   "rounds": 4
   }
  },
  "status": {
-  "stage": "picture: opening minute r5 draft on the video desk (round 3)",
-  "next": "read the user notes on round 3 (video-review-round), then the next version; 1080p only once the direction is liked",
+  "stage": "picture: opening minute r6 draft with a music draft on the video desk (round 4)",
+  "next": "read the user notes on round 4 (video-review-round); 1080p once the direction is liked",
   "updated": "2026-12-02"
  },
  "archive": {
@@ -185,6 +185,13 @@
    "spec": "picture/minute_r5.json",
    "desk_round": 3,
    "what": "the whole opening 0:00-1:21.7 as a 960x540 draft built on a Colab T4; r4 test kept at 0:37.6-0:52.6; QA by Hydrogen twice (sound clean on the second pass)"
+  },
+  "minute_r6": {
+   "draft_drive_id": "1s5_Pjq44nt26nRh1awreYxmxlTTRieUa",
+   "folder": "1puYOdUNVV9ticGuFanW0AThU1qJq3cYn",
+   "spec": "picture/minute_r6.json",
+   "desk_round": 4,
+   "what": "round 3 notes applied: alert remastered in code (no Ministry footage), one slow pull-back over a regraded night map, right-aligned Arabic title blocks, a draft score (Chris Zabriskie, CC BY 3.0); Hydrogen QA in rounds/video/qa/"
   }
  }
 }

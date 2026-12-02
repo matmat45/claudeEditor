@@ -94,7 +94,7 @@ def load_token():
 
 
 def colab(*args, check=True, timeout=None, quiet=False):
-    r = subprocess.run(['colab', *args], capture_output=True, text=True, env=env(), timeout=timeout)
+    r = subprocess.run(['colab', *args], capture_output=True, text=True, env=env(), timeout=timeout, stdin=subprocess.DEVNULL)
     out = (r.stdout or '') + (r.stderr or '')
     if not quiet:
         sys.stdout.write(''.join(l + '\n' for l in out.splitlines() if l.strip() and 'Enter the authorization code' not in l))

@@ -136,7 +136,7 @@ def build(spec_path, only_plates=False, skip_plates=False, draft=False, gpu=Fals
 
 def overlay_props(spec, fps, dur, overlay):
     return {'fps': fps, 'width': 1920, 'height': 1080, 'duration': dur, 'plates': [], 'texts': spec.get('texts', []),
-            'counters': spec.get('counters', []), 'overlay': overlay,
+            'counters': spec.get('counters', []), 'alerts': spec.get('alerts', []), 'overlay': overlay,
             'fonts': spec.get('fonts', [['Alexandria', 'fonts/Alexandria[wght].ttf', '100 900']])}
 
 
@@ -196,10 +196,15 @@ def build_gpu(spec, pdir, out, W, H, fps, dur, T):
                    'final': F.params_from(fin.get('preset', 'graphic'), None, fin.get('set'))}, open(job / 'job.json', 'w'))
         t1 = time.time(); th.join()
         T['waited_for_gpu'] = round(time.time() - t1, 1); T['gpu_ready_after'] = round(time.time() - t0, 1)
-        if 'err' in got:
-            raise got['err']
-        T['gpu'] = got['kind']
-        T.update({'job_' + k: v for k, v in CG.run_job(got['name'], job, 'render_job.py').items()})
+        if 'err' in got:                       # Colab gave no machine (an outage was seen 2026-12-02): same job, here, on the CPU
+            print('no Colab GPU (' + str(got['err'])[:120] + '): running the job on this machine')
+            jj = json.load(open(job / 'job.json')); jj['encoder'] = ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18']
+            json.dump(jj, open(job / 'job.json', 'w')); t1 = time.time()
+            sh([sys.executable, str(job / 'render_job.py'), str(job)])
+            T['gpu'] = 'none (local CPU)'; T['job_local'] = round(time.time() - t1, 1)
+        else:
+            T['gpu'] = got['kind']
+            T.update({'job_' + k: v for k, v in CG.run_job(got['name'], job, 'render_job.py').items()})
         T['remote'] = json.load(open(job / 'out' / 'timing.json'))
     finally:
         if th.is_alive() or th.ident:
@@ -291,15 +296,33 @@ def mix_and_mux(spec, pdir, out, name, dur, finished):
         f = out / f'sfx_{j}.wav'; sf.write(str(f), gen(fx['dur'], sr), sr)
         inputs += ['-i', str(f)]; delay = int(fx['start'] * 1000)
         filt.append(f"[{k}:a]volume={fx.get('gain_db', -24)}dB,adelay={delay}|{delay}[a{k}]"); labels.append(f'[a{k}]'); k += 1
+    # music: CC-licensed score cut to the picture (start offset in the track, fades), on its own bus with a gentler duck
+    mlabels = []
+    for j, mu in enumerate(spec.get('music', [])):
+        length = mu['end'] - mu['start']
+        inputs += ['-ss', str(mu.get('from', 0)), '-t', str(length + 0.05), '-i', os.path.expanduser(mu['src'])]
+        delay = int(mu['start'] * 1000); fi, fo2 = mu.get('fade_in', 1.0), mu.get('fade_out', 1.0)
+        filt.append(f"[{k}:a]aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d={fi},afade=t=out:st={max(0, length - fo2)}:d={fo2},"
+                    + (f"lowpass=f={mu['lowpass']}," if mu.get('lowpass') else '') + f"volume={mu.get('gain_db', -22)}dB,adelay={delay}|{delay}[m{k}]")
+        mlabels.append(f'[m{k}]'); k += 1
     # the voice leads: every other sound sits on one bus that ducks under it (sidechain), so clip sound, beds and
     # effects never mask a word (Hydrogen QA r5: the CCTV rumble masked "حتى جا زلزال الحوز")
     du = spec.get('duck', {'threshold': 0.03, 'ratio': 5, 'attack': 15, 'release': 350, 'makeup': 1})
     fo = spec.get('end_fade', 0.5)
-    if len(labels) > 1:
-        filt.append(f"[v]asplit=2[vm][vk]")
-        filt.append(''.join(labels[1:]) + f"amix=inputs={len(labels) - 1}:normalize=0:duration=longest,apad[bus]")
-        filt.append(f"[bus][vk]sidechaincompress=threshold={du['threshold']}:ratio={du['ratio']}:attack={du['attack']}:release={du['release']}:makeup={du['makeup']}[busd]")
-        filt.append(f"[vm][busd]amix=inputs=2:normalize=0:duration=first,afade=t=out:st={max(0, dur - fo)}:d={fo},alimiter=limit=0.95[m]")
+    md = spec.get('music_duck', {'threshold': 0.05, 'ratio': 2.5, 'attack': 40, 'release': 600})
+    if len(labels) > 1 or mlabels:
+        n_keys = (1 if len(labels) > 1 else 0) + (1 if mlabels else 0)
+        filt.append(f"[v]asplit={n_keys + 1}[vm]" + ''.join(f'[vk{i}]' for i in range(n_keys)))
+        outs = ['[vm]']; ki = 0
+        if len(labels) > 1:
+            filt.append(''.join(labels[1:]) + f"amix=inputs={len(labels) - 1}:normalize=0:duration=longest,apad[bus]")
+            filt.append(f"[bus][vk{ki}]sidechaincompress=threshold={du['threshold']}:ratio={du['ratio']}:attack={du['attack']}:release={du['release']}:makeup={du['makeup']}[busd]")
+            outs.append('[busd]'); ki += 1
+        if mlabels:
+            filt.append(''.join(mlabels) + (f"amix=inputs={len(mlabels)}:normalize=0:duration=longest," if len(mlabels) > 1 else 'anull,') + "apad[mus]")
+            filt.append(f"[mus][vk{ki}]sidechaincompress=threshold={md['threshold']}:ratio={md['ratio']}:attack={md['attack']}:release={md['release']}[musd]")
+            outs.append('[musd]')
+        filt.append(''.join(outs) + f"amix=inputs={len(outs)}:normalize=0:duration=first,afade=t=out:st={max(0, dur - fo)}:d={fo},alimiter=limit=0.95[m]")
     else:
         filt.append(f"[v]afade=t=out:st={max(0, dur - fo)}:d={fo},alimiter=limit=0.95[m]")
     raw = out / 'mix_raw.wav'
