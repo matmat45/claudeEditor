@@ -1,10 +1,77 @@
-# User profile: preferences, decisions, words
+# User profile: who you work for
 
-Who you work for and what they have decided. Quotes are verbatim. Update this file after every round
-(`learn-from-feedback`). Newest decisions win; keep the history. Channel-specific taste goes to the channel bible
-(`channels/`); this file holds what is true across channels.
+Read the part above **History** at every session start: it is what is true now, distilled. Below it are the user's
+words, verbatim: the evidence, for when you need the exact words. When the user says something new, their words go to
+History (dated, verbatim; a question about how the brain works is marked "asked" and points to the guide section that
+answers it). The top changes only when what is true changes: newest wins, and the old line goes to History rather than
+staying on top. Channel taste belongs in the channel bible (`channels/`), not here.
 
-## Goals
+## Who they are
+- Makes faceless documentary channels in NEO / Fern / Imperial / James Jani / Johnny Harris territory. First channel:
+  Tarik Dante (Moroccan Darija); first video: Ma-Indar. Writes the scripts; the voice is Gemini TTS with line-by-line
+  direction, then RVC v2 "to make the voice unique".
+- Not a coder ("I am no coder"). Wants to create, not administer: they bring taste, references, decisions and
+  sign-ins; the agent does everything else, all of GitHub included (`AGENTS.md` → who does what).
+- Chose Claude to lead "because you are currently the best when it comes to taste, pacing, aesthetics, choreography and
+  you understand me"; also works in Antigravity (the Neon orchestrator, Hydrogen for labour). Has a Lightning Studio,
+  Google Colab and about 5 TB of Google Drive.
+
+## What they want
+- **The goal**: "finalizing a masterpiece in one shot": every video's first pass lands closer than the last.
+- **The viewer**: "immerse the viewer, capture his attention, make the experience effortless"; phone first, no eye
+  fatigue, no frantic cuts.
+- **A brain, not a toolkit**: one repo for voice, picture and sound that learns from everything (notes, mistakes,
+  references, reusables, drills, tutorials), gets faster and better on its own initiative ("not just search but
+  obviously engineer"), and works the same from any agent, any machine, any checkpoint.
+- **Nothing templated**: intentional choreography per topic ("youtube flags stuff that looks templated"); taste per
+  channel, shared where proven; a look reused only when they ask, "'inspired' not copy paste".
+- **Trust without babysitting**: a guide they can read (`GUIDE.md`), one setup conversation, plain answers; nothing
+  confusing, no lazy generic shortcuts, no spaghetti as the brain grows.
+
+## How they work with us
+- Step by step: they watch or listen before moving on, and judge whole sequences, not fragments ("I cant decide how I
+  feel for short clip like this").
+- Notes are often vague, and that is fine: read them as a direction (lesson 25). Light tone in notes: answer, keep it
+  short.
+- They ask "why" and "are you sure": give the reason with the answer, in plain words, no hype and no technical detail
+  they did not ask for.
+- They value iteration speed: drafts, GPUs, machines stopped after jobs. They offer access readily ("ask me anytime if
+  you need antigravity cli access or colab. or need api key").
+- A question about how the brain works is answered in chat **and** in `GUIDE.md`, in the same change (lesson 48).
+
+## Sensitivities (what they notice at once)
+- **Voice**: clipped words (the highest priority); metallic or robotic sound; breaths ("uncanny" on a dry voice);
+  clicks and blips in pauses (they listen zoomed in); rushed phrasing. Small pause changes (+0.1–0.5 s) go unnoticed:
+  contrast is needed to be felt.
+- **Picture**: a default-looking font, Arabic above all; flat photos on a flat matte, no texture or life; PowerPoint
+  clichés (counters, title slides, typed quotes); stock-documentary clichés (the brown desk, polaroids, cork boards);
+  text that overlaps or crowds; frantic moves; institutional footage shown as it is.
+- **Sound**: anything that sounds cheap; a track with no variation ("paradoxically distracting"); frantic music cuts
+  and long sudden silences; stock tracks cut to the voice; romantic orchestra ("too classic").
+
+## Decisions in force (the evidence is in History and in the docs named)
+| area | decision | since |
+|---|---|---|
+| voice | PSOLA stretch; inhales removed; chain C (dry); never touch inside a word | voice r2–r7 |
+| process | references first; a direction agreed on stills before a sequence is rendered (lesson 39) | video r1 |
+| process | real material, and effects in code, rather than generated textures; image generation for other creative work | picture r3 |
+| process | drafts at 960×540 on a Colab GPU, 1080p once the direction is liked; a machine stops 5 min after its last job | 2026-12-01, 12-02 |
+| process | judge a whole minute, not a 15 s fragment | video r2 |
+| sound | music from the first draft as a pacing aid, composed in code to the picture (no AI music for now); continuous, changing inside; drops short, rare and earned | r10, video r3–r4 |
+| workflow | Antigravity (Hydrogen) for YouTube, research and tedious labour; the Studio for what the cloud cannot do | 2026-12-01 |
+| workflow | all GitHub by the agent; in Drive the user only uses the inbox and each video's input and final | 2026-12-01 |
+| workflow | looks: used and updated only on request; deep reviews at the highest reasoning level, on a rhythm | 2026-12-02 |
+
+Channel style (type, palette, music family, rejected directions): the channel bible.
+
+## Open
+- Nothing open with the user. Open questions about a channel's style live in its bible (for example "too classic?"
+  about the round 7 score).
+
+## History: the user's words, verbatim
+Grouped by theme as they were recorded; newer themes further down.
+
+### Goals
 *History (the re-pacer era, before 2026-12-01).* The first three bullets describe the audio-only repo handing over to
 a separate editing agent. *Superseded* by the vision below: one repo does voice, picture and sound, and the
 voice session is the picture stage's own input.
@@ -18,7 +85,7 @@ voice session is the picture stage's own input.
   cuts". → `docs/voice/session-package.md`.
 - The repo must keep improving: "I want this to constantly become better as more voice overs come, pace, score".
 
-## Voice production (upstream, done by the user)
+### Voice production (upstream, done by the user)
 - Script written by the user → line-by-line direction prompts for Gemini TTS (the direction file, e.g.
   `projects/ma-indar/script/m-indar_directed.md`) → Gemini TTS → RVC v2 to make the voice unique, "not library default
   sounding like slop".
@@ -27,7 +94,7 @@ voice session is the picture stage's own input.
 - Gemini transcription (AI Studio export with word timestamps) comes with each take; it has transcription errors (not
   pronunciation errors).
 
-## Decisions so far (Ma-Indar, rounds 1–8)
+### Decisions so far (Ma-Indar, rounds 1–8)
 | topic | decision | how | words |
 |---|---|---|---|
 | Time-stretch | **PSOLA** (Praat). WSOLA acceptable. Rubber Band R3 rejected; ffmpeg R2 metallic | blind test r2 | "C was clearly the worst, A and B are good ... maybe B is slightly better" |
@@ -38,7 +105,7 @@ voice session is the picture stage's own input.
 | Structure edits | the user cuts content on taste (block 8.6 removed) | r5 | "no particular reason of why, just personal taste" |
 | Voice sign-off | v8 | r8 | "Ok it feels right, currently, well see." |
 
-## Sensitivities (what bothers this listener)
+### Sensitivities (what bothers this listener)
 - **Clipped words** — noticed every time (4 whispered endings in r6, a stop closure cut in r5). Highest priority.
 - **Metallic / robotic sound** — R2 stretch, RVC pitched breaths, a "subtle robotic hum" in a pause.
 - **Breaths** — "annoying", feel "uncanny" on a dry voice.
@@ -46,7 +113,7 @@ voice session is the picture stage's own input.
 - **Rushed phrasing** — asks for small beats where words run together; wants list items ("حي ولا عمالة") clear.
 - Notices small pause changes poorly: +0.1–0.5 s changes went unnoticed (r1). Contrast is needed to be felt.
 
-## Score (step 2) — what the user said
+### Score (step 2) — what the user said
 - Make it in code ("you should make the in code"), "make sure it sounds expensive", "no mickey mousing of course".
 - Has reference tracks in mind but wants to hear what Claude makes first.
 - Scoring should "enforce the pacing and immerse the listener".
@@ -75,13 +142,13 @@ voice session is the picture stage's own input.
   premium at all, please do research, gain insights and taste, maybe you approaching this incorrectly". → Research
   (`docs/sound/score-attempts-2026.md` → Research r11) and a change of approach proposed.
 
-## Working style
+### Working style
 - Wants to hear and give feedback before moving on; values a clean, fast feedback loop (Review Desk).
 - Wants precise tools: scrubbing, deep zoom, exact note placement.
 - Asks good "why" questions; give the reason with the answer. Plain explanations, no hype.
 - Rating semantics: buttons describe what is heard ("Too long" = the pause drags).
 
-## Score taste (r12)
+### Score taste (r12)
 - **Not orchestral**: "try something else, other than this orchestra stuff, it feels too classic for me" (sketch 4,
   Scott Buckley's cinematic orchestra). → Modern sound world first: beats, electronic textures, ambient electronic.
 - Accepted existing professionally produced tracks as raw material, fitted by code, before trying AI generation.
@@ -92,7 +159,7 @@ voice session is the picture stage's own input.
   *Superseded 2026-12-02 (video round 4)*: scoring is back, composed in code to the picture ("you try composing yourself
   with code ... without ai generation music for now"; `docs/sound/scoring-in-code.md`).
 
-## The vision (2026-12-01, when the two repos became one)
+### The vision (2026-12-01, when the two repos became one)
 - **One repo**: "now it makes more sense to have one repo that adapts and evolve, than having it separated. its best to do
   everything in one place."
 - **Why scoring failed**: "the audio repacer failed the scoring step, so maybe it was a mestake for me to try doing it
@@ -103,40 +170,55 @@ voice session is the picture stage's own input.
   examples i saw other creators doing that I liked, and example library can serve as inspiration to pull from when
   creating stuff, or trying to one shot stuff, curated examples library as it gets bigger, updated" → `references/`,
   `library/`, `docs/learning-loop.md`.
-- **Getting faster and better on my own initiative** (2026-12-02): "is there one responsible for efficiency, like todos
+- **Getting faster and better on my own initiative** (asked 2026-12-02): "is there one responsible for efficiency, like todos
   to figure out faster approaches, and deliver better quality ... in next run you decide if you want to test something
   or tackle a todo if its relevant to the task at hand ... the mindset can be applied to EVERYTHING ... to eventually
   deliver a pro level results faster with few or no required iterations." And: "not just search but obviously engineer,
   cause the web does not have the la cream de la cream for everything". → `docs/improve.md`, `improve/` (backlog,
-  ledger), `AGENTS.md` → how we work, rule 7.
-- **Practice by imitation, tutorials, one brain** (2026-12-02): "studying by imitating to make sure you can replicate
+  ledger), `AGENTS.md` → how we work, rule 7; GUIDE §8.
+- **Practice by imitation, tutorials, one brain** (asked 2026-12-02): "studying by imitating to make sure you can replicate
   and setup the backbone ... the practice mode idea ... a transition, a specific track, a pacing task, a specific
   effect, an animation style, some crazy stuff to reverse engineer ... adapt it to overall project so it won't look
   like Frankenstein". Tutorials too: "I can also throw in actual tutorials to learn from ... give just link and the
   brain takes care of it". Across agents: "start work at any time in claude and then maybe or maybe not continue in
   pure antigravity and vice versa, the repo learns and gets smarter either way, it is a unified brain?" →
-  `practice/`, `AGENTS.md` → delegation by agent, one brain any agent.
-- **Effort levels** (2026-12-02): the user works at high effort (Claude) and Neon high or the orchestrator
+  `practice/`, `AGENTS.md` → delegation by agent, one brain any agent; GUIDE §5, §6.
+- **Effort levels** (asked 2026-12-02): the user works at high effort (Claude) and Neon high or the orchestrator
   (Antigravity), and asked how to use the highest level → a deep review on a rhythm (`docs/health.md`, skill
-  `deep-review`; `status` says when it is due).
-- **The inbox scout** (2026-12-02): "a tool where I can paste a youtube link, play the video, select sections, note what
+  `deep-review`; `status` says when it is due); GUIDE §7.
+- **The inbox scout** (asked 2026-12-02): "a tool where I can paste a youtube link, play the video, select sections, note what
   I like, annotate on a frame or multiple frames ... rate sections ... without wasting much tokens ... downloaded
   videos ... images, sound tracks ... any ratios ... facebook reels ... youtube shorts" → `editor/scout.py` on the
-  Studio. The own Drive client for the quota: "yes sure".
-- **Slips and complexity** (2026-12-02), after the Drive READ ME missed `bridge/`: "what if this behavior is present
+  Studio; GUIDE §5. The own Drive client for the quota: "yes sure" (GUIDE §8).
+- **Slips and complexity** (asked 2026-12-02), after the Drive READ ME missed `bridge/`: "what if this behavior is present
   through all the repo ... does it catch it anyways in next runs or the slips are consolidated ... as it improves, will
   grow ... more complex, and that complexity is what I am afraid that might break" → one source of truth and generated
-  copies, coupled checks, the ratchet (`docs/health.md`), rule 9, lesson 47.
-- **A looks catalogue** (2026-12-02): "a curated catalogue we build and evolve, for each channel/genre ... the brain
+  copies, coupled checks, the ratchet (`docs/health.md`), rule 9, lesson 47; GUIDE §9 (added only after the user pointed out it was missing: lesson 48).
+- **A looks catalogue** (asked 2026-12-02): "a curated catalogue we build and evolve, for each channel/genre ... the brain
   works normally for any project without it, unless I prompt it to get inspired by a vibe we made, 'inspired' not copy
   paste ... and also can delete what I dont like anymore" → `looks/` (approved looks only; used on request; kept vs
-  re-derived in the brief; the user curates).
-- **A setup conversation and a guide** (2026-12-02): "a dedicated chat to open and ask for the setup, and it guides me
+  re-derived in the brief; the user curates); GUIDE §5.
+- **A setup conversation and a guide** (asked 2026-12-02): "a dedicated chat to open and ask for the setup, and it guides me
   and makes sure everything is ready, so I can open another chat and start working normally with the brain", and "a
   user friendly guide ... a setup guide, a usage guide and what to expect, how my user journey should look like,
   examples ... a guide that makes me feel comfortable in working and trusting the black box and the process" →
   skill `setup`, `python -m editor checklist`, `GUIDE.md` (kept true by every change the user would notice, and by the
-  deep review).
+  deep review); GUIDE §2.
+- **Updating a look** (asked 2026-12-02): "what about updating a look, for example if I prompted the brain to get
+  inspired from one, build that video and was satisfied with additional improvements we did, that look we started from
+  can be updated with the new final results if I prompted to right?" → yes, on request, as the look's next version
+  (nothing lost, any version can come back); from two videos on the card separates the look's core from what varied
+  with the topic; if the new video drifted far, the agent asks "update it or keep a new look?" (`looks/README.md`
+  rule 5, `python -m editor.looks update`); GUIDE §5.
+- **Spaghetti** (asked 2026-12-02): "you sure you did think it through, as brain gets complex and grows with additional
+  setups and tools, pipelines, examples, workflows ...etc and etc. we dont want to end up with a spaghetti that can
+  confuse us." → the shape rules, each with a check (`docs/health.md` → growing without spaghetti); GUIDE §9.
+- **The guide slip** (asked 2026-12-02): "please update the guide for me. you see? you sliped when i asked about these
+  issues and didnt update the guide. even tho you are at max reasoning effort this was simple since its just a guide,
+  the issue is if it happened for something critical related to actual code, creativity, pipelines ...etc etc that the
+  brain works with. essentially the brain I mean." → lesson 48: what is said in chat is not yet in the brain; questions
+  about the brain are recorded here as "asked" and must point to their answer in the guide (`selftest`), and
+  `python -m editor checkpoint` closes every change; GUIDE §9.
 - **Warm GPU window** (2026-12-02): asked whether to keep a GPU for up to 5 min between back-to-back builds (about
   0.1 units each time), they said "yes". On using all 3 Colab machines at once: "you decide the best"
   (`improve/backlog.json` → workflow.parallel-machines).
@@ -158,13 +240,13 @@ voice session is the picture stage's own input.
   we developed and learn from, and continue where we left off, at any checkpoint, maybe a project isn't finished, so
   continue from there, same bussiness as usual, env agnostic." → `AGENTS.md`, `setup.sh`, `python -m editor doctor`,
   `status`, the `session-start` skill.
-- **Role**: "what is my role and concerns? ... stuff i wont care about and will cause me a headache?"; "I just want to make
+- **Role** (asked 2026-12-01): "what is my role and concerns? ... stuff i wont care about and will cause me a headache?"; "I just want to make
   sure that this can be taken care off without me worrying about it ... should I stop overthinking things and trust the
   process?" → the user gives taste, decisions, references and access; the agent handles everything else
-  (`AGENTS.md` → who does what). Big files live in Drive, not the repo (confirmed by the user's question).
-- **Examples of any kind**: "if I browse something in social media, I give it you analyze and store right? ... can be
+  (`AGENTS.md` → who does what). Big files live in Drive, not the repo (confirmed by the user's question); GUIDE §1.
+- **Examples of any kind** (asked 2026-12-01): "if I browse something in social media, I give it you analyze and store right? ... can be
   visuals, pacing..etc. can be a video or even code or pictures." → `references/` (code and pictures included), the Drive
-  inbox.
+  inbox; GUIDE §5.
 - **Services handled by the agent, not the user**: "I dont want to be involved in it [Colab], because google did release
   official google colab cli specifically for ai agents. I can authenticate you signing in. so, basically you handle my
   google drive using gcloud, google colab, any sites that need api like pexels or other sites with free stuff, sources
@@ -176,19 +258,19 @@ voice session is the picture stage's own input.
   cloud machines with little disk (lightning.ai). → Drive is the store, local disk is a working set.
 - **GitHub**: "I dont want to be involved in this github technicalities, I am no coder, so please, onwards handle it for
   me" (2026-12-01) → the agent commits, opens pull requests and merges into `main` itself at every checkpoint.
-- **Drive layout** (2026-12-01): asked for things to be "neat for this project and next projects" and to know "what folder
+- **Drive layout** (asked 2026-12-01): asked for things to be "neat for this project and next projects" and to know "what folder
   i should never touch or delete" → `Studio/` with three user places (inbox, input, final) and a READ ME; everything else is
-  the agent's.
+  the agent's; GUIDE §5.
 - **Channels share and differ**: "each channel might have different style, creative work and genre, but also channels
   might share specific stuff ... the first channel is currently a blank slate ... second channel, its wont be efficient to
   start from scratch" → inheritance layers and the new-channel kickoff (`channels/README.md`).
-- **Inbox** (2026-12-01): asked whether to attach notes, how to name them, whether anything can go to the inbox, whether
+- **Inbox** (asked 2026-12-01): asked whether to attach notes, how to name them, whether anything can go to the inbox, whether
   it is checked automatically and cleared → `docs/inbox.md` (notes optional and vague is fine; checked each session and on
-  request; moved, never deleted).
+  request; moved, never deleted); GUIDE §5.
 - **Tools get better through real work**: on the video desk, "no need, its fine now, the only way to improve is when its
   put to real work."
 
-## Picture side: goals
+### Picture side: goals
 - A brain that persists across sessions and agents: "since the env is temporary, I connected a repo so I can continue
   from any fresh session, new chat or even other agent".
 - "the idea is continuous learning and adaptation, giving you references for editing styles I like, music scoring,
@@ -197,14 +279,14 @@ voice session is the picture stage's own input.
 - From the audio repo: the editor works "with code and my direction and taste" and receives raw, adjustable results
   (`docs/voice/session-package.md`).
 
-## Picture side: review tool (2026-12-01)
+### Picture side: review tool (2026-12-01)
 - Asked for "the UI for preview, the best one, so I can note, select...etc".
 - Previews are "a rendered 480p video".
 - Wants to "annotate on the video or frames themselves with bounding boxes, cycles...etc to communicate with you the
   feedback effectively", "a similar workflow I had with the audio re pacer". → Video Review Desk, round 0 test
   (`docs/desks.md`).
 
-## Desk feedback, round 0 (desk test, 2026-12-01)
+### Desk feedback, round 0 (desk test, 2026-12-01)
 - Precision: all four marks (circle, box, arrow, pin) landed on the intended targets of frame 1750. No complaint about
   stepping or scrubbing speed.
 - Wants **one note to relate several moments**: "what if one note needs to have multiple frames annotated? ... what if
@@ -214,7 +296,7 @@ voice session is the picture stage's own input.
   handles, picture follows the edge (round 1). Rule: anything the user sets on a timeline stays adjustable afterwards.
 - Light tone in notes ("nice, supposed to be micro organisms? lol"); answer the question, keep it short.
 
-## Taste data points (test clip, provisional: no rule until real footage agrees)
+### Taste data points (test clip, provisional: no rule until real footage agrees)
 | round | what | pick / rating | words |
 |---|---|---|---|
 | r0 blind | opening title: A fade in from black 1.0 s vs B hard cut + 36 px slide-up in 0.35 s | **A** | (no reason given) |
@@ -222,12 +304,12 @@ voice session is the picture stage's own input.
 | r0 rating | shot 4, 12 s Game-of-Life pattern, constant small movement | Feels right | "nice" |
 → First hint: a long hold works when something keeps moving in it; a slow abstract drift wears out sooner.
 
-## Open (asked, not answered yet)
+### Open (asked, not answered yet)
 - Nothing open as of 2026-12-02. *Answered:* first video Ma-Indar, channel Tarik Dante, references set 1 (7 videos),
   render path plates on Colab (see below). Open questions now live in the channel bible (for example the round 5
   "too classic?" question about the score).
 
-## Picture: first real round (2026-12-01)
+### Picture: first real round (2026-12-01)
 - "make just the first min or so, we dont want to waste time doing everything at once without feedback and iterations."
 - "my taste leans to jhonny harris currently, but thats what the video will dectate."
 - Order of work left to the agent ("chose best practices"): picture first, then sound on the approved picture.

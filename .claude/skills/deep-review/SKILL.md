@@ -1,6 +1,6 @@
 ---
 name: deep-review
-description: Review the whole repo at the highest reasoning level and improve it - when the user asks for a deep review, an audit, "review the repo", "make sure everything is top tier", or `python -m editor status` says a deep review is due (after a project, every few weeks, or after many rounds). Runs the health checks, a cold-start test by another model family, reconciles docs with code and with what the user said, curates the library and sources, reads the ledger and backlog, writes the audit log, and merges.
+description: Review the whole repo at the highest reasoning level and improve it - when the user asks for a "deep review", an audit, "review the repo", "make sure everything is top tier", or `python -m editor status` says a deep review is due (after a project, every few weeks, or after many rounds). Runs the health checks, a cold-start test by another model family, reconciles docs with code and with what the user said, curates the library and sources, reads the ledger and backlog, writes the audit log, and merges.
 ---
 
 # Deep review
@@ -32,9 +32,14 @@ miss.
    - `library/catalog.json`: promote or retire by evidence; duplicates merged; `where` paths alive.
    - `library/sources.json`: licences still right; new sources vetted.
    - `references/`: rules confirmed by a second reference become non-provisional.
+   - `looks/`: looks nobody used for a long time are offered to the user for deletion, never deleted silently.
+   - **Simplify** (`docs/health.md` → growing without spaghetti): retire what nothing uses; merge what says the same
+     thing twice; move records under `## History`; distil what agents must read, and lower its ceiling in
+     `editor/selftest.py → BUDGET`.
 8. **Speed**: ledger trends per job; pick the three backlog items most worth doing before the next video. Close items
    that were done.
-9. **Write the audit log entry** in `docs/health.md`: date heading `### YYYY-MM-DD: …`, then found / fixed / open.
-   Clear the breadcrumbs you handled; `status` counts from this date.
-10. **Commit, open a pull request, merge.** Tell the user in plain words what was wrong, what is fixed, and what still
+9. **Write the audit log entry** in `docs/health.md`: date heading `### YYYY-MM-DD: …`, then found / fixed / open, and
+   the shape numbers (`python -m editor selftest --shape`) next to the last review's: what an agent must read should
+   stay flat or fall while capabilities grow. Clear the breadcrumbs you handled; `status` counts from this date.
+10. **Commit, `python -m editor checkpoint`, open a pull request, merge.** Tell the user in plain words what was wrong, what is fixed, and what still
    needs them.

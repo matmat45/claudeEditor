@@ -29,12 +29,24 @@ and also can delete what I dont like anymore."
 4. **The user curates it.** "keep the *X* look", "rename it", "delete the *X* look" (removes the entry; its Drive
    folder goes to the trash). Looks nobody used for a long time are offered for deletion in a deep review, never
    deleted silently.
-5. **Looks get better.** Each time a look inspires a new video that the user approves, its card gains a version: what
-   changed and why. Over time the catalogue holds fewer, better looks.
+5. **Looks get better, on the user's word.** A video made from a look often ends better than the look it started from.
+   When the user approves it and asks to carry it into the look ("update the *X* look with this one"), the agent
+   saves it as the look's next **version** (`python -m editor.looks update`): what changed, measured, and the user's
+   why. Nothing is lost: every version keeps its stills, and "go back to the previous version" restores it as a new
+   version.
+   - **The core.** From two videos on, the card separates what stayed the same in every video made from the look
+     (for example the contrast, the restraint in text, the calm of the camera) from what varied with the topic (the
+     palette, the pacing). The core is what "inspired by" keeps; the rest is re-derived. So each version sharpens what
+     the look really is.
+   - **Update or a new look?** If the new video moved away from what every earlier version shared (the tool flags
+     it), the agent asks in one line: "update *X*, or keep this as a new look?". Both are fine; the user decides.
+
+   Over time the catalogue holds fewer, better looks.
 
 ## What a look holds
-`looks/<slug>/look.json` (made by `python -m editor.looks capture`):
-- the source (project, round, the spec file, the commit);
+`looks/<slug>/look.json` (made by `python -m editor.looks capture`, grown by `update`): a list of **versions**, one per
+approved video, and the newest mirrored on top. Each version holds:
+- the source (project, the spec file, the commit) and the user's words (why it was kept or updated);
 - picture:
   - finish presets and overrides;
   - a palette measured from the frames, with brightness, contrast and saturation;
@@ -43,16 +55,18 @@ and also can delete what I dont like anymore."
   - transitions;
 - pacing: shot lengths and cuts per minute;
 - sound: score, beds and effects, and how much they duck;
-- the user's words.
+- what changed from the previous version.
 
-`look.md` is the plain-words card: the mood, what defines the feel, when it fits, when not, and how to be inspired by
-it.
+`look.md` is the plain-words card: the core and what varies (from two versions on), the current version, when it
+fits and when not, every version with its why, and where it was used as inspiration.
 
-Stills and a contact sheet go to Drive, `Studio/looks/<slug>/`, so the user can browse the catalogue visually; media
-never goes into git.
+In Drive, `Studio/looks/<name>/` holds "About this look" (the same card) and one folder of stills and a contact sheet
+per version (`v1`, `v2` …), so the user can browse the catalogue and its history visually; media never goes into git.
 
 ## Phrases
-- **save this look** (or "…as *name*"): captures the current or last approved video's look;
-- **show me the looks**: the list, with links to the stills;
-- **use the *name* look as inspiration**: as rule 3;
-- **keep / rename / delete the *name* look**.
+- **save this look** (or "…as *name*"): captures the current or last approved video's look (`capture`);
+- **show me the looks**: the list, with links to the stills (`list`, `show`);
+- **use the *name* look as inspiration**: as rule 3 (`use`: the card, and the use is logged);
+- **update the *name* look with this one**: rule 5 (`update`);
+- **go back to the previous version of the *name* look**: (`history`, `revert`);
+- **keep / rename / delete the *name* look** (`keep`, `rename`, `delete`).

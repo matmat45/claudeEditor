@@ -1,8 +1,9 @@
 # Your guide to the studio brain
 
 This guide is for you, not for the agents. It explains how to set things up, how to work with the brain day to day,
-what to expect, and why you can trust it. Whenever something you see changes, the agents update this guide; a deep
-review checks that it is still true.
+what to expect, and why you can trust it. Whenever something you see changes, or you ask how something works, the
+answer goes into this guide; a check makes sure each of your questions has its section, and a deep review checks that
+what is written is still true.
 
 ---
 
@@ -25,6 +26,8 @@ memory.
 | references and things you like | building the picture, composing the score, the mix |
 | decisions when there is a real fork | learning from every note so the next pass lands closer |
 | a sign-in now and then | checking its own work before you see it |
+
+You never need to touch GitHub, code or the repo's folders: the brain saves everything itself, at every step.
 
 ---
 
@@ -107,6 +110,11 @@ the next version, and writes down what it learned, so the same note never has to
 
 ## 5. Feeding the brain: references, practice, tutorials, material
 
+**Your Studio folder in Drive.** Everything lives in Google Drive → **Studio**. Its **READ ME** explains every
+folder in it. Yours are the **inbox** and, inside each video's folder, **input** (your script and takes) and **final**
+(the finished video). Please don't delete or rename anything else there: ask in chat, and it is done cleanly. If you
+ever see something in Studio that the READ ME doesn't explain, say so: that's a slip, and it gets fixed for good.
+
 **The inbox** (Google Drive → Studio → **inbox**): drop anything. A note is optional; one word helps:
 - **reference**: you like the style, pacing or sound;
 - **practice**: learn to do this;
@@ -143,6 +151,16 @@ fresh from its topic. When you want it, say:
 The brain keeps the feel and re-makes the palette, type, camera, pacing and score for the new topic: inspired, never
 pasted. You curate it: **show me the looks**, **keep / rename / delete the … look**.
 
+**Updating a look.** A video made from a look often ends up better than the look it started from. When you're happy
+with it, say:
+> update the *Night alert* look with this one
+
+It becomes the look's next version. Nothing is lost: each version keeps its stills (Drive → Studio → looks → the
+look's name → v1, v2 …), and you can say **go back to the previous version of the … look**. From the second version
+on, the look's card shows what stayed the same in every video made from it (its core: what "inspired by" keeps) and
+what changed with each topic. So every update sharpens what the look really is. If the new video moved far from the
+look's feel, the brain asks first: update the look, or keep this one as a new look?
+
 ---
 
 ## 6. Claude or Antigravity: one brain
@@ -176,7 +194,8 @@ It goes through everything:
 - it gets a second opinion from another AI family;
 - it reconciles every guide with what you said;
 - it curates the library;
-- it looks at whether work is getting faster.
+- it simplifies: retires what nothing uses and keeps what the agents must read short;
+- it looks at whether work is getting faster, and whether the brain grows in ability rather than in clutter.
 
 Then it fixes what drifted and tells you in plain words what it found. Between reviews, normal sessions note anything
 odd for the next one.
@@ -224,6 +243,42 @@ odd for the next one.
 - **You stay in control:** nothing changes what you see or hear without a desk round. Taste calls are yours.
   Publishing is yours.
 
+### How slips are caught
+A slip is something left out of date: a folder added to Drive without its line in the READ ME, or a guide that misses
+an answer. Five layers catch them, each catching what the one before missed:
+1. **One source, copies made from it.** The READ ME is written from the same list the brain uses, so it can't forget a
+   folder.
+2. **Things that must change together are named**, and checked together.
+3. **Automatic checks** at the start of every session, and again before every change is saved. Anything out of date
+   is reported before work goes on.
+4. **A deep review now and then**, with fresh eyes from another AI, for what no automatic check can see (section 7).
+5. **The ratchet.** Every slip found, by you, the brain or a check, is fixed *and* turned into a new check, so that kind
+   of slip can't come back.
+
+Honestly: nothing catches every slip the moment it happens. Automatic checks see what is missing; whether what is
+written is still right, the deep review reads. A slip is caught by the next session's checks or the next deep review
+at the latest, and once caught, its kind is closed for good. Your eye counts too: if something looks off, say so. On
+2 December, an explanation given in chat (this one) didn't reach this guide, and you noticed. Now every question you
+ask about how the brain works is recorded with the section of this guide that answers it, and a check fails if it
+isn't there.
+
+### How it stays simple as it grows
+New tools, pipelines, looks, drills and examples will keep arriving. Size isn't the danger; mess is. Five rules keep
+the brain tidy, and each one has an automatic check:
+- **Everything has one home**, listed in the brain's index: nothing is left where no one will find it.
+- **One current way to do each job.** When a better way arrives, the old one is retired in the same step. It stays in
+  the history, so nothing is lost, but no one can pick it by mistake. For example, the first picture engine (the look
+  you rejected in round 1) was still sitting next to the current one; it is now retired.
+- **What the brain must read stays short.** Each working document has a size limit; history is kept below that part,
+  out of the way. Your profile, for example, went from 293 lines to read to 70, with nothing deleted.
+- **Each fact is written once.** Everything else points to it, so no two copies can disagree.
+- **Nothing lives only in a chat.** What you say, ask or decide is written into the brain before a change is saved.
+
+Every change passes these checks before it is saved, and each deep review measures the brain (how much there is to
+read, how many tools, what is in use), so it grows in ability, not in clutter. Their first run found nine older
+problems of exactly this kind (tools nothing pointed to, the same notes kept in two places, your Drive's READ ME
+missing from this guide); all are fixed.
+
 ---
 
 ## 10. Your journey
@@ -255,7 +310,9 @@ odd for the next one.
 | **check the inbox** | files and learns from what you dropped |
 | **practice: (link or file) — what you like** | a practice drill |
 | **here's a tutorial: (link)** | learns from the explanation, then practices it |
-| **save this look** / **use the … look as inspiration** / **delete the … look** | the looks catalogue |
+| **save this look** / **use the … look as inspiration** / **show me the looks** | the looks catalogue |
+| **update the … look with this one** / **go back to the previous version of the … look** | a look's versions |
+| **keep / rename / delete the … look** | curating the catalogue |
 | **deep review** | the top-to-bottom check, at the highest reasoning level |
 | **start the scout** | starts the inbox scout on your Studio and puts its link in your Drive (Studio → Inbox scout link) |
 | **something feels off about …** | investigates, explains, fixes the cause |
@@ -268,3 +325,5 @@ writes it down so it doesn't happen again. Common cases:
 - **The scout link no longer works**: run `bash ~/work/scout/link.sh` again.
 - **A review page won't load**: reload it, and say so if it persists.
 - **Drive is slow**: it waits and retries by itself.
+- **Something is out of date** (the READ ME, this guide, an answer you were given): say so. It is fixed, and a check is
+  added so that kind of slip can't come back.

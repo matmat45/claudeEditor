@@ -16,9 +16,12 @@ user already corrected.
    - the `AGENTS.md` current state is not older than a project's checkpoint;
    - a channel bible is not older than that channel's round notes (full run only);
    - no tokens, keys, emails or the signed-in account's email are in tracked files, and no media is in git;
-   - every Python file compiles.
+   - every Python file compiles;
+   - the shape: no orphan folder, doc or module; reading budgets; no duplicated passage; the user's guide covers
+     every skill, phrase and question the user asked about the brain (below: growing without spaghetti).
 
-   A problem it reports is fixed before the next step.
+   A problem it reports is fixed before the next step. `python -m editor checkpoint` runs the full version before
+   every merge, with the closeout questions.
 2. **The learning steps write where agents read.** Each round's notes are recorded in:
    - the project (rounds, README);
    - `docs/lessons.md` (mistakes);
@@ -64,12 +67,60 @@ The defence has five layers. Each one catches what the one before it misses:
    once. The READ ME slip became `studio_layout.py`, a doctor check and a selftest check. The new check at once found
    four more gaps of the same kind in `docs/environment.md`.
 
-**Complexity**: the deep review also *simplifies*:
-- it retires tools nobody used (the ledger and `used_in` show it) and merges duplicates;
-- it keeps `AGENTS.md` short (details live in the docs it points to);
-- it prefers generating to copying.
+## Growing without spaghetti: the shape rules
+The user (2026-12-02): "as brain gets complex and grows with additional setups and tools, pipelines, examples,
+workflows ...etc and etc. we dont want to end up with a spaghetti that can confuse us."
 
-Growth is fine as long as every new part comes with its checks (the setup contract) and dead parts leave.
+Spaghetti is not size. It is five things, and each has a rule with a check, so the brain keeps its shape without
+relying on anyone's memory:
+1. **One home for each kind of thing.** Every input has its place (`docs/learning-loop.md` → inputs and where they
+   land), and every folder, doc and module is on the `AGENTS.md` map or used by something. A new home is rare, and it
+   goes on the map in the same change.
+   - Prevents: parts nobody can find; the same kind of thing kept in three places.
+   - Checked by: `selftest` (orphan folders, docs, modules and Remotion files).
+2. **One current way for each job.** When something replaces an older way, the old one retires in the same change:
+   its code is deleted (git keeps it, and a line under the doc's History says where), its library entry is marked
+   `retired` with the reason, and it leaves the map. A tool set aside for later stays findable: on the map, or in the
+   library as `trial` with `parked` and the reason (the 3D terrain tools).
+   - Prevents: an agent picking the rejected way because it is still there. The v1 picture engine stood beside the
+     plates pipeline until 2026-12-02.
+   - Checked by: `selftest` (orphans); closeout question 3.
+3. **A reading budget.** What an agent must read has a ceiling: the part of a doc above its `## History` heading.
+   Records (rounds, the user's verbatim words, audit logs, rejected directions) go under History: kept, never
+   required. Ceilings only go down. A deep review lowers one when it distils; raising one is a deep review's
+   decision, with the reason in the audit log, never a way to make a check pass.
+   - Prevents: rules drowned in history, so agents skim and miss them. The user profile was 293 lines to read; it is
+     now 70, with nothing deleted.
+   - Checked by: `selftest` (budgets in `editor/selftest.py → BUDGET`).
+4. **Each fact said once.** Elsewhere, a pointer or a generated copy (rule 9). Two exceptions on purpose: the user's
+   words are quoted wherever they are evidence, and the guide retells in plain words.
+   - Prevents: copies that drift apart. The READ ME slip; the default bible keeping copies of the first channel's
+     notes.
+   - Checked by: `selftest` (duplicated passages; coupled pairs).
+5. **Nothing lives only in a conversation.** The next agent reads only the repo.
+   - What the user says goes to the profile.
+   - A question about how the brain works is answered in `GUIDE.md`, and recorded as "asked" with its section.
+   - An explanation or a promise binds the next agent only once it is written where agents read.
+   - Prevents: lost answers (lesson 48).
+   - Checked by: `selftest` (every "asked" points to an existing guide section); closeout question 1.
+
+**The gate.** Every change passes `python -m editor checkpoint` before it is merged:
+- the full `selftest`;
+- for each changed file, the docs that describe it and were not touched (update each, or confirm it is still true);
+- five closeout questions;
+- the shape numbers.
+
+This is where "changed A, forgot B" is caught for code, pipelines and creative rules, not only for a READ ME.
+
+**What stays human.** A check proves that a pointer exists, not that the text it points to is right: that the guide's
+answer is still true, that two rules do not contradict in meaning, that a doc does not describe an old way in new
+words. That is the deep review's reading, at the highest reasoning level and with other eyes. Whatever it finds
+becomes a check (the ratchet).
+
+**The trend.** `python -m editor selftest --shape` gives the numbers: lines to read at session start, docs, modules and
+code lines, the library by status. Each deep review logs them. Capability grows; what an agent must read should stay
+flat or fall. On 2026-12-02: 516 lines to read at session start, 42 docs, 52 modules (8,461 lines), 10 skills, library 7
+proven / 17 trial / 10 retired.
 
 ## Skills and tools improve too
 A skill step that was skipped, or that misled, becomes one of three things:

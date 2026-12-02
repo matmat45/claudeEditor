@@ -318,7 +318,8 @@
     "how it was adapted": "first build"
    }
   ],
-  "retired_because": "As a look: the v1 shot kinds (board, count, type, tv, chain) produced the round 1 cut the user rejected whole ('amateurish'). The Remotion project itself lives on as the type layer of plates builds (motion/src/plates.tsx, tool.colab-gpu-plates)."
+  "retired_because": "As a look: the v1 shot kinds (board, count, type, tv, chain) produced the round 1 cut the user rejected whole ('amateurish'). The Remotion project itself lives on as the type layer of plates builds (motion/src/plates.tsx, tool.colab-gpu-plates).",
+  "code_removed": "2026-12-02: one current way per job (docs/health.md → the shape rules); in git history up to commit 04db85d"
  },
  {
   "id": "recipe.clipping-desk",
@@ -351,7 +352,8 @@
     "date": "2026-12",
     "how it was adapted": "amber/red = the alert tiers; Arabic RTL sweeps"
    }
-  ]
+  ],
+  "code_removed": "2026-12-02: one current way per job (docs/health.md → the shape rules); in git history up to commit 04db85d"
  },
  {
   "id": "recipe.pov-map",
@@ -384,7 +386,8 @@
     "date": "2026-12",
     "how it was adapted": "Morocco POV; Africa pull-out, Al Haouz zoom with rings and counter, 12 platforms"
    }
-  ]
+  ],
+  "code_removed": "2026-12-02: one current way per job (docs/health.md → the shape rules); in git history up to commit 04db85d"
  },
  {
   "id": "tool.checkmarks",
@@ -629,7 +632,7 @@
   "status": "trial",
   "channels": [],
   "what": "Photoreal 3D terrain/city (photogrammetry tiles or similar) for shots that cannot be filmed: arrivals from orbit, an event over a real place",
-  "where": "references/picture/ (set 1)",
+  "where": "editor/terrain_fetch.py (Copernicus DEM + Sentinel-2 2016 colour) → editor/terrain_prep.py (a Blender-ready kit) → editor/terrain_blender.py (headless Blender render); run on the Studio",
   "evidence": [
    {
     "reference": "references/picture/2026-12-01_johnny-harris_nukes.md",
@@ -638,9 +641,16 @@
    {
     "reference": "references/picture/2026-12-01_long-haul_flying-aircraft-carriers.md",
     "result": "seen in a reference the user picked (set 1), not yet tried by us"
+   },
+   {
+    "project": "ma-indar",
+    "round": "picture r2 (stills)",
+    "result": "built and tried: a real-terrain night render of the place, about 13 min a frame on the Studio CPU; parked by the user, too slow to iterate (lesson 40)",
+    "words": "the 3D one took too long, its hard to iterate that currently, we will work with 3d later in another video maybe, but its good to know that you can handle blender"
    }
   ],
-  "used_in": []
+  "used_in": [],
+  "parked": "2026-12-01: until it is fast enough to iterate (a GPU render on Colab is the likely path); the user: \"the 3d part, its better to leave it for now\""
  },
  {
   "id": "recipe.typed-quote-archive-voice",

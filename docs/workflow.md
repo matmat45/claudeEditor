@@ -80,9 +80,6 @@ are 960×540 drafts until the user approves a direction; then 1080p.
 5. **Round** (skill `video-review-round`, video desk): notes, drawn marks, shot ratings. Then `learn-from-feedback`,
    and the retro (`docs/improve.md`).
 
-Legacy: `python -m editor cut` (the v1 shot-kind engine, `cut_vN.json`) still runs, but its look was rejected in round 1
-("amateurish"); do not start new work from it (`docs/picture.md`).
-
 ## 3. Sound, with the picture
 - **Score**: composed in code to the cut (`score/`, `docs/sound/scoring-in-code.md`):
   - sections on a tempo map, so cuts land on beats;

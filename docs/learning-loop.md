@@ -15,6 +15,9 @@ also pacing ... scoring and the audio side too. everything." This file says wher
 | a reference the user admires | `references/` (skill `add-reference`) | measured values, provisional rules |
 | a reusable that worked / failed | `library/catalog.json` (status with evidence) | promoted / retired |
 | a channel-specific preference | `channels/<c>/bible.md` | that channel's defaults |
+| a question the user asks about how the brain works | `docs/user-profile.md` (History, marked "asked", with its `GUIDE.md` section) | the answer in `GUIDE.md` and in the doc agents read (lesson 48) |
+| a look the user approves, or asks to carry forward | `looks/` (`python -m editor.looks`) | inspiration on request; a new version on request |
+| a technique the user wants learned | `practice/` (skill `practice`) | a technique card and a library tool |
 | a desk or workflow problem | `docs/desks.md`, `review-desk/*.html`, `docs/workflow.md` | a better tool |
 | my own observation: a slow step, a rework, a hand check, a better method found or engineered | `improve/backlog.json` (`docs/improve.md`) | a trial on the next task it fits, then adopted or dropped |
 | how long each job took | `improve/ledger.jsonl` (builds log themselves) | the next bottleneck to attack |

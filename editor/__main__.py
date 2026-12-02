@@ -8,13 +8,12 @@
   shot <url> --out page.png            full-page screenshot with Playwright (references, layouts)
   status                               every project: channel, stage, next step, desks
   cache [<p>] [--clean]                local working files per project; --clean <p> frees its regenerable cache
-  cut <p> --ver vN [--scale 0.6667] [--frames a-b] [--still 12.5,40]   render a picture cut (motion engine + sound + mux)
   kit <p>                              fonts, map data, textures, assets and voice for the picture stage (fresh machine)
-  checkmarks <p> --ver vN              draw every highlight/circle box on its crop, before rendering
   improve [ledger|all] [--for word]    the improvement loop (docs/improve.md): better methods to try, time per job
   desk serve|notes|reply <p> ...       the Review Desks without Claude's artifacts (editor/desk_local.py)
   practice new|study|compare|list ...  practice drills: learn a technique by imitating it (practice/README.md)
-  selftest [--quick]                   repo health: stale docs, broken paths, skills, privacy (docs/health.md)
+  selftest [--quick] [--shape]         repo health: stale docs, broken paths, skills, privacy, shape (docs/health.md)
+  checkpoint [--base origin/main]      the gate before every merge: selftest, docs to confirm, the closeout questions
   checklist [--json]                   what this machine and agent need before work, in plain words (skill setup)
 
 The user's Lightning Studio (unblocked network, extra machine): python -m editor.bridge status | run "<cmd>" | put | get
@@ -39,13 +38,15 @@ def main():
     if sub == 'selftest':                               # repo health (editor/selftest.py, docs/health.md)
         from . import selftest
         return sys.exit(selftest.main(sys.argv[2:]))
+    if sub == 'checkpoint':                             # the gate before every merge (editor/checkpoint.py)
+        from . import checkpoint
+        return sys.exit(checkpoint.main(sys.argv[2:]))
     ap = argparse.ArgumentParser(prog='python -m editor')
-    ap.add_argument('cmd', choices=['testclip', 'round', 'marks', 'frame', 'doctor', 'status', 'shot', 'cache', 'cut', 'checkmarks', 'kit', 'improve'])
+    ap.add_argument('cmd', choices=['testclip', 'round', 'marks', 'frame', 'doctor', 'status', 'shot', 'cache', 'kit', 'improve'])
     ap.add_argument('project', nargs='?')
     ap.add_argument('--online', action='store_true'); ap.add_argument('--clean', action='store_true')
     ap.add_argument('--n', type=int); ap.add_argument('--meta'); ap.add_argument('--notes'); ap.add_argument('--round')
     ap.add_argument('--preview', action='store_true'); ap.add_argument('--video'); ap.add_argument('--frame', type=int); ap.add_argument('--out')
-    ap.add_argument('--ver'); ap.add_argument('--scale', type=float, default=2 / 3); ap.add_argument('--frames'); ap.add_argument('--still')
     ap.add_argument('--for', dest='for_', metavar='WORD')
     a = ap.parse_args()
     if a.cmd == 'shot':
@@ -62,17 +63,9 @@ def main():
     if a.cmd in ('doctor', 'status'):
         from .doctor import doctor, status
         return doctor(a.online) if a.cmd == 'doctor' else status()
-    if a.cmd == 'cut':
-        from . import cut
-        if a.still:
-            return print(cut.render_video(a.project, a.ver, stills=[float(x) for x in a.still.split(',')]))
-        return print(cut.build(a.project, a.ver, a.scale, a.frames))
     if a.cmd == 'kit':
         from . import kit
         return kit.ensure(a.project)
-    if a.cmd == 'checkmarks':
-        from . import cut
-        return print(cut.check_marks(a.project, a.ver))
     P = Project(a.project)
     if a.cmd == 'testclip':
         from .testclip import make; make(P)
