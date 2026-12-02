@@ -55,6 +55,25 @@ def textures(d):
         Image.fromarray(np.clip(g, 0, 255).astype('uint8')).resize((W, H), Image.NEAREST).filter(ImageFilter.GaussianBlur(0.5)).save(d / f'grain{i}.png')
 
 
+def assets(pdir):
+    """every asset of the project that has a Drive copy (picture/assets.json: drive_id for its file, drive_ids for extra
+    files such as a photo pair or a derived stem), downloaded where the build looks for it. Paths starting with .cache/
+    are the project's own (as the specs write them); older entries are relative to the cache."""
+    from pacer import drive
+    al = Path(pdir) / 'picture' / 'assets.json'
+    if not al.exists():
+        return
+    for a in json.load(open(al))['assets']:
+        files = dict(a.get('drive_ids', {}))
+        if a.get('drive_id'):
+            files[a['file']] = a['drive_id']
+        for f, fid in files.items():
+            dest = Path(pdir) / f if f.startswith('.cache/') else Path(pdir) / '.cache' / f
+            if not dest.exists():
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                print('  drive', f); drive.download(fid, str(dest))
+
+
 def ensure(p):
     from . import geo
     pdir = REPO / 'projects' / p
@@ -74,13 +93,7 @@ def ensure(p):
         geo.build(g / src, g / 'morocco_fine.json', ['MAR', 'DZA', 'ESP', 'MRT', 'PRT', 'GIB', 'TUN', 'MLI'], tol=0.004, min_area=0.001)
     textures(cache / 'tex')
     from pacer import drive
-    al = pdir / 'picture' / 'assets.json'
-    if al.exists():
-        for a in json.load(open(al))['assets']:
-            dest = cache / a['file']
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            if not dest.exists() and a.get('drive_id'):
-                print('  drive', a['file']); drive.download(a['drive_id'], str(dest))
+    assets(pdir)
     v = cache / 'voice'
     v.mkdir(exist_ok=True)
     for k, x in meta.get('previews', {}).items():

@@ -289,6 +289,15 @@ def check_coupled(problems):
         for name, *_ in LAYOUT:
             if name not in block:
                 problems.append(f"coupled: Studio item '{name}' (editor/studio_layout.py) is missing from docs/environment.md → Drive layout")
+        for name, *rest in LAYOUT:                        # every promise the READ ME makes names what keeps it (lesson 52)
+            keeper = rest[4] if len(rest) > 4 else ''
+            f, _, must = keeper.partition('::')
+            fp = os.path.join(REPO, f)
+            if not keeper:
+                problems.append(f"coupled: Studio item '{name}' (editor/studio_layout.py) does not name what keeps its promise (kept_by)")
+            elif not os.path.isfile(fp) or (must and must not in open(fp, encoding='utf-8').read()):
+                problems.append(f"coupled: Studio item '{name}': its promise is kept by {keeper}, which is gone: the READ ME "
+                                f"would promise what nothing does (lesson 52)")
     except Exception as e:                                # noqa: BLE001
         problems.append(f'coupled: could not read the Studio layout ({str(e)[:60]})')
 

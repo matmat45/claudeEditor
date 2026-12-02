@@ -1,6 +1,6 @@
 ---
 name: voiceover-intake
-description: Start a new voiceover project in this repo - when the user hands over a new take (Gemini TTS -> RVC) from Google Drive, or says "new voiceover", "new episode", "start pacing this one". Sets up the project folder, fetches the take, analyses, aligns, cleans and proposes the first paceout, then opens round 1 on a Review Desk.
+description: Start a new voiceover project in this repo - when the user hands over a new take (Gemini TTS -> RVC) through the Drive inbox or a link, or says "new project", "new voiceover", "new episode", "start pacing this one". Sets up the project folder, fetches the take, analyses, aligns, cleans and proposes the first paceout, then opens round 1 on a Review Desk.
 ---
 
 # Voiceover intake
@@ -10,21 +10,19 @@ listens before each next step.
 
 ## 1. Get the files
 1. Drive sign-in if needed (`docs/environment.md`; give the user the URL, they paste the code).
-2. Ask where the files are if not said. Expect: the take (WAV after RVC), the directed script (.md), the Gemini
-   transcription export (.json). Resolve the folder with `pacer.drive.resolve(path)` and `pacer.drive.ls(id)`; show the user
-   what is there before downloading.
-3. Create `projects/<slug>/` from `projects/ma-indar/project.json` as a template: title, channel (ask only if it is not
-   obvious; `null` = default), script path, `transcript` (the path `script/<slug>_transcript_export.json`, not prose:
-   `pacer transcript` opens it), `sources` (Drive ids), `drive.input_folder`, `drive.output_folder` (the agent's
-   choice, never the user's chore: `Studio/channels/<Channel>/<project>/versions/`, `docs/environment.md` → Drive
-   layout), empty `desks`, `status`.
-4. Put the script in `projects/<slug>/script/`. Download the export to `projects/<slug>/script/<slug>_transcript_export.json`
-   (git-ignored), then:
-   ```
-   python -m pacer fetch <slug>
-   python -m pacer transcript <slug>
-   ```
-5. Tell the user: duration, format, sample rate, file layout.
+2. The files arrive in the Drive inbox or as Drive links (GUIDE §5): the take (WAV after RVC), the direction script
+   given to Gemini (.md or .txt), Gemini's word-timed transcript (.json). List the inbox, say which file is which, and
+   ask in one line only for a missing one.
+3. Make the video's folders and file the hand-over (slug: short, Latin; channel: the one named, else the current one):
+   `python -m editor.studio_layout project <slug> --channel <channel> <inbox name or Drive link> ...`. Inbox items
+   are moved into `input/` (no copy, same ids); a file elsewhere is linked and stays put. Folder ids go to
+   `projects/<slug>/project.json → drive`; safe to re-run.
+4. Complete `project.json` (`projects/ma-indar/project.json` shows every field): title, channel, script path,
+   `transcript` (the path `script/<slug>_transcript_export.json`, not prose: `pacer transcript` opens it), `sources`
+   (each file's own Drive id as the command printed it, never a shortcut's), empty `desks`, `status`.
+5. Put the script in `projects/<slug>/script/` and the export in `script/<slug>_transcript_export.json` (git-ignored),
+   then `python -m pacer fetch <slug>` and `python -m pacer transcript <slug>`.
+6. Tell the user: duration, format, sample rate, and where their files are now (moved into `input/`, or linked).
 
 ## 2. Analyse (report numbers, no changes yet)
 ```

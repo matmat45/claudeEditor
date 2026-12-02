@@ -123,24 +123,27 @@ session start (2026-12-02: `bridge/` and the scout link had been added without u
 ```
 Studio/
   READ ME                                 the user's guide to this layout (a Google Doc, generated from editor/studio_layout.py)
-  inbox/                                  USER: drops anything (references, examples, assets, takes); the agent files it
+  inbox/                                  USER: the one hand-over (takes, scripts, references, assets); the agent empties it
   Inbox scout link                        USER: the private link to the inbox scout (a Google Doc the agent rewrites)
-  channels/<Channel Name>/<project>/input/     USER: script, take, transcript (Ma-Indar: links to the originals in rvc_project)
-  channels/<Channel Name>/<project>/final/     USER: the finished video, ready to upload
+  channels/<Channel Name>/<project>/input/     agent: the user's take, script, transcript, moved from the inbox or linked
+                                                 (Ma-Indar: links to the originals in rvc_project)
+  channels/<Channel Name>/<project>/final/     agent: the finished video, for the user to upload
   channels/<Channel Name>/<project>/versions/  agent: every round's previews, versioned, never overwritten
   channels/<Channel Name>/<project>/work/      agent: working files during the project; cleaned when it is done
   library/{footage,photos,textures,sounds,music,fonts,luts,models}/   agent: curated assets (catalogued in library/catalog.json)
   references/                             agent: reference material the user sent, filed
   looks/                                  agent: the looks catalogue (stills and notes), created with the first look kept
   practice/                               agent: practice drills' media, created with the first drill that needs it
-  bridge/                                 agent: the Studio bridge (Claude cloud ↔ the user's Studio), cleared after use
+  bridge/                                 agent: the Studio bridge (Claude cloud ↔ the user's Studio); each transfer copy
+                                          is deleted once used, older leftovers pruned (editor/bridge.py → prune)
 ```
 Projects sit under their channel's folder so the user sees the same grouping as the repo (`channels/`); a project
 without a channel yet sits in `channels/_unassigned/` and is moved (`drive.move`, ids stay valid) when the channel is
 named. Channel folder ids: `studio.json → channel_folders`.
 The user's one rule (in the READ ME): never delete or rename inside Studio; ask in chat instead. Existing folders outside
-Studio are linked with Drive shortcuts, never moved. Helpers: `pacer/drive.py` (`mkpath`, `shortcut`, `write_doc`,
-`upload`, `ls`).
+Studio are linked with Drive shortcuts, never moved. A new video's folders and its hand-over:
+`python -m editor.studio_layout project <slug> --channel <c> <items>` (inbox items moved, other files linked; ids into
+`project.json → drive`). Helpers: `pacer/drive.py` (`mkpath`, `shortcut`, `write_doc`, `upload`, `ls`, `move`).
 
 ## Assets: where to find them, how to log them
 Log every asset when it is downloaded: source URL, author, licence, credit line, Drive id (`library/catalog.json` for

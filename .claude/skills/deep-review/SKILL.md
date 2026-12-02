@@ -27,7 +27,9 @@ miss.
 5. **Notes that repeat old rules** are checks we did not run: turn each into a lint, a `selftest` check or a backlog
    item.
 6. **The user's guide**: read `GUIDE.md` as the user would. Is every phrase, step, timing and promise still true?
-   Fix it, in plain words.
+   Trace each promise (something the brain does for the user) to the code or skill step that does it: a promise with
+   nothing behind it is a slip (lesson 52; the READ ME's are checked by `kept_by`). One name for one thing: a word
+   with two meanings confuses ("Studio" was the machine and the Drive folder). Fix it, in plain words.
 7. **Curate**:
    - `library/catalog.json`: promote or retire by evidence; duplicates merged; `where` paths alive.
    - `library/sources.json`: licences still right; new sources vetted.

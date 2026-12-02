@@ -5,6 +5,8 @@ never organises. Agreed with the user on 2026-12-01 ("I am just trying to unders
 
 ## What the user does
 - Drop anything: videos, pictures, sounds, music, code, screen recordings, transcripts, links in a text file, new takes.
+- A new video: the voice take (WAV after RVC), the direction script given to Gemini and Gemini's word-timed
+  transcript, loose or in one folder, then **new project: …** in chat (GUIDE §5; skill `voiceover-intake`).
 - A note is welcome but optional, and vague is fine. Ways to add one, any of them:
   - a text file with the same name: `clip.mp4` + `clip.txt` (or `.md`);
   - a folder for things made of several files: `nice-intro/` with the files and a `note.txt`;
@@ -41,9 +43,13 @@ never organises. Agreed with the user on 2026-12-01 ("I am just trying to unders
      example and practice, file the example and offer the drill in one line;
    - **asset**: raw material to use in videos (footage, texture, sound, font, LUT) → `Studio/library/<type>/` + a catalog
      entry with source and licence; without a usable licence it is filed as a reference only, and the user is told.
-   - **project input** (a script, a take) → `channels/<channel>/<project>/input/`.
+   - **project input** (a take, its script and transcript) → the video's `input/`, with
+     `python -m editor.studio_layout project <slug> --channel <c> <items>`: it makes a new video's folders in the
+     same step and moves the items (skill `voiceover-intake`).
 4. **Learn**: provisional rules in the channel bible, library entries, measured values (`docs/learning-loop.md`).
-5. **Clear the inbox**: every item is moved (never deleted) to its home; the note travels with it.
+5. **Clear the inbox**: every item is moved (never deleted) to its home; the note travels with it. A move costs no
+   Drive space and keeps the item's id. Nothing stays behind: when an item's purpose is unclear even after the note,
+   ask the user in one line rather than leave it.
 6. **Report** in a few lines: what each item became, where it lives, what was learned, any licence problem.
 7. **"start the scout"** (the user's phrase): open the scout's link. In a Claude cloud session:
    `python -m editor.bridge run "bash ~/work/scout/link.sh"` (a sleeping Studio wakes first, about 3 min). On the
