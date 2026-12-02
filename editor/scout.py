@@ -469,10 +469,18 @@ class H(http.server.BaseHTTPRequestHandler):
         if self.command != 'HEAD':
             self.wfile.write(body)
 
+    def _touch(self):
+        """the user did something: the idle clock restarts. Not for strangers (no key: scanners find public links), and
+        not for the pages' own polling (an open desk asks for new notes every 1.5 s; the item list while jobs run), so
+        a forgotten tab or a bot never keeps the Studio awake (2026-12-02: it stayed up an hour)."""
+        p = urllib.parse.urlparse(self.path).path
+        polling = self.command == 'GET' and (p == '/api/items' or re.match(r'^/api/item/[\w-]+$', p) or p.endswith('/__db'))
+        if not polling:
+            ACTIVE['last'] = time.time()
+
     def _authed(self):
-        ACTIVE['last'] = time.time()
         if self.server.local_only:                         # bound to 127.0.0.1: only this computer can reach it
-            return True
+            self._touch(); return True
         k = self.server.key; u = urllib.parse.urlparse(self.path); q = urllib.parse.parse_qs(u.query)
         if q.get('k', [''])[0] and secrets.compare_digest(q['k'][0], k):
             secure = '; Secure' if self.headers.get('X-Forwarded-Proto', '') == 'https' else ''
@@ -482,7 +490,7 @@ class H(http.server.BaseHTTPRequestHandler):
             return None
         c = http.cookies.SimpleCookie(self.headers.get('Cookie', ''))
         if 'scout' in c and secrets.compare_digest(c['scout'].value, k):
-            return True
+            self._touch(); return True
         time.sleep(1)                                        # slow down guessing
         self._send(403, '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
                    '<title>Inbox scout</title><body style="font:16px/1.5 system-ui;padding:24px;max-width:560px;margin:auto">'
@@ -859,6 +867,14 @@ def running(port=8770):
 def write_link(port=8770, url=None):
     """on the Studio: the private link goes into the user's own Drive (Studio/Inbox scout link), never into chat or logs"""
     k = key(); urls, why = ([url] if url else []), ''
+    d = os.path.join(home(), 'work', 'scout')
+    if not urls and os.path.exists(os.path.join(d, 'tunnel.pid')):     # a link already open stays in the doc
+        try:
+            os.kill(int(open(os.path.join(d, 'tunnel.pid')).read().strip()), 0)
+            m = re.search(r'https://[a-z0-9-]+\.trycloudflare\.com', open(os.path.join(d, 'tunnel.log')).read())
+            urls = [m.group(0)] if m else []
+        except Exception:
+            pass
     if not urls:
         try:
             from lightning_sdk import Studio
@@ -873,7 +889,8 @@ def write_link(port=8770, url=None):
             + '2. In its terminal run:   bash ~/work/scout/link.sh\n'
             + '3. Open the link it prints (it is also written here, above).\n\n'
             + f'When Lightning\'s plugins work again, port {port} can also be opened there; the page then asks for this key:\n' + k + '\n\n'
-            + 'The browser remembers the key for a year. The scout switches off after 15 unused minutes so the Studio can sleep.\n')
+            + 'The browser remembers the key for a year. The scout switches off after 15 unused minutes so the Studio can sleep.\n'
+            + 'Once you have the link you can close the Studio\'s tab: an open VS Code tab keeps the Studio awake.\n')
     sys.path.insert(0, REPO)
     from pacer import drive
     drive.write_doc('Inbox scout link', json.load(open(os.path.join(REPO, 'studio.json')))['studio'], text)
