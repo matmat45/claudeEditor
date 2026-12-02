@@ -46,6 +46,20 @@ MAX_UPLOAD = 4 * 1024 ** 3
 POOL = ThreadPoolExecutor(2)
 LOCK = threading.Lock()
 NO_DRIVE = False
+# a listening server keeps a Lightning Studio awake (measured 2026-12-02: the Studio stayed up 25+ min with the scout
+# running), so the scout leaves after this many idle minutes; it starts again with the Studio (on_start.sh)
+IDLE_EXIT_MIN = float(os.environ.get('SCOUT_IDLE_EXIT_MIN', '15'))
+ACTIVE = {'jobs': 0, 'last': time.time()}
+
+
+def job(fn):
+    def run_job(*a):
+        ACTIVE['jobs'] += 1
+        try:
+            return fn(*a)
+        finally:
+            ACTIVE['jobs'] -= 1; ACTIVE['last'] = time.time()
+    return run_job
 
 
 # ---------- items ----------
@@ -456,6 +470,7 @@ class H(http.server.BaseHTTPRequestHandler):
             self.wfile.write(body)
 
     def _authed(self):
+        ACTIVE['last'] = time.time()
         k = self.server.key; u = urllib.parse.urlparse(self.path); q = urllib.parse.parse_qs(u.query)
         if q.get('k', [''])[0] and secrets.compare_digest(q['k'][0], k):
             secure = '; Secure' if self.headers.get('X-Forwarded-Proto', '') == 'https' else ''
@@ -559,7 +574,7 @@ class H(http.server.BaseHTTPRequestHandler):
                 url = (self._body().get('url') or '').strip()
                 if not site_ok(url):
                     return self._send(400, {'error': 'Paste a link from YouTube, Facebook, Instagram, TikTok, Vimeo or a similar video site, or upload the file.'})
-                it = new_item('url', url=url, title=url); POOL.submit(prepare, it['id']); return self._send(200, it)
+                it = new_item('url', url=url, title=url); POOL.submit(job(prepare), it['id']); return self._send(200, it)
             if path == '/api/upload':
                 name = os.path.basename(urllib.parse.parse_qs(p.query).get('name', ['upload'])[0])[:120] or 'upload'
                 n = int(self.headers.get('Content-Length') or 0)
@@ -574,7 +589,7 @@ class H(http.server.BaseHTTPRequestHandler):
                         if not chunk:
                             break
                         f.write(chunk); left -= len(chunk)
-                it['src'] = 'src' + ext; save(it); POOL.submit(prepare, it['id']); return self._send(200, it)
+                it['src'] = 'src' + ext; save(it); POOL.submit(job(prepare), it['id']); return self._send(200, it)
             m = re.match(r'^/item/([\w-]+)/__db$', path)
             if m and os.path.isdir(idir(m.group(1))):
                 ids = store(m.group(1)).apply(self._body(20_000_000)); return self._send(200, {'ok': True, 'ids': ids})
@@ -590,7 +605,7 @@ class H(http.server.BaseHTTPRequestHandler):
                 if act == 'send':
                     if it['status'] not in ('ready', 'sent', 'error') or not it.get('src'):
                         return self._send(409, {'error': 'not ready yet'})
-                    status(it, 'sending', 'starting'); POOL.submit(package, iid); return self._send(200, it)
+                    status(it, 'sending', 'starting'); POOL.submit(job(package), iid); return self._send(200, it)
                 if act == 'delete':
                     shutil.rmtree(idir(iid), ignore_errors=True); return self._send(200, {'ok': True})
             return self._send(404, {'error': 'not found'})
@@ -611,6 +626,14 @@ def serve(port=8770, host='0.0.0.0', root=None, no_drive=False):
             pass
     srv = http.server.ThreadingHTTPServer((host, port), H); srv.key = key(); srv.daemon_threads = True
     print(f'inbox scout on {host}:{port}, items in {ROOT}', flush=True)
+
+    def idle_exit():
+        while IDLE_EXIT_MIN > 0:
+            time.sleep(30)
+            if ACTIVE['jobs'] == 0 and time.time() - ACTIVE['last'] > IDLE_EXIT_MIN * 60:
+                print(f'idle for {IDLE_EXIT_MIN:g} min: leaving so the Studio can sleep (it starts again with the Studio)', flush=True)
+                os._exit(0)
+    threading.Thread(target=idle_exit, daemon=True).start()
     srv.serve_forever()
 
 
