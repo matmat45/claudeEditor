@@ -212,15 +212,28 @@ The user's tool for preparing inbox items (2026-12-02): paste a link or upload a
   `~/work/scout/start.sh` starts it, and `.lightning_studio/on_start.sh` calls that script on every Studio start.
   Update it with `python -m editor.scout deploy` (Claude cloud, through the bridge). On a persistent machine, run
   `python -m editor.scout serve` from the repo.
-- **Access**: Lightning's Port viewer (a Studio plugin) gives port 8770 an address. That address may be public, so the
-  scout needs a key (`~/.config/claude-scout/key`, 600). The key and the steps are in the user's Drive,
-  `Studio/Inbox scout link`, written by the Studio itself; the key never passes through chat, git or logs. The browser
-  keeps it in a cookie for a year.
+- **Opening it**: port 8770 needs an address in the browser. Lightning's API cannot open it for us: `add_ports` and
+  `list_ports` both answer 403 (its API lockdown, 2026-12-02). So the user opens it once in the Studio's own screen;
+  the name differs between Lightning versions.
+  - A ports plugin in the Studio's side panel ("Port viewer", "Ports" or "Custom port", under the + that adds
+    plugins): add 8770 and open the link it shows.
+  - Or in the Studio's VS Code: the PORTS tab next to the terminal, Forward a Port, 8770, then the globe icon.
+
+  The scout uses relative paths only, so it also works behind path-based proxies (`…/proxy/8770/`).
+- **Access**: such an address may be public, so the scout needs a key (`~/.config/claude-scout/key`, mode 600). The key
+  and the steps are in the user's Drive, `Studio/Inbox scout link`, written by the Studio itself: the key never passes
+  through chat, git or logs. The browser keeps it in a cookie for a year. On the user's own computer the scout listens
+  on localhost only and needs no key (`python -m editor.scout serve --host 127.0.0.1`, then http://localhost:8770).
+- **Keeping it current**: `deploy` and `install` write a version stamp (`~/work/scout/VERSION`, a hash of its files).
+  `python -m editor doctor` compares it with the repo when the Studio is awake (never waking it). When it is out of
+  date: `python -m editor.scout deploy` from a Claude cloud session, or `python -m editor.scout install` on the Studio
+  itself (Antigravity).
+- **Sleep**: a listening server keeps a Lightning Studio awake (the Studio stayed up 25+ minutes with the scout
+  running), so the scout leaves after 15 idle minutes and starts again with the Studio. If the Studio is awake but the
+  scout has gone, run `~/work/scout/start.sh` (or ask the agent).
 - **Links**: yt-dlp, with no cookies, no logins and no bot-check workarounds. YouTube and Shorts were tested
   2026-12-02 (a 41 s video was ready in about 60 s). Facebook reels, Instagram and TikTok go through yt-dlp's own
   support, untested yet. When a site refuses, the tool asks for the file.
-- **Sleep**: the Studio still sleeps when idle; while the user works in the scout its traffic counts as use (Lightning
-  docs). After a wake the scout starts by itself.
 - **Send**: the package is built once and the upload retries a busy Drive every minute; a second Send only uploads.
   The full flow was tested on the Studio into a test folder (which was deleted afterwards).
 

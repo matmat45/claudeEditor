@@ -111,6 +111,16 @@ YouTube; many research releases forbid it) → trial on one shot or moment → t
 entry (`trial` → `proven` or `retired`) with its setup (`colab/<tool>.ipynb` or code in `editor/`) so the next video
 reuses it in minutes.
 
+**The setup contract** (so a fresh session on any agent finds everything ready, as the setup evolves). A tool is
+finished only when:
+1. `setup.sh` installs what it needs (or the tool's own `install` does, named by the doctor);
+2. `python -m editor doctor` checks it on this kind of machine and says how to fix it in one line;
+3. its docs name commands and paths that `selftest` can verify.
+
+A service that runs on another machine (the inbox scout on the Studio) carries a version stamp. The doctor compares
+it with the repo, without waking a sleeping Studio, and the agent updates it (`python -m editor.scout deploy`) when
+it is out of date.
+
 ## Hard rules
 - **Never cut, clean or edit inside a word.** Forced alignment + the word guard (`pacer/render.py`, `pacer/clean.py`)
   enforce it; the render fails rather than damage a word. Run `pacer check` after every voice render.

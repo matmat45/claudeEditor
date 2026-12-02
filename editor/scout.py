@@ -46,6 +46,20 @@ MAX_UPLOAD = 4 * 1024 ** 3
 POOL = ThreadPoolExecutor(2)
 LOCK = threading.Lock()
 NO_DRIVE = False
+# a listening server keeps a Lightning Studio awake (measured 2026-12-02: the Studio stayed up 25+ min with the scout
+# running), so the scout leaves after this many idle minutes; it starts again with the Studio (on_start.sh)
+IDLE_EXIT_MIN = float(os.environ.get('SCOUT_IDLE_EXIT_MIN', '15'))
+ACTIVE = {'jobs': 0, 'last': time.time()}
+
+
+def job(fn):
+    def run_job(*a):
+        ACTIVE['jobs'] += 1
+        try:
+            return fn(*a)
+        finally:
+            ACTIVE['jobs'] -= 1; ACTIVE['last'] = time.time()
+    return run_job
 
 
 # ---------- items ----------
@@ -456,10 +470,15 @@ class H(http.server.BaseHTTPRequestHandler):
             self.wfile.write(body)
 
     def _authed(self):
+        ACTIVE['last'] = time.time()
+        if self.server.local_only:                         # bound to 127.0.0.1: only this computer can reach it
+            return True
         k = self.server.key; u = urllib.parse.urlparse(self.path); q = urllib.parse.parse_qs(u.query)
         if q.get('k', [''])[0] and secrets.compare_digest(q['k'][0], k):
             secure = '; Secure' if self.headers.get('X-Forwarded-Proto', '') == 'https' else ''
-            self._send(302, '', 'text/plain', {'Location': u.path or '/', 'Set-Cookie': f'scout={k}; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000{secure}'})
+            # a relative redirect, so the scout also works behind a path-based port proxy (VS Code's, Jupyter's: /proxy/8770/)
+            self._send(302, '', 'text/plain', {'Location': './' if u.path.endswith('/') else (u.path.rsplit('/', 1)[-1] or './'),
+                                               'Set-Cookie': f'scout={k}; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000{secure}'})
             return None
         c = http.cookies.SimpleCookie(self.headers.get('Cookie', ''))
         if 'scout' in c and secrets.compare_digest(c['scout'].value, k):
@@ -468,7 +487,7 @@ class H(http.server.BaseHTTPRequestHandler):
         self._send(403, '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
                    '<title>Inbox scout</title><body style="font:16px/1.5 system-ui;padding:24px;max-width:560px;margin:auto">'
                    '<h1>Private tool</h1><p>Open it with your private link, or paste your key: both are in your Google Drive, '
-                   '<b>Studio → Inbox scout link</b>.</p><form method="get" action="/"><input name="k" type="password" '
+                   '<b>Studio → Inbox scout link</b>.</p><form method="get" action=""><input name="k" type="password" '
                    'autocomplete="current-password" placeholder="Your key" style="font:inherit;padding:10px;width:100%;margin:8px 0">'
                    '<button style="font:inherit;padding:10px 16px">Open</button></form>', 'text/html; charset=utf-8')
         return False
@@ -559,7 +578,7 @@ class H(http.server.BaseHTTPRequestHandler):
                 url = (self._body().get('url') or '').strip()
                 if not site_ok(url):
                     return self._send(400, {'error': 'Paste a link from YouTube, Facebook, Instagram, TikTok, Vimeo or a similar video site, or upload the file.'})
-                it = new_item('url', url=url, title=url); POOL.submit(prepare, it['id']); return self._send(200, it)
+                it = new_item('url', url=url, title=url); POOL.submit(job(prepare), it['id']); return self._send(200, it)
             if path == '/api/upload':
                 name = os.path.basename(urllib.parse.parse_qs(p.query).get('name', ['upload'])[0])[:120] or 'upload'
                 n = int(self.headers.get('Content-Length') or 0)
@@ -574,7 +593,7 @@ class H(http.server.BaseHTTPRequestHandler):
                         if not chunk:
                             break
                         f.write(chunk); left -= len(chunk)
-                it['src'] = 'src' + ext; save(it); POOL.submit(prepare, it['id']); return self._send(200, it)
+                it['src'] = 'src' + ext; save(it); POOL.submit(job(prepare), it['id']); return self._send(200, it)
             m = re.match(r'^/item/([\w-]+)/__db$', path)
             if m and os.path.isdir(idir(m.group(1))):
                 ids = store(m.group(1)).apply(self._body(20_000_000)); return self._send(200, {'ok': True, 'ids': ids})
@@ -590,7 +609,7 @@ class H(http.server.BaseHTTPRequestHandler):
                 if act == 'send':
                     if it['status'] not in ('ready', 'sent', 'error') or not it.get('src'):
                         return self._send(409, {'error': 'not ready yet'})
-                    status(it, 'sending', 'starting'); POOL.submit(package, iid); return self._send(200, it)
+                    status(it, 'sending', 'starting'); POOL.submit(job(package), iid); return self._send(200, it)
                 if act == 'delete':
                     shutil.rmtree(idir(iid), ignore_errors=True); return self._send(200, {'ok': True})
             return self._send(404, {'error': 'not found'})
@@ -610,7 +629,16 @@ def serve(port=8770, host='0.0.0.0', root=None, no_drive=False):
         except Exception:
             pass
     srv = http.server.ThreadingHTTPServer((host, port), H); srv.key = key(); srv.daemon_threads = True
+    srv.local_only = host in ('127.0.0.1', 'localhost')
     print(f'inbox scout on {host}:{port}, items in {ROOT}', flush=True)
+
+    def idle_exit():
+        while IDLE_EXIT_MIN > 0:
+            time.sleep(30)
+            if ACTIVE['jobs'] == 0 and time.time() - ACTIVE['last'] > IDLE_EXIT_MIN * 60:
+                print(f'idle for {IDLE_EXIT_MIN:g} min: leaving so the Studio can sleep (it starts again with the Studio)', flush=True)
+                os._exit(0)
+    threading.Thread(target=idle_exit, daemon=True).start()
     srv.serve_forever()
 
 
@@ -626,6 +654,7 @@ def deploy():
     cmd = r'''set -e
 H=/teamspace/studios/this_studio; [ -d $H ] || H=$HOME; cd $H/work/scout
 rm -rf app.new && mkdir app.new && tar xzf app.tgz -C app.new && rm -rf app && mv app.new app && rm -f app.tgz
+echo ''' + version() + r''' > $H/work/scout/VERSION
 mkdir -p $HOME/.config/claude-scout && chmod 700 $HOME/.config/claude-scout
 echo '{"inbox": "''' + inbox + r'''"}' > $HOME/.config/claude-scout/config.json
 cat > $H/work/scout/start.sh <<'S'
@@ -650,6 +679,67 @@ cd $H/work/scout/app && python3 -m editor.scout link
     out = r.get('out') or ''
     print(out[-1500:])
     return out
+
+
+FILES = ['editor/scout.py', 'review-desk/scout.html', 'review-desk/video.html', 'editor/desk_local.py', 'editor/media.py',
+         'editor/marks.py', 'editor/practice.py', 'pacer/drive.py', 'pacer/drive_auth.py']
+
+
+def version():
+    """a hash of the scout's files as committed (HEAD): the deployed copy carries it, the doctor compares"""
+    import hashlib
+    h = hashlib.sha1()
+    for f in FILES:
+        r = subprocess.run(['git', '-C', REPO, 'show', f'HEAD:{f}'], capture_output=True)
+        h.update(f.encode()); h.update(r.stdout if r.returncode == 0 else open(os.path.join(REPO, f), 'rb').read())
+    return h.hexdigest()[:12]
+
+
+def check_studio():
+    """Claude cloud: is the Studio's copy current? Never wakes the Studio (reads only when its bridge is alive)"""
+    from . import bridge
+    if not bridge.status().get('alive_now'):
+        return 'not checked (the Studio is asleep; `python -m editor.scout deploy` updates it when needed)'
+    r = bridge.run('cat /teamspace/studios/this_studio/work/scout/VERSION 2>/dev/null || echo none', timeout=60, ensure=False)
+    there = (r.get('out') or '').strip().splitlines()[-1:] or ['none']
+    return 'current' if there[0] == version() else f'out of date (Studio {there[0]}, repo {version()}) → python -m editor.scout deploy'
+
+
+def install(port=8770):
+    """a persistent machine runs the scout from this clone. On a Lightning Studio it starts with the Studio (on_start.sh);
+    on the user's own computer it listens on localhost (no key needed) and is started when wanted"""
+    studio = os.path.isdir('/teamspace/studios/this_studio')
+    H = '/teamspace/studios/this_studio' if studio else os.path.expanduser('~')
+    os.makedirs(os.path.join(H, 'work', 'scout'), exist_ok=True)
+    host = '0.0.0.0' if studio else '127.0.0.1'
+    start = os.path.join(H, 'work', 'scout', 'start.sh')
+    open(start, 'w').write(f'''#!/bin/bash
+# the inbox scout, from the repo clone {REPO} (written by `python -m editor.scout install`)
+H={H}; cd {REPO}
+[ -x $H/google-cloud-sdk/bin/gcloud ] && export PATH=$H/google-cloud-sdk/bin:$PATH && export CLOUDSDK_CONFIG=$H/.gcloud
+if [ -f $H/work/scout/server.pid ] && kill -0 "$(cat $H/work/scout/server.pid)" 2>/dev/null; then kill "$(cat $H/work/scout/server.pid)"; sleep 1; fi
+setsid nohup {sys.executable} -m editor.scout serve --port {port} --host {host} > $H/work/scout/server.log 2>&1 < /dev/null &
+echo $! > $H/work/scout/server.pid
+''')
+    os.chmod(start, 0o755)
+    hook = os.path.join(H, '.lightning_studio', 'on_start.sh')
+    if studio and os.path.exists(hook) and 'work/scout/start.sh' not in open(hook).read():
+        open(hook, 'a').write(f'\n# inbox scout (claudeEditor)\n[ -x {start} ] && {start}\n')
+    open(os.path.join(H, 'work', 'scout', 'VERSION'), 'w').write(version())
+    subprocess.run(['bash', start], check=True); time.sleep(2)
+    if studio:
+        write_link(port)
+    print('inbox scout running:', f'open port {port} on the Studio (docs/environment.md → the inbox scout)' if studio
+          else f'http://localhost:{port}/ (on this computer only)')
+
+
+def running(port=8770):
+    import socket
+    try:
+        with socket.create_connection(('127.0.0.1', port), timeout=1):
+            return True
+    except OSError:
+        return False
 
 
 def write_link(port=8770):
@@ -677,13 +767,17 @@ def write_link(port=8770):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='python -m editor.scout')
-    ap.add_argument('action', choices=['serve', 'deploy', 'link']); ap.add_argument('--port', type=int, default=8770)
+    ap.add_argument('action', choices=['serve', 'deploy', 'link', 'install', 'check']); ap.add_argument('--port', type=int, default=8770)
     ap.add_argument('--host', default='0.0.0.0'); ap.add_argument('--root'); ap.add_argument('--no-drive', action='store_true')
     a = ap.parse_args(argv)
     if a.action == 'serve':
         return serve(a.port, a.host, a.root, a.no_drive)
     if a.action == 'link':
         return write_link(a.port)
+    if a.action == 'install':
+        return install(a.port)
+    if a.action == 'check':
+        return print('inbox scout on the Studio:', check_studio())
     deploy()
 
 
