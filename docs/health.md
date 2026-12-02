@@ -54,7 +54,7 @@ The defence has five layers. Each one catches what the one before it misses:
    There is nothing to forget to copy.
 2. **Coupled-change rules.** Where generation is not practical, the pair is named: skills ↔ the skills table; tools ↔
    setup, doctor and selftest (the setup contract); user-visible changes ↔ `GUIDE.md`; the Studio layout ↔ the Drive
-   layout section.
+   layout section; each promise the READ ME makes ↔ what keeps it (`kept_by` in `editor/studio_layout.py`, lesson 52).
 3. **Checks at every session start.**
    - `selftest` (offline): paths, commands, JSON, skills, staleness, privacy, code, library paths, and coupled pairs.
    - The doctor (online): the Studio folder against its READ ME, deployed tools against the repo, sign-ins.

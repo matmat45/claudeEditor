@@ -486,5 +486,21 @@
   "try_when": "when the user says \"turn on the GitHub checks\" (GUIDE §9). Explained to them on 2026-12-02: a failed run emails the account the work is done under, and the agent works under theirs (its pull requests and merges are credited to the user, not to a bot)",
   "test": "a pull request with a planted broken path turns red; a clean one stays green in under a minute",
   "result": "Adopted 2026-12-02 on the user's word (\"you are a bit overblown here, I can just ignore the emails\"). `.github/workflows/health.yml` runs the full selftest on every pull request and push to main. Before turning it on: a fresh copy found one check that passed only on this machine (lesson 49, fixed); then a fresh copy passes and a planted broken path fails (exit 1). First GitHub run (pull request 36): green, 5 s from start to finish."
+ },
+ {
+  "id": "qa.drive-usage",
+  "kind": "tooling",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "2026-12-02, answering the user's \"what will be the expected impact on my drive storage?\"",
+   "what": "the sizes came from one-off scripts (recursive listing with pagination, md5 to spot duplicates, the about/storageQuota call); the guide now quotes them (GUIDE §8: Ma-Indar 2.7 GB of 5 TB, a video roughly 5-15 GB), and the numbers will drift as the video grows"
+  },
+  "idea": "A read-only `python -m editor.storage` (or a doctor --online line): Drive use per project (Studio folder plus the legacy folders project.json links), the bridge's leftovers, duplicates by md5, and the account's quota. The deep review runs it and refreshes the guide's numbers.",
+  "gain": "the storage answer stays true without a hand measurement; a pile-up like the bridge's (335 MB unnoticed, lesson 52) shows at once",
+  "impact": 2,
+  "freq": 2,
+  "cost": 1,
+  "try_when": "the next deep review, or when the user asks about storage again"
  }
 ]

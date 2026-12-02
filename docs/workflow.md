@@ -33,7 +33,9 @@ the checkpoints.
 
 ## 1. Voice (`pacer`; knowledge in `docs/voice/`)
 1. **Intake** (skill `voiceover-intake`): the take (WAV after RVC), the directed TTS script (.md), the Gemini
-   transcription export (.json). `python -m pacer fetch <p>`; `python -m pacer transcript <p>`.
+   transcription export (.json), handed over in the Drive inbox or by link. `python -m editor.studio_layout project <p>
+   --channel <c> <items>` makes the video's folders and files them; then `python -m pacer fetch <p>`; `python -m pacer
+   transcript <p>`.
 2. **Analysis**: `pacer analyze` (pause map), `pacer align` (forced alignment, ~3 min per 10 min on CPU; required before
    any cleaning or cutting). Report pause statistics, scene breaks vs sentence pauses, blocks whose directed slowdown
    did not happen, places with no gap.

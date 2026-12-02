@@ -28,6 +28,8 @@ memory.
 | a sign-in now and then | checking its own work before you see it |
 
 You never need to touch GitHub, code or the repo's folders: the brain saves everything itself, at every step.
+Two things are called Studio: your **Lightning Studio**, a computer in the cloud that works for the brain, and the
+**Studio folder** in your Google Drive, where your media lives.
 
 ### Why each part exists
 Most parts came from your ideas. Each answers a need of the work, and studios keep the same (their names in brackets):
@@ -64,18 +66,17 @@ What happens:
 3. It walks you through each sign-in, **one at a time**, saying why it matters:
    - **Google Drive**: your takes, references and deliveries.
    - **Google Colab**: the GPU builds.
-   - **Lightning**: your Studio. Claude in the cloud uses it for downloads, scores and the scout.
+   - **Lightning**: your Lightning Studio. Claude in the cloud uses it for downloads, scores and the scout.
    - **GitHub**: only in Antigravity, so it can save the brain.
    - **API keys** for stock and sound libraries: optional, and only if you want them now.
-4. For each sign-in you open a link, approve, and paste back a **one-time code**. That is the only thing you ever paste
-   into the chat. Passwords and keys never go in chat: keys go into a secure form (Claude) or a private settings file
-   (Antigravity), and the agent tells you which.
+4. For each sign-in you open a link, approve, and paste back a **one-time code**: the only thing you ever paste into
+   the chat. Keys go into a secure form (Claude) or a private settings file (Antigravity), never into the chat.
 5. It checks everything again and ends with **"You're ready"**.
 
 It takes about 10 to 15 minutes the first time. Then open another chat and start working.
 
-**How long sign-ins last.** On your own computer or the Studio, they stay. In a new Claude cloud session, Colab and the
-Studio come back by themselves; Google Drive may ask again (about a minute), and only when a step needs it.
+**How long sign-ins last.** On your own computer or the Lightning Studio, they stay. In a new Claude cloud session,
+Colab and the Lightning Studio come back by themselves; Google Drive may ask again (about a minute), only when needed.
 
 You can always ask **"is everything ready?"** to see the checklist.
 
@@ -83,9 +84,9 @@ You can always ask **"is everything ready?"** to see the checklist.
 
 ## 3. Everyday: starting a work session
 
-Open a new chat (in Claude: the **Editor** environment, where your Studio key is saved) and say one of these:
+Open a new chat (in Claude: the **Editor** environment, which holds your Lightning Studio's key) and say one of these:
 - **"continue"**: it picks up where things stand.
-- **"new project: …"** or **"new voiceover"**: you hand over the script and the take (Drive inbox or a link).
+- **"new project: …"** or **"new voiceover"**: put your files in the Drive **inbox** first (section 5 says which).
 - **"check the desk"**: you left notes on a review page.
 - **"check the inbox"**: you dropped something in Drive.
 
@@ -125,11 +126,18 @@ the next version, and writes down what it learned, so the same note never has to
 ## 5. Feeding the brain: references, practice, tutorials, material
 
 **Your Studio folder in Drive.** Everything lives in Google Drive → **Studio**. Its **READ ME** explains every
-folder in it. Yours are the **inbox** and, inside each video's folder, **input** (your script and takes) and **final**
-(the finished video). Please don't delete or rename anything else there: ask in chat, and it is done cleanly. If you
-ever see something in Studio that the READ ME doesn't explain, say so: that's a slip, and it gets fixed for good.
-Outside Studio, keep your **rvc_project** folder: Ma-Indar's original take, script and voice versions live there, and
-Studio only links to them. The old re-pacer repo on GitHub is no longer needed: everything in use moved here.
+folder in it. You only ever put things in the **inbox**; the brain files the rest. Each video gets a folder inside its
+channel's: **input** (your take, script and transcript), **versions** (every round), **work** (the brain's) and
+**final** (the finished video, ready for you to upload). Please don't delete or rename anything there: ask in chat,
+and it is done cleanly. If you see something in Studio that the READ ME doesn't explain, say so: that's a slip, and it
+gets fixed for good. Outside the Studio folder, keep your **rvc_project** folder: Ma-Indar's original take, script and
+voice versions live there, and Studio only links to them. The old re-pacer repo on GitHub is no longer needed.
+
+**Starting a new video.** Put three files in the inbox, loose or in one folder: the voice take (the WAV after RVC),
+the direction script you gave Gemini, and Gemini's word-timed transcript. Then say **new project: …** with its title
+(and the channel, if it isn't the one we're on). The brain makes the video's folder, moves the three files into its
+**input**, and starts the voice work. To keep files where they are, paste their Drive links instead: the brain links
+to them and moves nothing, so keep that folder (as with rvc_project).
 
 **The inbox** (Google Drive → Studio → **inbox**): drop anything. A note is optional; one word helps:
 - **reference**: you like the style, pacing or sound;
@@ -138,7 +146,9 @@ Studio only links to them. The old re-pacer repo on GitHub is no longer needed: 
 - **use**: material for a video.
 
 Add a project name if it is for one. Then say **"check the inbox"**. You can also just paste a link in chat with a line
-on what you like.
+on what you like. The inbox is checked at the start of every session and whenever you say so, and each check empties
+it: every item is moved (not copied) where it belongs, by your note or the brain's judgement, and you're told what each
+became. Nothing is deleted unless you ask.
 
 **The inbox scout** is the fast way for long videos, links (YouTube, Shorts, Facebook reels …), pictures and sounds:
 1. In any chat, say **start the scout**. Within a few minutes your private link is in Drive → Studio → **Inbox scout
@@ -146,9 +156,9 @@ on what you like.
 2. Paste a link or drop a file, open it, and mark what you like: moments, sections, drawings, shot ratings.
 3. Choose what it is for, then press **Send to inbox**. Only the parts you marked travel.
 
-The link changes each time. The scout switches itself off 15 minutes after you stop using it, which lets the Studio
-sleep and save credits. Without a chat open: open your Studio on lightning.ai, run `bash ~/work/scout/link.sh` in its
-terminal, open the link it prints, then close the Studio's tab (an open tab keeps it awake).
+The link changes each time. The scout switches itself off 15 minutes after you stop using it, which lets your
+Lightning Studio sleep and save credits. Without a chat open: open your Lightning Studio on lightning.ai, run
+`bash ~/work/scout/link.sh` in its terminal, open the link it prints, then close its tab (an open tab keeps it awake).
 
 **Practice mode**: when you like a technique, say for example:
 > practice: the transition at 2:10 in this video — the way the map folds into the street
@@ -166,15 +176,13 @@ fresh from its topic. When you want it, say:
 The brain keeps the feel and re-makes the palette, type, camera, pacing and score for the new topic: inspired, never
 pasted. You curate it: **show me the looks**, **keep / rename / delete the … look**.
 
-**Updating a look.** A video made from a look often ends up better than the look it started from. When you're happy
-with it, say:
+**Updating a look.** A video made from a look often ends up better than the look. When you're happy with it, say:
 > update the *Night alert* look with this one
 
-It becomes the look's next version. Nothing is lost: each version keeps its stills (Drive → Studio → looks → the
-look's name → v1, v2 …), and you can say **go back to the previous version of the … look**. From the second version
-on, the look's card shows what stayed the same in every video made from it (its core: what "inspired by" keeps) and
-what changed with each topic. So every update sharpens what the look really is. If the new video moved far from the
-look's feel, the brain asks first: update the look, or keep this one as a new look?
+It becomes the look's next version; each keeps its stills (Drive → Studio → looks → the look → v1, v2 …), and you can
+say **go back to the previous version of the … look**. From the second version on, the look's card shows its core (what
+stayed the same in every video made from it: what "inspired by" keeps) and what changed with each topic. If the new
+video moved far from the look's feel, the brain asks first: update the look, or keep this one as a new look?
 
 ---
 
@@ -183,12 +191,10 @@ look's feel, the brain asks first: update the look, or keep this one as a new lo
 - **Start in one, continue in the other.** The brain lives on GitHub and in your Drive.
 - **One at a time on a project.** Let the current one finish saving its checkpoint; it says when it's saved.
 - **Each uses its strengths:**
-  - Claude uses your Studio for what its cloud machine can't do: downloads, the music libraries, and Antigravity's
-    fast Hydrogen helpers for bulk work.
+  - Claude uses your Lightning Studio for what its cloud machine can't do: downloads, the music libraries, and
+    Antigravity's fast Hydrogen helpers for bulk work.
   - Antigravity (for example the Neon orchestrator) does those directly and hands bulk work to its own helpers.
-- **Review Desks:**
-  - in Claude, they are pages in your Claude account;
-  - in Antigravity, the same desk runs from its machine, and it gives you the link.
+- **Review Desks:** in Claude, pages in your Claude account; in Antigravity, the same desk, with a link it gives you.
 - **One catch:** if you left notes on a Claude desk and switch to Antigravity before Claude read them, paste the notes
   in.
 
@@ -204,12 +210,9 @@ fresh chat at the **highest reasoning level** and say:
 
 > **deep review**
 
-It goes through everything. It checks itself, gets a second opinion from another AI family, reconciles every guide
-with what you said, and curates the library. It simplifies (retires what nothing uses, keeps what the agents must read
-short), and looks at whether work is getting faster and the brain grows in ability rather than in clutter.
-
-Then it fixes what drifted and tells you in plain words what it found. Between reviews, normal sessions note anything
-odd for the next one.
+It goes through everything: checks itself, gets a second opinion from another AI family, reconciles every guide with
+what you said, curates the library, retires what nothing uses, and checks that work gets faster without clutter. Then
+it fixes what drifted and tells you in plain words what it found. Between reviews, sessions note anything odd for it.
 
 ---
 
@@ -219,23 +222,24 @@ odd for the next one.
   on Ma-Indar's first minute. Still to run for the first time: the rest of a video, 1080p, the final mix and the
   publishing checklist, so expect a few first-time fixes there. The slowest part today is the agent's own work between
   your notes and the next version (hours, while a build takes minutes); the improvement list aims at exactly that.
-- **Speed**:
-  - a minute of picture builds in 3 to 6 minutes;
-  - a score renders in about 16 seconds;
-  - a YouTube link is ready in the scout in about a minute;
-  - a sleeping Studio wakes in about 3 minutes.
+- **Speed**: a minute of picture builds in 3 to 6 minutes, a score in about 16 seconds; a YouTube link is ready in
+  the scout in about a minute; a sleeping Lightning Studio wakes in about 3 minutes.
 - **It cannot hear and only sees still frames.** Measurements rule out bad options; your eyes and ears decide. That is
   why the desks exist, and why blind tests are used when choices are close.
 - **First passes are not final**, especially early in a channel. Each round makes the next first pass better: lessons,
   style guide, library, and a list of faster methods it keeps improving.
 - **Occasional hiccups, and what it does about them:**
-  - **Google Drive sometimes slows down** (a shared Google quota). It waits and retries; the optional "own Google
-    client" setup removes this.
+  - **Google Drive sometimes slows down** (Google shares one allowance among many apps). It waits and retries. A
+    5-minute setup gives the brain an allowance of its own (ask for your **own Google client** whenever you like).
   - **Lightning's plugin menu may be unavailable.** The scout's link command works around it.
   - **A GPU type may be busy.** It takes another, or waits when the wait is worth it.
 - **Costs**:
   - **Colab:** a build machine stops 5 minutes after the last build.
-  - **Your Studio:** it sleeps after 10 idle minutes. Close its tab when you're done; the scout switches off by itself.
+  - **Your Lightning Studio:** it sleeps after 10 idle minutes. Close its tab when you're done; the scout switches off
+    by itself.
+  - **Drive space:** moving and linking files takes no extra space. What grows is each video's versions, footage and
+    final file. Ma-Indar so far (the voice finished, the first minute of picture) takes about 2.7 GB of your 5 TB;
+    a whole video should take roughly 5 to 15 GB. Old drafts can be re-made from the brain's records if space matters.
 
 ---
 
@@ -253,29 +257,26 @@ odd for the next one.
 - **Licences:** every outside asset is recorded with its source, licence and credit. Before publishing, it goes through
   the credits and any news excerpts with you.
 - **Honesty:** it reports what was verified and how, says plainly when something failed, and writes each mistake down
-  as a lesson with the rule that prevents it. For example, after a tool kept your Studio awake for an hour, it found why,
-  fixed it, and added the check.
+  as a lesson with the rule that prevents it. For example, after a tool kept your Lightning Studio awake for an hour,
+  it found why, fixed it, and added the check.
 - **You stay in control:** nothing changes what you see or hear without a desk round. Taste calls are yours.
   Publishing is yours.
 
 ### How slips are caught
-A slip is something left out of date: a folder added to Drive without its line in the READ ME, or a guide that misses
-an answer. Five layers catch them, each catching what the one before missed:
-1. **One source, copies made from it.** The READ ME is written from the same list the brain uses, so it can't forget a
-   folder.
+A slip is something left out of date or untrue: a folder added to Drive without its line in the READ ME, a guide that
+misses an answer, a promise nothing keeps. Five layers catch them, each catching what the one before missed:
+1. **One source, copies made from it.** The READ ME is written from the brain's own list, so it can't forget a folder.
 2. **Things that must change together are named**, and checked together.
-3. **Automatic checks** at the start of every session, and again before every change is saved. Anything out of date
-   is reported before work goes on.
+3. **Automatic checks** at the start of every session and before every change is saved.
 4. **A deep review now and then**, with fresh eyes from another AI, for what no automatic check can see (section 7).
-5. **The ratchet.** Every slip found, by you, the brain or a check, is fixed *and* turned into a new check, so that kind
-   of slip can't come back.
+5. **The ratchet.** Every slip found, by you, the brain or a check, is fixed *and* turned into a new check.
 
 Honestly: nothing catches every slip the moment it happens. Automatic checks see what is missing; whether what is
 written is still right, the deep review reads. A slip is caught by the next session's checks or the next deep review
 at the latest, and once caught, its kind is closed for good. Your eye counts too: if something looks off, say so. On
-2 December, an explanation given in chat (this one) didn't reach this guide, and you noticed. Now every question you
-ask about how the brain works is recorded with the section of this guide that answers it, and a check fails if it
-isn't there.
+2 December your questions found two kinds. An answer given only in chat: now every question you ask is recorded with
+the section of this guide that answers it. And two promises nothing kept (a new video's folders filled from the inbox,
+and a bridge folder that never emptied itself): both now work, and each promise in the READ ME names what keeps it.
 
 **GitHub checks too.** GitHub, where the brain is stored, runs the same checks by itself on every change, whichever
 AI made it. When one fails, GitHub may email you "Run failed". You can ignore it: the AI fixes it before anything else
@@ -293,10 +294,8 @@ the brain tidy, and each one has an automatic check:
 - **Each fact is written once.** Everything else points to it, so no two copies can disagree.
 - **Nothing lives only in a chat.** What you say, ask or decide is written into the brain before a change is saved.
 
-Every change passes these checks before it is saved, and each deep review measures the brain (how much there is to
-read, how many tools, what is in use), so it grows in ability, not in clutter. Their first run found nine older
-problems of exactly this kind (tools nothing pointed to, the same notes kept in two places, your Drive's READ ME
-missing from this guide); all are fixed.
+Every change passes these checks before it is saved, and each deep review measures the brain, so it grows in
+ability, not in clutter. Their first run found nine older problems of this kind; all are fixed.
 
 ---
 
@@ -304,7 +303,7 @@ missing from this guide); all are fixed.
 
 1. **Day one**: the setup conversation (about 15 minutes).
 2. **A new video**:
-   1. Hand over the script and the voice take.
+   1. Put the voice take, its script and transcript in the inbox; say **new project: …** (section 5).
    2. **Voice rounds** on the audio desk (pacing, cleaning) until you sign off.
    3. **Picture** in stretches of about a minute, a desk round each. Sound and a draft score come from the first full
       draft.
@@ -324,7 +323,7 @@ missing from this guide); all are fixed.
 | **set up everything** | the setup conversation (new machine or agent) |
 | **is everything ready?** | shows the setup checklist |
 | **continue** | picks up where things stand |
-| **new project: …** / **new voiceover** | starts a project from your files |
+| **new project: …** / **new voiceover** | makes the video's folder, files what you put in the inbox, starts the voice |
 | **check the desk** | reads your notes, replies, builds the next version |
 | **check the inbox** | files and learns from what you dropped |
 | **practice: (link or file) — what you like** | a practice drill |
@@ -333,14 +332,14 @@ missing from this guide); all are fixed.
 | **update the … look with this one** / **go back to the previous version of the … look** | a look's versions |
 | **keep / rename / delete the … look** | curating the catalogue |
 | **deep review** | the top-to-bottom check, at the highest reasoning level |
-| **start the scout** | starts the inbox scout on your Studio and puts its link in your Drive (Studio → Inbox scout link) |
+| **start the scout** | starts the inbox scout on your Lightning Studio; its link lands in Drive (Studio → Inbox scout link) |
 | **something feels off about …** | investigates, explains, fixes the cause |
 
 ## 12. If something goes wrong
 
 Say what you see in plain words; a screenshot helps. It investigates, tells you what happened, fixes the cause, and
 writes it down so it doesn't happen again. Common cases:
-- **The Studio is asleep**: it wakes it (about 3 minutes).
+- **Your Lightning Studio is asleep**: it wakes it (about 3 minutes).
 - **The scout link no longer works**: it closed after 15 unused minutes. Say **start the scout** again.
 - **A review page won't load**: reload it, and say so if it persists.
 - **Drive is slow**: it waits and retries by itself.

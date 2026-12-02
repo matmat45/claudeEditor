@@ -158,7 +158,9 @@
    "credit_on_screen": "AL24 NEWS",
    "used": "minute r5-r7: pol1, pol2, tanks (0:00-0:19.5)",
    "fetched": "Antigravity on the Studio (yt-dlp), research/r3/morocco_footage.md",
-   "drive_path": "Studio ~/work/mi/yt/clips (and the project .cache)"
+   "drive_path": "Studio/channels/Tarik Dante/ma-indar/work/assets/clips/09_e_polisario_al24_AmU7ULVMPSY.mp4",
+   "drive_id": "1iAwo4fQVSfN2yOk1pybueQau_D_-eX0i",
+   "studio_disk": "~/work/mi/yt/clips (the Lightning Studio)"
   },
   {
    "id": "C_18vaUneWHbc",
@@ -171,7 +173,9 @@
    "credit_on_screen": "SNRT NEWS",
    "used": "minute r5-r7: safi_flood, crescent, souk",
    "fetched": "Antigravity on the Studio (yt-dlp), research/r3/morocco_footage.md",
-   "drive_path": "Studio ~/work/mi/yt/clips (and the project .cache)"
+   "drive_path": "Studio/channels/Tarik Dante/ma-indar/work/assets/clips/05_c_safi_floods_snrt_18vaUneWHbc.mp4",
+   "drive_id": "1_d9GHja-U_5Tmwndijsp5i-XXN92x8f7",
+   "studio_disk": "~/work/mi/yt/clips (the Lightning Studio)"
   },
   {
    "id": "C_ljNLqOKqGU4",
@@ -184,7 +188,9 @@
    "credit_on_screen": "2M",
    "used": "minute r5-r7: bulletin (0:30.5-0:34.5)",
    "fetched": "Antigravity on the Studio (yt-dlp), research/r3/morocco_footage.md",
-   "drive_path": "Studio ~/work/mi/yt/clips (and the project .cache)"
+   "drive_path": "Studio/channels/Tarik Dante/ma-indar/work/assets/clips/02_a_2m_orange_warning_ljNLqOKqGU4.mp4",
+   "drive_id": "1sl3IhfMNDOU4ey0N2UBvxftRPJFClHhw",
+   "studio_disk": "~/work/mi/yt/clips (the Lightning Studio)"
   },
   {
    "id": "C_XpFQLS99cFQ",
@@ -197,7 +203,9 @@
    "credit_on_screen": "CCTV · VIA BBC NEWS ARABIC",
    "used": "minute r5-r7: cctv (0:37.6-0:41.7)",
    "fetched": "Antigravity on the Studio (yt-dlp), research/r3/morocco_footage.md",
-   "drive_path": "Studio ~/work/mi/yt/clips (and the project .cache)"
+   "drive_path": "Studio/channels/Tarik Dante/ma-indar/work/assets/clips/03_b_haouz_cctv_bbc_XpFQLS99cFQ.mp4",
+   "drive_id": "18R3p73QbrR25ZtersPYvyikzjeRWIGSm",
+   "studio_disk": "~/work/mi/yt/clips (the Lightning Studio)"
   },
   {
    "id": "C_2w5bpQJpawM",
@@ -210,7 +218,13 @@
    "credit_on_screen": "AL JAZEERA",
    "used": "minute r5-r7: rescue (0:45.6-0:48.8)",
    "fetched": "Antigravity on the Studio (yt-dlp), research/r3/morocco_footage.md",
-   "drive_path": "Studio ~/work/mi/yt/clips (and the project .cache)"
+   "drive_path": "Studio/channels/Tarik Dante/ma-indar/work/assets/clips/04_b_haouz_rubble_rescue_2w5bpQJpawM.mp4",
+   "drive_id": "1y18tx1qp3yl8NJNFigMfbn8TLYz5L9qc",
+   "studio_disk": "~/work/mi/yt/clips (the Lightning Studio)",
+   "drive_ids": {
+    ".cache/clips/rescue_13_voices.wav": "1e5nuCOHwWW5JLgEXbZrGjnVUUqbQkObd"
+   },
+   "derived": ".cache/clips/rescue_13_voices.wav: the rescuers' voices without the channel's music. ffmpeg -ss 13.0 -t 5.0 -i <clip> -vn -ac 2 -ar 44100 rescue_13.wav, then python3 -m demucs --two-stems vocals -n htdemucs (the vocals stem)"
   },
   {
    "id": "C_xmarTgk-8XM",
@@ -223,7 +237,9 @@
    "credit_on_screen": "FRANCE 24",
    "used": "minute r5-r7: aerial (0:48.8-0:52.6)",
    "fetched": "Antigravity on the Studio (yt-dlp), research/r3/morocco_footage.md",
-   "drive_path": "Studio ~/work/mi/yt/clips (and the project .cache)"
+   "drive_path": "Studio/channels/Tarik Dante/ma-indar/work/assets/clips/10_b_moulay_brahim_f24_xmarTgk-8XM.mp4",
+   "drive_id": "179dg_G58dkYzfZ_HmX9uMguB6E2U7F6w",
+   "studio_disk": "~/work/mi/yt/clips (the Lightning Studio)"
   },
   {
    "id": "C_2zgSFNfB_sU",
@@ -236,7 +252,9 @@
    "credit_on_screen": "2M",
    "used": "minute r5-r7: dam, tents1, ksar (0:52.6-1:18.3)",
    "fetched": "Antigravity on the Studio (yt-dlp), research/r3/morocco_footage.md",
-   "drive_path": "Studio ~/work/mi/yt/clips (and the project .cache)"
+   "drive_path": "Studio/channels/Tarik Dante/ma-indar/work/assets/clips/06_c_ksar_el_kebir_2m_2zgSFNfB_sU.mp4",
+   "drive_id": "1rh77bYZZyw8BxR2euC29BUDvzMsYEUB1",
+   "studio_disk": "~/work/mi/yt/clips (the Lightning Studio)"
   },
   {
    "id": "M_black_marble_2016",
@@ -260,7 +278,9 @@
    "credit_on_screen": "TALAT N'YAAQOUB · PHOTO LUCYIN · CC BY-SA 4.0",
    "used": "minute r5-r7: talat (0:41.7-0:45.6)",
    "title": "Måjhons pår distrûtes Talate n Yacoube kimeres.jpg (Lucyin, 2023-09-30)",
-   "matched": "identified 2026-12-02 by an image hash against the Studio batch (~/work/mi/commons): exact match"
+   "matched": "identified 2026-12-02 by an image hash against the Studio batch (~/work/mi/commons): exact match",
+   "drive_id": "1ULk2Oi4eADsldk-tXWeCviQXw_PLO6ZJ",
+   "drive_path": "Studio/channels/Tarik Dante/ma-indar/work/assets/photos/talat.jpg"
   },
   {
    "id": "P_guelmim_tata_hespress",
@@ -269,7 +289,12 @@
    "source": "Hespress articles (see A047, A044)",
    "licence": "fair-use candidate (press photos, short, credited on screen); not a licence",
    "credit_on_screen": "HESPRESS",
-   "used": "minute r5-r7: guelmim, tata (0:19.8-0:26.0)"
+   "used": "minute r5-r7: guelmim, tata (0:19.8-0:26.0)",
+   "drive_ids": {
+    ".cache/photos/guelmim.jpg": "18zY2EotOJnDypzKrk8Dwfxe3KTR-SqsT",
+    ".cache/photos/tata.jpg": "1IbfOOYmZ1EoVwaJKAkP1tzuT03J3ZSFB"
+   },
+   "drive_path": "Studio/channels/Tarik Dante/ma-indar/work/assets/photos/ (guelmim.jpg, tata.jpg)"
   },
   {
    "id": "F_alexandria",

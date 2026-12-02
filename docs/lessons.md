@@ -237,3 +237,19 @@ music work. 28 onwards: picture, desks and tooling.
     session. Rule: a file that a command copies into every project holds nothing from one project; project data lives in
     the project. No mechanical check can tell a project's data from a general rule, so this one is for the deep review's
     reading.
+52. **The READ ME promised what nothing did** (found 2026-12-02, answering the user's "where I put my audio, and word
+    level transcript and direction script"). Two promises had nothing behind them. (1) A new video's folder filled from
+    the inbox: the READ ME and the guide called `input/` the user's, `docs/inbox.md` sent project input there, but no
+    command made a video's folders or moved anything, and `voiceover-intake` asked where the files were instead; reading
+    "input", the user thought they had to put files there themselves. (2) The bridge, "cleared afterwards": nothing
+    cleared it. In two days 86 transfer copies (335 MB) and 884 command files piled up, and three of Ma-Indar's news
+    clips were in Drive only as such copies (four more only on the Studio's disk). No check saw it: the docs agreed with
+    each other, and none was traced to what does the work. → `python -m editor.studio_layout project` makes a video's
+    folders and files the hand-over (inbox items moved, other files linked), and `voiceover-intake` runs it.
+    `bridge.get`/`put` delete their copy once used; `bridge.prune` clears older leftovers once a session (first run: 965
+    files, 251 MB), after the clips, the rescue voices and three photos were filed in `work/assets/` (md5-checked;
+    `assets.json` points to them, `editor/kit.py` fetches them on a new machine). Each Studio item in
+    `editor/studio_layout.py` names what keeps its promise (`kept_by`), and `selftest` fails when that is gone. Wider: a
+    promise to the user names what keeps it; the deep review traces the guide's promises (skill `deep-review`, step 6).
+    The same reading found one word with two meanings in the guide, "Studio" (the Lightning machine and the Drive
+    folder): it now says "Lightning Studio" for the machine.

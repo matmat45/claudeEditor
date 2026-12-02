@@ -42,6 +42,8 @@ staying on top. Channel taste belongs in the channel bible (`channels/`), not he
   for their work, their accounts and their privacy ("you are a bit overblown here, I can just ignore the emails").
 - They worry their own ideas might add confusion. When a part they asked for goes unused or overlaps another, say so
   plainly and propose merging or retiring it: a part is kept for its use, not because they asked for it.
+- They read names literally: a Drive folder called "input" looked like theirs to fill (2026-12-02). Name what they
+  see after what they do with it, and keep one name for one thing.
 
 ## Sensitivities (what they notice at once)
 - **Voice**: clipped words (the highest priority); metallic or robotic sound; breaths ("uncanny" on a dry voice);
@@ -245,6 +247,14 @@ voice session is the picture stage's own input.
   voice tool's first 18 commits; their lessons are in `docs/sound/score-attempts-2026.md`. Drive is untouched, but
   `rvc_project` must stay (Ma-Indar's originals; Studio links to them). Once the repo is gone, reword the brain's
   mentions of it (`README.md`, `AGENTS.md` current state, the Ma-Indar notes); GUIDE §5.
+- **Where do my files go?** (asked 2026-12-02): "where I put my audio, and word level transcript and direction script
+  i used with gemini. at first I thought I would use an input folder inside the project folder ... what happens to
+  other stuff I drop in inbox for whatever reason, does the inbox get cleared, or piled up, will they be moved
+  depending on notes or the brain's decision. what will be the expected impact on my drive storage?" → the inbox (or a
+  Drive link) is the one hand-over; **new project: …** makes the video's folder and moves the three files into its
+  input (`python -m editor.studio_layout project`; nothing did this before: lesson 52). Each inbox check empties it,
+  every item moved by its note or the agent's judgement, nothing deleted. Moves and links cost no space; Ma-Indar so
+  far 2.7 GB of 5 TB, a video roughly 5–15 GB. GUIDE §5, §8.
 - **Warm GPU window** (2026-12-02): asked whether to keep a GPU for up to 5 min between back-to-back builds (about
   0.1 units each time), they said "yes". On using all 3 Colab machines at once: "you decide the best"
   (`improve/backlog.json` → workflow.parallel-machines).

@@ -23,7 +23,7 @@ https://claude.ai/artifact/4gdXJD8e6a27nzUsp7vqHm (both private to the user). Dr
 | `renders/paced_v9.log.json` | current render log (copy map); v8 and `renders/history/` older logs |
 | `rounds/` | Review Desk state, feedback export (r5–r8), blind tests and chat feedback (r1–r4) |
 | `session/` | the voice session package (v9): the picture stage's input |
-| `picture/` | plates specs per version (`minute_r5..r7.json`, `test_r4.json`), the asset list with sources and licences (`assets.json`), stills r2–r3, the v1 cut (round 1, rejected; its engine was retired on 2026-12-02) |
+| `picture/` | plates specs per version (`minute_r5..r7.json`, `test_r4.json`), the asset list with sources and licences (`assets.json`; since 2026-12-02 every clip and photo has a Drive copy in `work/assets/`, fetched on a new machine by `python -m editor kit ma-indar`), stills r2–r3, the v1 cut (round 1, rejected; its engine was retired on 2026-12-02) |
 | `rounds/video/` | video desk rounds: round files, notes and ratings per round, shot lists, Hydrogen QA passes (`qa/`) |
 | `research/` | research jobs sent to Antigravity and their answers (footage, type, textures, QA) |
 | (archived) | score plans, palettes and sketch logs stayed in the re-pacer repo; Drive ids under `project.json → archive` |
