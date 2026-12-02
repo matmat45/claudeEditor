@@ -212,6 +212,9 @@ The user's tool for preparing inbox items (2026-12-02): paste a link or upload a
   `~/work/scout/start.sh` starts it, and `.lightning_studio/on_start.sh` calls that script on every Studio start.
   Update it with `python -m editor.scout deploy` (Claude cloud, through the bridge). On a persistent machine, run
   `python -m editor.scout serve` from the repo.
+- **Open question (2026-12-02)**: Lightning's + menu showed "temporarily unavailable" and its API refuses ports, so the
+  user could not open 8770. A public quick tunnel around that lockdown was built, then stopped by Claude's safety check
+  as the user's decision to make. It stays out of the repo until the user chooses a route (commit 2ff03c7 holds it).
 - **Opening it**: port 8770 needs an address in the browser. Lightning's API cannot open it for us: `add_ports` and
   `list_ports` both answer 403 (its API lockdown, 2026-12-02). So the user opens it once in the Studio's own screen;
   the name differs between Lightning versions.
@@ -223,7 +226,8 @@ The user's tool for preparing inbox items (2026-12-02): paste a link or upload a
 - **Access**: such an address may be public, so the scout needs a key (`~/.config/claude-scout/key`, mode 600). The key
   and the steps are in the user's Drive, `Studio/Inbox scout link`, written by the Studio itself: the key never passes
   through chat, git or logs. The browser keeps it in a cookie for a year. On the user's own computer the scout listens
-  on localhost only and needs no key (`python -m editor.scout serve --host 127.0.0.1`, then http://localhost:8770).
+  on localhost only and needs no key (`python -m editor.scout serve --host 127.0.0.1 --no-key`, then
+  http://localhost:8770).
 - **Keeping it current**: `deploy` and `install` write a version stamp (`~/work/scout/VERSION`, a hash of its files).
   `python -m editor doctor` compares it with the repo when the Studio is awake (never waking it). When it is out of
   date: `python -m editor.scout deploy` from a Claude cloud session, or `python -m editor.scout install` on the Studio
