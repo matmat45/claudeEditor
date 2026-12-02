@@ -78,6 +78,32 @@ backs off and retries (2–32 s); the bridge polls less often as a command runs 
 project and OAuth client of the user's own: the quota becomes theirs alone. That is the user's call
 (`improve/backlog.json` → workflow.own-drive-quota).
 
+**Own client (the user agreed 2026-12-02: "yes sure")**: `pacer/drive_auth.py`. Once signed in, every Drive call on
+that machine uses the user's own quota.
+- **The user's part**, about 5 minutes, at console.cloud.google.com, signed in with their Google account:
+  1. Create a project (for example "Tarik Studio").
+  2. *APIs & Services → Library*: find **Google Drive API** and press **Enable**.
+  3. *Google Auth Platform* (the OAuth consent screen): **Get started**. Enter an app name and a support email (theirs).
+     Audience: **Personal** if it is offered (only their account; no review, no warning, no expiry). Otherwise
+     **External**, then *Audience* → **Publish app**. In "Testing" a sign-in expires after 7 days; once published it
+     does not, and the sign-in shows Google's "unverified app" screen once (Advanced → continue), which is expected for
+     a personal tool.
+  4. *Clients* → **Create client** → type **Desktop app** → **Create** → **Download JSON**.
+  5. Drop that JSON file in the Drive inbox and say so in chat. The agent files it privately on the machine; the user
+     can delete the Drive copy afterwards.
+- **The agent's part**:
+  1. Fetch the JSON (gcloud still works for that), then run
+     `python -m pacer.drive_auth start --client <json>`, which prints a link.
+  2. The user opens it and approves. The browser then lands on a page that cannot load (`127.0.0.1`): that is
+     expected. The user copies that page's address into chat once; it is a one-time code, useless without this
+     machine's PKCE secret.
+  3. Run `python -m pacer.drive_auth finish "<address>"`.
+  4. Then sign in the Studio the same way, by copying `~/.config/claude-drive/` there through the bridge, and switch
+     `bridge/studio_bridge.py` and the inbox scout to it. The scout already uses `pacer/drive.py`; the bridge needs the
+     same three lines in its `token()`.
+
+  `python -m pacer.drive_auth status` says which sign-in is in use.
+
 Inputs, archive, assets and deliverables live in the user's Drive; `project.json → drive` holds the folder ids.
 - **Cloud container** (signed in once per container, by the user):
   1. `mkfifo /tmp/code.fifo; exec 3<>/tmp/code.fifo` then, in the background,
@@ -179,6 +205,24 @@ certain gpu might not be available, but you need to keep trying if waiting for i
   now). The GPU is requested after the type layer so it never waits idle.
 - **Picture builds**: `python -m editor.plates <spec> --draft --gpu` (below, Rendering). Each new open-source tool gets
   a script under `colab/` and a library entry (`AGENTS.md` → extending the toolbox).
+
+## The inbox scout (on the Studio; `editor/scout.py`)
+The user's tool for preparing inbox items (2026-12-02): paste a link or upload a file, mark it on the desk, press Send.
+- **Runs** on the Studio from `~/work/scout/app` (a copy of the repo), port 8770, items in `~/work/scout/items`.
+  `~/work/scout/start.sh` starts it, and `.lightning_studio/on_start.sh` calls that script on every Studio start.
+  Update it with `python -m editor.scout deploy` (Claude cloud, through the bridge). On a persistent machine, run
+  `python -m editor.scout serve` from the repo.
+- **Access**: Lightning's Port viewer (a Studio plugin) gives port 8770 an address. That address may be public, so the
+  scout needs a key (`~/.config/claude-scout/key`, 600). The key and the steps are in the user's Drive,
+  `Studio/Inbox scout link`, written by the Studio itself; the key never passes through chat, git or logs. The browser
+  keeps it in a cookie for a year.
+- **Links**: yt-dlp, with no cookies, no logins and no bot-check workarounds. YouTube and Shorts were tested
+  2026-12-02 (a 41 s video was ready in about 60 s). Facebook reels, Instagram and TikTok go through yt-dlp's own
+  support, untested yet. When a site refuses, the tool asks for the file.
+- **Sleep**: the Studio still sleeps when idle; while the user works in the scout its traffic counts as use (Lightning
+  docs). After a wake the scout starts by itself.
+- **Send**: the package is built once and the upload retries a busy Drive every minute; a second Send only uploads.
+  The full flow was tested on the Studio into a test folder (which was deleted afterwards).
 
 ## Antigravity CLI (delegation, when the session is not Antigravity itself)
 The user's Antigravity CLI (Google sign-in) gives access to Gemini models: image generation, and fast models such as

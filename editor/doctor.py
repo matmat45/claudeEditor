@@ -134,6 +134,13 @@ def doctor(online=False):
         drive, _ = _run(['gcloud', 'auth', 'print-access-token'], env)
     have['drive'] = drive
     line(drive, 'Google Drive (gcloud sign-in)', '' if drive else 'sign in once per machine: docs/environment.md → Google Drive')
+    try:                                    # the user's own OAuth client: their own Drive quota (pacer/drive_auth.py)
+        import sys as _s; _s.path.insert(0, REPO)
+        from pacer import drive_auth
+        own = os.path.exists(drive_auth.TOKEN)
+        line(own, 'Drive on your own client (own quota)', '' if own else 'not yet: docs/environment.md → Google Drive → own client')
+    except Exception:                       # noqa: BLE001
+        pass
     # Colab GPUs (google-colab-cli): signed in when `colab usage` answers; also stop machines left running (they cost units idle)
     try:
         from . import colab_gpu as CG
@@ -196,6 +203,27 @@ def doctor(online=False):
     print('\nNext: ask the user only for what the current task needs (docs/environment.md). Then `python -m editor status`.')
 
 
+def deep_review_due(days_due=21, rounds_due=5):
+    """days and review rounds since the last deep review (the last dated heading of docs/health.md → audit log)"""
+    import datetime, re, subprocess
+    txt = open(os.path.join(REPO, 'docs', 'health.md'), encoding='utf-8').read()
+    log = txt.split('## Audit log', 1)[-1]
+    dates = re.findall(r'^### (20\d\d-\d\d-\d\d)', log, re.M)
+    if not dates:
+        return 'deep review: none recorded yet → skill deep-review'
+    last = max(dates); days = (datetime.date.today() - datetime.date.fromisoformat(last)).days
+    rounds = 0
+    try:
+        out = subprocess.run(['git', '-C', REPO, 'log', '--diff-filter=A', '--name-only', '--format=%cs', f'--since={last}T23:59:59',
+                              '--', 'projects/*/rounds/*notes_r*.json', 'projects/*/rounds/video/notes_r*.json'], capture_output=True, text=True).stdout
+        rounds = len({l for l in out.splitlines() if l.endswith('.json')})
+    except Exception:
+        pass
+    due = days >= days_due or rounds >= rounds_due
+    return (f'deep review: last {last} ({days} days, {rounds} review round(s) since)'
+            + ('  → due: open a fresh session at the highest reasoning level and ask for the deep review' if due else ''))
+
+
 def status():
     rows = []
     for pj in sorted(glob.glob(os.path.join(REPO, 'projects', '*', 'project.json'))):
@@ -212,6 +240,10 @@ def status():
         print(f"   next:  {st.get('next', '—')}")
         for k, u in desks.items():
             print(f"   {k}: {u}")
+    try:                                    # the deep review rhythm (docs/health.md → deep reviews)
+        print('■ ' + deep_review_due())
+    except Exception:                       # noqa: BLE001
+        pass
     try:                                    # practice drills (practice/README.md)
         from .practice import summary
         sm = summary()

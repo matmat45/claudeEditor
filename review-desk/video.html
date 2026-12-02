@@ -231,7 +231,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <div class="wrap">
   <header class="top">
     <div>
-      <div class="eyebrow">Video review desk</div>
+      <div class="eyebrow" id="eyebrow">Video review desk</div>
       <h1><span id="pname">Loading…</span><span class="latin" id="plat"></span></h1>
     </div>
     <div class="round">
@@ -347,7 +347,7 @@ const S = { cfg:null, track:null, fps:30, dur:0, vw:16, vh:9, peaks:null, hi:nul
   span:16, mode:'scrub', scrubT:null, pointers:new Map(), pinch:null, gesture:null,
   composerOpen:false, cTags:new Set(), cT:0, cT2:null, cShot:null, cShotFixed:false,
   tool:'watch', color:'red', draft:null, stroke:null, showInk:true, noteNo:new Map(), seeking:false, pendingSeek:null };
-const TAGS=['Drags','Too fast','Cut timing','Wrong visual','Text','Motion','Look','Sound','Love it','Idea'];
+let TAGS=['Drags','Too fast','Cut timing','Wrong visual','Text','Motion','Look','Sound','Love it','Idea'];   // review.json `tags` overrides (the inbox scout)
 const ICON={ watch:'<path d="M5 4l13 7-6 1.6L9.5 19z"/>', box:'<rect x="4" y="6" width="16" height="12" rx="1"/>', ellipse:'<ellipse cx="12" cy="12" rx="8.5" ry="6.5"/>',
   arrow:'<path d="M5 19L19 5M10 5h9v9"/>', pen:'<path d="M4 17c3-6 5 2 8-4s5-3 8-6"/>', pin:'<circle cx="12" cy="10" r="5"/><path d="M12 15v6"/>' };
 const TOOLS=[['watch','Watch','V','Click the picture to play or pause (V)'],['box','Box','B','Draw a box (B)'],['ellipse','Circle','O','Draw a circle or oval (O)'],
@@ -355,7 +355,7 @@ const TOOLS=[['watch','Watch','V','Click the picture to play or pause (V)'],['bo
 const COLORS=[['red','Red'],['yellow','Yellow'],['cyan','Cyan'],['white','White']];
 const KIND_TOK={ title:'--k-a', text:'--k-a', archive:'--k-b', photo:'--k-b', broll:'--k-c', footage:'--k-c', motion:'--k-d', map:'--k-d', graphic:'--k-d', ai:'--k-e', reference:'--k-f' };
 const kTok = k => KIND_TOK[k] || '--k-f';
-const VOPTS=[['keep','Feels right'],['shorter','Too long'],['longer','Too short'],['replace','Wrong visual']];
+let VOPTS=[['keep','Feels right'],['shorter','Too long'],['longer','Too short'],['replace','Wrong visual']];   // review.json `verdicts` overrides
 const ZMIN=0.25, ZMAX=180;
 
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -829,7 +829,8 @@ let trackTok=0;
 function renderTrackBar(){ const T=S.cfg.tracks, bar=$('trackBar'); bar.hidden=T.length<2; if (T.length<2) return;
   bar.replaceChildren(...T.map(tr=>el('button',{'aria-pressed':String(tr.id===S.track.id),title:tr.label,onclick:()=>{ if (tr.id!==S.track.id) loadTrack(tr,true); }},tr.short||tr.label))); }
 function progress(got,total){ $('loadMsg').textContent=`Loading the video… ${(got/1e6).toFixed(1)} of ${(total/1e6).toFixed(1)} MB`; $('loadBar').style.width=Math.min(100,got/total*100).toFixed(1)+'%'; }
-async function videoURL(tr){ if (S.blobs.has(tr.id)) return S.blobs.get(tr.id); const V=tr.video; const total=V.bytes||1; let got=0; const bufs=[];
+async function videoURL(tr){ if (tr.video&&tr.video.stream) return tr.video.stream;   // long sources stream (the server answers byte ranges)
+  if (S.blobs.has(tr.id)) return S.blobs.get(tr.id); const V=tr.video; const total=V.bytes||1; let got=0; const bufs=[];
   for (const p of V.parts){ const r=await fetch(p); if (!r.ok) throw new Error('HTTP '+r.status+' for '+p);
     if (r.body&&r.body.getReader){ const rd=r.body.getReader(); for(;;){ const {done,value}=await rd.read(); if (done) break; bufs.push(value); got+=value.length; progress(got,total); } }
     else { const b=new Uint8Array(await r.arrayBuffer()); bufs.push(b); got+=b.length; progress(got,total); } }
@@ -853,7 +854,9 @@ async function loadTrack(tr,keepTime,atTime){ const tok=++trackTok; const t=atTi
 /* ---------- boot ---------- */
 (async function boot(){
   try { const cfg=await (await fetch('review.json')).json(); S.cfg=cfg;
-    $('pname').textContent=cfg.project; $('plat').textContent=cfg.projectLatin||''; $('roundN').textContent='Round '+cfg.round.n; $('roundT').textContent=cfg.round.title;
+    $('pname').textContent=cfg.project; $('plat').textContent=cfg.projectLatin||''; $('roundN').textContent=cfg.round.label||('Round '+cfg.round.n); $('roundT').textContent=cfg.round.title;
+    if (Array.isArray(cfg.tags)) TAGS=cfg.tags; if (Array.isArray(cfg.verdicts)) VOPTS=cfg.verdicts; if (cfg.eyebrow) $('eyebrow').textContent=cfg.eyebrow;
+    for (const L of (cfg.links||[])) $('store').before(el('a',{class:'chip',href:L.href,text:L.label}));
     zoomTo(S.span); setMode('scrub'); setTool('watch'); setColor('red');
     loadTrack(cfg.tracks[0],false); }
   catch(e){ const b=$('dbBanner'); b.hidden=false; b.textContent='This round’s files didn’t load. Reload the page; if it keeps happening, tell Claude in chat.'; }

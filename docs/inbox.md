@@ -11,12 +11,26 @@ never organises. Agreed with the user on 2026-12-01 ("I am just trying to unders
   - nothing in Drive, one line in chat instead ("dropped the clip, love the map move at 0:40").
 - What helps in a note (any part is enough): what you like about it; timestamps; which channel it is for (default: the
   channel we are working on); **where it came from**, if it is meant to be used in a video (needed to check the licence).
-- No need to say whether it is a reference, an example or a library asset: the agent decides and says so.
+- No need to say whether it is a reference, an example or a library asset: the agent decides and says so. One word
+  in the note helps and settles it: **reference** (taste: style, pacing, sound), **practice** (learn to do this),
+  **tutorial** (learn from what they explain), **use** (material for a video), plus a project or channel if it is
+  for one.
+- **The inbox scout** (on the Studio; your private link is in Drive: `Studio/Inbox scout link`). It is the quick way
+  for long videos, links (YouTube, Shorts, Facebook reels, Instagram, TikTok …), pictures and sounds. Mark moments and
+  sections, draw on frames, rate shots, pick what it is for, and press Send to inbox. Only the parts you marked
+  travel, as a folder `<date>_<title>/` with `note.json`.
 
 ## What the agent does
 1. **When**: at the start of every session (the `session-start` skill lists the inbox) and whenever the user says "check
    the inbox". Nothing watches the inbox between sessions: no agent runs then, and Drive sign-ins end with the machine.
-2. **Classify** each item, with the channel it serves (default: the active channel; ask only if it really matters):
+2. **Scout packages first**: a folder with `note.json` came from the inbox scout. Read `note.json` (or `note.md`)
+   first: it has the intent, the project, each note with times, tags and words, the clips (1 s handles, with motion
+   and sound curves) and the drawn frames. Do not re-watch the whole source. Act on the intent:
+   - practice or tutorial → a drill;
+   - reference → `add-reference`;
+   - use → an asset with its licence;
+   - sharing → file it and learn what can be learned.
+3. **Classify** each item, with the channel it serves (default: the active channel; ask only if it really matters):
    - **reference**: a whole video, sequence or track the user admires → measured, `references/<kind>/` + the Drive copy in
      `Studio/references/` (skill `add-reference`);
    - **example**: one specific move or technique to adapt (a transition, a title animation, a code snippet) → a library
@@ -28,9 +42,9 @@ never organises. Agreed with the user on 2026-12-01 ("I am just trying to unders
    - **asset**: raw material to use in videos (footage, texture, sound, font, LUT) → `Studio/library/<type>/` + a catalog
      entry with source and licence; without a usable licence it is filed as a reference only, and the user is told.
    - **project input** (a script, a take) → `channels/<channel>/<project>/input/`.
-3. **Learn**: provisional rules in the channel bible, library entries, measured values (`docs/learning-loop.md`).
-4. **Clear the inbox**: every item is moved (never deleted) to its home; the note travels with it.
-5. **Report** in a few lines: what each item became, where it lives, what was learned, any licence problem.
+4. **Learn**: provisional rules in the channel bible, library entries, measured values (`docs/learning-loop.md`).
+5. **Clear the inbox**: every item is moved (never deleted) to its home; the note travels with it.
+6. **Report** in a few lines: what each item became, where it lives, what was learned, any licence problem.
 
 ## Channels
 Every filed item records the channel(s) it serves (`channel(s)` in references, `channels` in the catalog). Items can be

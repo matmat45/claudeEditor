@@ -231,10 +231,28 @@ def check_code(problems, files):
                 problems.append(f'code: {f} does not compile (line {e.lineno}: {e.msg})')
 
 
+def check_library(problems):
+    """catalog entries point at code that exists; every source that needs a key is one the doctor knows"""
+    cat = os.path.join(REPO, 'library', 'catalog.json')
+    for e in json.load(open(cat, encoding='utf-8')) if os.path.exists(cat) else []:
+        if e.get('status') == 'retired':
+            continue
+        for tok in re.findall(r'(?:^|[\s,;(])((?:editor|colab|score|pacer|motion|bridge)/[\w./-]+\.(?:py|tsx|ts|json))', e.get('where') or ''):
+            if not os.path.exists(os.path.join(REPO, tok)):
+                problems.append(f"library: {e['id']} points at {tok}, which does not exist")
+    src = os.path.join(REPO, 'library', 'sources.json')
+    if os.path.exists(src):
+        doctor = open(os.path.join(REPO, 'editor', 'doctor.py'), encoding='utf-8').read()
+        for x in json.load(open(src, encoding='utf-8')).get('sources', []):
+            for k in re.findall(r'api_key:(\w+)', x.get('access') or ''):
+                if f"'{k}'" not in doctor:
+                    problems.append(f"sources: {x['id']} needs {k}, which the doctor does not list (editor/doctor.py → CREDS)")
+
+
 def run(quick=False, fix=False):
     problems = []; files = tracked()
     check_paths(problems); check_commands(problems); check_json(problems, files); check_skills(problems, fix)
-    check_stale(problems, quick); check_privacy(problems, files); check_code(problems, files)
+    check_stale(problems, quick); check_privacy(problems, files); check_code(problems, files); check_library(problems)
     return problems
 
 

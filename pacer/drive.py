@@ -5,7 +5,7 @@ Sign-in (once per container):  gcloud auth login --enable-gdrive-access --no-lau
 QUIRK: this cloud environment presets CLOUDSDK_AUTH_ACCESS_TOKEN to a proxy placeholder that Drive rejects (401);
 the real token is printed with that variable removed (done here).
 """
-import json, os, random, subprocess, time, urllib.error, urllib.parse, urllib.request
+import json, os, random, shutil, subprocess, time, urllib.error, urllib.parse, urllib.request
 
 API = 'https://www.googleapis.com/drive/v3/files'
 UP = 'https://www.googleapis.com/upload/drive/v3/files'
@@ -13,11 +13,19 @@ _TOK = {'v': None, 't': 0.0}
 
 
 def token():
-    """an access token from gcloud, reused for 20 min (tokens last an hour; spawning gcloud per call was slow)"""
+    """an access token: the user's own OAuth client when this machine has signed in with it (their own quota,
+    pacer/drive_auth.py), else gcloud's, reused for 20 min (tokens last an hour; spawning gcloud per call was slow)"""
+    from . import drive_auth
+    own = drive_auth.access_token()
+    if own:
+        return own
     if _TOK['v'] and time.time() - _TOK['t'] < 1200:
         return _TOK['v']
     env = dict(os.environ); env.pop('CLOUDSDK_AUTH_ACCESS_TOKEN', None)
-    _TOK['v'] = subprocess.run(['gcloud', 'auth', 'print-access-token'], env=env, capture_output=True, text=True, check=True).stdout.strip()
+    exe = shutil.which('gcloud') or os.path.expanduser('~/google-cloud-sdk/bin/gcloud')   # the Studio keeps its own install
+    if not os.environ.get('CLOUDSDK_CONFIG') and os.path.isdir(os.path.expanduser('~/.gcloud')):
+        env['CLOUDSDK_CONFIG'] = os.path.expanduser('~/.gcloud')                          # ... and its own sign-in
+    _TOK['v'] = subprocess.run([exe, 'auth', 'print-access-token'], env=env, capture_output=True, text=True, check=True).stdout.strip()
     _TOK['t'] = time.time()
     return _TOK['v']
 
@@ -38,6 +46,8 @@ def _urlopen(req, tries=6):
             quota = e.code == 403 and any(w in body for w in ('Quota exceeded', 'rateLimitExceeded', 'userRateLimitExceeded'))
             if e.code == 401 and k == 0:             # an expired cached token: fetch a fresh one once
                 _TOK['v'] = None
+                from . import drive_auth
+                drive_auth.reset()
                 if req.has_header('Authorization'):
                     req.add_header('Authorization', 'Bearer ' + token())
                 continue

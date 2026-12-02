@@ -27,12 +27,12 @@ SHIM = r"""
   const docsOf = name => Object.entries(snap.c[name] || {}).map(([id, d]) => ({id, data: () => d}));
   function emit(){ for (const s of subs) { try { s.cb({docs: docsOf(s.name), metadata: {fromCache: false}}); } catch(e) {} } }
   async function pull(force){
-    try { const r = await fetch('/__db?rev=' + (force ? -1 : snap.rev)); const j = await r.json();
+    try { const r = await fetch('__db?rev=' + (force ? -1 : snap.rev)); const j = await r.json();
       if (j.rev !== snap.rev) { snap = j; emit(); } }
     catch(e) { for (const s of subs) if (s.err) s.err({code: 'offline'}); }
   }
   async function write(ops){
-    const r = await fetch('/__db', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(ops)});
+    const r = await fetch('__db', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(ops)});
     if (!r.ok) throw new Error('save failed'); const j = await r.json(); await pull(true); return j;
   }
   function docRef(path){

@@ -74,6 +74,35 @@ Freesound …), sources without APIs (public-domain archives, the web through Pl
 long each sign-in lasts: `docs/environment.md`. The orchestrating agent keeps the creative calls and checks delegated
 work before the user sees it. When you *are* Antigravity, do directly what this repo would delegate to its CLI.
 
+**Delegation by agent.** The roles stay the same whoever runs; only the means change:
+
+| work | Claude Code in a cloud session | Antigravity (an orchestrator such as Neon) |
+|---|---|---|
+| taste, briefs, choreography, final checks | itself | the orchestrator itself |
+| bulk labour: research, YouTube, footage logs, QA passes | `agy -p` with Hydrogen on the Studio, in parallel (`editor/agy_research.py`) | its own Hydrogen subagents, in parallel |
+| image generation | `agy`'s image generator through the Studio | built in |
+| installs, big libraries, an open network | the user's Studio, through the bridge | the machine it runs on |
+| GPU jobs | Colab CLI | Colab CLI |
+| Review Desks | claude.ai artifacts | `python -m editor desk serve` |
+
+Delegated work is checked before the user sees it: a fast model's claims are verified on the frame or the file
+(lesson 43).
+
+**One brain, any agent.** Work can start in Claude and continue in Antigravity, or the other way round. The brain is
+`main` on GitHub plus the user's Drive, never one agent's memory:
+1. At the start, get the latest `main` (skill `session-start`). Antigravity needs GitHub access on its machine once:
+   `gh auth login`, done by the user when asked.
+2. One agent at a time on a project. Before switching, the current agent finishes its checkpoint (commit, merge).
+3. Every checkpoint lands in `main` (a pull request merged by the agent, or a direct push where there is no PR
+   tooling), with the learning steps done: they are what the next agent reads.
+4. What git does not hold:
+   - notes on a claude.ai desk (Claude saves them to `rounds/` when it processes a round);
+   - caches (rebuilt);
+   - sign-ins (per machine);
+   - the Studio's libraries.
+
+   `docs/desks.md` covers a round left open across agents.
+
 ## Extending the toolbox
 Production will need tools that are not here yet: open-source models on a Colab GPU (image to 3D, depth, relighting,
 upscaling, interpolation, stem separation, voice and sound models), new APIs, new techniques. The user does not plan for
@@ -105,11 +134,12 @@ reuses it in minutes.
 | `colab/` | the jobs that run on Colab machines: `render_job.py` (plates on a GPU), `depth_job.py` (depth maps), `drive_io.py` |
 | `bridge/` | the Studio bridge, for Claude cloud sessions only (`docs/environment.md` → which machine am I on) |
 | `practice/` | practice drills: techniques the user likes, studied by imitation until we can do them, filed as technique cards (`practice/README.md`) |
+| `editor/scout.py`, `review-desk/scout.html` | the inbox scout on the Studio: the user marks links, videos, pictures and sounds, and sends compact notes to the Drive inbox (`docs/inbox.md`) |
 | `review-desk/` | the two Review Desks (claude.ai artifacts with a notes database): `audio.html`, `video.html` |
 | `projects/<p>/` | one folder per video: `project.json` (channel, sources, Drive, desks, **status**), README (history), data, edits, rounds, session |
 | `channels/` | one style bible per YouTube channel; `_default/` until the user starts one |
 | `references/` | what the user admires (pacing transcripts, edits, sound), measured, with their words |
-| `library/` | curated reusables (methods, code pieces, assets in Drive) with status proven / trial / retired |
+| `library/` | curated reusables (`catalog.json`: methods, recipes, techniques, tools and pipelines, with status proven / trial / retired) and the registry of material sources (`sources.json`: licence, access, best for) |
 | `studio.json` | the Google Drive layout (`Studio/`: inbox, channels/<channel>/<project>, library, references): folder ids |
 | `docs/workflow.md` | the stages, commands, checkpoints, what to show the user |
 | `docs/user-profile.md` | who you work for: decisions, words, sensitivities, vision |
@@ -135,7 +165,8 @@ reuses it in minutes.
 | `video-review-round` | publish a cut / process video desk notes and marks |
 | `learn-from-feedback` | after every round or decision: knowledge, library status, channel bible |
 | `add-reference` | the user shares a video, transcript or sound they like |
-| `practice` | the user wants a technique learned: "learn this", "can you do this?", "replicate it", or practice mode |
+| `practice` | the user wants a technique learned: "learn this", "can you do this?", "replicate it", a tutorial to learn from, or practice mode |
+| `deep-review` | the user asks for a deep review, or `status` says one is due (after a project, or every few weeks): at the highest reasoning level |
 
 Review Desks are published with Claude's Artifact tools. An agent without them (Antigravity, Gemini CLI, Codex)
 serves the same desk from its own machine: `python -m editor desk serve <p>` (the user opens the printed link; notes,
