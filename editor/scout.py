@@ -666,14 +666,17 @@ H=/teamspace/studios/this_studio; [ -d $H ] || H=$HOME
 cd $H/work/scout/app
 [ -x $H/google-cloud-sdk/bin/gcloud ] && export PATH=$H/google-cloud-sdk/bin:$PATH && export CLOUDSDK_CONFIG=$H/.gcloud
 if [ -f $H/work/scout/server.pid ] && kill -0 "$(cat $H/work/scout/server.pid)" 2>/dev/null; then kill "$(cat $H/work/scout/server.pid)"; sleep 1; fi
+# anything else still on the port (an older copy whose pid was not recorded) goes too
+P=$(ss -ltnpH 'sport = :8770' 2>/dev/null | grep -o 'pid=[0-9]*' | cut -d= -f2 | sort -u); [ -n "$P" ] && kill $P && sleep 1
 setsid nohup python3 -m editor.scout serve --port 8770 --host 0.0.0.0 > $H/work/scout/server.log 2>&1 < /dev/null &
 echo $! > $H/work/scout/server.pid
 S
 chmod +x $H/work/scout/start.sh
 OS=$H/.lightning_studio/on_start.sh
 if [ -f $OS ] && ! grep -q 'work/scout/start.sh' $OS; then printf '\n# inbox scout (claudeEditor)\n[ -x %s/work/scout/start.sh ] && %s/work/scout/start.sh\n' $H $H >> $OS; fi
-$H/work/scout/start.sh; sleep 3
+$H/work/scout/start.sh; sleep 4
 tail -3 $H/work/scout/server.log; curl -s -o /dev/null -w "local check: HTTP %{http_code}\n" http://127.0.0.1:8770/
+echo "listening: $(ss -ltnpH 'sport = :8770' 2>/dev/null | grep -o 'pid=[0-9]*' | tr '\n' ' ') recorded: $(cat $H/work/scout/server.pid)"
 [ -x $H/google-cloud-sdk/bin/gcloud ] && export PATH=$H/google-cloud-sdk/bin:$PATH && export CLOUDSDK_CONFIG=$H/.gcloud
 cd $H/work/scout/app && python3 -m editor.scout link
 '''
@@ -720,6 +723,7 @@ def install(port=8770):
 H={H}; cd {REPO}
 [ -x $H/google-cloud-sdk/bin/gcloud ] && export PATH=$H/google-cloud-sdk/bin:$PATH && export CLOUDSDK_CONFIG=$H/.gcloud
 if [ -f $H/work/scout/server.pid ] && kill -0 "$(cat $H/work/scout/server.pid)" 2>/dev/null; then kill "$(cat $H/work/scout/server.pid)"; sleep 1; fi
+P=$(ss -ltnpH 'sport = :{port}' 2>/dev/null | grep -o 'pid=[0-9]*' | cut -d= -f2 | sort -u); [ -n "$P" ] && kill $P && sleep 1
 setsid nohup {sys.executable} -m editor.scout serve --port {port} --host {host}{'' if studio else ' --no-key'} > $H/work/scout/server.log 2>&1 < /dev/null &
 echo $! > $H/work/scout/server.pid
 ''')
