@@ -1,0 +1,333 @@
+{
+ "what": "Where material comes from: every source we use or have vetted, with its licence terms, how to reach it (no key, an API key, manual, through Antigravity), what it is best for and what to avoid. Read it by need before searching; add a source the first time it is used or vetted (licence checked on its own terms page). library/README.md → sources.",
+ "sources": [
+  {
+   "id": "wikimedia-commons",
+   "name": "Wikimedia Commons",
+   "url": "https://commons.wikimedia.org",
+   "kinds": [
+    "photo",
+    "video",
+    "audio",
+    "map",
+    "document"
+   ],
+   "licence": "per file (public domain, CC0, CC BY, CC BY-SA …)",
+   "attribution": "as each file says; CC BY-SA means share-alike",
+   "commercial_ok": "per file",
+   "access": "none (API; send a descriptive User-Agent)",
+   "quality": "high, original resolution",
+   "best_for": "real photos of places and events, historic material",
+   "avoid": "NC or unclear files",
+   "status": "proven",
+   "used_in": [
+    "ma-indar: Talat (Lucyin, CC BY-SA 4.0), Ourika (Fathzer, CC BY-SA 2.0)"
+   ]
+  },
+  {
+   "id": "openverse",
+   "name": "Openverse",
+   "url": "https://openverse.org",
+   "kinds": [
+    "photo",
+    "audio"
+   ],
+   "licence": "per item (CC, public domain)",
+   "attribution": "per item",
+   "commercial_ok": "filter: commercial use",
+   "access": "none (API)",
+   "quality": "mixed",
+   "best_for": "searching many CC sources at once",
+   "avoid": "taking its licence label without opening the source page",
+   "status": "candidate",
+   "used_in": []
+  },
+  {
+   "id": "internet-archive",
+   "name": "Internet Archive",
+   "url": "https://archive.org",
+   "kinds": [
+    "video",
+    "audio",
+    "photo",
+    "document"
+   ],
+   "licence": "varies per item",
+   "attribution": "per item",
+   "commercial_ok": "per item",
+   "access": "none",
+   "quality": "mixed; archive film",
+   "best_for": "archive footage, old broadcasts, public-domain films",
+   "avoid": "items without a clear rights statement",
+   "status": "candidate",
+   "used_in": []
+  },
+  {
+   "id": "nasa",
+   "name": "NASA (images.nasa.gov, Earth Observatory, SVS)",
+   "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+   "kinds": [
+    "photo",
+    "video",
+    "map"
+   ],
+   "licence": "generally not copyrighted (public domain); logos, identifiable people and third-party material have limits",
+   "attribution": "credit requested",
+   "commercial_ok": "yes, without implying endorsement",
+   "access": "none",
+   "quality": "very high",
+   "best_for": "Earth from space, night lights (Black Marble), satellite views, space",
+   "avoid": "the NASA logo; implying endorsement",
+   "status": "proven",
+   "used_in": [
+    "ma-indar: Black Marble 2016 night maps (graded in code)"
+   ]
+  },
+  {
+   "id": "loc-nara-europeana",
+   "name": "Library of Congress, US National Archives, Europeana",
+   "url": "https://www.loc.gov",
+   "kinds": [
+    "photo",
+    "video",
+    "document",
+    "map"
+   ],
+   "licence": "rights statement per item",
+   "attribution": "per item",
+   "commercial_ok": "per item",
+   "access": "none (APIs)",
+   "quality": "archival, often high",
+   "best_for": "historic photos, documents, maps",
+   "avoid": "items marked \"rights advisory\"",
+   "status": "candidate",
+   "used_in": []
+  },
+  {
+   "id": "pexels",
+   "name": "Pexels",
+   "url": "https://www.pexels.com",
+   "kinds": [
+    "video",
+    "photo"
+   ],
+   "licence": "Pexels License: free, no attribution required; do not sell unaltered copies; care with identifiable people and brands",
+   "attribution": "not required (logged anyway)",
+   "commercial_ok": "yes",
+   "access": "api_key:PEXELS_API_KEY",
+   "quality": "high, stock look",
+   "best_for": "generic b-roll that real archive cannot give (textures of daily life, establishing shots)",
+   "avoid": "hero shots: stock reads as stock (lesson 41)",
+   "status": "candidate",
+   "used_in": []
+  },
+  {
+   "id": "pixabay",
+   "name": "Pixabay",
+   "url": "https://pixabay.com",
+   "kinds": [
+    "video",
+    "photo",
+    "audio",
+    "music"
+   ],
+   "licence": "Pixabay Content License",
+   "attribution": "not required (logged anyway)",
+   "commercial_ok": "yes, with its restrictions",
+   "access": "api_key:PIXABAY_API_KEY",
+   "quality": "mixed",
+   "best_for": "sound effects, plain b-roll",
+   "avoid": "music (stock tracks are retired for Tarik Dante)",
+   "status": "candidate",
+   "used_in": []
+  },
+  {
+   "id": "freesound",
+   "name": "Freesound",
+   "url": "https://freesound.org",
+   "kinds": [
+    "audio"
+   ],
+   "licence": "per file: CC0, CC BY, CC BY-NC",
+   "attribution": "CC BY: credit line in the description",
+   "commercial_ok": "CC0 and CC BY only (never NC on a monetised video)",
+   "access": "api_key:FREESOUND_API_KEY",
+   "quality": "mixed to excellent field recordings",
+   "best_for": "ambiences, foley, real recorded sound",
+   "avoid": "NC files",
+   "status": "candidate",
+   "used_in": []
+  },
+  {
+   "id": "texturelabs",
+   "name": "Texturelabs",
+   "url": "https://texturelabs.org",
+   "kinds": [
+    "texture"
+   ],
+   "licence": "free for commercial use in projects; no redistribution as textures",
+   "attribution": "not required",
+   "commercial_ok": "yes",
+   "access": "manual download (Antigravity fetches)",
+   "quality": "high, real scans",
+   "best_for": "paper, film, dust, light: real surfaces under effects made in code",
+   "avoid": "using them as the effect itself (effects are made in code, lesson 41)",
+   "status": "trial",
+   "used_in": [
+    "ma-indar: r3 stills, real textures"
+   ]
+  },
+  {
+   "id": "polyhaven",
+   "name": "Poly Haven",
+   "url": "https://polyhaven.com",
+   "kinds": [
+    "texture",
+    "hdri",
+    "3d"
+   ],
+   "licence": "CC0",
+   "attribution": "not required",
+   "commercial_ok": "yes",
+   "access": "none (API)",
+   "quality": "very high",
+   "best_for": "scanned materials, HDR light, 3D props",
+   "avoid": "",
+   "status": "candidate",
+   "used_in": []
+  },
+  {
+   "id": "ambientcg",
+   "name": "ambientCG",
+   "url": "https://ambientcg.com",
+   "kinds": [
+    "texture",
+    "hdri"
+   ],
+   "licence": "CC0",
+   "attribution": "not required",
+   "commercial_ok": "yes",
+   "access": "none (API)",
+   "quality": "high",
+   "best_for": "PBR materials, surfaces",
+   "avoid": "",
+   "status": "candidate",
+   "used_in": []
+  },
+  {
+   "id": "google-fonts",
+   "name": "Google Fonts",
+   "url": "https://fonts.google.com",
+   "kinds": [
+    "font"
+   ],
+   "licence": "mostly SIL OFL 1.1 (check each family)",
+   "attribution": "not required",
+   "commercial_ok": "yes",
+   "access": "none",
+   "quality": "high",
+   "best_for": "Arabic and Latin display and text faces (Alexandria, Noto Kufi Arabic)",
+   "avoid": "UI sans as an Arabic display face (r2: \"feels cheap\")",
+   "status": "proven",
+   "used_in": [
+    "ma-indar: Alexandria, Noto Kufi Arabic"
+   ]
+  },
+  {
+   "id": "natural-earth",
+   "name": "Natural Earth",
+   "url": "https://www.naturalearthdata.com",
+   "kinds": [
+    "map-data"
+   ],
+   "licence": "public domain",
+   "attribution": "not required",
+   "commercial_ok": "yes",
+   "access": "none",
+   "quality": "good at country scale",
+   "best_for": "country outlines, the Morocco point-of-view edition",
+   "avoid": "",
+   "status": "proven",
+   "used_in": [
+    "ma-indar: the outline on the night maps"
+   ]
+  },
+  {
+   "id": "vsco2ce",
+   "name": "VSCO 2 Community Edition",
+   "url": "https://github.com/sgossner/VSCO-2-CE",
+   "kinds": [
+    "instrument-samples"
+   ],
+   "licence": "CC0",
+   "attribution": "credit requested",
+   "commercial_ok": "yes",
+   "access": "python -m score.libs",
+   "quality": "good orchestral samples (thin high sustains)",
+   "best_for": "strings, upright piano, percussion in scores composed in code",
+   "avoid": "a big romantic orchestra for Tarik Dante (r12: \"too classic\")",
+   "status": "trial",
+   "used_in": [
+    "ma-indar: r7 score"
+   ]
+  },
+  {
+   "id": "salamander",
+   "name": "Salamander Grand Piano V3",
+   "url": "https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html",
+   "kinds": [
+    "instrument-samples"
+   ],
+   "licence": "CC BY 3.0",
+   "attribution": "Salamander Grand Piano by Alexander Holm, CC BY 3.0 (in the description)",
+   "commercial_ok": "yes, with credit",
+   "access": "python -m score.libs",
+   "quality": "very good concert grand",
+   "best_for": "piano in scores",
+   "avoid": "",
+   "status": "trial",
+   "used_in": [
+    "ma-indar: r7 score"
+   ]
+  },
+  {
+   "id": "news-footage",
+   "name": "News broadcasts and press photos (YouTube, news sites)",
+   "url": "",
+   "kinds": [
+    "video",
+    "photo"
+   ],
+   "licence": "copyrighted: fair-use candidates only, never a licence",
+   "attribution": "on-screen credit (AL24 NEWS, SNRT, 2M, BBC …)",
+   "commercial_ok": "only as short, transformed excerpts inside commentary; Content ID may still claim",
+   "access": "via Antigravity (yt-dlp) or the inbox scout",
+   "quality": "broadcast",
+   "best_for": "the event itself when nothing else shows it",
+   "avoid": "official clips shown as they are (r3: remaster instead); long excerpts",
+   "status": "proven",
+   "used_in": [
+    "ma-indar: 7 clips in the minute (projects/ma-indar/picture/assets.json)"
+   ]
+  },
+  {
+   "id": "antigravity-images",
+   "name": "Antigravity image generation (Nano Banana)",
+   "url": "",
+   "kinds": [
+    "generated-image"
+   ],
+   "licence": "commercial use allowed; SynthID embedded",
+   "attribution": "not required; realistic synthetic scenes need YouTube's disclosure",
+   "commercial_ok": "yes",
+   "access": "agy (Studio) or Antigravity directly",
+   "quality": "1376×768 via the CLI; 2K/4K via the Gemini API",
+   "best_for": "missing scenes, illustrations, reference boards",
+   "avoid": "textures and light effects (code does those, lesson 41); anything that pretends to be real footage",
+   "status": "trial",
+   "used_in": [
+    "ma-indar: r3 experiments (textures rejected)"
+   ]
+  }
+ ]
+}

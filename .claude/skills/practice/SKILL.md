@@ -12,6 +12,9 @@ timeline on their own.
    `python -m editor practice new <slug> --kind <transition|effect|animation|type|camera|pacing|music|sound|other> --title "…" --source <link or file> --words "<the user's words, verbatim>"`
    - For a moment in the current video, add `--for <project> --at <time>`.
    - Fill `brief.md` (`AGENTS.md` rule 8) and run `python -m editor improve --for <kind>`.
+   A **tutorial** (someone explaining how they do it): first get its words (captions, or a transcript on Colab) and
+   the frames where settings are on screen. Write the method as steps with values and map each tool to ours
+   (`practice/README.md` → tutorials), then continue below.
 2. **Get the exact segment** at its native frame rate:
    - YouTube through Antigravity (`agy` on the Studio, or directly when you are Antigravity);
    - social platforms through the inbox.

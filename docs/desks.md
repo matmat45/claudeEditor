@@ -26,6 +26,10 @@ versions switched at the same playhead, replies under notes, keys for everything
   `ratings_rK.json`.
 - **Reply**: `python -m editor desk reply <p> <note id> "…"` (status done).
 
+The **inbox scout** (`editor/scout.py`) serves this same video desk for anything the user brings: a link, a video, a
+picture or a sound, in any shape. It has its own tags, shot ratings (Love it / Like / Not for us) and a Send to inbox
+button (`docs/inbox.md`).
+
 Only if no browser can reach the machine: share the preview through Drive, collect notes in chat, and record them in
 `projects/<p>/rounds/` with the same fields.
 

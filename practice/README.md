@@ -28,6 +28,16 @@ card that says when to use it. A reference (`references/`) is studied and measur
 A drill never changes a project's timeline on its own, and it is committed separately. One drill at a time, unless the
 user asks for more.
 
+## Tutorials
+A tutorial teaches by explaining (a YouTube walkthrough of an effect, a sound-design breakdown, a pacing lesson). Paste
+the link, in chat or in the inbox scout with the intent *Tutorial*, and the drill starts from the explanation:
+1. Get the video and its words: captions through Antigravity (`yt-dlp --write-subs --write-auto-subs`), or a
+   transcript made on Colab when there are none. Grab the frames where settings or panels are on screen.
+2. Write the method in `study.md` as steps with values: tool, setting, number, order. Name the tutorial's tools (After
+   Effects, Blender, DaVinci, a plugin) and the equivalent in our engines for each step.
+3. Then the normal loop below: build it, compare it with the tutorial's own result, show it, file the card. A
+   tutorial's paid presets or assets are never copied: the method is what we keep.
+
 ## The drill loop
 Before step 1, write the brief (`AGENTS.md` rule 8): what the user likes, in their words; what we must reproduce;
 what done means. Use `python -m editor practice new <slug> --kind … --title … --source … --words "…"`.

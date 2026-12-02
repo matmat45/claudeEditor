@@ -37,3 +37,38 @@ YouTube flags content that looks templated, and the user wants "intentional chor
    consecutive videos; no signature move more than once per video unless the channel bible says it is a recurring
    segment.
 3. Voice methods (cleaning, chain, stretch) are exempt: they are invisible craft, not style.
+
+## Pipelines (methods we engineered, kept ready to run)
+A pipeline is several tools chained for one job, for example a 2.5D asset from a photo: segmentation, depth and
+inpainting on Colab, then layers and a camera move. Once one has worked on a real moment it becomes a catalog entry
+(`kind: "pipeline"`) so the next video runs it in minutes instead of rebuilding it:
+- `where`: the code, with **one command** to run it (`python -m editor.<tool> …`, `colab/<tool>_job.py`).
+- `inputs` / `outputs`: what goes in and what comes out (formats, sizes).
+- `cost`: time and GPU or compute units per run, measured (the ledger).
+- `models`: each model with its licence (commercial use on YouTube checked).
+- `fails_when`: the known failure modes and what to do then.
+- `knobs`, `function`, `when`, `avoid`, `adapt`: the same card as a technique.
+
+Status works as for any reusable: `trial` until the user approves a round that used it, then `proven`, `retired` with
+the reason. Improvements to it go through `improve/backlog.json`; `selftest` checks that every code path an entry names
+still exists.
+
+## Sources (`sources.json`): where material comes from
+Every source we have used or vetted:
+- licence terms (read on the source's own terms page, never assumed);
+- attribution;
+- whether commercial use is allowed;
+- access: none, an API key (`api_key:<ENV>`), manual, through Antigravity, or `python -m score.libs`;
+- quality, what it is best for, what to avoid, where it was used, and its status.
+- **By need, not by habit.** Before searching for material, read the sources for that kind (photo, footage, texture,
+  sound, font, map data …) and start with the best fit. Prefer real archive and the user's own material; stock is
+  for what nothing else can show (lesson 41).
+- **New sources.** A good source found during research is added the first time it is used or vetted, with its licence
+  checked; status `candidate`, then `trial`, then `proven`.
+- **Keys at the moment of need.** When a task needs a source that wants an API key this machine lacks, ask the user
+  then, not before (`docs/environment.md` → credentials):
+  - Claude: `request_credential`, so the key is never typed in chat;
+  - elsewhere: `.env`.
+
+  The doctor lists the keys it knows (`editor/doctor.py → CREDS`), and `selftest` checks that every `api_key:` source
+  is in that list.

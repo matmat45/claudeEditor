@@ -422,7 +422,7 @@
  {
   "id": "workflow.own-drive-quota",
   "kind": "speed",
-  "status": "ask-user",
+  "status": "trying",
   "seen": {
    "project": "ma-indar",
    "when": "audit, 2026-12-02",
@@ -441,7 +441,7 @@
    "studio"
   ],
   "test": "A day of bridge use with no 403 quota errors in the logs.",
-  "result": "",
+  "result": "2026-12-02: the user said 'yes sure'. Code ready (pacer/drive_auth.py; pacer/drive.py prefers it). Waiting for the user's Desktop-app client JSON in the inbox; then sign in here and on the Studio, and switch bridge/studio_bridge.py's token(). The same day the shared quota failed an inbox-scout upload for over a minute: the scout now retries every minute.",
   "created": "2026-12-02"
  },
  {

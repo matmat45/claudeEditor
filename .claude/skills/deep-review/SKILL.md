@@ -1,0 +1,38 @@
+---
+name: deep-review
+description: Review the whole repo at the highest reasoning level and improve it - when the user asks for a deep review, an audit, "review the repo", "make sure everything is top tier", or `python -m editor status` says a deep review is due (after a project, every few weeks, or after many rounds). Runs the health checks, a cold-start test by another model family, reconciles docs with code and with what the user said, curates the library and sources, reads the ledger and backlog, writes the audit log, and merges.
+---
+
+# Deep review
+
+Why and when: `docs/health.md` → deep reviews. Take your time: this is the session that catches what fast sessions
+miss.
+
+1. **Health**: `python -m editor selftest` (full) and `python -m editor doctor`. Fix every problem first.
+2. **Cold read by other eyes**: run the cold-start prompt (`docs/health.md` → audit log) with another model family.
+   - Claude reviewing: Antigravity on the Studio, read-only allow-list (how: the 2026-12-02 audit).
+   - Antigravity reviewing: a fresh Claude session.
+
+   Fix what it finds, or note why not.
+3. **Read what happened since the last review**:
+   - each project's rounds and notes (verbatim), README history, `docs/lessons.md`;
+   - `improve/ledger.jsonl` (are we faster?) and `improve/backlog.json`;
+   - "For the next deep review" in `docs/health.md`.
+4. **Reconcile**: docs, skills and code against each other and against the user's latest words. Supersede, never
+   delete. Check that every rule the user gave is where agents read it:
+   - the channel bible;
+   - `docs/picture-craft.md` / `docs/sound/`;
+   - the user profile;
+   - and a check in code where it can be one.
+5. **Notes that repeat old rules** are checks we did not run: turn each into a lint, a `selftest` check or a backlog
+   item.
+6. **Curate**:
+   - `library/catalog.json`: promote or retire by evidence; duplicates merged; `where` paths alive.
+   - `library/sources.json`: licences still right; new sources vetted.
+   - `references/`: rules confirmed by a second reference become non-provisional.
+7. **Speed**: ledger trends per job; pick the three backlog items most worth doing before the next video. Close items
+   that were done.
+8. **Write the audit log entry** in `docs/health.md`: date heading `### YYYY-MM-DD: …`, then found / fixed / open.
+   Clear the breadcrumbs you handled; `status` counts from this date.
+9. **Commit, open a pull request, merge.** Tell the user in plain words what was wrong, what is fixed, and what still
+   needs them.

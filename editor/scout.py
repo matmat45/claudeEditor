@@ -1,6 +1,6 @@
 """The inbox scout: prepare what goes into the inbox, with notes the brain can use at once.
 
-The user (2026-12-03): "a tool where I can paste a youtube link, play the video, select sections, note what I like,
+The user (2026-12-02): "a tool where I can paste a youtube link, play the video, select sections, note what I like,
 annotate on a frame or multiple frames in a video to show a specific movement I like, rate sections ... to communicate
 useful information for the brain, and make the process faster without wasting much tokens ... not just for youtube
 links, but also for importing a downloaded videos to annotate, images, sound tracks. works in any ratios ... facebook

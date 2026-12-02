@@ -109,6 +109,20 @@ voice session is the picture stage's own input.
   deliver a pro level results faster with few or no required iterations." And: "not just search but obviously engineer,
   cause the web does not have the la cream de la cream for everything". → `docs/improve.md`, `improve/` (backlog,
   ledger), `AGENTS.md` → how we work, rule 7.
+- **Practice by imitation, tutorials, one brain** (2026-12-02): "studying by imitating to make sure you can replicate
+  and setup the backbone ... the practice mode idea ... a transition, a specific track, a pacing task, a specific
+  effect, an animation style, some crazy stuff to reverse engineer ... adapt it to overall project so it won't look
+  like Frankenstein". Tutorials too: "I can also throw in actual tutorials to learn from ... give just link and the
+  brain takes care of it". Across agents: "start work at any time in claude and then maybe or maybe not continue in
+  pure antigravity and vice versa, the repo learns and gets smarter either way, it is a unified brain?" →
+  `practice/`, `AGENTS.md` → delegation by agent, one brain any agent.
+- **Effort levels** (2026-12-02): the user works at high effort (Claude) and Neon high or the orchestrator
+  (Antigravity), and asked how to use the highest level → a deep review on a rhythm (`docs/health.md`, skill
+  `deep-review`; `status` says when it is due).
+- **The inbox scout** (2026-12-02): "a tool where I can paste a youtube link, play the video, select sections, note what
+  I like, annotate on a frame or multiple frames ... rate sections ... without wasting much tokens ... downloaded
+  videos ... images, sound tracks ... any ratios ... facebook reels ... youtube shorts" → `editor/scout.py` on the
+  Studio. The own Drive client for the quota: "yes sure".
 - **Warm GPU window** (2026-12-02): asked whether to keep a GPU for up to 5 min between back-to-back builds (about
   0.1 units each time), they said "yes". On using all 3 Colab machines at once: "you decide the best"
   (`improve/backlog.json` → workflow.parallel-machines).

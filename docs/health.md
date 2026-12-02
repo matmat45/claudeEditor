@@ -43,6 +43,31 @@ A skill step that was skipped, or that misled, becomes one of three things:
 Two examples from the first audit: the bible fell behind, so `selftest` now compares dates; and agents without Claude
 had no desk, so there is now `desk serve`. Proactive ideas live in `docs/improve.md` (backlog and ledger).
 
+## Deep reviews: how the reasoning level is used
+The user (2026-12-02): "you noticed mistakes your opus 5.5 high effort brother didn't notice. but for fast work and
+efficiency, I do use high effort when working, same goes in antigravity ... is the approach to just work ... and after
+one or few projects, I open fresh new session, switch to max reasoning and ask you to review the repo and improve?"
+
+**Yes. Work at the usual level; deep-review at the highest, on a rhythm.**
+- **Day to day**: Claude at high effort; Antigravity with Neon high or the orchestrator. The repo carries the rigour, so
+  a normal session does not need to rediscover it: rules with evidence, briefs (rule 8), skills, `selftest` at every
+  session start, the improvement loop.
+- **The deep review**: a fresh session at the highest reasoning level (Claude max effort; in Antigravity its strongest
+  setting, for example Neon xhigh). Run it:
+  - after each finished project, or every three weeks or so;
+  - after a big new capability;
+  - when `python -m editor status` says it is due (21 days or 5 review rounds since the last one);
+  - or whenever something feels off.
+
+  Skill `deep-review`.
+- **Different eyes catch different things.** The cold-start test uses another model family than the reviewer: Claude
+  reviews and Gemini cold-reads in Antigravity, or the other way round.
+- **Breadcrumbs.** A normal session that notices something off but outside its task writes one line under "For the
+  next deep review" below (or a backlog item), instead of letting it pass.
+
+## For the next deep review
+(one line each: date, what was noticed, where)
+
 ## Audit log
 ### 2026-12-02: the first full audit (after Ma-Indar video round 5)
 Asked by the user: "is learning loops and skills improvement loops top tier ... if the repo is used in pure antigravity
