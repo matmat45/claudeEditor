@@ -71,13 +71,13 @@
   },
   "video": {
    "url": "https://claude.ai/artifact/GMdftcNEwT1hqabwQDzHHv",
-   "rounds": 2
+   "rounds": 3
   }
  },
  "status": {
-  "stage": "picture r4: 15 s moving test (0:37.6-0:52.6) on the video desk round 2: real footage, finish in code, depth parallax, Alexandria, real clip sound",
-  "next": "Read the desk notes/marks for round 2 (video-review-round skill → process feedback); if the direction holds, build the first minute in this pipeline (editor/plates.py).",
-  "updated": "2026-12-01"
+  "stage": "picture: opening minute r5 draft on the video desk (round 3)",
+  "next": "read the user notes on round 3 (video-review-round), then the next version; 1080p only once the direction is liked",
+  "updated": "2026-12-02"
  },
  "archive": {
   "score_sketches": "six score sketches (r9–r14), rejected or set aside; engine and plans in the archived re-pacer repo; lessons in docs/sound/score-attempts-2026.md",
@@ -178,6 +178,13 @@
    "folder": "11yw968zbCMSsPlK-t2BtSChKgfwdzclm",
    "spec": "picture/test_r4.json",
    "desk_round": 2
+  },
+  "minute_r5": {
+   "draft_drive_id": "1rX-gh4t23q4oJedP_ykfXflR_g8ZrgqY",
+   "folder": "1qB_6c3flftcQVeXHSWuMm60pHoKCG3zZ",
+   "spec": "picture/minute_r5.json",
+   "desk_round": 3,
+   "what": "the whole opening 0:00-1:21.7 as a 960x540 draft built on a Colab T4; r4 test kept at 0:37.6-0:52.6; QA by Hydrogen twice (sound clean on the second pass)"
   }
  }
 }

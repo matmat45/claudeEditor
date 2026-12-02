@@ -170,6 +170,9 @@ def gpu(policy='draft', name=None):
             print('stopping', name, '(stopped)' if stop(name) else '(STOP FAILED: run python -m editor.colab_gpu sweep)')
 
 
+BIG_MB = 30   # larger packages go through the user's Drive: Colab's upload refused 81 MB (HTTP 500, 2026-12-02)
+
+
 def run_job(name, jobdir, script, remote='/content/job', timeout_s=1800, drive=False):
     """pack jobdir, upload, run `script` (a path inside the pack) on the GPU, fetch jobdir/out back; returns seconds per phase.
     drive=True: the job can read and write the user's Drive (colab/drive_io.py) with a short-lived token from here."""
@@ -189,8 +192,36 @@ def run_job(name, jobdir, script, remote='/content/job', timeout_s=1800, drive=F
             if p.is_file() and 'out' not in p.relative_to(jobdir).parts:
                 tf.add(p, arcname=str(p.relative_to(jobdir)))
     T['pack'] = time.time() - t0; t0 = time.time()
-    colab('upload', '-s', name, str(tar), '/content/job.tar', timeout=timeout_s)
-    T['upload_mb'] = round(tar.stat().st_size / 1e6, 1); T['upload'] = time.time() - t0; t0 = time.time()
+    mb = tar.stat().st_size / 1e6; via_drive = None
+    if mb > BIG_MB:                      # Drive -> Colab is fast (48 MB/s measured); the transfer copy is deleted after
+        from pacer import drive as D
+        from . import bridge
+        tok = jobdir.parent / (jobdir.name + '_dt'); tok.write_text(D.token())
+        try:
+            colab('upload', '-s', name, str(tok), '/content/.drive_token', timeout=120, quiet=True)
+        finally:
+            tok.unlink()
+        via_drive = D.upload(str(tar), bridge.folders()['transfer'], name=f'colab_job_{name}.tar')['id']
+        fetch = jobdir.parent / (jobdir.name + '_fetch.py')
+        fetch.write_text("import urllib.request\nt = open('/content/.drive_token').read().strip()\nprint('fetching', flush=True)\n"
+                         f"r = urllib.request.urlopen(urllib.request.Request('https://www.googleapis.com/drive/v3/files/{via_drive}?alt=media', headers={{'Authorization': 'Bearer ' + t}}), timeout=60)\n"
+                         "f = open('/content/job.tar', 'wb')\nwhile True:\n    b = r.read(8 << 20)\n    if not b: break\n    f.write(b)\nf.close(); print('FETCHED', flush=True)\n")
+        o = ''
+        try:
+            for attempt in range(3):     # one stalled `colab exec` was seen (2026-12-02): retry rather than wait
+                try:
+                    o = colab('exec', '-s', name, '-f', str(fetch), '--timeout', '90', timeout=180, quiet=True)
+                    if 'FETCHED' in o:
+                        break
+                except Exception as e:
+                    o = str(e); print('fetch retry', attempt + 1, o[-200:])
+        finally:
+            D.delete(via_drive)
+        if 'FETCHED' not in o:
+            raise RuntimeError('fetch through Drive failed: ' + o[-500:])
+    else:
+        colab('upload', '-s', name, str(tar), '/content/job.tar', timeout=timeout_s)
+    T['upload_mb'] = round(mb, 1); T['upload'] = time.time() - t0; T['via_drive'] = bool(via_drive); t0 = time.time()
     code = (f"import os, subprocess, tarfile\nos.makedirs('{remote}', exist_ok=True)\n"
             f"tarfile.open('/content/job.tar').extractall('{remote}', filter='data')\n"
             f"p = subprocess.Popen(['python', '-u', '{remote}/{script}', '{remote}'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)\n"

@@ -1,0 +1,8 @@
+[
+ {
+  "name": "qa_minute_r5b",
+  "prompt": "Open ./minute_r5b.mp4 with your file viewer and WATCH AND LISTEN to all of it (82 s, the opening minute of a Moroccan Darija documentary; do not run shell commands). This is a second pass after fixes. Small monospace source credits in the corners (AL24 NEWS, SNRT NEWS, 2M, HESPRESS, NASA...) are intentional attributions, not watermarks; ignore them. The Arabic text inside the phone alert is the Ministry's official wording; ignore it.\nCheck, with exact timestamps:\n1. SOUND (most important): is the narrator always clear and on top? Any clip sound, rumble, wind or room tone masking a word? Any click, pop, abrupt start/stop, level jump at a cut, pumping from ducking, foreign reporter voice or music leaking? Is the alert tone near 6.9 s OK? Does the ending fade feel natural?\n2. PICTURE: black or flash frames, jarring cuts, anything that looks cheap or mismatched to the narration.\n3. TEXT: anything unreadable on a phone.\nMarkdown, terse: '- mm:ss.s — issue — fix'. If a category is clean, say 'clean'. End with a 2-sentence verdict comparing it to a premium YouTube documentary opening.",
+  "cwd": "~/work/mi/qa",
+  "timeout": "20m"
+ }
+]

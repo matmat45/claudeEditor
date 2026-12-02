@@ -64,3 +64,11 @@ Sources: Hydrogen research r3 (`projects/ma-indar/research/r3/attention_mobile.m
 - Every visible arrival has its own small sound on the frame (paper, click, marker, whoosh); room tone under all edits;
   risers of 2–4 s only into chapter turns, cut at the peak. Silence is a tool (Johnny Harris: 19–23% of an opening
   with no bed).
+
+## Sound under the voice (Ma-Indar r5, 2026-12-02, provisional)
+- Every sound that is not the narrator (clip sound, wind, room tone, effects) sits on one bus that ducks under the
+  voice (sidechain; `editor/plates.py`, spec `duck`). Found by Hydrogen QA: the CCTV rumble masked "حتى جا زلزال الحوز";
+  after ducking, the second pass found the sound clean.
+- Beds are low-passed (3.5 kHz) and quiet (−37 to −43 dB): on phone speakers a bright bed reads as hiss.
+- The mix fades out over the last 0.6 s instead of stopping on the last word.
+- Labels over bright footage (sand, concrete, mist) get a strong shadow and a soft radial scrim, never a box.

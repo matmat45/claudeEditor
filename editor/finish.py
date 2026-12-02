@@ -86,7 +86,7 @@ def tone(x, p, t):
     x = (x - 0.5) * con + 0.5
     x = x * (1 - lift) + lift
     x = x * np.array([1 + warm, 1, 1 - warm], np.float32)
-    return x
+    return x * val(p.get('gain', 1), t)          # gain < 1 darkens a plate under type
 
 
 def leak(x, p, t, seed):
