@@ -1,0 +1,69 @@
+{
+ "desk_title": "Ma-Indar Video Desk",
+ "round": {
+  "title": "Round 5: an original score composed in code, and no PowerPoint",
+  "asks": [
+   "Listen with headphones, then on your phone: does the score feel composed for this picture, premium, and does it carry the pacing?",
+   "Mark any moment where the music sounds fake, too much, too little, or wrong for the feeling (and say what you'd want instead).",
+   "Check the spots from the previous notes: no counting numbers or slide text left, the moment before the earthquake (a build into an impact, no dead silence), the alert and the map."
+  ],
+  "locked": [
+   [
+    "Voice",
+    "v9, unchanged."
+   ],
+   [
+    "Range",
+    "0:00 to 1:21.7."
+   ],
+   [
+    "Draft",
+    "960x540 picture on purpose."
+   ],
+   [
+    "Score",
+    "Composed in code, no AI: recorded strings (VSCO 2 CE) and a concert grand (Salamander), one motif, tempo map on the cuts."
+   ]
+  ]
+ },
+ "tracks": [
+  {
+   "id": "minute_r7",
+   "label": "Opening minute r7 (original score)",
+   "short": "r7",
+   "video": ".cache/minute_r7_draft/minute_r7_draft.mp4",
+   "height": 540,
+   "crf": 25
+  }
+ ],
+ "shots": "rounds/video/shots_minute_r7.json",
+ "scenes": [
+  {
+   "n": 1,
+   "name": "The hook",
+   "t": 0
+  },
+  {
+   "n": 2,
+   "name": "Always too late",
+   "t": 19.8
+  },
+  {
+   "n": 3,
+   "name": "Al Haouz",
+   "t": 37.6
+  },
+  {
+   "n": 4,
+   "name": "Planning",
+   "t": 52.6
+  },
+  {
+   "n": 5,
+   "name": "The missing link",
+   "t": 69.4
+  }
+ ],
+ "words": "rounds/video/words_minute_r5.json",
+ "tests": []
+}

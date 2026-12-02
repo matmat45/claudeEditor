@@ -86,3 +86,9 @@ Sources: Hydrogen research r3 (`projects/ma-indar/research/r3/attention_mobile.m
   ≈ 19 dB under the voice, a softer duck than the effects bus; a hard stop before an impact lands as weight
   (Hydrogen QA r6).
 
+## From video round 4 (Ma-Indar, 2026-12-02, provisional)
+- **No PowerPoint**: no counting numbers, no title slides, no typed quotes the narrator is saying. Text only for what
+  the picture cannot say (place and date, a person's name and role).
+- **No dead air**: a drop is short and earned by what precedes it; a reverb tail, a pedal or the scene's own sound
+  carries it.
+

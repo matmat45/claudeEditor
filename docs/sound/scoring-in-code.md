@@ -1,0 +1,32 @@
+# Scoring in code (from Ma-Indar video round 4, 2026-12-02)
+
+The user, after the stock-track draft (round 4): "about the stock music you chose, it does not go well, together and
+with the video, it does not offer freedom for a true contextual premium experience. it feels off and abrubt". Asked
+which way to score: "you try composing yourself with code, research for approach that can help you or engineer new one,
+high quality samples if needed you can find in the web and use ... without ai generation music for now ... a premium way
+must exist ... trust in yourself".
+
+## Why the 2026 synth sketches failed and what is different now (`docs/sound/score-attempts-2026.md`)
+- Then: beds and drones laid over the voice, synthesised timbres, a score composed without a picture to look at.
+- Now: **composed to the picture**. Sections with their own tempo and metre placed on the cut list, so cuts land on
+  downbeats; one motif developed through the story; every drop carried by a tail, a pedal or an impact (round 4: "the
+  sudden silence feels weird ... it does not hit the emotion"); **recorded instruments** only for the music (VSCO 2 CE
+  strings, CC0; piano: VSCO upright now, Salamander Grand, CC BY 3.0, when fetched); a designed sub only under impacts.
+- Mix by bus (strings, piano, low): EQ, a hall and a room, a pocket for the narrator (−2 to −3 dB around 2–3 kHz), glue
+  compression, limiter. In the picture mix the score sits on its own bus with a gentle duck under the voice.
+
+## Where it runs
+The sample libraries are large (VSCO 2 CE partial checkout: several GB) and their hosts are blocked from Claude cloud
+sessions: they live on the user's Studio (`~/work/score/libs`, persistent), and the score renders there:
+`SCORE_LIBS=~/work/score/libs python3 -m score.<cue> OUT_DIR`. The repo's `score/` package is copied there by the
+bridge (`bridge.put`). Output: `score.wav` (the picture's length), `stem_*.wav`, `notes.json` (every note played).
+
+## Files
+- `score/engine.py`: `Tempo` (sections → bars, bpm per section), `Score.note/chord/sub`, `render` (buses, reverb, EQ,
+  voice pocket, limiter).
+- `score/sampler.py`, `score/dsp.py`: the SFZ sample player and DSP from the archived re-pacer engine.
+- `score/ma_indar_r7.py`: the opening minute's cue (the spotting is in its docstring and comments).
+
+## Credits (video description)
+VSCO 2 Community Edition by Versilian Studios (Sam Gossner) and Ivy Audio (Simon Dalzell), CC0 (credit requested).
+Salamander Grand Piano by Alexander Holm, CC BY 3.0 (when used).

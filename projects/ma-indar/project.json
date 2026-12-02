@@ -71,12 +71,12 @@
   },
   "video": {
    "url": "https://claude.ai/artifact/GMdftcNEwT1hqabwQDzHHv",
-   "rounds": 4
+   "rounds": 5
   }
  },
  "status": {
-  "stage": "picture: opening minute r6 draft with a music draft on the video desk (round 4)",
-  "next": "read the user notes on round 4 (video-review-round); 1080p once the direction is liked",
+  "stage": "picture + score: opening minute r7 with an original score on the video desk (round 5)",
+  "next": "read the user notes on round 5 (video-review-round); score code in score/, renders on the Studio",
   "updated": "2026-12-02"
  },
  "archive": {
@@ -192,6 +192,15 @@
    "spec": "picture/minute_r6.json",
    "desk_round": 4,
    "what": "round 3 notes applied: alert remastered in code (no Ministry footage), one slow pull-back over a regraded night map, right-aligned Arabic title blocks, a draft score (Chris Zabriskie, CC BY 3.0); Hydrogen QA in rounds/video/qa/"
+  },
+  "minute_r7": {
+   "draft_drive_id": "19aqdZ1pyJEg09OVUZTNsH6XTSF1LCbrG",
+   "score_drive_id": "1AXZEC78rrmEb051r6tGo63hsvADKXYU9",
+   "folder": "1UOtS9BPISMVrKWOvILEGkJqXYBFTAApz",
+   "spec": "picture/minute_r7.json",
+   "score_code": "score/ma_indar_r7.py",
+   "desk_round": 5,
+   "what": "round 4 notes applied: no counters/slide text; original score composed in code (VSCO 2 CE strings, Salamander grand) rendered on the Studio; Hydrogen QA x3 (rounds/video/qa/)"
   }
  }
 }

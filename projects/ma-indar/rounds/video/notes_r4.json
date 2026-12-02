@@ -1,0 +1,158 @@
+[
+ {
+  "id": "bams96w02vr4razreabo",
+  "data": {
+   "created": 1796210602828,
+   "draw": {
+    "frame": 15,
+    "h": 540,
+    "shapes": [
+     {
+      "c": "red",
+      "h": 0.2569,
+      "k": "ellipse",
+      "w": 0.1623,
+      "x": 0.0461,
+      "y": 0.2109
+     }
+    ],
+    "t": 0.6,
+    "w": 960
+   },
+   "draws": [
+    {
+     "frame": 15,
+     "h": 540,
+     "shapes": [
+      {
+       "c": "red",
+       "h": 0.2569,
+       "k": "ellipse",
+       "w": 0.1623,
+       "x": 0.0461,
+       "y": 0.2109
+      }
+     ],
+     "t": 0.6,
+     "w": 960
+    }
+   ],
+   "fps": 25,
+   "frame": 15,
+   "frame2": null,
+   "reply": "",
+   "round": "r4",
+   "scene": 1,
+   "shot": "s01",
+   "shotLabel": "Shot 1 · Polisario mobilisation, 13-day counter",
+   "status": "open",
+   "t": 0.6,
+   "t2": null,
+   "tags": [],
+   "text": "this number in creasing, it just feels cliche in this context, same with the number of el houz victims",
+   "track": "minute_r6"
+  },
+  "version": 1
+ },
+ {
+  "id": "cld2lnblq9zmapbad3sp",
+  "data": {
+   "created": 1796211116724,
+   "draw": null,
+   "draws": null,
+   "fps": 25,
+   "frame": 879,
+   "frame2": 972,
+   "reply": "",
+   "round": "r4",
+   "scene": 2,
+   "shot": "s10",
+   "shotLabel": "Shot 10 · ...never reaches the douars",
+   "status": "open",
+   "t": 35.16,
+   "t2": 38.88,
+   "tags": [],
+   "text": "the sound here is bad, the sudden silence feels weird and frantic, usually sudden  silence is not this long and also its is ideal only when the visuals, story and  previous sound build up and any effects call for it. it does not hit the emotion. its unexpected and bad, I dont feel this part with dead silence.",
+   "track": "minute_r6"
+  },
+  "version": 1
+ },
+ {
+  "id": "eruq080rq5tmd0kroazi",
+  "data": {
+   "created": 1796211566903,
+   "draw": null,
+   "draws": null,
+   "fps": 25,
+   "frame": 0,
+   "frame2": null,
+   "reply": "",
+   "round": "r4",
+   "scene": 1,
+   "shot": "s01",
+   "shotLabel": "Shot 1 · Polisario mobilisation, 13-day counter",
+   "status": "open",
+   "t": 0,
+   "t2": null,
+   "tags": [],
+   "text": "also about the stock music you chose, it does not go well, together and with the video, it does not offer freedom for a true contextual premium experience. it feels off and abrubt",
+   "track": "minute_r6"
+  },
+  "version": 1
+ },
+ {
+  "id": "qmimkjk8w5zrltuw5zcl",
+  "data": {
+   "created": 1796211379606,
+   "draw": {
+    "frame": 1648,
+    "h": 540,
+    "shapes": [
+     {
+      "c": "red",
+      "h": 0.3047,
+      "k": "ellipse",
+      "w": 0.2365,
+      "x": 0.059,
+      "y": 0.1803
+     }
+    ],
+    "t": 65.92,
+    "w": 960
+   },
+   "draws": [
+    {
+     "frame": 1648,
+     "h": 540,
+     "shapes": [
+      {
+       "c": "red",
+       "h": 0.3047,
+       "k": "ellipse",
+       "w": 0.2365,
+       "x": 0.059,
+       "y": 0.1803
+      }
+     ],
+     "t": 65.92,
+     "w": 960
+    }
+   ],
+   "fps": 25,
+   "frame": 1648,
+   "frame2": null,
+   "reply": "",
+   "round": "r4",
+   "scene": 4,
+   "shot": "s17",
+   "shotLabel": "Shot 17 · Morocco at night: 7.6 billion, 12 platforms",
+   "status": "open",
+   "t": 65.92,
+   "t2": null,
+   "tags": [],
+   "text": "like i said with other notes, this increase number thing, is overused and cliche, especially when its used a lot in a video everywhere, and does not serve any build up. feels like PowerPoint presentation. no powerpoint presentation cliches please. this is just about a one min clip and you did a lot of powerpoint stuff in it.",
+   "track": "minute_r6"
+  },
+  "version": 1
+ }
+]

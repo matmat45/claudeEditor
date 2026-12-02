@@ -298,7 +298,12 @@ def mix_and_mux(spec, pdir, out, name, dur, finished):
         filt.append(f"[{k}:a]volume={fx.get('gain_db', -24)}dB,adelay={delay}|{delay}[a{k}]"); labels.append(f'[a{k}]'); k += 1
     # music: CC-licensed score cut to the picture (start offset in the track, fades), on its own bus with a gentler duck
     mlabels = []
-    for j, mu in enumerate(spec.get('music', [])):
+    music = list(spec.get('music', []))
+    if spec.get('score'):              # a score composed in code for this picture (score/): one file, the length of the picture
+        sc = spec['score']
+        music.append({'src': str(pdir / sc['file']), 'from': 0, 'start': 0, 'end': dur, 'fade_in': 0.01, 'fade_out': 0.05,
+                      'gain_db': sc.get('gain_db', 0)})
+    for j, mu in enumerate(music):
         length = mu['end'] - mu['start']
         inputs += ['-ss', str(mu.get('from', 0)), '-t', str(length + 0.05), '-i', os.path.expanduser(mu['src'])]
         delay = int(mu['start'] * 1000); fi, fo2 = mu.get('fade_in', 1.0), mu.get('fade_out', 1.0)

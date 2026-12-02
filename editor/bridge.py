@@ -53,8 +53,15 @@ def status():
     return st
 
 
-def run(cmd, timeout=600, wait=None, cwd=None):
+def run(cmd, timeout=600, wait=None, cwd=None, ensure=True):
     F = folders()
+    if ensure:                         # the Studio stops itself after ~10 idle minutes: start it before sending
+        try:
+            if not status().get('alive_now'):
+                from . import studio
+                studio.ensure()
+        except Exception as e:
+            print('studio check failed:', str(e)[:200])
     cid = time.strftime('%Y%m%d-%H%M%S-') + uuid.uuid4().hex[:6]
     _json_upload(f'cmd-{cid}.json', F['to-studio'], {'id': cid, 'cmd': cmd, 'cwd': cwd, 'timeout': timeout, 'created': time.time(), 'ttl': 900})
     end = time.time() + (wait if wait is not None else timeout + 60)

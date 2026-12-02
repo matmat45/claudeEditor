@@ -176,4 +176,11 @@ music work. 28 onwards: picture, desks and tooling.
     separate cuts. Satellite imagery is graded to the film (near-black land, warm lights), never left in its source tint.
     Title blocks: one block, aligned to the reading direction (Arabic → right), kicker above with a clear gap. Hydrogen
     QA invented two problems this round (a rotated label, a burned-in timestamp): check its claims on the frame.
+44. **Counting numbers, title slides and typed quotes read as PowerPoint; a hard music stop read as dead air** (Ma-Indar
+    video round 4, 2026-12-02). Four counters (13 days, 2960, 7.6 billion, 12) and slide-like text in one minute: "no
+    powerpoint presentation cliches please ... you did a lot of powerpoint stuff in it". The stock music stopped 0.6 s
+    before the quake over a quiet bed: "the sudden silence feels weird ... it does not hit the emotion" (Hydrogen had
+    called it an impact: a model's ear is not the user's). → On-screen text only where the picture cannot say it
+    (place and date, a name); never animate a number the narrator says; a drop is short and earned by a build, and a tail
+    or pedal carries it. Stock tracks are retired for this channel: scores are composed to the picture.
 
