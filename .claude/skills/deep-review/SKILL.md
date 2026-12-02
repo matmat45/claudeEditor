@@ -26,13 +26,15 @@ miss.
    - and a check in code where it can be one.
 5. **Notes that repeat old rules** are checks we did not run: turn each into a lint, a `selftest` check or a backlog
    item.
-6. **Curate**:
+6. **The user's guide**: read `GUIDE.md` as the user would. Is every phrase, step, timing and promise still true?
+   Fix it, in plain words.
+7. **Curate**:
    - `library/catalog.json`: promote or retire by evidence; duplicates merged; `where` paths alive.
    - `library/sources.json`: licences still right; new sources vetted.
    - `references/`: rules confirmed by a second reference become non-provisional.
-7. **Speed**: ledger trends per job; pick the three backlog items most worth doing before the next video. Close items
+8. **Speed**: ledger trends per job; pick the three backlog items most worth doing before the next video. Close items
    that were done.
-8. **Write the audit log entry** in `docs/health.md`: date heading `### YYYY-MM-DD: …`, then found / fixed / open.
+9. **Write the audit log entry** in `docs/health.md`: date heading `### YYYY-MM-DD: …`, then found / fixed / open.
    Clear the breadcrumbs you handled; `status` counts from this date.
-9. **Commit, open a pull request, merge.** Tell the user in plain words what was wrong, what is fixed, and what still
+10. **Commit, open a pull request, merge.** Tell the user in plain words what was wrong, what is fixed, and what still
    needs them.

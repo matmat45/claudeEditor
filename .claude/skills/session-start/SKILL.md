@@ -1,9 +1,12 @@
 ---
 name: session-start
-description: Set up and orient in this repo at the start of any session, on any machine or agent - when a session begins fresh, or the user says "continue", "where were we", "pick up where we left off", "set up", "new machine". Installs what is missing, reports what the machine can do, asks only for the access the next step needs, finds each project's checkpoint and resumes from it.
+description: Orient at the start of a working session, on any machine or agent - when a session begins fresh, or the user says "continue", "where were we", "pick up where we left off". Installs what is missing, reports what the machine can do, asks only for the access the next step needs, finds each project's checkpoint and resumes from it. A dedicated setup conversation ("set up everything", "new machine", "first time") is the skill setup.
 ---
 
 # Session start
+
+If `python -m editor checklist` shows items **needed now**, and the user wants to work rather than to set up,
+handle only those (or suggest a setup conversation: skill `setup`), then continue.
 
 1. **Environment**: `bash setup.sh` (idempotent; ends with `python -m editor doctor`). Read the doctor's last section:
    what this machine can do now.

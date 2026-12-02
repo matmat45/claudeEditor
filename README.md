@@ -5,6 +5,8 @@ voiceover), **picture** (edit, archive, stock, motion graphics, maps, text), **s
 with the picture), mix and delivery. It learns from every review round, reference, reusable and mistake, per channel,
 so first attempts keep landing closer to final.
 
+**If you are the user**: read `GUIDE.md`, your plain-words guide to setting up and working with the brain.
+
 Start here: `AGENTS.md` (any agent) / `CLAUDE.md` (Claude Code). On any machine:
 ```
 bash setup.sh               # installs what is missing, then: python -m editor doctor

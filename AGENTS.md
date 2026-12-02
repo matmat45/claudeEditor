@@ -19,7 +19,9 @@ others read `AGENTS.md`). Skills live in `.claude/skills/`, linked as `.agents/s
    `README.md`, then the docs for the stage you are in (`docs/workflow.md` points to them).
 4. Ask the user only for the access the next step needs (`docs/environment.md`): Drive sign-in, an API key, a Colab
    runtime. Never put secrets in chat, files or commits.
-The `session-start` skill does all of this.
+The `session-start` skill does all of this. On a new machine or agent, the user can first open a dedicated setup
+conversation (skill `setup`; `python -m editor checklist`): every sign-in and key is guided there, so working sessions
+start straight away. The user's own guide is `GUIDE.md`.
 
 ## How we work (the user asked for this explicitly)
 1. **Step by step; the user watches or listens before we move on.** Each step that changes what they see or hear ends
@@ -66,6 +68,8 @@ about it".
   request into `main` and merge it yourself once it is clean, so `main` always holds the latest state for the next
   session or agent. Never ask the user to manage files, the repo's structure or anything on GitHub; ask only what needs
   their taste, their decision or their account, and explain choices in plain words.
+- **The user's guide** (`GUIDE.md`, plain words: setup, everyday use, what to expect, trust) must stay true. Any change
+  the user would notice (a new phrase, step, tool or habit) updates it in the same pull request.
 
 ## The services the agent drives
 Google Drive (`gcloud`), Google Colab (the official Colab CLI: GPU runtimes), APIs with free material (Pexels, Pixabay,
@@ -151,6 +155,7 @@ it is out of date.
 | `references/` | what the user admires (pacing transcripts, edits, sound), measured, with their words |
 | `library/` | curated reusables (`catalog.json`: methods, recipes, techniques, tools and pipelines, with status proven / trial / retired) and the registry of material sources (`sources.json`: licence, access, best for) |
 | `studio.json` | the Google Drive layout (`Studio/`: inbox, channels/<channel>/<project>, library, references): folder ids |
+| `GUIDE.md` | the user's own guide: setup conversation, everyday use, what to expect, their journey, phrases that work |
 | `docs/workflow.md` | the stages, commands, checkpoints, what to show the user |
 | `docs/user-profile.md` | who you work for: decisions, words, sensitivities, vision |
 | `docs/learning-loop.md` | how feedback, references and reusables become knowledge |
@@ -168,7 +173,8 @@ it is out of date.
 ## Skills (`.claude/skills/` = `.agents/skills/`)
 | skill | when |
 |---|---|
-| `session-start` | a fresh session, "continue", "where were we", "set up" |
+| `setup` | a dedicated setup conversation: "set up everything", "new machine", "first time", "I'm on Antigravity now" |
+| `session-start` | a fresh working session, "continue", "where were we" |
 | `voiceover-intake` | a new take (Gemini TTS → RVC) arrives |
 | `voice-review-round` | publish a voice version / process audio desk notes |
 | `session-export` | voice signed off: export the voice session (the picture stage's input) |

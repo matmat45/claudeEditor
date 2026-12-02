@@ -15,6 +15,7 @@
   desk serve|notes|reply <p> ...       the Review Desks without Claude's artifacts (editor/desk_local.py)
   practice new|study|compare|list ...  practice drills: learn a technique by imitating it (practice/README.md)
   selftest [--quick]                   repo health: stale docs, broken paths, skills, privacy (docs/health.md)
+  checklist [--json]                   what this machine and agent need before work, in plain words (skill setup)
 
 The user's Lightning Studio (unblocked network, extra machine): python -m editor.bridge status | run "<cmd>" | put | get
 (editor/bridge.py; the Studio side is bridge/studio_bridge.py; docs/environment.md → Studio bridge).
@@ -32,6 +33,9 @@ def main():
     if sub == 'practice':                               # practice drills (editor/practice.py, practice/README.md)
         from . import practice
         return practice.main(sys.argv[2:])
+    if sub == 'checklist':                              # the setup checklist (editor/checklist.py, skill setup)
+        from . import checklist
+        return checklist.main(sys.argv[2:])
     if sub == 'selftest':                               # repo health (editor/selftest.py, docs/health.md)
         from . import selftest
         return sys.exit(selftest.main(sys.argv[2:]))
