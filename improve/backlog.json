@@ -472,7 +472,7 @@
  {
   "id": "qa.ci-selftest",
   "kind": "tooling",
-  "status": "idea",
+  "status": "ask-user",
   "seen": {
    "project": "(the brain)",
    "when": "2026-12-02, building the shape rules",
@@ -483,7 +483,7 @@
   "impact": 3,
   "freq": 5,
   "cost": 2,
-  "try_when": "after checking that the GitHub App may write workflow files, and that failure e-mails would not land on the user (they asked not to deal with GitHub)",
+  "try_when": "when the user says \"turn on the GitHub checks\" (GUIDE §9). Explained to them on 2026-12-02: a failed run emails the account the work is done under, and the agent works under theirs (its pull requests and merges are credited to the user, not to a bot)",
   "test": "a pull request with a planted broken path turns red; a clean one stays green in under a minute",
   "result": null
  }

@@ -219,6 +219,10 @@ voice session is the picture stage's own input.
   brain works with. essentially the brain I mean." → lesson 48: what is said in chat is not yet in the brain; questions
   about the brain are recorded here as "asked" and must point to their answer in the guide (`selftest`), and
   `python -m editor checkpoint` closes every change; GUIDE §9.
+- **GitHub checks** (asked 2026-12-02), about "I'll only set it up once I'm sure it won't send you GitHub emails": "I
+  dont understand this" → plain words: GitHub could run the checks on every change by itself, but a failed check
+  emails the account the work was done under, which is the user's (checked: the agent's pull requests and merges are
+  credited to their account, not to a bot). Off unless they ask (`improve/backlog.json` → qa.ci-selftest); GUIDE §9.
 - **Warm GPU window** (2026-12-02): asked whether to keep a GPU for up to 5 min between back-to-back builds (about
   0.1 units each time), they said "yes". On using all 3 Colab machines at once: "you decide the best"
   (`improve/backlog.json` → workflow.parallel-machines).
