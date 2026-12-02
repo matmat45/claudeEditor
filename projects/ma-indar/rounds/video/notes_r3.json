@@ -1,0 +1,174 @@
+[
+ {
+  "id": "0wjwwdme0m12l1sjouij",
+  "data": {
+   "created": 1796206767791,
+   "draw": {
+    "frame": 202,
+    "h": 540,
+    "shapes": [
+     {
+      "c": "red",
+      "h": 0.5665,
+      "k": "box",
+      "w": 0.3375,
+      "x": 0.332,
+      "y": 0.1498
+     }
+    ],
+    "t": 8.08,
+    "w": 960
+   },
+   "draws": [
+    {
+     "frame": 202,
+     "h": 540,
+     "shapes": [
+      {
+       "c": "red",
+       "h": 0.5665,
+       "k": "box",
+       "w": 0.3375,
+       "x": 0.332,
+       "y": 0.1498
+      }
+     ],
+     "t": 8.08,
+     "w": 960
+    }
+   ],
+   "fps": 25,
+   "frame": 138,
+   "frame2": 281,
+   "reply": "",
+   "round": "r3",
+   "scene": 1,
+   "shot": "s02",
+   "shotLabel": "Shot 2 · Anti-aircraft technical",
+   "status": "open",
+   "t": 5.52,
+   "t2": 11.24,
+   "tags": [],
+   "text": "I dont like this, it does not blend with the rest, maybe you can present it in a more premium way, and remastering that ma-indar message, will still look like original but just better with no clutter, dont use any official clips from the ministery, they dont use good editors or fund good aesthetics, its ugly",
+   "track": "minute_r5"
+  },
+  "version": 1
+ },
+ {
+  "id": "dhkoah9hp7gy3l1tmlwt",
+  "data": {
+   "created": 1796206963200,
+   "draw": {
+    "frame": 1008,
+    "h": 540,
+    "shapes": [
+     {
+      "c": "red",
+      "h": 0.1003,
+      "k": "ellipse",
+      "w": 0.0849,
+      "x": 0.045,
+      "y": 0.7975
+     },
+     {
+      "c": "red",
+      "h": 0.3162,
+      "k": "box",
+      "w": 0.4514,
+      "x": 0.0278,
+      "y": 0.6122
+     }
+    ],
+    "t": 40.32,
+    "w": 960
+   },
+   "draws": [
+    {
+     "frame": 1008,
+     "h": 540,
+     "shapes": [
+      {
+       "c": "red",
+       "h": 0.1003,
+       "k": "ellipse",
+       "w": 0.0849,
+       "x": 0.045,
+       "y": 0.7975
+      },
+      {
+       "c": "red",
+       "h": 0.3162,
+       "k": "box",
+       "w": 0.4514,
+       "x": 0.0278,
+       "y": 0.6122
+      }
+     ],
+     "t": 40.32,
+     "w": 960
+    }
+   ],
+   "fps": 25,
+   "frame": 1008,
+   "frame2": null,
+   "reply": "",
+   "round": "r3",
+   "scene": 3,
+   "shot": "s13",
+   "shotLabel": "Shot 13 · Al Haouz: street CCTV, 23:13",
+   "status": "open",
+   "t": 40.32,
+   "t2": null,
+   "tags": [],
+   "text": "this looks ugly, see what I circled? the yellow text is over the white one. and the overall layout feels wrong",
+   "track": "minute_r5"
+  },
+  "version": 1
+ },
+ {
+  "id": "o7kgc9jb5i4qataetg4z",
+  "data": {
+   "created": 1796206847480,
+   "draw": null,
+   "draws": null,
+   "fps": 25,
+   "frame": 269,
+   "frame2": 346,
+   "reply": "",
+   "round": "r3",
+   "scene": 1,
+   "shot": "s04",
+   "shotLabel": "Shot 4 · MA-INDAR title, on the name",
+   "status": "open",
+   "t": 10.76,
+   "t2": 13.84,
+   "tags": [],
+   "text": "this feels frantic, not seamless, the aesthetics of the map does not feel right",
+   "track": "minute_r5"
+  },
+  "version": 1
+ },
+ {
+  "id": "zewfndc29ob8tk56sjwa",
+  "data": {
+   "created": 1796207014981,
+   "draw": null,
+   "draws": null,
+   "fps": 25,
+   "frame": 1965,
+   "frame2": null,
+   "reply": "",
+   "round": "r3",
+   "scene": 5,
+   "shot": "s22",
+   "shotLabel": "Shot 22 · In every citizen's hand, in seconds?",
+   "status": "open",
+   "t": 78.6,
+   "t2": null,
+   "tags": [],
+   "text": "add music score, just initial draft so I get the feel of pacing",
+   "track": "minute_r5"
+  },
+  "version": 1
+ }
+]
