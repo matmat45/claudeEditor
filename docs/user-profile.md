@@ -123,6 +123,12 @@ voice session is the picture stage's own input.
   I like, annotate on a frame or multiple frames ... rate sections ... without wasting much tokens ... downloaded
   videos ... images, sound tracks ... any ratios ... facebook reels ... youtube shorts" → `editor/scout.py` on the
   Studio. The own Drive client for the quota: "yes sure".
+- **A setup conversation and a guide** (2026-12-02): "a dedicated chat to open and ask for the setup, and it guides me
+  and makes sure everything is ready, so I can open another chat and start working normally with the brain", and "a
+  user friendly guide ... a setup guide, a usage guide and what to expect, how my user journey should look like,
+  examples ... a guide that makes me feel comfortable in working and trusting the black box and the process" →
+  skill `setup`, `python -m editor checklist`, `GUIDE.md` (kept true by every change the user would notice, and by the
+  deep review).
 - **Warm GPU window** (2026-12-02): asked whether to keep a GPU for up to 5 min between back-to-back builds (about
   0.1 units each time), they said "yes". On using all 3 Colab machines at once: "you decide the best"
   (`improve/backlog.json` → workflow.parallel-machines).

@@ -18,7 +18,7 @@ The doctor runs the quick version on every session start.
 import argparse, glob, json, os, re, shutil, subprocess, sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOCS = (['AGENTS.md', 'README.md', 'CLAUDE.md'] + sorted(glob.glob(os.path.join(REPO, 'docs', '**', '*.md'), recursive=True))
+DOCS = (['AGENTS.md', 'README.md', 'CLAUDE.md', 'GUIDE.md'] + sorted(glob.glob(os.path.join(REPO, 'docs', '**', '*.md'), recursive=True))
         + sorted(glob.glob(os.path.join(REPO, '.claude', 'skills', '*', 'SKILL.md'))) + sorted(glob.glob(os.path.join(REPO, '*', 'README.md')))
         + sorted(glob.glob(os.path.join(REPO, 'channels', '*', '*.md'))))
 EXT = ('.md', '.py', '.json', '.jsonl', '.tsx', '.ts', '.html', '.sh', '.js', '.txt')
@@ -79,7 +79,7 @@ def cli_commands():
     src = open(os.path.join(REPO, 'editor', '__main__.py'), encoding='utf-8').read()
     m = re.search(r"choices=\[([^\]]*)\]", src)
     cmds = set(re.findall(r"'([a-z-]+)'", m.group(1))) if m else set()
-    return cmds | {'desk', 'practice', 'selftest'}
+    return cmds | {'desk', 'practice', 'selftest', 'checklist'}
 
 
 def check_commands(problems):
