@@ -98,6 +98,12 @@ Who you work for and what they have decided. Quotes are verbatim. Update this fi
   examples i saw other creators doing that I liked, and example library can serve as inspiration to pull from when
   creating stuff, or trying to one shot stuff, curated examples library as it gets bigger, updated" → `references/`,
   `library/`, `docs/learning-loop.md`.
+- **Getting faster and better on my own initiative** (2026-12-02): "is there one responsible for efficiency, like todos
+  to figure out faster approaches, and deliver better quality ... in next run you decide if you want to test something
+  or tackle a todo if its relevant to the task at hand ... the mindset can be applied to EVERYTHING ... to eventually
+  deliver a pro level results faster with few or no required iterations." And: "not just search but obviously engineer,
+  cause the web does not have the la cream de la cream for everything". → `docs/improve.md`, `improve/` (backlog,
+  ledger), `AGENTS.md` → how we work, rule 7.
 - **All domains**: "its not only for visuals, but also for improving pacing too, cause I might give transcripts from
   videos I like their pacing, scoring and the audio side too. everything."
 - **Assets on Drive**: "a library of assets that can be used and will live maybe on my drive, like textures, curated

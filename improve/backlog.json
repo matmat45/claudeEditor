@@ -1,0 +1,371 @@
+[
+ {
+  "id": "picture.type-static-layers",
+  "kind": "speed",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "picture r7 / video round 5",
+   "what": "The type layer is 252-261 s of a 382-385 s minute build (r5, r6: 66 %). Remotion renders all 2043 frames through headless Chrome, and 1882 of them carry type, almost all of it static corner credits and labels that only fade in and out."
+  },
+  "idea": "Render each static text item once (one frame at full opacity, cached by its own hash) and apply its fade on the GPU when compositing. Only animated items (the alert card, moving labels) go through a frame-by-frame render, and only over their own frame range.",
+  "gain": "Type change: about 250 s down to under 40 s per minute build. Changing one label re-renders that label only.",
+  "impact": 3,
+  "freq": 3,
+  "cost": "M",
+  "try_when": [
+   "type",
+   "build",
+   "picture",
+   "remotion",
+   "overlay"
+  ],
+  "test": "Same frames as the full render (PSNR > 50 dB on 20 sampled frames); ledger type_layer time.",
+  "result": "",
+  "created": "2026-12-02"
+ },
+ {
+  "id": "picture.plate-upload-cache",
+  "kind": "speed",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "picture r7 / video round 5",
+   "what": "Each minute build uploads all segments again (45-54 MB via Drive, 24-34 s), even when only the type or the sound changed (r7)."
+  },
+  "idea": "Keep segments in the Drive transfer folder keyed by a content hash; the job lists what is already there and fetches only new or changed segments.",
+  "gain": "About 30 s less per build when the plates are unchanged.",
+  "impact": 2,
+  "freq": 3,
+  "cost": "M",
+  "try_when": [
+   "build",
+   "colab",
+   "upload",
+   "picture"
+  ],
+  "test": "Ledger job_upload near 0 on a rebuild without plate changes; same finished.mp4.",
+  "result": "",
+  "created": "2026-12-02"
+ },
+ {
+  "id": "workflow.gpu-warm-window",
+  "kind": "speed",
+  "status": "ask-user",
+  "seen": {
+   "project": "ma-indar",
+   "when": "picture r7 / video round 5",
+   "what": "r7 waited 63 s for a T4 (other times 4-5 s). In a fix-and-rebuild loop each build pays the start-up again."
+  },
+  "idea": "Keep the runtime for a short idle window (for example 5 min) while I am iterating, then stop it. A T4 is about 1.2 compute units an hour, so a 5 min window costs about 0.1.",
+  "gain": "Up to 60 s saved per rebuild in an iteration loop.",
+  "impact": 2,
+  "freq": 2,
+  "cost": "S",
+  "try_when": [
+   "colab",
+   "build",
+   "gpu"
+  ],
+  "test": "Ledger waited_for_gpu; compute units used per session (colab usage).",
+  "result": "",
+  "created": "2026-12-02"
+ },
+ {
+  "id": "workflow.measure-loop",
+  "kind": "measure",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "picture r7 / video round 5",
+   "what": "I know the build times, not the whole loop: edit, build, frame checks, QA, desk publish. The minute round 5 took hours of my time but only minutes of build."
+  },
+  "idea": "Log every step of a round in the ledger (build, QA pass, score render, desk publish, Drive upload) so the retro shows where the hours go.",
+  "gain": "Finds the next real bottleneck instead of guessing.",
+  "impact": 2,
+  "freq": 3,
+  "cost": "S",
+  "try_when": [
+   "round",
+   "desk",
+   "qa",
+   "build",
+   "score"
+  ],
+  "test": "A round retro can list the time of each step from the ledger.",
+  "result": "",
+  "created": "2026-12-02"
+ },
+ {
+  "id": "sound.sync-solver",
+  "kind": "engineer",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "score r7",
+   "what": "The 12-section tempo map was fitted by hand so the cuts land on downbeats. Any picture change breaks it, and the cue has to be re-fitted by hand."
+  },
+  "idea": "A solver over the three timelines: picture cuts, the narrator's words and pauses (forced alignment), and the music grid. It chooses each section's bars, metre and tempo within a musical range, keeping tempo changes small. It proposes cut nudges of up to a few frames so that cuts, word onsets and downbeats agree where it matters (a hit), and stay apart where they should (a cut that does not fall on a word). Cues are written in bars, so they re-time automatically when the picture changes.",
+  "gain": "Spotting in seconds instead of an hour. Picture and score stay locked through every round of edits.",
+  "impact": 3,
+  "freq": 3,
+  "cost": "M",
+  "try_when": [
+   "score",
+   "tempo",
+   "spotting",
+   "cut",
+   "sync",
+   "picture",
+   "sound"
+  ],
+  "test": "Reproduces the r7 hand-made map within 2 % tempo; after a test edit to a cut, it re-fits without hand work.",
+  "result": "",
+  "created": "2026-12-02"
+ },
+ {
+  "id": "sound.sfizz-player",
+  "kind": "quality",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "picture r7 / video round 5",
+   "what": "Hydrogen QA r7c: grid-locked short-string pulses, thin static high sustains. Our sampler plays a subset of SFZ: one sample per note and velocity, no round robins, no release triggers, no crossfades between dynamic layers."
+  },
+  "idea": "Render notes with sfizz (BSD-2, full SFZ support, headless library and CLI) on the Studio, or add round robins and dynamic crossfades to score/sampler.py. Check first which opcodes the VSCO 2 CE files use (seq_length, xfin and xfout, trigger=release).",
+  "gain": "Repeated notes stop sounding identical, and swells move between real recorded dynamics instead of a gain curve on one layer.",
+  "impact": 3,
+  "freq": 3,
+  "cost": "M",
+  "try_when": [
+   "score",
+   "strings",
+   "sampler",
+   "sound"
+  ],
+  "test": "Blind A/B of the same cue (old and new player) on the desk; Hydrogen as a screen only.",
+  "result": "",
+  "created": "2026-12-02"
+ },
+ {
+  "id": "sound.section-performance-model",
+  "kind": "engineer",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "picture r7 / video round 5",
+   "what": "r7 humanisation is random (timing sigma 14 ms, velocity sigma 6). Hydrogen r7c still hears uniform pulses: randomness is not phrasing."
+  },
+  "idea": "Model how a string section actually plays, instead of adding noise. Bow direction alternates, and a down-bow lands heavier. Long notes get bow changes: a small dip and re-attack every 3-6 s, staggered between desks. Players enter spread out over 20-40 ms, more in soft passages. Vibrato starts late on held notes and widens with intensity. Phrases have weight on the strong beats, an arc to their peak, and relaxed ends that lean late; crescendos push slightly ahead. The same model drives the piano: voicing the melody above the chord, and pedal-like overlaps.",
+  "gain": "Pulses and lines read as played by people. The model is ours, reused by every cue.",
+  "impact": 2,
+  "freq": 3,
+  "cost": "S",
+  "try_when": [
+   "score",
+   "dynamics",
+   "humanize",
+   "sound"
+  ],
+  "test": "Blind A/B on one pulse passage (0:00, 0:26 or 1:00).",
+  "result": "",
+  "created": "2026-12-02"
+ },
+ {
+  "id": "sound.legato-lines",
+  "kind": "quality",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "picture r7 / video round 5",
+   "what": "Melodic string lines are separate notes, and VSCO 2 CE has no legato transition samples."
+  },
+  "idea": "Overlap consecutive notes of a line with a short crossfade, a softer attack on the second note, and a 30-60 ms pitch glide for slurs.",
+  "gain": "Lines sing instead of restarting on every note.",
+  "impact": 2,
+  "freq": 2,
+  "cost": "M",
+  "try_when": [
+   "score",
+   "strings",
+   "legato",
+   "sound"
+  ],
+  "test": "Blind A/B on the lament line.",
+  "result": "",
+  "created": "2026-12-02"
+ },
+ {
+  "id": "sound.library-research",
+  "kind": "research",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "picture r7 / video round 5",
+   "what": "VSCO 2 CE is the best free orchestral library we have; its high sustains sound thin (r7c), and Salamander covers only the piano."
+  },
+  "idea": "Research libraries that render headless and allow commercial use on YouTube: University of Iowa MIS, Philharmonia samples, Virtual Playing Orchestra and others. Check each licence, then layer the best high strings under VSCO.",
+  "gain": "Fuller high strings; more colours (solo cello, low woodwinds, felt piano).",
+  "impact": 2,
+  "freq": 2,
+  "cost": "M",
+  "try_when": [
+   "score",
+   "library",
+   "research",
+   "sound"
+  ],
+  "test": "Licence verified and recorded; blind A/B against VSCO alone.",
+  "result": "",
+  "created": "2026-12-02"
+ },
+ {
+  "id": "sound.reference-cues",
+  "kind": "craft",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "picture r7 / video round 5",
+   "what": "The score was composed from principles, not measured against the documentaries the user admires."
+  },
+  "idea": "Before the next cue, study 2-3 cues from the references (Johnny Harris, James Jani, NEO): density under the voice, where the music drops or changes, tempo against the cut, how long a motif lasts. File them with the add-reference skill.",
+  "gain": "First drafts that land closer to the reference feel.",
+  "impact": 2,
+  "freq": 2,
+  "cost": "M",
+  "try_when": [
+   "score",
+   "research",
+   "reference",
+   "sound"
+  ],
+  "test": "Measured values in references/; fewer score notes in the next round.",
+  "result": "",
+  "created": "2026-12-02"
+ },
+ {
+  "id": "qa.spec-lint",
+  "kind": "tooling",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "picture r7 / video round 5",
+   "what": "Rules from lessons 43-44 (no animated numbers the narrator says, no title slides or typed quotes, big camera moves take time, no dead air) are checked by me by hand. The user had to point out the PowerPoint feel ('you did a lot of powerpoint stuff')."
+  },
+  "idea": "A command, 'python -m editor lint <timeline.json>', that checks a timeline against the rules in docs before a build: counters, text items per minute, zoom speed per second, overlapping text spans, silence gaps longer than 0.6 s in the mix.",
+  "gain": "Old rules can no longer come back as user notes.",
+  "impact": 3,
+  "freq": 3,
+  "cost": "M",
+  "try_when": [
+   "build",
+   "round",
+   "text",
+   "qa",
+   "picture",
+   "lint"
+  ],
+  "test": "Run on the r5-r7 timelines: it flags what the user flagged in rounds 3-4.",
+  "result": "",
+  "created": "2026-12-02"
+ },
+ {
+  "id": "qa.layout-overlap",
+  "kind": "tooling",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "picture r7 / video round 5",
+   "what": "Round 3: the date kicker sat over the title (\"the yellow text is over the white one\"). I found it only from the user's mark."
+  },
+  "idea": "After the type layer renders, check the alpha masks: text boxes that touch, text over a busy region, text outside the safe area. Write a contact sheet of every text entry and attach it to my frame checks.",
+  "gain": "Layout mistakes are caught before the desk.",
+  "impact": 2,
+  "freq": 3,
+  "cost": "S",
+  "try_when": [
+   "type",
+   "text",
+   "qa",
+   "overlay",
+   "picture"
+  ],
+  "test": "It flags the round 3 overlap on the r6 timeline's text.",
+  "result": "",
+  "created": "2026-12-02"
+ },
+ {
+  "id": "qa.hydrogen-grounding",
+  "kind": "tooling",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "picture r7 / video round 5",
+   "what": "Hydrogen QA invented a rotated label and a CCTV timestamp (r5b), and called a dead stop an impact (r6). Each claim cost me a manual frame check."
+  },
+  "idea": "Ask Hydrogen for structured claims, each with a timestamp. Grab those frames automatically and put them next to the claims for my check. Count its hit rate per pass.",
+  "gain": "Faster QA, with a known hit rate for how far to trust it.",
+  "impact": 1,
+  "freq": 3,
+  "cost": "S",
+  "try_when": [
+   "qa",
+   "hydrogen",
+   "agy"
+  ],
+  "test": "Hit rate recorded for 3 passes; time per QA pass in the ledger.",
+  "result": "",
+  "created": "2026-12-02"
+ },
+ {
+  "id": "workflow.first-pass-brief",
+  "kind": "craft",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "picture r7 / video round 5",
+   "what": "Round 5 needed four notes, three of them repeats of a taste the profile now holds (premium, no cliches, no dead air)."
+  },
+  "idea": "Before building any section, write a 5-line brief: feeling, the one picture idea, text (only what the picture can't say), sound role, and which profile rules apply. Check the draft against the brief before the desk.",
+  "gain": "Fewer notes per round; the scoreboard shows it.",
+  "impact": 2,
+  "freq": 3,
+  "cost": "S",
+  "try_when": [
+   "round",
+   "picture",
+   "score",
+   "plan"
+  ],
+  "test": "Notes per round falls over the next 2 rounds.",
+  "result": "",
+  "created": "2026-12-02"
+ },
+ {
+  "id": "qa.render-critics",
+  "kind": "engineer",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "video rounds 3-4",
+   "what": "Notes I could have caught myself: 'frantic' (a 2.3x zoom in 2.9 s), 'sudden silence feels weird' (the music stopped 0.6 s before the quake), 'abrupt' music. I cannot see motion or hear; Hydrogen called the dead stop an impact."
+  },
+  "idea": "Measured proxies for the user's eye and ear, run on every draft: a motion critic (optical-flow speed and acceleration per second, zoom rate, cut density); a mix critic (dead air where neither music nor sound carries the moment, drops without a build, music masking the voice at 1.5-4 kHz, level jumps). Each critic is calibrated on the moments the user flagged, with what they approved as the counter-examples.",
+  "gain": "Flagged moments are fixed before the desk; the user spends notes on taste, not on faults.",
+  "impact": 3,
+  "freq": 3,
+  "cost": "M",
+  "try_when": [
+   "qa",
+   "round",
+   "build",
+   "mix",
+   "motion",
+   "sound",
+   "picture"
+  ],
+  "test": "On the r5 and r6 drafts it flags the round 3-4 spots (the frantic pull-back, the dead air at 0:37) and stays quiet on the approved r4 test.",
+  "result": "",
+  "created": "2026-12-02"
+ }
+]

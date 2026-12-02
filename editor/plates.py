@@ -130,6 +130,9 @@ def build(spec_path, only_plates=False, skip_plates=False, draft=False, gpu=Fals
     final = mix_and_mux(spec, pdir, out, name, dur, finished)
     T['sound_and_mux'] = round(time.time() - t0, 1); T['total'] = round(time.time() - t_start, 1)
     json.dump(T, open(out / 'timing.json', 'w'), indent=1); print('timing', T)
+    from .improve import log                      # the ledger: are we getting faster? (docs/improve.md)
+    log('picture.build', pdir.name, f"{name}, {dur:g} s ({T.get('gpu', 'cpu')})", T['total'],
+        {k: v for k, v in T.items() if k != 'remote' and isinstance(v, (int, float, str))})
     print(final)
     return final
 

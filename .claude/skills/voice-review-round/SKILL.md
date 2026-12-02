@@ -30,3 +30,5 @@ Reference: `docs/desks.md` → Audio Review Desk. The desk URL is in `projects/<
 5. Reply to every note: `ArtifactData batch` updates with `if_version`, `reply` = what it was + what you did + where it is
    now (time in the new version), `status: "done"`.
 6. Publish round K+1. Then run `learn-from-feedback`. Commit.
+7. **Retro** (`docs/improve.md`): answer the retro questions, add or update backlog items (`improve/backlog.json`)
+   with numbers; close the items tried this round (`adopted` / `dropped` + result).
