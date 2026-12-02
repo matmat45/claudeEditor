@@ -235,4 +235,14 @@ Who you work for and what they have decided. Quotes are verbatim. Update this fi
   music score, just initial draft so I get the feel of pacing". Asked to see the whole minute because "I cant decide
   how I feel for short clip like this, its not enough for me to feel the flow". → Judge in context (whole sequences);
   no institutional footage; music from the draft stage on, as a pacing aid.
+- Video round 4 (opening minute r6, 2026-12-02), verbatim: "this number in creasing, it just feels cliche in this
+  context, same with the number of el houz victims" · "this increase number thing, is overused and cliche ... does not
+  serve any build up. feels like PowerPoint presentation. no powerpoint presentation cliches please. this is just about
+  a one min clip and you did a lot of powerpoint stuff in it." · on the stock tracks: "it does not go well, together and
+  with the video, it does not offer freedom for a true contextual premium experience. it feels off and abrubt" · on the
+  silence before the quake: "the sudden silence feels weird and frantic, usually sudden silence is not this long and also
+  its is ideal only when the visuals, story and previous sound build up and any effects call for it. it does not hit
+  the emotion." → No counters or slide-like text; a score composed in code to the picture (`docs/sound/scoring-in-code.md`);
+  drops are short and earned. Music route: "you try composing yourself with code ... without ai generation music for
+  now". The Studio: "thats why the studio is for, so use it for anything that cant be done from this machine".
 

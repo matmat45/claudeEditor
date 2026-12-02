@@ -2,13 +2,13 @@
  "project": "ما-إنذار",
  "projectLatin": "Ma-Indar",
  "round": {
-  "id": "r4",
-  "n": 4,
-  "title": "Round 4: the opening minute with your notes applied, and a first music draft",
+  "id": "r5",
+  "n": 5,
+  "title": "Round 5: an original score composed in code, and no PowerPoint",
   "asks": [
-   "Watch it once through on your phone: with the music, does the pacing carry you now? Where does it drag or rush?",
-   "0:05 to 0:14: the alert remastered (no Ministry footage), the name, then one slow pull-back over Morocco and Africa at night. Does it feel premium and seamless now?",
-   "Music is a first draft (Chris Zabriskie, CC BY): say what mood is wrong or right, and check the spots from the previous notes (the alert, the map, the 0:39 title block)."
+   "Listen with headphones, then on your phone: does the score feel composed for this picture, premium, and does it carry the pacing?",
+   "Mark any moment where the music sounds fake, too much, too little, or wrong for the feeling (and say what you'd want instead).",
+   "Check the spots from the previous notes: no counting numbers or slide text left, the moment before the earthquake (a build into an impact, no dead silence), the alert and the map."
   ],
   "locked": [
    [
@@ -21,19 +21,19 @@
    ],
    [
     "Draft",
-    "960x540 on purpose; 1080p once the direction is liked."
+    "960x540 picture on purpose."
    ],
    [
-    "Music",
-    "Draft only: three tracks by one composer, cut to the picture, ducked under the voice; credits go in the description."
+    "Score",
+    "Composed in code, no AI: recorded strings (VSCO 2 CE) and a concert grand (Salamander), one motif, tempo map on the cuts."
    ]
   ]
  },
  "tracks": [
   {
-   "id": "minute_r6",
-   "label": "Opening minute r6 (draft, with music)",
-   "short": "r6",
+   "id": "minute_r7",
+   "label": "Opening minute r7 (original score)",
+   "short": "r7",
    "fps": 25.0,
    "fps_str": "25/1",
    "w": 960,
@@ -42,14 +42,14 @@
    "frames": 2043,
    "video": {
     "parts": [
-     "video/minute_r6.p0.mp4",
-     "video/minute_r6.p1.mp4"
+     "video/minute_r7.p0.mp4",
+     "video/minute_r7.p1.mp4"
     ],
-    "bytes": 18753524,
+    "bytes": 18813912,
     "type": "video/mp4"
    },
    "thumbs": {
-    "src": "thumbs/minute_r6.jpg",
+    "src": "thumbs/minute_r7.jpg",
     "everyFrames": 25,
     "every": 1.0,
     "tw": 160,
@@ -57,11 +57,11 @@
     "cols": 20,
     "count": 82
    },
-   "peaks": "peaks/minute_r6.json",
-   "hi": "peaks/minute_r6_hi.json",
+   "peaks": "peaks/minute_r7.json",
+   "hi": "peaks/minute_r7_hi.json",
    "hiRate": 1000,
    "master": {
-    "path": ".cache/minute_r6_draft/minute_r6_draft.mp4",
+    "path": ".cache/minute_r7_draft/minute_r7_draft.mp4",
     "w": 960,
     "h": 540,
     "frames": 2043
@@ -74,9 +74,9 @@
    "n": 1,
    "t": 0,
    "t2": 2.9,
-   "label": "Polisario mobilisation, 13-day counter",
+   "label": "Polisario mobilisation",
    "kind": "plate",
-   "source": "AL24 News clip",
+   "source": "",
    "why": ""
   },
   {
@@ -86,7 +86,7 @@
    "t2": 5.55,
    "label": "Anti-aircraft technical",
    "kind": "plate",
-   "source": "AL24 News clip",
+   "source": "",
    "why": ""
   },
   {
@@ -94,9 +94,9 @@
    "n": 3,
    "t": 5.55,
    "t2": 14.2,
-   "label": "The alert, the name, then one slow pull-back from Morocco to Africa",
+   "label": "The alert (remastered), then one slow pull-back from Morocco to Africa",
    "kind": "plate",
-   "source": "alert remastered in code; NASA Black Marble 2016, cinematic night grade",
+   "source": "",
    "why": "round 3: \"frantic, not seamless, the aesthetics of the map does not feel right\" -> one 8.6 s pull-back under the alert and the title; cinematic night grade"
   },
   {
@@ -106,7 +106,7 @@
    "t2": 19.5,
    "label": "Tanks in the dust; a short breath",
    "kind": "plate",
-   "source": "AL24 News clip, 80% speed",
+   "source": "",
    "why": ""
   },
   {
@@ -116,7 +116,7 @@
    "t2": 23.0,
    "label": "Guelmim floods, 2014",
    "kind": "plate",
-   "source": "Hespress photo; depth move",
+   "source": "",
    "why": ""
   },
   {
@@ -126,7 +126,7 @@
    "t2": 26.0,
    "label": "Tata flood bus, 2024",
    "kind": "plate",
-   "source": "Hespress photo; depth move",
+   "source": "",
    "why": ""
   },
   {
@@ -136,7 +136,7 @@
    "t2": 28.55,
    "label": "Disaster strikes: witness phone footage",
    "kind": "plate",
-   "source": "SNRT News; its own sound",
+   "source": "",
    "why": ""
   },
   {
@@ -146,7 +146,7 @@
    "t2": 30.5,
    "label": "Relief comes after: Red Crescent at night",
    "kind": "plate",
-   "source": "SNRT News; its own sound",
+   "source": "",
    "why": ""
   },
   {
@@ -156,7 +156,7 @@
    "t2": 34.5,
    "label": "The warning stays on the TV bulletin",
    "kind": "plate",
-   "source": "2M",
+   "source": "",
    "why": ""
   },
   {
@@ -166,7 +166,7 @@
    "t2": 37.6,
    "label": "...never reaches the douars",
    "kind": "plate",
-   "source": "Ourika, Fathzer CC BY-SA 2.0",
+   "source": "",
    "why": ""
   },
   {
@@ -174,9 +174,9 @@
    "n": 11,
    "t": 37.6,
    "t2": 41.73,
-   "label": "Al Haouz: street CCTV (title block reworked)",
+   "label": "Al Haouz: street CCTV",
    "kind": "plate",
-   "source": "BBC News Arabic",
+   "source": "",
    "why": ""
   },
   {
@@ -184,9 +184,9 @@
    "n": 12,
    "t": 41.73,
    "t2": 45.57,
-   "label": "Talat N'Yaaqoub, 2960 martyrs",
+   "label": "Talat N'Yaaqoub",
    "kind": "plate",
-   "source": "Lucyin CC BY-SA 4.0",
+   "source": "",
    "why": ""
   },
   {
@@ -196,7 +196,7 @@
    "t2": 48.82,
    "label": "Rescue in the rubble",
    "kind": "plate",
-   "source": "Al Jazeera",
+   "source": "",
    "why": ""
   },
   {
@@ -206,7 +206,7 @@
    "t2": 52.6,
    "label": "The flattened village",
    "kind": "plate",
-   "source": "France 24",
+   "source": "",
    "why": ""
   },
   {
@@ -214,9 +214,9 @@
    "n": 15,
    "t": 52.6,
    "t2": 60.3,
-   "label": "Nassif's words over the dam's slowed water",
+   "label": "Nassif (name only) over the dam's slowed water",
    "kind": "plate",
-   "source": "2M",
+   "source": "",
    "why": ""
   },
   {
@@ -226,7 +226,7 @@
    "t2": 64.85,
    "label": "Real planning begins: relief tents",
    "kind": "plate",
-   "source": "2M",
+   "source": "",
    "why": ""
   },
   {
@@ -234,9 +234,9 @@
    "n": 17,
    "t": 64.85,
    "t2": 69.4,
-   "label": "Morocco at night: 7.6 billion, 12 platforms",
+   "label": "Morocco at night (no counters)",
    "kind": "plate",
-   "source": "NASA Black Marble 2016",
+   "source": "",
    "why": ""
   },
   {
@@ -246,7 +246,7 @@
    "t2": 73.75,
    "label": "Safi, December 2025: the wrecked souk",
    "kind": "plate",
-   "source": "SNRT News",
+   "source": "",
    "why": ""
   },
   {
@@ -256,7 +256,7 @@
    "t2": 78.3,
    "label": "Ksar El Kebir, January 2026, from the air",
    "kind": "plate",
-   "source": "2M",
+   "source": "",
    "why": ""
   },
   {
@@ -266,7 +266,7 @@
    "t2": 81.72,
    "label": "The alert over Morocco: in every citizen's hand, in seconds?",
    "kind": "plate",
-   "source": "alert remastered in code; NASA Black Marble",
+   "source": "",
    "why": "round 3: no Ministry clips; the remastered alert over Morocco at night"
   }
  ],

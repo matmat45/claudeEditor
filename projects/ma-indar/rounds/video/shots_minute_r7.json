@@ -1,0 +1,202 @@
+[
+ {
+  "id": "s01",
+  "n": 1,
+  "t": 0,
+  "t2": 2.9,
+  "label": "Polisario mobilisation",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s02",
+  "n": 2,
+  "t": 2.9,
+  "t2": 5.55,
+  "label": "Anti-aircraft technical",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s03",
+  "n": 3,
+  "t": 5.55,
+  "t2": 14.2,
+  "label": "The alert (remastered), then one slow pull-back from Morocco to Africa",
+  "kind": "plate",
+  "source": "",
+  "why": "round 3: \"frantic, not seamless, the aesthetics of the map does not feel right\" -> one 8.6 s pull-back under the alert and the title; cinematic night grade"
+ },
+ {
+  "id": "s04",
+  "n": 4,
+  "t": 14.2,
+  "t2": 19.5,
+  "label": "Tanks in the dust; a short breath",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s05",
+  "n": 5,
+  "t": 19.8,
+  "t2": 23.0,
+  "label": "Guelmim floods, 2014",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s06",
+  "n": 6,
+  "t": 23.0,
+  "t2": 26.0,
+  "label": "Tata flood bus, 2024",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s07",
+  "n": 7,
+  "t": 26.0,
+  "t2": 28.55,
+  "label": "Disaster strikes: witness phone footage",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s08",
+  "n": 8,
+  "t": 28.55,
+  "t2": 30.5,
+  "label": "Relief comes after: Red Crescent at night",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s09",
+  "n": 9,
+  "t": 30.5,
+  "t2": 34.5,
+  "label": "The warning stays on the TV bulletin",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s10",
+  "n": 10,
+  "t": 34.5,
+  "t2": 37.6,
+  "label": "...never reaches the douars",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s11",
+  "n": 11,
+  "t": 37.6,
+  "t2": 41.73,
+  "label": "Al Haouz: street CCTV",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s12",
+  "n": 12,
+  "t": 41.73,
+  "t2": 45.57,
+  "label": "Talat N'Yaaqoub",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s13",
+  "n": 13,
+  "t": 45.57,
+  "t2": 48.82,
+  "label": "Rescue in the rubble",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s14",
+  "n": 14,
+  "t": 48.82,
+  "t2": 52.6,
+  "label": "The flattened village",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s15",
+  "n": 15,
+  "t": 52.6,
+  "t2": 60.3,
+  "label": "Nassif (name only) over the dam's slowed water",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s16",
+  "n": 16,
+  "t": 60.3,
+  "t2": 64.85,
+  "label": "Real planning begins: relief tents",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s17",
+  "n": 17,
+  "t": 64.85,
+  "t2": 69.4,
+  "label": "Morocco at night (no counters)",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s18",
+  "n": 18,
+  "t": 69.4,
+  "t2": 73.75,
+  "label": "Safi, December 2025: the wrecked souk",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s19",
+  "n": 19,
+  "t": 73.75,
+  "t2": 78.3,
+  "label": "Ksar El Kebir, January 2026, from the air",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s20",
+  "n": 20,
+  "t": 78.3,
+  "t2": 81.72,
+  "label": "The alert over Morocco: in every citizen's hand, in seconds?",
+  "kind": "plate",
+  "source": "",
+  "why": "round 3: no Ministry clips; the remastered alert over Morocco at night"
+ }
+]
