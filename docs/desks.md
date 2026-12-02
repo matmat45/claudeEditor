@@ -8,7 +8,25 @@ Both desks share: an overview, a zoom strip centred on the playhead, Scrub / Sel
 ratings of each decision (pauses or shots) with labels that describe what is perceived (lesson 15), blind tests,
 versions switched at the same playhead, replies under notes, keys for everything.
 
-Without Claude's Artifact tools (another agent), share previews through Drive and collect notes in chat; record them in
+**Without Claude's Artifact tools** (Antigravity, Gemini CLI, Codex …) the same desk runs from the agent's machine
+(`editor/desk_local.py`, tested 2026-12-02 in Chromium: notes, ratings and replies saved and shown):
+- **Build the round as usual**: `python -m editor round <p> --n K --meta …` (or `python -m pacer round` for audio).
+- **Serve it**: `python -m editor desk serve <p> [--kind audio]` (in the background), and give the user the printed
+  link. On the user's own computer it opens directly. On a remote machine such as the Studio, use its port forwarding.
+- **Where notes live**: `projects/<p>/rounds/video/desk_db.json` (video) or `projects/<p>/rounds/desk_db.json`
+  (audio, beside the voice rounds), plain text, kept in git with the round.
+- **On the Studio**, the server listens on all interfaces (`--host 0.0.0.0` is the default there) so Lightning's port
+  forwarding can reach it. Elsewhere it stays on `localhost`.
+- **A round already published on claude.ai** keeps its notes in that artifact, which only Claude can read. If another
+  agent takes over mid-round, ask the user to paste the notes in chat. Or rebuild the same round (`python -m editor
+  round`) and serve it locally; the user then re-enters the notes there. Claude saves every processed round's notes to
+  `rounds/video/notes_rK.json`, so finished rounds are never locked in.
+- **Read**: `python -m editor desk notes <p> --round rK --out rounds/video/notes_rK.json` writes the same format as the
+  artifact export, so `editor marks` works unchanged. The shot ratings and blind picks go beside it, in
+  `ratings_rK.json`.
+- **Reply**: `python -m editor desk reply <p> <note id> "…"` (status done).
+
+Only if no browser can reach the machine: share the preview through Drive, collect notes in chat, and record them in
 `projects/<p>/rounds/` with the same fields.
 
 ## Video Review Desk (`review-desk/video.html`, built by `editor/desk.py`)

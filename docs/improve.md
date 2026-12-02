@@ -88,6 +88,10 @@ measured, then **adopted or dropped**. A **ledger** of how long each job took sh
   from QA passes, from research, and from methods I design myself. Ideas without numbers are fine; the trial adds the
   numbers.
 
+## Skills, tools and docs are part of the loop
+A step that was skipped, a doc that misled, or a check done by hand twice becomes a sharper skill step, a `selftest`
+check or a tool (`docs/health.md`). The method improves along with the output.
+
 ## The scoreboard (what "better" means)
 - **Minutes per draft build** of a minute of picture, and of a score render (ledger).
 - **Rounds to sign-off** per element, and **notes per round**: fewer means the first passes are landing.

@@ -11,15 +11,32 @@ must exist ... trust in yourself".
 - Now: **composed to the picture**. Sections with their own tempo and metre placed on the cut list, so cuts land on
   downbeats; one motif developed through the story; every drop carried by a tail, a pedal or an impact (round 4: "the
   sudden silence feels weird ... it does not hit the emotion"); **recorded instruments** only for the music (VSCO 2 CE
-  strings, CC0; piano: VSCO upright now, Salamander Grand, CC BY 3.0, when fetched); a designed sub only under impacts.
+  strings, CC0; piano: the Salamander Grand, CC BY 3.0, the default of `score/ma_indar_r7.py`; VSCO's upright with
+  `--piano upright`); a designed sub only under impacts.
 - Mix by bus (strings, piano, low): EQ, a hall and a room, a pocket for the narrator (−2 to −3 dB around 2–3 kHz), glue
   compression, limiter. In the picture mix the score sits on its own bus with a gentle duck under the voice.
 
 ## Where it runs
-The sample libraries are large (VSCO 2 CE partial checkout: several GB) and their hosts are blocked from Claude cloud
-sessions: they live on the user's Studio (`~/work/score/libs`, persistent), and the score renders there:
-`SCORE_LIBS=~/work/score/libs python3 -m score.<cue> OUT_DIR`. The repo's `score/` package is copied there by the
-bridge (`bridge.put`). Output: `score.wav` (the picture's length), `stem_*.wav`, `notes.json` (every note played).
+The sample libraries are large: VSCO 2 CE is a partial checkout of about 4.5 GB, Salamander about 1.9 GB.
+- **Any persistent machine** (the user's computer with Antigravity, the Studio): install them once with
+  `python -m score.libs`, check them with `python -m score.libs --check`, then render locally:
+  `python3 -m score.<cue> OUT_DIR`.
+- **A Claude cloud session**: its network blocks those hosts, so the score renders on the user's Studio, where the
+  libraries are installed (`~/work/score/libs`). Copy the repo's `score/` package there with the bridge
+  (`bridge.put`), run `SCORE_LIBS=~/work/score/libs python3 -m score.<cue> OUT_DIR`, and fetch the result
+  (`bridge.get`). It renders in about 16 s.
+- **Output**: `score.wav` (the picture's length), `stem_*.wav`, `notes.json` (every note played).
+
+## Palette and the channel bible (read before writing a cue)
+The Tarik Dante bible keeps the r12 verdict on a cinematic orchestra: "too classic for me". The r7 cue uses strings and
+a grand piano as a small, close palette, not a big romantic orchestra. That is still an open question for the user
+(round 5). Each new cue's brief (`AGENTS.md` rule 8) names its palette and says why it is not "classic". Alternatives
+ready to try:
+- felt or processed piano;
+- granular and textured strings from the same recordings;
+- pulses;
+- sound design from recorded sources;
+- hybrid low end.
 
 ## Files
 - `score/engine.py`: `Tempo` (sections → bars, bpm per section), `Score.note/chord/sub`, `render` (buses, reverb, EQ,

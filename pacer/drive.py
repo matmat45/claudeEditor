@@ -5,22 +5,52 @@ Sign-in (once per container):  gcloud auth login --enable-gdrive-access --no-lau
 QUIRK: this cloud environment presets CLOUDSDK_AUTH_ACCESS_TOKEN to a proxy placeholder that Drive rejects (401);
 the real token is printed with that variable removed (done here).
 """
-import json, os, subprocess, urllib.parse, urllib.request
+import json, os, random, subprocess, time, urllib.error, urllib.parse, urllib.request
 
 API = 'https://www.googleapis.com/drive/v3/files'
 UP = 'https://www.googleapis.com/upload/drive/v3/files'
+_TOK = {'v': None, 't': 0.0}
 
 
 def token():
+    """an access token from gcloud, reused for 20 min (tokens last an hour; spawning gcloud per call was slow)"""
+    if _TOK['v'] and time.time() - _TOK['t'] < 1200:
+        return _TOK['v']
     env = dict(os.environ); env.pop('CLOUDSDK_AUTH_ACCESS_TOKEN', None)
-    return subprocess.run(['gcloud', 'auth', 'print-access-token'], env=env, capture_output=True, text=True, check=True).stdout.strip()
+    _TOK['v'] = subprocess.run(['gcloud', 'auth', 'print-access-token'], env=env, capture_output=True, text=True, check=True).stdout.strip()
+    _TOK['t'] = time.time()
+    return _TOK['v']
+
+
+def _urlopen(req, tries=6):
+    """urlopen with back-off. gcloud's sign-in uses Google's shared OAuth client, whose Drive quota ("Queries per
+    minute") is shared and runs out at busy moments (403 "Quota exceeded", seen 2026-12-02); 429 and 5xx are transient
+    too. Waits 2, 4, 8, 16, 32 s (with jitter) before giving up."""
+    for k in range(tries):
+        try:
+            return urllib.request.urlopen(req)
+        except urllib.error.HTTPError as e:
+            body = ''
+            try:
+                body = e.read().decode('utf-8', 'replace')
+            except Exception:
+                pass
+            quota = e.code == 403 and any(w in body for w in ('Quota exceeded', 'rateLimitExceeded', 'userRateLimitExceeded'))
+            if e.code == 401 and k == 0:             # an expired cached token: fetch a fresh one once
+                _TOK['v'] = None
+                if req.has_header('Authorization'):
+                    req.add_header('Authorization', 'Bearer ' + token())
+                continue
+            if not (quota or e.code in (429, 500, 502, 503, 504)) or k == tries - 1:
+                raise urllib.error.HTTPError(e.url, e.code, f'{e.msg}: {body[:300]}', e.headers, None) from None
+            time.sleep(2 ** (k + 1) * (0.8 + 0.4 * random.random()))
 
 
 def _get(url, params=None):
     if params:
         url += '?' + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + token()})
-    return urllib.request.urlopen(req)
+    return _urlopen(req)
 
 
 def ls(folder_id):
@@ -61,7 +91,7 @@ def mkdir(name, parent):
         return ex if isinstance(ex, str) else ex['id']
     body = json.dumps({'name': name, 'mimeType': 'application/vnd.google-apps.folder', 'parents': [parent]}).encode()
     req = urllib.request.Request(API, data=body, headers={'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json'})
-    return json.load(urllib.request.urlopen(req))['id']
+    return json.load(_urlopen(req))['id']
 
 
 def upload(path, parent, name=None, mime='application/octet-stream'):
@@ -72,16 +102,16 @@ def upload(path, parent, name=None, mime='application/octet-stream'):
     req = urllib.request.Request(UP + '?uploadType=resumable&fields=id,name,size', data=body, method='POST',
                                  headers={'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json; charset=UTF-8',
                                           'X-Upload-Content-Type': mime})
-    loc = urllib.request.urlopen(req).headers['Location']
+    loc = _urlopen(req).headers['Location']
     with open(path, 'rb') as f:
         req = urllib.request.Request(loc, data=f.read(), method='PUT', headers={'Content-Type': mime})
-        return json.load(urllib.request.urlopen(req))
+        return json.load(_urlopen(req))
 
 
 def _post_json(url, meta):
     req = urllib.request.Request(url, data=json.dumps(meta).encode(), method='POST',
                                  headers={'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json'})
-    return json.load(urllib.request.urlopen(req))
+    return json.load(_urlopen(req))
 
 
 def mkpath(path, parent='root'):
@@ -113,13 +143,13 @@ def write_doc(name, parent, text):
             f'--{b}\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n{text}\r\n--{b}--').encode('utf-8')
     req = urllib.request.Request(url, data=body, method=method, headers={'Authorization': 'Bearer ' + token(),
                                  'Content-Type': f'multipart/related; boundary={b}'})
-    return json.load(urllib.request.urlopen(req))['id']
+    return json.load(_urlopen(req))['id']
 
 
 def _patch(file_id, meta, params=''):
     req = urllib.request.Request(f'{API}/{file_id}?fields=id,name,parents{params}', data=json.dumps(meta).encode(), method='PATCH',
                                  headers={'Authorization': 'Bearer ' + token(), 'Content-Type': 'application/json'})
-    return json.load(urllib.request.urlopen(req))
+    return json.load(_urlopen(req))
 
 
 def rename(file_id, name):
@@ -134,4 +164,4 @@ def move(file_id, new_parent, old_parent):
 def delete(file_id):
     """permanently remove a file the agent created itself (bridge transfer copies); never the user's files"""
     req = urllib.request.Request(f'{API}/{file_id}', method='DELETE', headers={'Authorization': 'Bearer ' + token()})
-    urllib.request.urlopen(req).close()
+    _urlopen(req).close()

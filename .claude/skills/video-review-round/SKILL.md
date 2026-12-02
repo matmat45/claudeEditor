@@ -21,8 +21,13 @@ Before building: `python -m editor improve --for <build|type|score|qa>`. Take at
 4. Upload the full-quality render to the project's Drive output folder when there is one; record it in `project.json`.
 5. Tell the user in a few lines what changed and what to watch for.
 
+Without Claude's Artifact tools (Antigravity, other agents): after step 2, serve the desk with
+`python -m editor desk serve <p>` (background) and give the user the link. Read the notes with
+`python -m editor desk notes <p> --round rK --out rounds/video/notes_rK.json`, and reply with
+`python -m editor desk reply <p> <id> "…"` (`docs/desks.md`). The steps below are the same.
+
 ## Process feedback
-1. `ArtifactData list` notes, verdicts, votes. Save the notes verbatim to `projects/<p>/rounds/video/notes_rK.json` as
+1. `ArtifactData list` notes, verdicts, votes (other agents: `desk notes`). Save the notes verbatim to `projects/<p>/rounds/video/notes_rK.json` as
    `[{id, data, version}]` (with `out_dir`, rebuild the id from each file name). Ratings and votes → `rounds/video/ratings_rK.json`.
 2. `python -m editor marks <p> --notes rounds/video/notes_rK.json`; open every `_zoom.png` and full-frame PNG it lists. Say
    what you see under each mark before deciding what the note asks for.

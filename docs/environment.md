@@ -52,14 +52,32 @@ using gcloud, google colab, any sites that need api ... I can authenticate you s
   after a fresh sign-in, `save-token`. Drive and Antigravity still ask in a new container.
 
 ### Which machine am I on (the user, 2026-12-01: "the studio workflow is unique to you")
+`python -m editor doctor` prints it on its first line. It reports one of:
+- `claude-cloud`: a Claude Code cloud container;
+- `lightning-studio`: the user's Studio;
+- `persistent`: anything else, such as the user's computer.
+
+It also prints which agent features apply: Claude's artifacts, or the local desk.
 - **A Claude cloud session** (fresh container each time, network limited): the Studio bridge, the Studio's Antigravity
   CLI, and the Colab sign-in copy on the Studio exist for this case only.
-- **A persistent machine** (the user's computer with Antigravity, the Studio itself, any lasting server): no bridge and
-  no sign-in copies. Run everything here: `bash setup.sh`, sign in once per service (it lasts), call Colab, Drive and
+- **A persistent machine** (doctor: `lightning-studio` for the Studio itself, `persistent` for the user's computer or any
+  other lasting server): no bridge and no sign-in copies. Run everything here: `bash setup.sh`, sign in once per service (it lasts), call Colab, Drive and
   YouTube directly. When the agent *is* Antigravity, Hydrogen work is done directly, not through `agy -p`. On a desktop
   the Colab CLI uses the system keyring (`editor/colab_gpu.py → file_keyring()`).
+  - **Review Desks**: `python -m editor desk serve <p>` (`docs/desks.md`); claude.ai artifacts are Claude-only.
+  - **Score libraries**: `python -m score.libs` once (about 6.4 GB; the Studio already has them).
+  - **Skills**: Antigravity reads `AGENTS.md` and `.agents/skills/` (verified in its docs, 2026-12-02);
+    `.agents/skills` is a link to `.claude/skills`. A Windows checkout without symlink support turns the link into a
+    small text file. `bash setup.sh` (Git Bash or WSL) or `python -m editor selftest --fix` replaces it with a copy, and
+    `selftest` reports any drift between the two.
 
 ## Google Drive
+**Drive quota** (found 2026-12-02): the `gcloud` sign-in uses Google's shared OAuth client, so Drive's "Queries per
+minute" quota is shared with every gcloud user. At busy moments calls fail with 403 "Quota exceeded". `pacer/drive.py`
+backs off and retries (2–32 s); the bridge polls less often as a command runs longer. The lasting fix is a Google Cloud
+project and OAuth client of the user's own: the quota becomes theirs alone. That is the user's call
+(`improve/backlog.json` → workflow.own-drive-quota).
+
 Inputs, archive, assets and deliverables live in the user's Drive; `project.json → drive` holds the folder ids.
 - **Cloud container** (signed in once per container, by the user):
   1. `mkfifo /tmp/code.fifo; exec 3<>/tmp/code.fifo` then, in the background,
@@ -106,7 +124,7 @@ reusables, the project's asset list for one-offs). Check the licence of each ite
 
 ## Screenshots and browsing
 Playwright with Chromium (preinstalled in Claude cloud: `require('playwright')`, no install). Elsewhere:
-`npm i -g playwright && npx playwright install chromium`. `python -m editor shot <url> <out.png>` takes a full-page
+`npm i -g playwright && npx playwright install chromium`. `python -m editor shot <url> --out <out.png>` takes a full-page
 screenshot (references, layouts, a creator's page). Pages that refuse automated access (403) are noted, not forced.
 
 ## Colab (GPU work, driven by the agent)
@@ -229,8 +247,9 @@ set up without the user; the user then switched the permission mode and approved
   large outputs: write a file and `get` it.
 - **Setup on a Studio** (the user pastes one line in its terminal, then the code Google shows):
   `cd /teamspace/studios/this_studio 2>/dev/null || cd ~; export CLOUDSDK_CONFIG=$PWD/.gcloud; [ -x google-cloud-sdk/bin/gcloud ] || (curl -sSL https://sdk.cloud.google.com | bash -s -- --disable-prompts --install-dir=$PWD >/dev/null 2>&1); google-cloud-sdk/bin/gcloud auth login --enable-gdrive-access --no-launch-browser && curl -sfo studio_bridge.py -H "Authorization: Bearer $(google-cloud-sdk/bin/gcloud auth print-access-token)" "https://www.googleapis.com/drive/v3/files/<studio.json → bridge.script>?alt=media" && python3 studio_bridge.py install`
-- After changing `bridge/studio_bridge.py`: upload it over the Drive copy and run `python3 "$BRIDGE" stop` then
-  `python3 "$BRIDGE" ensure` through the bridge (as one command: `… stop; sleep 1; python3 <path> ensure`).
+- After changing `bridge/studio_bridge.py`: `put` the new file, copy it over `studio_bridge.py`, then run
+  `python3 "$BRIDGE" restart` through the bridge (detached; see the 2026-12-01 evening note below). *Superseded:* the
+  first method (`… stop; sleep 1; … ensure` as one command) could kill the bridge running that command.
 - Tested 2026-12-01 on a stand-in here: commands, a 300 kB file both ways (identical), restart via on_start.sh.
 - **Live on claudeArm since 2026-12-01**: HOME = `/teamspace/studios/this_studio` (persistent, 369 GB disk), 4 cores,
   15 GB RAM, conda Python 3.14 (persistent), node 22, git. Installed for the agent: yt-dlp (pip, persistent), ffmpeg
@@ -274,10 +293,10 @@ Drive (≈5 TB) is the store; the machine holds only what the current step needs
   cover-fit each clip (ffmpeg), draw the type layer alone (Remotion PNGs with alpha, only frames that carry type are
   sent), mix the sound. There (`colab/render_job.py`): finish every plate and the photo depth moves on the GPU
   (`editor/gpu_finish.py`, a PyTorch port of `finish.py`/`parallax.py`: 66–70 dB PSNR against them, same grain
-  strength), lay the type over, final finish, NVENC. The GPU is requested at the start and is ready while we prepare.
+  strength), lay the type over, final finish, NVENC. The GPU is requested once the type layer is ready (so it never waits idle).
   **Measured, Ma-Indar test_r4 (15 s)**: CPU 1080p 3–6 min a build; GPU draft 1 min 43 s total (L4: GPU work 9 s,
-  upload 21 MB) and ~50 s of local work (type layer 18–22 s, clip cuts 3–4 s, sound 2.5 s). The machine is stopped
-  after every build.
+  upload 21 MB) and ~50 s of local work (type layer 18–22 s, clip cuts 3–4 s, sound 2.5 s). The machine then waits
+  5 minutes for the next build and stops (Colab → warm window; until 2026-12-02 it stopped after every build).
 - **Measured (Ma-Indar picture v1, 4 cores here)**: 81.7 s at 0.5 scale (960×540) in 158–185 s; at 2/3 scale
   (1280×720) in 234 s; a single still in ~15 s (each still re-bundles). Remotion-only cuts stay
   here; anything with a per-frame finish or footage goes to Colab (above).

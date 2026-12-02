@@ -43,4 +43,4 @@ on my own initiative, is `docs/improve.md`.
 7 inhale marks (round 5), 4 whispered endings (round 6), 10 word-final consonants, 8 artifact spots, the hum (round 7),
 the تفكر closure: `projects/ma-indar/rounds/feedback_r5-r8.json`. A detection change must keep: inhales cleaned, endings
 and words untouched (`pacer check` word integrity), artifacts cleaned.
-Picture: the desk-test marks (`projects/desk-test/rounds/notes_r0.json`) check that marks land on the drawn targets.
+Picture: the desk-test marks (`projects/desk-test/rounds/video/notes_r0.json`) check that marks land on the drawn targets.

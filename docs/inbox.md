@@ -21,6 +21,10 @@ never organises. Agreed with the user on 2026-12-01 ("I am just trying to unders
      `Studio/references/` (skill `add-reference`);
    - **example**: one specific move or technique to adapt (a transition, a title animation, a code snippet) → a library
      entry `kind: "example"`, status `trial`;
+   - **practice**: a technique the user wants us to be *able to do* ("learn this", "can you do this?", "replicate it",
+     "reverse engineer this"), or any example the active project needs now → a drill in `practice/` (skill `practice`):
+     studied by imitation until our version matches, then a technique card and a library entry. When unsure between
+     example and practice, file the example and offer the drill in one line;
    - **asset**: raw material to use in videos (footage, texture, sound, font, LUT) → `Studio/library/<type>/` + a catalog
      entry with source and licence; without a usable licence it is filed as a reference only, and the user is told.
    - **project input** (a script, a take) → `channels/<channel>/<project>/input/`.

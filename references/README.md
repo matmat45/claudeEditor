@@ -19,11 +19,20 @@ Pictures (stills, posters, thumbnails, screenshots of a look) go under `picture/
 
 ## Getting the material
 - Links to public pages: screenshots with `python -m editor shot`; text and code read directly.
+- **YouTube**: Antigravity gets it (the user, 2026-12-01: "for some reason antigravity can do the job and does not get
+  blocked, utilize it to research and get what needed, leave youtube and any tedious work for it"). In a Claude cloud
+  session, use `agy` on the Studio (`editor/agy_research.py`, `allow: ["command(yt-dlp)"]`); when the agent *is*
+  Antigravity, download directly. Fetch only the segment that matters, at its native frame rate. Never work around a
+  platform's bot check.
 - Social platforms (Instagram, TikTok, X, Facebook) usually block automated downloads or need a login: ask the user to
-  drop the file (or a screen recording) in `Studio/inbox/`, never to fight the site. YouTube: ask for the file or the
-  timestamps of interest rather than scraping.
+  drop the file (or a screen recording) in `Studio/inbox/`, never to fight the site.
 - The file is moved from the inbox to `Studio/references/` and logged here; the inbox stays empty.
 A reference about several domains goes in the first one that matters and links the others.
+
+**Reference or drill?** A reference is studied and measured: pacing, overall style, a channel's taste. A specific
+*technique* the user wants us to be able to do (a transition, an effect, an animation style, a sound move, a track's
+production) becomes a **practice drill**: studied by imitating it until our version matches, then filed as a technique
+card (`practice/README.md`, skill `practice`). One item can be both: filed here, drilled there.
 
 ## Entry format
 ```
@@ -48,5 +57,5 @@ A reference about several domains goes in the first one that matters and links t
 - **Sound**: music on/off share, sections per minute and where they change, thinking vs feeling, SFX per minute at turns,
   music level under the voice, loudness.
 
-Media stays in the user's Drive or the local cache, never in git. Named so far, before any reference was filed: James
+Media stays in the user's Drive or the local cache, never in git. Named before the first references were filed (set 1, 2026-12-01, is in `picture/`): James
 Jani, Johnny Harris, Sam Ellis ("channels that offer good sound candy").

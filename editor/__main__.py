@@ -12,6 +12,9 @@
   kit <p>                              fonts, map data, textures, assets and voice for the picture stage (fresh machine)
   checkmarks <p> --ver vN              draw every highlight/circle box on its crop, before rendering
   improve [ledger|all] [--for word]    the improvement loop (docs/improve.md): better methods to try, time per job
+  desk serve|notes|reply <p> ...       the Review Desks without Claude's artifacts (editor/desk_local.py)
+  practice new|study|compare|list ...  practice drills: learn a technique by imitating it (practice/README.md)
+  selftest [--quick]                   repo health: stale docs, broken paths, skills, privacy (docs/health.md)
 
 The user's Lightning Studio (unblocked network, extra machine): python -m editor.bridge status | run "<cmd>" | put | get
 (editor/bridge.py; the Studio side is bridge/studio_bridge.py; docs/environment.md → Studio bridge).
@@ -21,6 +24,17 @@ from . import Project
 
 
 def main():
+    import sys
+    sub = sys.argv[1] if len(sys.argv) > 1 else ''
+    if sub == 'desk':                                   # the desks without Claude's artifacts (editor/desk_local.py)
+        from . import desk_local
+        return desk_local.main(sys.argv[2:])
+    if sub == 'practice':                               # practice drills (editor/practice.py, practice/README.md)
+        from . import practice
+        return practice.main(sys.argv[2:])
+    if sub == 'selftest':                               # repo health (editor/selftest.py, docs/health.md)
+        from . import selftest
+        return sys.exit(selftest.main(sys.argv[2:]))
     ap = argparse.ArgumentParser(prog='python -m editor')
     ap.add_argument('cmd', choices=['testclip', 'round', 'marks', 'frame', 'doctor', 'status', 'shot', 'cache', 'cut', 'checkmarks', 'kit', 'improve'])
     ap.add_argument('project', nargs='?')

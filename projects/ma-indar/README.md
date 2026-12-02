@@ -3,11 +3,12 @@
 Faceless investigative explainer in Moroccan Darija about Morocco's cell-broadcast emergency alerts. 74 directed blocks in
 10 scenes. Take: Gemini TTS → RVC v2 (40k), one continuous file, 10:31.86 mono 40 kHz.
 
-**Status (2026-12-01):** voice done, **v9** delivered as a voice session without a score (`session/`, with
-`session/music/BRIEF.md`). Six score sketches (r9–r14) were rejected or set aside; the score moves to the picture stage.
-Picture: not started. Checkpoint: `project.json → status`.
+**Status (2026-12-02):** voice done (**v9** session). The opening minute (0:00–1:21.7) is in review on the video desk
+(round 5: picture r7 with an original score composed in code). The six old score sketches (r9–r14) were set aside; the
+score is now written to the picture (`score/`). Checkpoint: `project.json → status`.
 
-Audio Review Desk: https://claude.ai/artifact/4gdXJD8e6a27nzUsp7vqHm (private to the user). Drive: see `project.json`.
+Video Review Desk: https://claude.ai/artifact/GMdftcNEwT1hqabwQDzHHv · Audio Review Desk:
+https://claude.ai/artifact/4gdXJD8e6a27nzUsp7vqHm (both private to the user). Drive: see `project.json`.
 
 ## Files
 | path | what |
@@ -21,7 +22,10 @@ Audio Review Desk: https://claude.ai/artifact/4gdXJD8e6a27nzUsp7vqHm (private to
 | `edits/edits_v1..v9.json` | decision lists (history; formats evolved, see below) |
 | `renders/paced_v9.log.json` | current render log (copy map); v8 and `renders/history/` older logs |
 | `rounds/` | Review Desk state, feedback export (r5–r8), blind tests and chat feedback (r1–r4) |
-| `session/` | editor session package (v9) |
+| `session/` | the voice session package (v9): the picture stage's input |
+| `picture/` | plates specs per version (`minute_r5..r7.json`, `test_r4.json`), the asset list with sources and licences (`assets.json`), stills r2–r3, the v1 cut (legacy) |
+| `rounds/video/` | video desk rounds: round files, notes and ratings per round, shot lists, Hydrogen QA passes (`qa/`) |
+| `research/` | research jobs sent to Antigravity and their answers (footage, type, textures, QA) |
 | (archived) | score plans, palettes and sketch logs stayed in the re-pacer repo; Drive ids under `project.json → archive` |
 
 ## History (what each round taught)

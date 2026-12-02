@@ -24,7 +24,9 @@ if ! command -v colab >/dev/null; then
 fi
 command -v colab >/dev/null && ok "colab CLI" || miss "colab CLI (pip install google-colab-cli keyrings.alt)"
 echo "== skills visible to every agent"
-[ -e .agents/skills ] || ln -s ../.claude/skills .agents/skills 2>/dev/null || true
+# a Windows checkout without symlink support turns the link into a small text file: replace it (link, or a copy)
+if [ -e .agents/skills ] && [ ! -d .agents/skills ]; then rm -f .agents/skills; fi
+[ -e .agents/skills ] || ln -s ../.claude/skills .agents/skills 2>/dev/null || cp -r .claude/skills .agents/skills
 [ -d .agents/skills ] && ok ".agents/skills -> .claude/skills (Antigravity, other agents)" || miss ".agents/skills link (copy .claude/skills there)"
 echo
 python3 -m editor doctor

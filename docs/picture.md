@@ -1,9 +1,56 @@
-# Picture: the engine and what we know so far
+# Picture: the pipeline and what each round decided
 
-Provisional until the user has reacted on a desk. Evidence lives in the project rounds; taste rules move to the channel
-bible once a round confirms them.
+Taste rules live in `docs/picture-craft.md` (craft, every video) and the channel bible (style, per channel). This file
+is the machinery and the record of what each look was.
 
-## The engine (`motion/`, Remotion 4, React)
+## The pipeline: plates (since the r4 test, 2026-12-01)
+Real footage and photographs carry the film. Every plate is finished in code: tone, halation, bloom, chromatic
+aberration, vignette, weave, flicker, grain (`editor/finish.py`, and its GPU port `editor/gpu_finish.py`). A type layer
+goes on top, then a final finish over everything. The sound is mixed alongside. One command:
+`python -m editor.plates projects/<p>/picture/<name>.json --draft --gpu` (`docs/workflow.md` → 2. Picture; timings in
+`docs/environment.md` → Colab).
+
+### Plates spec (`projects/<p>/picture/<name>.json`; real example: `projects/ma-indar/picture/minute_r7.json`)
+- **Top level**:
+  - `t0` (where the stretch starts on the voice timeline), `duration`, `fps`, `voice`;
+  - `gpu_policy` (`draft` / `render` / `model`), `final` (finish preset over everything), `fonts`;
+  - `lufs` (draft −15), `end_fade`, `duck` / `music_duck` (sidechain depths), and a `why` on anything decided in a
+    round.
+- **`plates`**, each with `id`, `start`, `end` (stretch seconds) and a `finish` (`{preset: archive | cctv | photo |
+  graphic …, set: {...}}`; `tone.gain` takes keyframes `[[t, gain], ...]`):
+  - **Footage**: `src`, `from` (in-point), `speed` (0.5 = slow motion), `crop {scale, x, y}` (cover-fit and anchor),
+    `sound {gain_db, lead, tail, mute, audio_from}` (the plate's own sound, J/L in seconds).
+  - **Photo**: `photo`, `depth` (from `colab/depth_job.py`, Depth Anything V2), `parallax {zoom, shift, focus, dof,
+    center, zc}`.
+  - **Camera on the finished plate**: `push [z0, z1]` (an eased zoom), with `push_center [x, y]` (a fixed point) or
+    `push_track [[x0, y0], [x1, y1]]` (the frame centre travels: a seamless pull-back); `fade_in` / `fade_out` in
+    seconds.
+- **`texts`** (`motion/src/plates.tsx`): `text, at, out, size, weight, align, right/left/top/bottom, shadow
+  (true | 'strong'), scrim, mono, dir`. Text only for what the picture cannot say: place and date, a name and role, a
+  source credit (`docs/picture-craft.md` → round 4).
+- **`alerts`**: the remastered official alert card (`title, kind, date, time, body[], source, at, out, x, y, width`).
+- **`counters`**: exists in the code, but **not used for this channel** (round 4: "PowerPoint ... cliche").
+- **Sound**:
+  - `room [{start, end, gain_db, lowpass}]` (quiet air, made in code);
+  - `sfx [{kind, start, dur, gain_db}]` (for example the coded alert tone, 853 + 960 Hz);
+  - `score {file, gain_db}` (the cue from `score/`, on the music bus);
+  - `music [...]` (licensed tracks: retired for this channel).
+
+### Parts
+| part | where |
+|---|---|
+| finish presets (archive, cctv, photo, graphic …) | `editor/finish.py` (CPU), `editor/gpu_finish.py` (GPU) |
+| depth maps for photos | `colab/depth_job.py` (Depth Anything V2 Small, Apache-2.0, on Colab) |
+| depth parallax moves | `editor/parallax.py`, `gpu_finish.parallax_frames` |
+| night maps (NASA Black Marble, public domain; graphite land, warm lights, outline in code) | `editor/nightmap.py` |
+| the type layer (labels, credits, the alert card) | `motion/src/plates.tsx`, rendered by Remotion, cached by a hash of its props |
+| the GPU job | `colab/render_job.py`, driven by `editor/colab_gpu.py` (warm window, watchdog) |
+
+## Legacy: the v1 shot-kind engine (`python -m editor cut`)
+Its look was **rejected whole in round 1** ("amateurish, no premium taste at all"). The code still runs. Do not start
+new work from these shot kinds; they are kept as a record of what not to repeat.
+
+### The v1 engine (`motion/`, Remotion 4, React)
 A cut is data: `projects/<p>/picture/cut_vN.json`. `python -m editor cut` resolves word anchors to seconds, writes the
 props, renders with Remotion (headless Chrome, `--public-dir projects/<p>/.cache`), mixes the voice with the cut's audio
 clips in Python and muxes. Remotion licence: free for individuals and companies of up to 3 people (remotion.dev/license).

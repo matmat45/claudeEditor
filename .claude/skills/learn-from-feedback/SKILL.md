@@ -9,12 +9,15 @@ Process: `docs/learning-loop.md`. The repo must get better with every video; not
 when the container goes away.
 
 1. **Capture raw** (verbatim, no interpretation):
-   - Review Desk: `ArtifactData list` notes + verdicts (+ votes) → `projects/<p>/rounds/feedback_<range>.json`
+   - Review Desk: `ArtifactData list` notes + verdicts (+ votes), or `python -m editor desk notes` without Claude's
+     artifacts → `projects/<p>/rounds/feedback_<range>.json`
      (`{source, notes:[...], verdicts:[...]}`; include ids, round, times, text, replies).
    - Chat decisions and reactions → append to `projects/<p>/rounds/blind_tests_and_chat_feedback.json` with the user's words.
 2. **Update knowledge** (each change cites project + round + quote):
    - `docs/user-profile.md`: decisions table, sensitivities, new preferences (newest wins, keep history).
-   - `channels/<c>/bible.md`: style decisions for this channel (evidence log at the bottom).
+   - `channels/<c>/bible.md`: style decisions for this channel, and **one evidence-log line for every round**, even
+     when the round changed nothing channel-wide (`selftest` flags a bible older than the project's round notes).
+   - `projects/<p>/picture/assets.json`: every new source in the round with source, licence and credit.
    - `docs/voice/pacing.md`: calibration table rows for every rated pause (designed → user → final); adjust principles only
      when the evidence repeats (mark "provisional" otherwise).
    - `docs/voice/treatment.md` / `docs/voice/upstream.md`: new source defects, thresholds, upstream advice.

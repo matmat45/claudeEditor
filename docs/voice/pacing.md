@@ -44,6 +44,6 @@ inside a dramatic sequence (2.6 s) are too long without music.
 ## Pause-rating steps
 Too long ≈ −0.3 s (−25 % for pauses > 2 s); too short ≈ +0.4 s. The user's note with an amount always wins.
 
-## Open questions (re-judge with the score, now in the editing phase: `music/BRIEF.md`)
+## Open questions (re-judge with the score: now composed to the picture, `docs/sound/scoring-in-code.md`)
 - "Some feel a bit draggy" (r2) — which beats, once music is under them.
 - Scene-break lengths with music.

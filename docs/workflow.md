@@ -12,9 +12,9 @@ the decisions in git plus the sources in Drive (`setup.sh`, then the step's comm
 the checkpoints.
 
 ## Versions, takes and undo
-- **Every version is kept, never overwritten.** Decisions are files per version (`edits/edits_vN.json`, later
-  `cuts/cut_vN.json`), renders carry the version in their name (`voice_vN.wav`), previews go to a versioned folder in
-  Drive (`output/…_vN/`). Alternatives for a blind test are takes side by side (`A`, `B`, with a key file).
+- **Every version is kept, never overwritten.** Decisions are files per version (`edits/edits_vN.json` for the voice,
+  `picture/<name>_rN.json` for the picture), renders carry the version in their name (`voice_vN.wav`), previews go to a
+  versioned folder in Drive (`versions/<what>_vN/` in the project's output folder). Alternatives for a blind test are takes side by side (`A`, `B`, with a key file).
 - **Git is the undo.** Every step is a commit: any decision, rule or code change can be compared with or rolled back to
   an earlier one (`git log`, `git diff`, `git revert`, or rebuild an older version from its decision file). Renders are
   deterministic (lesson 14), so an old version re-renders identically.
@@ -48,32 +48,62 @@ the checkpoints.
    word, pause, scene and music room on the output timeline (`docs/voice/session-package.md`). It is the picture
    stage's input. Without a score it carries `music/BRIEF.md` (spotting map, rejected directions, mix numbers).
 
-## 2. Picture (`editor cut`, engine in `motion/`; knowledge in `docs/picture.md`)
+## 2. Picture (`editor/plates.py`; knowledge in `docs/picture.md`, rules in `docs/picture-craft.md`)
 Order of work, chosen 2026-12-01 (the user: "chose best practices ... the order of making visuals or scoring first"):
-**picture first, cut to the signed-off voice; then sound on the approved picture** (music spotting, then atmospheres
-and effects, then the mix). Diegetic sounds that are part of the story (Ma-Indar: the real alert tone) ride with the
-picture from round 1. Work in short stretches (about a minute) with a desk round each, not the whole video at once.
-1. **Shot plan from the voice session** (`projects/<p>/picture/cut_vN.json`): one shot per beat, every time anchored to
-   a word of the voice (`"w12"`, `"w12e+0.3"`), each with its `beat` (what the narration says) and its source. Read the
-   channel bible, the research folder (the user's `YouTube Research/<project>/`: brief, script, shot list, asset log,
-   screenshots) and the library first; vary per topic (anti-template rule).
-2. **Sources**: the research folder first, then archives and stock (`docs/environment.md` → assets; lesson 35), then
-   code-made graphics (maps, numbers, diagrams, type). Every asset in `picture/assets.json` with source, licence and
-   credit; `python -m editor kit <p>` fetches them and the engine's fonts, map data and textures on any machine.
-3. **Render**: `python -m editor checkmarks <p> --ver vN` (highlight boxes on their crops), a 0.5-scale draft to check
-   frames (`--scale 0.5`, ~2.5 min per 80 s here), then `python -m editor cut <p> --ver vN` (720p, voice + clips mixed,
-   muxed; ~4 min per 80 s on 4 cores). Renders are caches; the full render goes to Drive `versions/picture_vN/`.
-4. **Rounds** (skill `video-review-round`, video desk): shot list from the cut, words, scenes; notes and drawn marks.
+**picture first, cut to the signed-off voice, with the sound designed alongside** (the real sound of the footage, the
+room, effects; and a draft score from the first full draft, because the user feels pacing with music: video round 3,
+"add music score, just initial draft so I get the feel of pacing"). Work in stretches of about a minute, with a desk round each. Builds
+are 960×540 drafts until the user approves a direction; then 1080p.
+1. **Brief** (`AGENTS.md`, rule 8) for the stretch and for each section in it:
+   - the feeling;
+   - the one picture idea;
+   - text: only what the picture cannot say;
+   - the sound's role;
+   - the bible rules and the rejected directions that apply.
+
+   Then `python -m editor improve --for build` (the backlog items on the path), and the library by *function*
+   (`library/catalog.json`, technique cards from `practice/`), chosen into a small palette of moves for this video.
+2. **Sources**: the research folder first, then archives and stock (`docs/environment.md` → assets; lesson 35). YouTube
+   and tedious searches go to Antigravity (the user, 2026-12-01). Institutional material is remastered, never shown
+   as is (lesson 43). Every asset goes in `picture/assets.json` with source, licence and credit.
+3. **Spec** `projects/<p>/picture/<name>.json`: plates (footage cut, speed, cover-fit, finish preset, the plate's own
+   sound with J/L offsets; photos with depth parallax), camera push/track, fades, tone keyframes, texts and the alert
+   card (type layer), room beds, effects, score. Format: `docs/picture.md` → plates spec. Every change carries a
+   `why` ("round K: …").
+4. **Build**: `python -m editor.plates projects/<p>/picture/<name>.json --draft --gpu`.
+   - The plates, type and finish render on a Colab T4, with a local CPU fallback; the sound is mixed here meanwhile.
+   - About 3 min with the type layer cached, 6 min when the text changes. Each build logs its time to
+     `improve/ledger.jsonl`.
+   - Then check frames yourself (`python -m editor frame`), at every cut and every text entry.
+   - A Hydrogen QA pass (`editor/agy_research.py`) is a screen, not a judge: verify each claim on the frame
+     (lesson 43).
+5. **Round** (skill `video-review-round`, video desk): notes, drawn marks, shot ratings. Then `learn-from-feedback`,
+   and the retro (`docs/improve.md`).
+
+Legacy: `python -m editor cut` (the v1 shot-kind engine, `cut_vN.json`) still runs, but its look was rejected in round 1
+("amateurish"); do not start new work from it (`docs/picture.md`).
 
 ## 3. Sound, with the picture
-Score, atmospheres and SFX are spotted against the cut, not before it (lesson 27). Start from the project's
-`music/BRIEF.md` and `docs/sound/score-attempts-2026.md` (what was rejected and why: synthesised-from-scratch music,
-constant beds, frantic stops, drones, orchestral library, busy beats under the voice). Professionally produced material,
-edited and mixed in code; rounds on the video desk (the picture plays with the sound).
+- **Score**: composed in code to the cut (`score/`, `docs/sound/scoring-in-code.md`):
+  - sections on a tempo map, so cuts land on beats;
+  - one motif developed through the story;
+  - recorded instruments (VSCO 2 CE, Salamander);
+  - rendered where the libraries are (`python -m score.libs` installs them on any machine; in a Claude cloud session
+    the Studio renders it).
+- **Not used:**
+  - stock tracks: retired for this channel in round 4 ("it does not offer freedom ... off and abrupt");
+  - AI music generation: not for now (the user, 2026-12-02);
+  - the old synthesised sketches (`docs/sound/score-attempts-2026.md`).
+- **Sound design**: each plate's own sound (J/L), quiet room beds, designed effects (`sfx`). Drops are short and
+  earned by a build; no dead air (lesson 44).
+- **In the spec**: `score: {file, gain_db}` rides the music bus with a gentle duck (`music_duck`); everything else
+  rides a sidechain bus under the voice (`duck`).
 
 ## 4. Mix and master
-Voice as delivered (−19.4 LUFS) under the picture; music 20–25 dB under the voice while it speaks; final −14 LUFS
-integrated, −1 dBTP (YouTube). Numbers that measured well: `music/BRIEF.md` → mix.
+- **The voice** is as delivered (−19.4 LUFS); everything else ducks under it.
+- **Drafts** are normalised to −15 LUFS (`lufs` in the spec).
+- **Final:** −14 LUFS integrated, −1 dBTP (YouTube). Under narration the score sits about 18–25 dB below the voice.
+  Check the 1.5–4 kHz pocket (`docs/picture-craft.md` → sound under the voice).
 
 ## 5. Delivery and learning
 Final render and project archive to the Drive output folder (ids in `project.json`). Run `learn-from-feedback` over the
