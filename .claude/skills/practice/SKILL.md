@@ -1,6 +1,6 @@
 ---
 name: practice
-description: Learn a technique by imitating it until our version matches, then file it as a reusable tool with a technique card - when the user says "practice", "learn this", "can you do this?", "replicate it", "reverse engineer this", "how do they do this transition / effect / animation / sound / track", drops a technique in the inbox to learn, or wants something they saw adapted to a moment of the current video. Also for "practice mode" in a session with no project work.
+description: Learn a technique by imitating it until our version matches, then file it as a reusable tool with a technique card - when the user says "practice", "learn this", "can you do this?", "replicate it", "reverse engineer this", "how do they do this transition / effect / animation / sound / track", "here's a tutorial", drops a technique in the inbox to learn, or wants something they saw adapted to a moment of the current video. Also for "practice mode" in a session with no project work.
 ---
 
 # Practice drill

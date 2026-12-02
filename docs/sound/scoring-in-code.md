@@ -27,6 +27,11 @@ The sample libraries are large: VSCO 2 CE is a partial checkout of about 4.5 GB,
   (`bridge.get`). It renders in about 16 s.
 - **Output**: `score.wav` (the picture's length), `stem_*.wav`, `notes.json` (every note played).
 
+## Spotting (before the cue's brief)
+Mark each scene as thinking or feeling music (the channel bible's sound rules), and lift in the voice session's music
+rooms (`markers.json → music_room`: scene breaks left 2.5–4 s long for the score). Ma-Indar's map, made before the
+picture existed: `projects/ma-indar/session/music/BRIEF.md`.
+
 ## Palette and the channel bible (read before writing a cue)
 The Tarik Dante bible keeps the r12 verdict on a cinematic orchestra: "too classic for me". The r7 cue uses strings and
 a grand piano as a small, close palette, not a big romantic orchestra. That is still an open question for the user

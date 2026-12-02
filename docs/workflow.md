@@ -46,7 +46,7 @@ the checkpoints.
 6. **Round** (skill `voice-review-round`, audio desk): too long ≈ −0.3 s (−25 % past 2 s), too short ≈ +0.4 s.
 7. **Sign-off → voice session** (skill `session-export`): `pacer session <p> --ver vN` → `projects/<p>/session/`: every
    word, pause, scene and music room on the output timeline (`docs/voice/session-package.md`). It is the picture
-   stage's input. Without a score it carries `music/BRIEF.md` (spotting map, rejected directions, mix numbers).
+   stage's input.
 
 ## 2. Picture (`editor/plates.py`; knowledge in `docs/picture.md`, rules in `docs/picture-craft.md`)
 Order of work, chosen 2026-12-01 (the user: "chose best practices ... the order of making visuals or scoring first"):

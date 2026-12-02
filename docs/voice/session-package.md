@@ -31,8 +31,10 @@ session/
 ```
 
 ## Without a score (Ma-Indar v9)
-When the score is left to the editing phase, `music/BRIEF.md` (from `pacer/templates/music_brief.md`) carries the
-spotting map, the user's rejected directions and the mix numbers. Package zip + voice preview in Drive `session_vN/`.
+In the two-repo days the score was left to a separate editing agent, so the package carried `music/BRIEF.md`: the
+spotting map, the user's rejected directions and the mix numbers. Ma-Indar's v9 session keeps it. Retired 2026-12-02:
+in one repo the sound stage reads `docs/sound/` and the channel bible, and its brief template held Ma-Indar's own
+scenes (lesson 51). Package zip + voice preview in Drive `session_vN/`.
 
 ## Score data (sketches 1–6, Ma-Indar)
 The score engine and its plans stayed in the archived re-pacer repo; what they taught is in

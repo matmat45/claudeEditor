@@ -29,6 +29,24 @@ memory.
 
 You never need to touch GitHub, code or the repo's folders: the brain saves everything itself, at every step.
 
+### Why each part exists
+Most parts came from your ideas. Each answers a need of the work, and studios keep the same (their names in brackets):
+
+| part | what it's for |
+|---|---|
+| **Review desks** | you judge by watching and listening; nothing you'd see or hear changes without a round (dailies) |
+| **Inbox and scout** | one place to hand over anything; the scout sends only the moments you marked (ingest) |
+| **References** | what you admire elsewhere, measured, so the brain learns your taste (a reference reel) |
+| **Channel style guide** | your taste as rules that every video on the channel follows (a show bible) |
+| **Library** | what worked, ready to reuse, with its licence (an asset library) |
+| **Practice drills** | a technique learned by imitation before it goes into a video (R&D) |
+| **Looks** | a whole look you loved, kept to be inspired by when you ask (a look book) |
+| **Lessons, improvement list** | no mistake twice; faster methods, measured (post-mortems, pipeline work) |
+| **Checks, deep review** | the brain stays true and tidy as it grows (QC) |
+
+Parts you haven't needed yet (looks, practice drills) cost nothing until you ask; if one hasn't earned its place after
+a few videos, the deep review asks you about it. New ideas fit into these parts first; a new part has to earn its place.
+
 ---
 
 ## 2. The first time on a new machine or agent: one setup conversation
@@ -56,12 +74,8 @@ What happens:
 
 It takes about 10 to 15 minutes the first time. Then open another chat and start working.
 
-**How long sign-ins last.**
-- **On your own computer or the Studio:** they stay.
-- **In a new Claude cloud session:**
-  - Colab and the Studio are restored automatically.
-  - Google Drive may ask again (about a minute).
-  - The agent only asks when a step needs it.
+**How long sign-ins last.** On your own computer or the Studio, they stay. In a new Claude cloud session, Colab and the
+Studio come back by themselves; Google Drive may ask again (about a minute), and only when a step needs it.
 
 You can always ask **"is everything ready?"** to see the checklist.
 
@@ -69,7 +83,7 @@ You can always ask **"is everything ready?"** to see the checklist.
 
 ## 3. Everyday: starting a work session
 
-Open a new chat and say one of these:
+Open a new chat (in Claude: the **Editor** environment, where your Studio key is saved) and say one of these:
 - **"continue"**: it picks up where things stand.
 - **"new project: …"** or **"new voiceover"**: you hand over the script and the take (Drive inbox or a link).
 - **"check the desk"**: you left notes on a review page.
@@ -125,15 +139,14 @@ Add a project name if it is for one. Then say **"check the inbox"**. You can als
 on what you like.
 
 **The inbox scout** is the fast way for long videos, links (YouTube, Shorts, Facebook reels …), pictures and sounds:
-1. Open your Studio on lightning.ai (start it if it is asleep).
-2. In its terminal run: `bash ~/work/scout/link.sh`.
-3. Open the link it prints. A copy is also in Drive → Studio → **Inbox scout link**. Then close the Studio's tab: an open
-   VS Code tab keeps the Studio awake.
-4. Paste a link or drop a file, open it, and mark what you like: moments, sections, drawings, shot ratings.
-5. Choose what it is for, then press **Send to inbox**. Only the parts you marked travel.
+1. In any chat, say **start the scout**. Within a few minutes your private link is in Drive → Studio → **Inbox scout
+   link** (with Antigravity on your own computer, it gives you a local link instead).
+2. Paste a link or drop a file, open it, and mark what you like: moments, sections, drawings, shot ratings.
+3. Choose what it is for, then press **Send to inbox**. Only the parts you marked travel.
 
-The link changes every time you run the command. The scout switches itself off 15 minutes after you stop using it,
-which lets the Studio sleep and save credits.
+The link changes each time. The scout switches itself off 15 minutes after you stop using it, which lets the Studio
+sleep and save credits. Without a chat open: open your Studio on lightning.ai, run `bash ~/work/scout/link.sh` in its
+terminal, open the link it prints, then close the Studio's tab (an open tab keeps it awake).
 
 **Practice mode**: when you like a technique, say for example:
 > practice: the transition at 2:10 in this video — the way the map folds into the street
@@ -189,13 +202,9 @@ fresh chat at the **highest reasoning level** and say:
 
 > **deep review**
 
-It goes through everything:
-- it checks itself;
-- it gets a second opinion from another AI family;
-- it reconciles every guide with what you said;
-- it curates the library;
-- it simplifies: retires what nothing uses and keeps what the agents must read short;
-- it looks at whether work is getting faster, and whether the brain grows in ability rather than in clutter.
+It goes through everything. It checks itself, gets a second opinion from another AI family, reconciles every guide
+with what you said, and curates the library. It simplifies (retires what nothing uses, keeps what the agents must read
+short), and looks at whether work is getting faster and the brain grows in ability rather than in clutter.
 
 Then it fixes what drifted and tells you in plain words what it found. Between reviews, normal sessions note anything
 odd for the next one.
@@ -204,6 +213,10 @@ odd for the next one.
 
 ## 8. What to expect, honestly
 
+- **Is it ready? Yes.** Proven so far: the voice stage on a whole video, and the picture and score through five rounds
+  on Ma-Indar's first minute. Still to run for the first time: the rest of a video, 1080p, the final mix and the
+  publishing checklist, so expect a few first-time fixes there. The slowest part today is the agent's own work between
+  your notes and the next version (hours, while a build takes minutes); the improvement list aims at exactly that.
 - **Speed**:
   - a minute of picture builds in 3 to 6 minutes;
   - a score renders in about 16 seconds;
@@ -326,7 +339,7 @@ missing from this guide); all are fixed.
 Say what you see in plain words; a screenshot helps. It investigates, tells you what happened, fixes the cause, and
 writes it down so it doesn't happen again. Common cases:
 - **The Studio is asleep**: it wakes it (about 3 minutes).
-- **The scout link no longer works**: run `bash ~/work/scout/link.sh` again.
+- **The scout link no longer works**: it closed after 15 unused minutes. Say **start the scout** again.
 - **A review page won't load**: reload it, and say so if it persists.
 - **Drive is slow**: it waits and retries by itself.
 - **Something is out of date** (the READ ME, this guide, an answer you were given): say so. It is fixed, and a check is

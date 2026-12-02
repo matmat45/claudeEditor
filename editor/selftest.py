@@ -30,7 +30,7 @@ DOCS = (['AGENTS.md', 'README.md', 'CLAUDE.md', 'GUIDE.md'] + sorted(glob.glob(o
         + sorted(glob.glob(os.path.join(REPO, 'channels', '*', '*.md'))))
 EXT = ('.md', '.py', '.json', '.jsonl', '.tsx', '.ts', '.html', '.sh', '.js', '.txt')
 SKIP_PREFIX = ('Studio/', 'YouTube Research/', 'output/', 'versions/', 'inbox/', 'http', '~', '/', '-', '.cache', 'gs://',
-               'channels/<', 'music/BRIEF')
+               'channels/<')
 PATTERN = re.compile(r'[<>{}*$…|]|\.\.\.|\b[rv][KN]\b|_[rv]?[KN]\b|[rv][KN]\.|roundK|_vN|vN\b|\bN\b|yyyy')
 SECRET = re.compile(r'ya29\.[0-9A-Za-z_-]{20}|AIza[0-9A-Za-z_-]{30}|sk-[A-Za-z0-9]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY'
                     r'|"refresh_token"\s*:\s*"1//|xox[bpa]-[0-9A-Za-z-]{10,}|ghp_[0-9A-Za-z]{30,}')
@@ -433,6 +433,21 @@ def check_guide(problems):
                                 'GUIDE.md answers it (add "GUIDE §N", and the answer to that section)')
             for n in sorted(nums - sections):
                 problems.append(f'guide: "{m.group(1)}" points to GUIDE §{n}, which does not exist')
+    # the other way round: every phrase the guide hands the user is one an agent's docs say what to do with (lesson 50)
+    agent = ''
+    for d in DOCS:
+        r = d if not os.path.isabs(d) else rel(d)
+        if r in HISTORY or r in ('GUIDE.md', 'docs/user-profile.md') or not os.path.exists(os.path.join(REPO, r)):
+            continue
+        t = _read(r)
+        agent += ' ' + _norm(t if r.startswith('.claude/skills/') else required(t)) + ' '
+    agent = re.sub(r'\s+', ' ', agent)
+    table = guide.split('## 11.', 1)[-1].split('\n## ', 1)[0]
+    for row in re.findall(r'^\| (\*\*.+?) \|', table, re.M):
+        for ph in re.findall(r'\*\*(.+?)\*\*', row):
+            key = _norm(re.sub(r'\([^)]*\)|—.*$', ' ', ph))
+            if key and f' {key} ' not in agent:
+                problems.append(f'guide: the phrase "{ph}" (GUIDE §11) is in no agent doc or skill: say there what an agent does with it')
 
 
 def shape(files=None):

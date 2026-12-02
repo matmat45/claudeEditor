@@ -68,6 +68,9 @@ The defence has five layers. Each one catches what the one before it misses:
    once. The READ ME slip became `studio_layout.py`, a doctor check and a selftest check. The new check at once found
    four more gaps of the same kind in `docs/environment.md`.
 
+When the user says **something feels off about …**, it is a slip report: look at it, say in plain words what happened,
+fix the cause, then apply layer 5.
+
 ## Growing without spaghetti: the shape rules
 The user (2026-12-02): "as brain gets complex and grows with additional setups and tools, pipelines, examples,
 workflows ...etc and etc. we dont want to end up with a spaghetti that can confuse us."
@@ -162,6 +165,8 @@ one or few projects, I open fresh new session, switch to max reasoning and ask y
 
 ## For the next deep review
 (one line each: date, what was noticed, where)
+- 2026-12-02: the cold-start test predates the looks' versions, the shape rules, the merge gate and GitHub's check:
+  run it on them. Then ask the user about parts not used yet (looks, practice drills, the scout).
 
 ## Audit log
 ### 2026-12-02: the first full audit (after Ma-Indar video round 5)

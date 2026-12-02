@@ -37,8 +37,8 @@ provisional until a Tarik Dante video confirms it.
    immersive transitions; no frantic cuts; pacing that makes understanding effortless. Footage gets the same care as
    stills. Custom assets may be generated (Antigravity image generation, reference-guided) when real material is missing.
 4. **Sound**: designed with the picture. Premium and modern; thinking music under information, feeling music only where
-   earned; no constant bed, no drone, no frantic stops; sound candy at turns (`docs/sound/score-attempts-2026.md`,
-   `music/BRIEF.md` in each voice session).
+   earned; no constant bed, no drone, no frantic stops; sound candy at turns (`docs/sound/score-attempts-2026.md`;
+   spotting: `docs/sound/scoring-in-code.md`).
    - **Every sound but the narrator ducks under the voice.** Each plate's own sound is used (J/L). Rooms and beds are
      quiet and low-passed.
    - **Scores are composed in code to the picture** (round 4, the user: "you try composing yourself with code ...

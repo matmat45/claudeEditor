@@ -40,6 +40,8 @@ staying on top. Channel taste belongs in the channel bible (`channels/`), not he
 - A question about how the brain works is answered in chat **and** in `GUIDE.md`, in the same change (lesson 48).
 - Don't shield them from small annoyances (an email, a notification): say it once, in a line, and act. Keep caution
   for their work, their accounts and their privacy ("you are a bit overblown here, I can just ignore the emails").
+- They worry their own ideas might add confusion. When a part they asked for goes unused or overlaps another, say so
+  plainly and propose merging or retiring it: a part is kept for its use, not because they asked for it.
 
 ## Sensitivities (what they notice at once)
 - **Voice**: clipped words (the highest priority); metallic or robotic sound; breaths ("uncanny" on a dry voice);
@@ -67,8 +69,9 @@ staying on top. Channel taste belongs in the channel bible (`channels/`), not he
 Channel style (type, palette, music family, rejected directions): the channel bible.
 
 ## Open
-- Nothing open with the user. Open questions about a channel's style live in its bible (for example "too classic?"
-  about the round 7 score).
+- Optional, agreed ("yes sure", 2026-12-02) and not done yet: Drive on their own Google client, about 5 minutes; the
+  setup checklist offers it (`improve/backlog.json` → workflow.own-drive-quota). Don't press.
+- Open questions about a channel's style live in its bible (for example "too classic?" about the round 7 score).
 
 ## History: the user's words, verbatim
 Grouped by theme as they were recorded; newer themes further down.
@@ -227,6 +230,16 @@ voice session is the picture stage's own input.
   credited to their account, not to a bot). Their answer: "you are a bit overblown here, I can just ignore the emails,
   i dont care, its not like the email will go out from my phone and slap me in the face" → on since 2026-12-02
   (`.github/workflows/health.yml`; `docs/health.md` → the gate); GUIDE §9.
+- **Is it ready, and did my ideas add confusion?** (asked 2026-12-02): "one last question, everything have a clear
+  purpose right? and everything is useful, no redundancy or inefficiency? I am talking about how the workflow works, my
+  role, all things related to the work. is the black box aka brain ready, should I start working now with a peace of
+  mind and trusting the process?" and "I am not talking just about technicalities, I am also talking about actual
+  reason for anything in repo, folders like references because most stuff was my idea, related to how we work. I am
+  afraid that I might messed things up with my asks and added just confusion" → yes: each part has one job, the same
+  parts studios keep (GUIDE §1, why each part exists); what is proven and what runs for the first time (GUIDE §8). The
+  check that day found two slips of the agent's, none in their ideas: guide phrases no agent doc explained (lesson
+  50) and a Ma-Indar-only music brief, left from the two-repo merge, that every new voice session would have copied
+  (lesson 51). Both fixed. The deep review asks about parts not used after a few videos.
 - **Warm GPU window** (2026-12-02): asked whether to keep a GPU for up to 5 min between back-to-back builds (about
   0.1 units each time), they said "yes". On using all 3 Colab machines at once: "you decide the best"
   (`improve/backlog.json` → workflow.parallel-machines).
