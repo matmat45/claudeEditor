@@ -95,10 +95,10 @@ def is_claude():
 def doctor(online=False):
     load_env(); have = {}
     line = lambda ok, name, note='': print(f"  {'ok  ' if ok else 'MISS'} {name}" + (f"  — {note}" if note else ''))
-    m = machine(); claude = is_claude()
-    print(f"== machine: {m}; agent: {'Claude Code' if claude else 'not Claude (Antigravity or another agent)'}"
+    where = machine(); claude = is_claude()
+    print(f"== machine: {where}; agent: {'Claude Code' if claude else 'not Claude (Antigravity or another agent)'}"
           f"  (docs/environment.md → which machine am I on)")
-    if m == 'claude-cloud':
+    if where == 'claude-cloud':
         print('   fresh container: the Studio bridge, the Studio\'s Antigravity and the Colab sign-in copy apply here')
     else:
         print('   persistent machine: no bridge; sign in once per service; run everything here')
@@ -174,7 +174,7 @@ def doctor(online=False):
         ('GPU renders and open models on Colab (editor/colab_gpu.py)', have['colab']),
         ('review desks: ' + ('claude.ai artifacts' if claude else 'local, python -m editor desk serve <p> (docs/desks.md)'), True),
     ]
-    if m == 'claude-cloud':
+    if where == 'claude-cloud':
         stages.append(('score renders: on the Studio (libraries there; docs/sound/scoring-in-code.md)', True))
     else:
         try:
