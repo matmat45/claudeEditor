@@ -617,8 +617,10 @@ class H(http.server.BaseHTTPRequestHandler):
             return self._send(400, {'error': str(e)[:300]})
 
 
-def serve(port=8770, host='0.0.0.0', root=None, no_drive=False):
+def serve(port=8770, host='0.0.0.0', root=None, no_drive=False, no_key=False):
     global ROOT, NO_DRIVE
+    if no_key and host not in ('127.0.0.1', 'localhost'):
+        raise SystemExit('--no-key only on 127.0.0.1 (this computer alone can reach it)')
     ROOT = os.path.expanduser(root or ROOT); NO_DRIVE = no_drive
     os.makedirs(os.path.join(ROOT, 'items'), exist_ok=True)
     for f in os.listdir(os.path.join(ROOT, 'items')):            # a restart interrupts jobs: say so instead of spinning forever
@@ -629,7 +631,7 @@ def serve(port=8770, host='0.0.0.0', root=None, no_drive=False):
         except Exception:
             pass
     srv = http.server.ThreadingHTTPServer((host, port), H); srv.key = key(); srv.daemon_threads = True
-    srv.local_only = host in ('127.0.0.1', 'localhost')
+    srv.local_only = bool(no_key)                      # only by explicit choice, and only on 127.0.0.1
     print(f'inbox scout on {host}:{port}, items in {ROOT}', flush=True)
 
     def idle_exit():
@@ -718,7 +720,7 @@ def install(port=8770):
 H={H}; cd {REPO}
 [ -x $H/google-cloud-sdk/bin/gcloud ] && export PATH=$H/google-cloud-sdk/bin:$PATH && export CLOUDSDK_CONFIG=$H/.gcloud
 if [ -f $H/work/scout/server.pid ] && kill -0 "$(cat $H/work/scout/server.pid)" 2>/dev/null; then kill "$(cat $H/work/scout/server.pid)"; sleep 1; fi
-setsid nohup {sys.executable} -m editor.scout serve --port {port} --host {host} > $H/work/scout/server.log 2>&1 < /dev/null &
+setsid nohup {sys.executable} -m editor.scout serve --port {port} --host {host}{'' if studio else ' --no-key'} > $H/work/scout/server.log 2>&1 < /dev/null &
 echo $! > $H/work/scout/server.pid
 ''')
     os.chmod(start, 0o755)
@@ -768,10 +770,11 @@ def write_link(port=8770):
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='python -m editor.scout')
     ap.add_argument('action', choices=['serve', 'deploy', 'link', 'install', 'check']); ap.add_argument('--port', type=int, default=8770)
+    ap.add_argument('--no-key', action='store_true', help='127.0.0.1 only: no key (the user\'s own computer)')
     ap.add_argument('--host', default='0.0.0.0'); ap.add_argument('--root'); ap.add_argument('--no-drive', action='store_true')
     a = ap.parse_args(argv)
     if a.action == 'serve':
-        return serve(a.port, a.host, a.root, a.no_drive)
+        return serve(a.port, a.host, a.root, a.no_drive, a.no_key)
     if a.action == 'link':
         return write_link(a.port)
     if a.action == 'install':
