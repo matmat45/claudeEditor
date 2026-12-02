@@ -485,6 +485,6 @@
   "cost": 2,
   "try_when": "when the user says \"turn on the GitHub checks\" (GUIDE §9). Explained to them on 2026-12-02: a failed run emails the account the work is done under, and the agent works under theirs (its pull requests and merges are credited to the user, not to a bot)",
   "test": "a pull request with a planted broken path turns red; a clean one stays green in under a minute",
-  "result": "Adopted 2026-12-02 on the user's word (\"you are a bit overblown here, I can just ignore the emails\"). `.github/workflows/health.yml` runs the full selftest on every pull request and push to main. Before turning it on: a fresh copy found one check that passed only on this machine (lesson 49, fixed); then a fresh copy passes and a planted broken path fails (exit 1). First GitHub run: pending."
+  "result": "Adopted 2026-12-02 on the user's word (\"you are a bit overblown here, I can just ignore the emails\"). `.github/workflows/health.yml` runs the full selftest on every pull request and push to main. Before turning it on: a fresh copy found one check that passed only on this machine (lesson 49, fixed); then a fresh copy passes and a planted broken path fails (exit 1). First GitHub run (pull request 36): green, 5 s from start to finish."
  }
 ]

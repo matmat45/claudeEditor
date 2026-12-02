@@ -16,6 +16,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   selftest:
+    name: brain health              # the check's name on GitHub (docs/health.md → the gate)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
