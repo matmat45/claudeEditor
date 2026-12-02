@@ -190,3 +190,9 @@ music work. 28 onwards: picture, desks and tooling.
     for every build, and I did not ask why a few changed labels needed 50 MB. → A job package holds only inputs
     (`out.tar` is excluded). Read the ledger's sizes as well as its times: a number that does not match the work is a
     bug.
+46. **A public link kept the Studio awake for an hour** (inbox scout, 2026-12-02). The scout leaves after 15 idle minutes
+    so the Studio can sleep, but every request reset that clock: the desk's own polling of notes (every 1.5 s) and any
+    request without the key (scanners find public addresses). Found by checking the Studio's status every 10 minutes
+    for an hour after the change, instead of trusting it. → Only the user's own actions count as activity (requests
+    with the key, not polling; `editor/scout.py → _touch`). A cost-saving change is verified on the real machine over
+    its real idle window. An open IDE tab keeps a Lightning Studio awake too: close it once the link is copied.

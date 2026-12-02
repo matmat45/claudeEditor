@@ -243,6 +243,11 @@ The user's tool for preparing inbox items (2026-12-02): paste a link or upload a
 - **Sleep**: a listening server keeps a Lightning Studio awake (the Studio stayed up 25+ minutes with the scout
   running), so the scout leaves after 15 idle minutes and starts again with the Studio. If the Studio is awake but the
   scout has gone, run `~/work/scout/start.sh` (or ask the agent).
+  - **What counts as use**: only requests with the key, and not the pages' own polling. An open desk asks for new notes
+    every 1.5 s, and scanners find public links, so a forgotten tab or a bot used to keep the Studio awake (an hour
+    on 2026-12-02).
+  - **The IDE tab counts too**: the Studio's open VS Code tab (the terminal used for `link.sh`) keeps it awake by
+    Lightning's own rules. Once the link is copied, close that tab.
 - **Links**: yt-dlp, with no cookies, no logins and no bot-check workarounds. YouTube and Shorts were tested
   2026-12-02 (a 41 s video was ready in about 60 s). Facebook reels, Instagram and TikTok go through yt-dlp's own
   support, untested yet. When a site refuses, the tool asks for the file.
