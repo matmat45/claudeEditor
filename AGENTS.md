@@ -36,6 +36,11 @@ The `session-start` skill does all of this.
    (`library/README.md` → anti-template rule).
 6. **Read feedback as a direction, not a mechanism** (lesson 25): keep what was not criticised; when a new plan departs
    sharply from the last round, describe its shape in a few lines before producing it.
+7. **Get faster and better with every job** (`docs/improve.md`). At the start of a task, check the backlog of better
+   methods (`python -m editor improve --for <task>`) and pick what lies on the path. At the end of a job, answer
+   the retro questions and add what you noticed: a slow step, a rework, a hand check a tool could do, a better
+   method. Research how the best do it, and engineer what the web does not have. Every idea is measured, then
+   adopted or dropped; the ledger shows whether we are getting faster.
 
 ## Who does what (the user asked, 2026-12-01)
 The user wants to create, not administer: "I just want to make sure that this can be taken care off without me worrying
@@ -95,6 +100,7 @@ reuses it in minutes.
 | `docs/workflow.md` | the stages, commands, checkpoints, what to show the user |
 | `docs/user-profile.md` | who you work for: decisions, words, sensitivities, vision |
 | `docs/learning-loop.md` | how feedback, references and reusables become knowledge |
+| `improve/` | the improvement loop: `backlog.json` (better methods to try, with evidence), `ledger.jsonl` (time per job) — `docs/improve.md` |
 | `docs/lessons.md` | mistakes and the rules they produced (1–27 voice and score, 28+ picture and desks) |
 | `docs/voice/` | pacing (values learned), treatment (cleaning, inhales, clicks, stretch, chain), upstream advice, session package |
 | `docs/sound/` | what six score attempts taught (2026) and the music brief method |

@@ -16,6 +16,11 @@ also pacing ... scoring and the audio side too. everything." This file says wher
 | a reusable that worked / failed | `library/catalog.json` (status with evidence) | promoted / retired |
 | a channel-specific preference | `channels/<c>/bible.md` | that channel's defaults |
 | a desk or workflow problem | `docs/desks.md`, `review-desk/*.html`, `docs/workflow.md` | a better tool |
+| my own observation: a slow step, a rework, a hand check, a better method found or engineered | `improve/backlog.json` (`docs/improve.md`) | a trial on the next task it fits, then adopted or dropped |
+| how long each job took | `improve/ledger.jsonl` (builds log themselves) | the next bottleneck to attack |
+
+This file is the reactive half: what the user and my mistakes teach. The proactive half, getting faster and better
+on my own initiative, is `docs/improve.md`.
 
 ## Rules about rules
 1. **Evidence travels with the rule**: project, round, the user's words (verbatim), and what was measured.

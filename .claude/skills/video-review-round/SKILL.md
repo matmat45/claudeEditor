@@ -7,6 +7,9 @@ description: Publish a video version to the project's Video Review Desk and proc
 
 Reference: `docs/desks.md` → Video Review Desk. The desk URL is in `projects/<p>/project.json → desks.video.url`.
 
+Before building: `python -m editor improve --for <build|type|score|qa>`. Take at most one or two items on the path
+(`docs/improve.md` → triage); one experiment per round.
+
 ## Publish a round
 1. Write `projects/<p>/rounds/video/roundK.json` (desk_title, round {title, asks (3 short asks: what to watch for, always
    including "check the spots from the previous notes"), locked}, tracks, shots, scenes, words, tests). Blind-test key
@@ -30,3 +33,5 @@ Reference: `docs/desks.md` → Video Review Desk. The desk URL is in `projects/<
    now, `status: "done"`).
 6. Publish round K+1. Record what was learned (`docs/user-profile.md`, `docs/lessons.md`, style rules with evidence).
    Commit.
+7. **Retro** (`docs/improve.md`): `python -m editor improve ledger`, answer the retro questions, add or update backlog
+   items (`improve/backlog.json`) with numbers; close the items tried this round (`adopted` / `dropped` + result).

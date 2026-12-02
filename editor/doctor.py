@@ -173,3 +173,11 @@ def status():
         print(f"   next:  {st.get('next', '—')}")
         for k, u in desks.items():
             print(f"   {k}: {u}")
+    try:                                    # the improvement loop (docs/improve.md): what is worth trying next
+        from .improve import items, value, OPEN
+        op = sorted([b for b in items() if b.get('status') in OPEN], key=lambda b: (b.get('status') != 'trying', -value(b)))
+        if op:
+            print(f"■ improve: {len(op)} open item(s); top: " + ', '.join(b['id'] for b in op[:3])
+                  + "  →  python -m editor improve --for <task>")
+    except Exception:                       # noqa: BLE001
+        pass
