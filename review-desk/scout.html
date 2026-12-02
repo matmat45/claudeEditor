@@ -117,7 +117,7 @@ function card(it) {
   const acts = el('div', { class: 'acts' },
     ready ? el('a', { class: 'btn primary', href: `item/${it.id}/` }, 'Open and mark') : null,
     ready ? el('button', { onclick: () => { open.has(it.id) ? open.delete(it.id) : open.add(it.id); render(); } }, open.has(it.id) ? 'Hide' : 'Send to inbox…') : null,
-    el('button', { class: 'link', onclick: async () => { if (!confirm('Remove this item from the scout? (Anything already sent stays in the inbox.)')) return; await api(`/api/item/${it.id}/delete`, {}); refresh(); } }, 'Remove'));
+    el('button', { class: 'link', onclick: async () => { if (!confirm('Remove this item from the scout? (Anything already sent stays in the inbox.)')) return; await api(`api/item/${it.id}/delete`, {}); refresh(); } }, 'Remove'));
   const body = el('div', {},
     el('div', { class: 'title', dir: 'auto', text: it.title || it.url || it.filename }),
     el('div', { class: 'meta', text: meta }),
@@ -139,8 +139,8 @@ function sendPanel(it) {
   const ta = el('textarea', { placeholder: 'Anything to add about the whole thing? (optional: what you like, which channel, what to try)', dir: 'auto' }); ta.value = st.note;
   const go = el('button', { class: 'primary', onclick: async () => {
     msg.textContent = ''; go.disabled = true;
-    try { await api(`/api/item/${it.id}/meta`, { intent: st.intent || null, project: sel.value || null, note: ta.value });
-      await api(`/api/item/${it.id}/send`, {}); open.delete(it.id); refresh(); }
+    try { await api(`api/item/${it.id}/meta`, { intent: st.intent || null, project: sel.value || null, note: ta.value });
+      await api(`api/item/${it.id}/send`, {}); open.delete(it.id); refresh(); }
     catch (e) { msg.textContent = e.message; go.disabled = false; } } }, it.status === 'sent' ? 'Send again' : 'Send to inbox');
   const c = it.counts || {};
   return el('div', { class: 'send' },
@@ -157,13 +157,13 @@ function render() {
   const busy = items.filter(i => ['queued', 'fetching', 'preparing', 'sending'].includes(i.status)).length;
   $('sum').textContent = `${items.length} item${items.length > 1 ? 's' : ''}` + (busy ? ` · ${busy} working` : '');
 }
-async function refresh() { try { items = await api('/api/items'); render(); } catch (e) { $('addMsg').textContent = 'The scout is not answering: ' + e.message; } }
+async function refresh() { try { items = await api('api/items'); render(); } catch (e) { $('addMsg').textContent = 'The scout is not answering: ' + e.message; } }
 
 $('urlForm').addEventListener('submit', async e => { e.preventDefault(); $('addMsg').textContent = '';
-  try { await api('/api/add', { url: $('url').value.trim() }); $('url').value = ''; refresh(); } catch (er) { $('addMsg').textContent = er.message; } });
+  try { await api('api/add', { url: $('url').value.trim() }); $('url').value = ''; refresh(); } catch (er) { $('addMsg').textContent = er.message; } });
 function upload(f) {
   $('addMsg').textContent = ''; const bar = $('upBar'); bar.hidden = false; bar.firstElementChild.style.width = '0';
-  const x = new XMLHttpRequest(); x.open('POST', '/api/upload?name=' + encodeURIComponent(f.name));
+  const x = new XMLHttpRequest(); x.open('POST', 'api/upload?name=' + encodeURIComponent(f.name));
   x.upload.onprogress = e => { if (e.lengthComputable) bar.firstElementChild.style.width = (100 * e.loaded / e.total).toFixed(1) + '%'; };
   x.onload = () => { bar.hidden = true; if (x.status >= 300) { try { $('addMsg').textContent = JSON.parse(x.responseText).error; } catch (_) { $('addMsg').textContent = 'Upload failed'; } } refresh(); };
   x.onerror = () => { bar.hidden = true; $('addMsg').textContent = 'Upload failed (connection).'; };
@@ -176,7 +176,7 @@ const drop = $('drop');
 ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('on'); }));
 drop.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) upload(f); });
 
-(async () => { try { projects = await api('/api/projects'); } catch (_) {} await refresh();
+(async () => { try { projects = await api('api/projects'); } catch (_) {} await refresh();
   const target = [...open][0]; if (target) { const n = document.getElementById('i-' + target); if (n) n.scrollIntoView({ block: 'center' }); }
   setInterval(() => { if (items.some(i => ['queued', 'fetching', 'preparing', 'sending'].includes(i.status))) refresh(); }, 2000); })();
 })();

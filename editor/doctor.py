@@ -170,6 +170,18 @@ def doctor(online=False):
         if st is not None:
             note += f' [online probe: HTTP {st}]'
         line(ok, k, note)
+    print('== services (tools that run in the background)')
+    try:                                    # the inbox scout (docs/environment.md → the inbox scout)
+        from . import scout as SC
+        if where == 'claude-cloud':
+            st = SC.check_studio(); line(st == 'current', 'inbox scout on the Studio: ' + st)
+        else:
+            up = SC.running()
+            line(up, 'inbox scout', 'running on port 8770' if up else
+                 ('python -m editor.scout install (it then starts with the Studio)' if where == 'lightning-studio'
+                  else 'start it when wanted: python -m editor.scout serve --host 127.0.0.1, then open http://localhost:8770'))
+    except Exception as e:                  # noqa: BLE001
+        line(False, 'inbox scout', str(e)[:100])
     print('== what this machine can do now')
     stages = [
         ('voice stage (re-pace, clean, treat, check)', have['ffmpeg'] and have['py']),
