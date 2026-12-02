@@ -1,11 +1,11 @@
-"""Editor session package (format "pacer-session/1"): the deliverable for the editing agent.
+"""Voice session package (format "pacer-session/1"): the voice stage's output, which the picture and sound stages build on.
 
-Not a rendered file: a non-destructive project. The editing agent can change any decision (a pause, a cut, the chain,
-later a music cue) and re-render with this repo. Rendered audio ships alongside as previews (Drive), always regenerable.
+Not a rendered file: a non-destructive project. Any stage can change a decision (a pause, a cut, the chain) and
+re-render with this repo. Rendered audio ships alongside as previews (Drive), always regenerable.
 
 projects/<p>/session/
   session.json            manifest: sources (Drive ids), versions, durations, how to re-render, what each file is
-  README.md               instructions for the editing agent
+  README.md               how to read and change the package
   voice/edits.json        the pacing decisions (copy of edits/edits_<ver>.json)
   voice/render_log.json   per-edit log + copy map (source <-> output)
   voice/clean_zones.json  silenced stretches of the source (inhales, ticks, buzz)
@@ -28,7 +28,7 @@ PUNCT_END = '.؟?!'
 PUNCT_MID = '،,:;؛'
 
 
-def export(P, ver, previews=None, music_brief=True):
+def export(P, ver, previews=None):
     L = json.load(open(P.render(f'paced_{ver}.log.json')))
     tm = TimeMap(L)
     E = json.load(open(P.p(L['edits']), encoding='utf-8'))
@@ -107,13 +107,10 @@ def export(P, ver, previews=None, music_brief=True):
                       'voice/chain.json': 'voice chain parameters', 'timeline/words.json': 'words on the output timeline',
                       'timeline/markers.json': 'scenes, blocks, sentences, pauses, decisions, music room',
                       'timeline/timemap.json': 'source <-> output mapping',
-                      'music/BRIEF.md': 'no score in this package: spotting map, rejected directions, mix numbers for the editing agent',
                       'sfx/': 'step 2+: library sound references'},
                music=None, sfx=[])
     json.dump(man, open(os.path.join(out, 'session.json'), 'w'), ensure_ascii=False, indent=1)
     shutil.copy(os.path.join(os.path.dirname(__file__), 'templates', 'session_README.md'), os.path.join(out, 'README.md'))
-    if music_brief:   # no score in this package: hand the editing agent what the score rounds taught
-        shutil.copy(os.path.join(os.path.dirname(__file__), 'templates', 'music_brief.md'), os.path.join(out, 'music', 'BRIEF.md'))
     print(f"session {ver}: {len(words)} words, {len(blk)} blocks, {len(sentences)} sentences, {len(pauses)} pauses, "
           f"{len(markers['music_room'])} music-room breaks -> {out}")
     return out

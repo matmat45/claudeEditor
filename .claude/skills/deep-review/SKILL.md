@@ -36,6 +36,8 @@ miss.
    - **Simplify** (`docs/health.md` → growing without spaghetti): retire what nothing uses; merge what says the same
      thing twice; move records under `## History`; distil what agents must read, and lower its ceiling in
      `editor/selftest.py → BUDGET`.
+   - **Parts the user has not used** across a few videos (practice drills, the scout, the looks): ask whether each
+     still earns its place. Never retire one silently; most came from the user's ideas.
 8. **Speed**: ledger trends per job; pick the three backlog items most worth doing before the next video. Close items
    that were done.
 9. **Write the audit log entry** in `docs/health.md`: date heading `### YYYY-MM-DD: …`, then found / fixed / open, and

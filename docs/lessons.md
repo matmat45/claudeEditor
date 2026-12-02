@@ -222,3 +222,18 @@ music work. 28 onwards: picture, desks and tooling.
     ignores. It existed in this container, so `selftest` passed here; on GitHub, or on any new machine, it would have
     failed. → A path git ignores is not expected to exist (`editor/selftest.py` → `_ignored`). Wider: a check proves
     itself in a fresh checkout, and GitHub's `brain health` run now gives every change one (`.github/workflows/health.yml`).
+50. **The guide promised phrases that no agent doc explained** (found 2026-12-02, checking the brain from the user's
+    side). "start the scout", "here's a tutorial" and "something feels off about …" were in the guide's phrase table, but
+    no skill or doc told an agent what to do with them: a fresh agent, Antigravity above all, would have improvised. The
+    checks ran one way only, from the agents' phrases to the guide. → Both ways now: every phrase in GUIDE §11 must
+    appear in an agent doc or skill (`selftest` → `check_guide`). The three now have their homes: `docs/inbox.md`, the
+    `practice` skill, `docs/health.md` → the ratchet. The same look made starting the scout simpler for the user: one
+    phrase in chat instead of a terminal command on the Studio (that stays as the way without a chat).
+51. **A template held one project's data** (found 2026-12-02, same check). `pacer/templates/music_brief.md`, a hand-off
+    note for the separate editing agent of the two-repo days, carried Ma-Indar's own spotting map (its ten scenes, its
+    times). `pacer session` copied it into every voice session by default, so the next video's package would have
+    described Ma-Indar. It also repeated rules whose home is `docs/sound/`. → Retired: the sound stage reads
+    `docs/sound/scoring-in-code.md` (now with its spotting step) and the channel bible; Ma-Indar's map stays in its own
+    session. Rule: a file that a command copies into every project holds nothing from one project; project data lives in
+    the project. No mechanical check can tell a project's data from a general rule, so this one is for the deep review's
+    reading.

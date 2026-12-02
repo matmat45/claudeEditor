@@ -884,7 +884,8 @@ def write_link(port=8770, url=None):
     full = [u.rstrip('/') + '/?k=' + k for u in urls]
     text = ('Inbox scout: your private link (keep it to yourself)\n\n'
             + (('Open (works until the scout has been unused for 15 minutes):\n' + '\n'.join(full) + '\n\n') if full else '')
-            + 'Each time you want the scout (the address changes every time):\n'
+            + 'Each time you want the scout (the address changes every time), say "start the scout" in any chat:\n'
+            + 'the new link appears here, above. Without a chat open:\n'
             + '1. Open your Studio on lightning.ai (start it if it is asleep).\n'
             + '2. In its terminal run:   bash ~/work/scout/link.sh\n'
             + '3. Open the link it prints (it is also written here, above).\n\n'

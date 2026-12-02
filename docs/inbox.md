@@ -45,6 +45,11 @@ never organises. Agreed with the user on 2026-12-01 ("I am just trying to unders
 4. **Learn**: provisional rules in the channel bible, library entries, measured values (`docs/learning-loop.md`).
 5. **Clear the inbox**: every item is moved (never deleted) to its home; the note travels with it.
 6. **Report** in a few lines: what each item became, where it lives, what was learned, any licence problem.
+7. **"start the scout"** (the user's phrase): open the scout's link. In a Claude cloud session:
+   `python -m editor.bridge run "bash ~/work/scout/link.sh"` (a sleeping Studio wakes first, about 3 min). On the
+   Studio: `bash ~/work/scout/link.sh`. On the user's own computer: `python -m editor.scout serve --host 127.0.0.1
+   --no-key` and give them http://localhost:8770. The Studio writes the private link into Drive itself
+   (`Studio/Inbox scout link`): tell the user it is there; the key never goes through chat (`docs/environment.md`).
 
 ## Channels
 Every filed item records the channel(s) it serves (`channel(s)` in references, `channels` in the catalog). Items can be

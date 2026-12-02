@@ -1,7 +1,7 @@
 # Session package (pacer-session/1)
 
-This folder is the audio side of the video, handed to the editing agent. It is **not** a rendered file: it is the
-project. Every decision is data you can change, and the code in this repository re-renders the audio from it.
+This folder is the voice stage's output: the picture and sound stages build on it. It is **not** a rendered file: it
+is the project. Every decision is data you can change, and the code in this repository re-renders the audio from it.
 Rendered audio (`previews` in `session.json`, in Google Drive) is only a preview and is always regenerable.
 
 ## Timeline
