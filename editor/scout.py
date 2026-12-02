@@ -322,8 +322,46 @@ def curves_of(clip, png):
         return dict(error=str(e)[:120])
 
 
+def upload(it, out, name, tries=4):
+    """to the Drive inbox; files already there are skipped, so a retry finishes an interrupted upload. Drive can be busy
+    for minutes (the shared gcloud quota): retry every minute, then say so and keep the package for Send again."""
+    sys.path.insert(0, REPO)
+    from pacer import drive
+    dest = (json.load(open(os.path.join(CONF, 'config.json'))) if os.path.exists(os.path.join(CONF, 'config.json')) else {}).get('inbox') \
+        or json.load(open(os.path.join(REPO, 'studio.json')))['inbox']
+    for k in range(1, tries + 1):
+        try:
+            status(it, 'sending', 'uploading to the Drive inbox' + (f' (try {k} of {tries})' if k > 1 else ''))
+            fid = drive.mkdir(name, dest); fid = fid if isinstance(fid, str) else fid['id']
+            for sub in ('clips', 'frames'):
+                files = sorted(os.listdir(os.path.join(out, sub)))
+                if files:
+                    sid = drive.mkdir(sub, fid); sid = sid if isinstance(sid, str) else sid['id']
+                    for f in files:
+                        if not drive.find(f, sid):
+                            drive.upload(os.path.join(out, sub, f), sid)
+            for f in ('note.md', 'note.json'):                  # note.json last: its presence means the package is complete
+                if not drive.find(f, fid):
+                    drive.upload(os.path.join(out, f), fid, mime='application/json' if f.endswith('json') else 'text/markdown')
+            it['sent'] = dict(folder=f'Studio/inbox/{name}', drive_id=fid, when=time.time()); status(it, 'sent', '')
+            return
+        except Exception as e:                              # noqa: BLE001
+            if k == tries:
+                status(it, 'error', 'Google Drive is busy (its shared quota). Your package is ready: press Send again in a few '
+                                    'minutes. ' + str(e)[:120])
+                return
+            status(it, 'sending', f'Google Drive is busy; trying again in a minute ({k} of {tries})'); time.sleep(60)
+
+
 def package(iid):
     it = load(iid)
+    db_rev = store(iid).data.get('rev')
+    prev = it.get('built') or {}
+    if prev.get('rev') == db_rev and prev.get('meta') == [it.get('intent'), it.get('project'), it.get('note')] \
+            and os.path.exists(os.path.join(prev.get('out', ''), 'note.json')):
+        if NO_DRIVE:
+            it['sent'] = dict(local=prev['out'], when=time.time()); return status(it, 'sent', 'packed (Drive upload off)')
+        return upload(it, prev['out'], prev['name'])           # nothing changed since the last build: only the upload is left
     try:
         status(it, 'sending', 'gathering your notes')
         db = store(iid).data['c']; notes = sorted((dict(id=k, **v) for k, v in db['notes'].items()), key=lambda n: (n.get('t', 0), n.get('created', 0)))
@@ -381,23 +419,10 @@ def package(iid):
         if ratings:
             md += ['', '## Shot ratings'] + [f"- {r['label']}: {r['verdict']}" for r in ratings]
         open(os.path.join(out, 'note.md'), 'w', encoding='utf-8').write('\n'.join(md) + '\n')
+        it['built'] = dict(rev=db_rev, meta=[it.get('intent'), it.get('project'), it.get('note')], out=out, name=name); save(it)
         if NO_DRIVE:
             it['sent'] = dict(local=out, when=time.time()); status(it, 'sent', 'packed (Drive upload off)'); return
-        status(it, 'sending', 'uploading to the Drive inbox')
-        sys.path.insert(0, REPO)
-        from pacer import drive
-        dest = (json.load(open(os.path.join(CONF, 'config.json'))) if os.path.exists(os.path.join(CONF, 'config.json')) else {}).get('inbox') \
-            or json.load(open(os.path.join(REPO, 'studio.json')))['inbox']
-        fid = drive.mkdir(name, dest); fid = fid if isinstance(fid, str) else fid['id']
-        for sub in ('clips', 'frames'):
-            files = sorted(os.listdir(os.path.join(out, sub)))
-            if files:
-                sid = drive.mkdir(sub, fid); sid = sid if isinstance(sid, str) else sid['id']
-                for f in files:
-                    drive.upload(os.path.join(out, sub, f), sid)
-        for f in ('note.json', 'note.md'):
-            drive.upload(os.path.join(out, f), fid, mime='application/json' if f.endswith('json') else 'text/markdown')
-        it['sent'] = dict(folder=f'Studio/inbox/{name}', drive_id=fid, when=time.time()); status(it, 'sent', '')
+        upload(it, out, name)
     except Exception as e:                                   # noqa: BLE001
         status(it, 'error', 'sending failed: ' + str(e)[:300])
 

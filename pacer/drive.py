@@ -13,7 +13,12 @@ _TOK = {'v': None, 't': 0.0}
 
 
 def token():
-    """an access token from gcloud, reused for 20 min (tokens last an hour; spawning gcloud per call was slow)"""
+    """an access token: the user's own OAuth client when this machine has signed in with it (their own quota,
+    pacer/drive_auth.py), else gcloud's, reused for 20 min (tokens last an hour; spawning gcloud per call was slow)"""
+    from . import drive_auth
+    own = drive_auth.access_token()
+    if own:
+        return own
     if _TOK['v'] and time.time() - _TOK['t'] < 1200:
         return _TOK['v']
     env = dict(os.environ); env.pop('CLOUDSDK_AUTH_ACCESS_TOKEN', None)
@@ -41,6 +46,8 @@ def _urlopen(req, tries=6):
             quota = e.code == 403 and any(w in body for w in ('Quota exceeded', 'rateLimitExceeded', 'userRateLimitExceeded'))
             if e.code == 401 and k == 0:             # an expired cached token: fetch a fresh one once
                 _TOK['v'] = None
+                from . import drive_auth
+                drive_auth.reset()
                 if req.has_header('Authorization'):
                     req.add_header('Authorization', 'Bearer ' + token())
                 continue
