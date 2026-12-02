@@ -128,6 +128,8 @@ the next version, and writes down what it learned, so the same note never has to
 folder in it. Yours are the **inbox** and, inside each video's folder, **input** (your script and takes) and **final**
 (the finished video). Please don't delete or rename anything else there: ask in chat, and it is done cleanly. If you
 ever see something in Studio that the READ ME doesn't explain, say so: that's a slip, and it gets fixed for good.
+Outside Studio, keep your **rvc_project** folder: Ma-Indar's original take, script and voice versions live there, and
+Studio only links to them. The old re-pacer repo on GitHub is no longer needed: everything in use moved here.
 
 **The inbox** (Google Drive → Studio → **inbox**): drop anything. A note is optional; one word helps:
 - **reference**: you like the style, pacing or sound;

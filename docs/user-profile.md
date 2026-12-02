@@ -240,6 +240,11 @@ voice session is the picture stage's own input.
   check that day found two slips of the agent's, none in their ideas: guide phrases no agent doc explained (lesson
   50) and a Ma-Indar-only music brief, left from the two-repo merge, that every new voice session would have copied
   (lesson 51). Both fixed. The deep review asks about parts not used after a few videos.
+- **Deleting the old repo** (asked 2026-12-02): "i can delete Tarik-re-pacer-and-audio-composer?" → yes: nothing in use
+  depends on it. Only it holds the retired score engine, the plans and logs of the six rejected score sketches, and the
+  voice tool's first 18 commits; their lessons are in `docs/sound/score-attempts-2026.md`. Drive is untouched, but
+  `rvc_project` must stay (Ma-Indar's originals; Studio links to them). Once the repo is gone, reword the brain's
+  mentions of it (`README.md`, `AGENTS.md` current state, the Ma-Indar notes); GUIDE §5.
 - **Warm GPU window** (2026-12-02): asked whether to keep a GPU for up to 5 min between back-to-back builds (about
   0.1 units each time), they said "yes". On using all 3 Colab machines at once: "you decide the best"
   (`improve/backlog.json` → workflow.parallel-machines).
