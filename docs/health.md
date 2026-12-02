@@ -72,6 +72,38 @@ Asked by the user: "is learning loops and skills improvement loops top tier ... 
 - **Small errors:** one wrong path in `docs/learning-loop.md`; a stale docstring in `score/sampler.py`; a backlog claim
   of mine ("no round robins") that was wrong.
 
+**Cold-start test, the same day** (Antigravity on the Studio, read-only: Gemini 4 Carbon and Gemini 4 Neon, 2–8 min
+each). Both models, with no memory of the work:
+- saw all 8 skills through `.agents/skills`;
+- named the machine (`lightning-studio`) and what that changes (no bridge; local desk with port forwarding; local
+  score renders);
+- found the next step (round 5 notes, skill `video-review-round`);
+- described the local desk workflow correctly.
+
+They listed about 20 more problems that `selftest` could not see. All are fixed:
+- **Skills and code:**
+  - a skill named `review-round` in a folder `voice-review-round` (`selftest` now checks names);
+  - OpenCV and pedalboard missing from `requirements.txt` and the doctor;
+  - the r7 cue defaulting to the upright piano, not the Salamander grand it was delivered with;
+  - the doctor reaching for the Studio bridge on machines that have none;
+  - `desk notes` not saving ratings and blind picks;
+  - the desk binding to localhost on the Studio;
+  - no path for a round already published on claude.ai.
+- **Stale or contradictory text:**
+  - `editor shot` documented with the wrong arguments;
+  - two GPU passages contradicting the warm window;
+  - two ways to update the Studio bridge, one of them dangerous;
+  - "music once the picture holds" against the user's "music from the first draft";
+  - "silence is a tool" against "no dead air" (now: silence of the music, never of everything);
+  - old re-pacer-era passages in the profile and the export skill;
+  - the intake skill asking the user where outputs go, and a prose `transcript` field that would crash
+    `pacer transcript`;
+  - the project README saying "Picture: not started".
+
+Also found: Drive's per-minute quota is shared through gcloud's OAuth client. `pacer/drive.py` now backs off and
+retries, the bridge polls less often, and a client of the user's own is an `ask-user` item in the backlog. The bridge
+cuts command output at about 30 KB: long answers go to a file, then `bridge.get`.
+
 **Added:**
 - practice drills (`practice/`, skill `practice`);
 - rule 8 in `AGENTS.md` (brief before building, check before showing: the guard against generic shortcuts);

@@ -140,7 +140,10 @@ def check_skills(problems, fix=False):
             problems.append(f'skill: {n} has no SKILL.md'); continue
         head = open(f, encoding='utf-8').read().split('---')
         if len(head) < 3 or 'name:' not in head[1] or 'description:' not in head[1]:
-            problems.append(f'skill: {n}/SKILL.md lacks its name/description header')
+            problems.append(f'skill: {n}/SKILL.md lacks its name/description header'); continue
+        m = re.search(r'^name:\s*(\S+)', head[1], re.M)
+        if m and m.group(1) != n:                     # agents call a skill by its name: it must match the folder
+            problems.append(f'skill: {n}/SKILL.md is named {m.group(1)!r} (must be {n!r})')
     broken = not os.path.isdir(link)
     if not broken and not os.path.islink(link):          # a copy (Windows): must match the source
         for n in names:

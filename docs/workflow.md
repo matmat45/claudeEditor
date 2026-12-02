@@ -12,9 +12,9 @@ the decisions in git plus the sources in Drive (`setup.sh`, then the step's comm
 the checkpoints.
 
 ## Versions, takes and undo
-- **Every version is kept, never overwritten.** Decisions are files per version (`edits/edits_vN.json`, later
-  `cuts/cut_vN.json`), renders carry the version in their name (`voice_vN.wav`), previews go to a versioned folder in
-  Drive (`output/…_vN/`). Alternatives for a blind test are takes side by side (`A`, `B`, with a key file).
+- **Every version is kept, never overwritten.** Decisions are files per version (`edits/edits_vN.json` for the voice,
+  `picture/<name>_rN.json` for the picture), renders carry the version in their name (`voice_vN.wav`), previews go to a
+  versioned folder in Drive (`versions/<what>_vN/` in the project's output folder). Alternatives for a blind test are takes side by side (`A`, `B`, with a key file).
 - **Git is the undo.** Every step is a commit: any decision, rule or code change can be compared with or rolled back to
   an earlier one (`git log`, `git diff`, `git revert`, or rebuild an older version from its decision file). Renders are
   deterministic (lesson 14), so an old version re-renders identically.
@@ -51,7 +51,8 @@ the checkpoints.
 ## 2. Picture (`editor/plates.py`; knowledge in `docs/picture.md`, rules in `docs/picture-craft.md`)
 Order of work, chosen 2026-12-01 (the user: "chose best practices ... the order of making visuals or scoring first"):
 **picture first, cut to the signed-off voice, with the sound designed alongside** (the real sound of the footage, the
-room, effects; the score once the picture holds). Work in stretches of about a minute, with a desk round each. Builds
+room, effects; and a draft score from the first full draft, because the user feels pacing with music: video round 3,
+"add music score, just initial draft so I get the feel of pacing"). Work in stretches of about a minute, with a desk round each. Builds
 are 960×540 drafts until the user approves a direction; then 1080p.
 1. **Brief** (`AGENTS.md`, rule 8) for the stretch and for each section in it:
    - the feeling;

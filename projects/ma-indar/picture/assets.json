@@ -254,11 +254,13 @@
    "file": ".cache/photos/talat.jpg",
    "what": "Talat N'Yaaqoub after the earthquake",
    "source": "Wikimedia Commons, photographer Lucyin",
-   "source_url": "see Studio ~/work/mi/commons/credits.json (the batch of 13 Lucyin photos)",
+   "source_url": "https://commons.wikimedia.org/wiki/File:M%C3%A5jhons_p%C3%A5r_distr%C3%BBtes_Talate_n_Yacoube_kimeres.jpg",
    "licence": "CC BY-SA 4.0",
    "caution": "share-alike: the photo with our depth move is an adaptation; credit and licence in the video description, and keep the on-screen credit",
    "credit_on_screen": "TALAT N'YAAQOUB · PHOTO LUCYIN · CC BY-SA 4.0",
-   "used": "minute r5-r7: talat (0:41.7-0:45.6)"
+   "used": "minute r5-r7: talat (0:41.7-0:45.6)",
+   "title": "Måjhons pår distrûtes Talate n Yacoube kimeres.jpg (Lucyin, 2023-09-30)",
+   "matched": "identified 2026-12-02 by an image hash against the Studio batch (~/work/mi/commons): exact match"
   },
   {
    "id": "P_guelmim_tata_hespress",

@@ -175,7 +175,7 @@ def compose(piano):
 
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('--piano', default='upright')
+    ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('--piano', default='salamander')   # r7 as delivered (round 5)
     a = ap.parse_args()
     piano = 'UprightPiano.sfz'
     if a.piano == 'salamander':

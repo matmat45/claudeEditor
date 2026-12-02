@@ -11,7 +11,8 @@ must exist ... trust in yourself".
 - Now: **composed to the picture**. Sections with their own tempo and metre placed on the cut list, so cuts land on
   downbeats; one motif developed through the story; every drop carried by a tail, a pedal or an impact (round 4: "the
   sudden silence feels weird ... it does not hit the emotion"); **recorded instruments** only for the music (VSCO 2 CE
-  strings, CC0; piano: VSCO upright now, Salamander Grand, CC BY 3.0, when fetched); a designed sub only under impacts.
+  strings, CC0; piano: the Salamander Grand, CC BY 3.0, the default of `score/ma_indar_r7.py`; VSCO's upright with
+  `--piano upright`); a designed sub only under impacts.
 - Mix by bus (strings, piano, low): EQ, a hall and a room, a pocket for the narrator (−2 to −3 dB around 2–3 kHz), glue
   compression, limiter. In the picture mix the score sits on its own bus with a gentle duck under the voice.
 

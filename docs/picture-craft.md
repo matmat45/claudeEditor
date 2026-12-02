@@ -62,8 +62,9 @@ Sources: Hydrogen research r3 (`projects/ma-indar/research/r3/attention_mobile.m
 ## Sound with the cut
 - J/L cuts: 0.5–1.5 s for ordinary scene changes, 2–5 s of ambience to bridge places or chapters.
 - Every visible arrival has its own small sound on the frame (paper, click, marker, whoosh); room tone under all edits;
-  risers of 2–4 s only into chapter turns, cut at the peak. Silence is a tool (Johnny Harris: 19–23% of an opening
-  with no bed).
+  risers of 2–4 s only into chapter turns, cut at the peak. Silence *of the music* is a tool (Johnny Harris: 19–23% of
+  an opening with no music bed): the voice and the scene's own sound carry those stretches. Silence of *everything*
+  is not (round 4, below): there must be no dead air.
 
 ## Sound under the voice (Ma-Indar r5, 2026-12-02, provisional)
 - Every sound that is not the narrator (clip sound, wind, room tone, effects) sits on one bus that ducks under the

@@ -10,7 +10,8 @@ frame or over a section, drawn marks, shot ratings, blind picks, and the agent's
     python -m editor desk reply <p> <note id> "what it was, what I did, where it is now" [--kind video] [--status done]
 
 <p> is a project folder name, or `practice` for the practice desk. The store is
-`projects/<p>/rounds/<kind>/desk_db.json` (text, kept in git, so notes survive the machine). The page is the round built
+`projects/<p>/rounds/video/desk_db.json` (video) or `projects/<p>/rounds/desk_db.json` (audio, where the voice rounds
+live): text, kept in git, so notes survive the machine. The page is the round built
 by `python -m editor round` (video) or `python -m pacer round` (audio). If Antigravity runs on a remote machine (the
 Studio), open the port through its port forwarding; on the user's own computer the link opens directly.
 """
@@ -156,10 +157,16 @@ def notes(project, kind='video', rid=None, out=None):
         print(f"[{r['id']}] {d.get('round')} {d.get('t', 0):.2f}s{(' → %.2fs' % d['t2']) if d.get('t2') is not None else ''}"
               f"  {d.get('text', '')!r}" + (f"  (reply: {d['reply'][:60]!r}, {d.get('status')})" if d.get('reply') else ''))
     v = {i: d for i, d in st.data['c']['verdicts'].items() if not rid or d.get('round') == rid}
+    votes = {i: d for i, d in st.data['c']['votes'].items() if not rid or d.get('round') == rid}
     if v:
-        print(f'{len(v)} rating(s):', ', '.join(f"{d.get('shot')}={d.get('verdict')}" for d in v.values()))
+        print(f'{len(v)} rating(s):', ', '.join(f"{d.get('shot', d.get('gap'))}={d.get('verdict')}" for d in v.values()))
+    if votes:
+        print(f'{len(votes)} blind pick(s):', ', '.join(f"{d.get('test')}={d.get('pick')}" + (f" ({d['why']!r})" if d.get('why') else '') for d in votes.values()))
     if out:
         json.dump(rows, open(P.p(out), 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print('saved', out)
+        rp = os.path.join(os.path.dirname(P.p(out)), f"ratings_{rid or 'all'}.json")      # the skill's ratings file, same format as before
+        json.dump({'verdicts': [dict(id=i, data=d) for i, d in v.items()], 'votes': [dict(id=i, data=d) for i, d in votes.items()]},
+                  open(rp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); print('saved', os.path.relpath(rp, P.dir))
     return rows
 
 
@@ -176,11 +183,13 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog='python -m editor desk')
     ap.add_argument('action', choices=['serve', 'notes', 'reply']); ap.add_argument('project')
     ap.add_argument('rest', nargs='*'); ap.add_argument('--kind', default='video', choices=list(KINDS))
-    ap.add_argument('--port', type=int, default=8765); ap.add_argument('--host', default='127.0.0.1')
+    ap.add_argument('--port', type=int, default=8765)
+    ap.add_argument('--host', default=None, help='default 127.0.0.1; 0.0.0.0 on the Studio, so its port forwarding reaches it')
     ap.add_argument('--round'); ap.add_argument('--out'); ap.add_argument('--status', default='done')
     a = ap.parse_args(argv)
     if a.action == 'serve':
-        serve(a.project, a.kind, a.port, a.host)
+        from .doctor import machine
+        serve(a.project, a.kind, a.port, a.host or ('0.0.0.0' if machine() == 'lightning-studio' else '127.0.0.1'))
     elif a.action == 'notes':
         notes(a.project, a.kind, a.round, a.out)
     else:

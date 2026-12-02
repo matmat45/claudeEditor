@@ -64,12 +64,15 @@ def run(cmd, timeout=600, wait=None, cwd=None, ensure=True):
             print('studio check failed:', str(e)[:200])
     cid = time.strftime('%Y%m%d-%H%M%S-') + uuid.uuid4().hex[:6]
     _json_upload(f'cmd-{cid}.json', F['to-studio'], {'id': cid, 'cmd': cmd, 'cwd': cwd, 'timeout': timeout, 'created': time.time(), 'ttl': 900})
-    end = time.time() + (wait if wait is not None else timeout + 60)
+    end = time.time() + (wait if wait is not None else timeout + 60); gap = 3.0
     while time.time() < end:
-        r = drive.find(f'res-{cid}.json', F['from-studio'])
-        if r:
-            return _read(r['id'])
-        time.sleep(3)
+        try:
+            r = drive.find(f'res-{cid}.json', F['from-studio'])
+            if r:
+                return _read(r['id'])
+        except Exception as e:          # a transient Drive error (403 rate limit, 5xx) must not lose a running command
+            print('bridge: Drive poll failed, retrying:', str(e)[:80], flush=True); time.sleep(10); continue
+        time.sleep(gap); gap = min(15.0, gap * 1.4)     # the Drive quota is shared: poll less as a command runs longer
     return {'id': cid, 'rc': None, 'out': f'no result yet after {wait or timeout + 60} s (still running, or the bridge is down: check status)'}
 
 

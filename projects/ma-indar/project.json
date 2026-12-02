@@ -4,7 +4,7 @@
  "description": "Faceless investigative explainer (Moroccan Darija) about Morocco's cell-broadcast emergency alert system.",
  "channel": "tarik-dante",
  "script": "script/m-indar_directed.md",
- "transcript": "(Drive) sources.transcript_export -> data/words.tsv via `python -m pacer transcript` (raw export not committed: it carries account profile data)",
+ "transcript": "script/ma-indar_transcript_export.json",
  "sources": {
   "take": {
    "file": "Gemini_20261130_0907.wav",
@@ -76,7 +76,7 @@
  },
  "status": {
   "stage": "picture + score: opening minute r7 with an original score on the video desk (round 5)",
-  "next": "read the user notes on round 5 (video-review-round); score code in score/, renders on the Studio",
+  "next": "read the user's notes on video round 5 (skill video-review-round): on claude.ai the notes are in the artifact; another agent asks the user to paste them or re-serves the round with `editor desk serve`. Score code in score/ (renders wherever the libraries are: python -m score.libs)",
   "updated": "2026-12-02"
  },
  "archive": {
@@ -202,5 +202,6 @@
    "desk_round": 5,
    "what": "round 4 notes applied: no counters/slide text; original score composed in code (VSCO 2 CE strings, Salamander grand) rendered on the Studio; Hydrogen QA x3 (rounds/video/qa/)"
   }
- }
+ },
+ "transcript_note": "the raw AI Studio export is git-ignored (it carries account profile data): fetch it from Drive (sources.transcript_export) to this path, then `python -m pacer transcript ma-indar` writes data/words.tsv"
 }

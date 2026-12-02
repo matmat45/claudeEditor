@@ -5,6 +5,9 @@ Who you work for and what they have decided. Quotes are verbatim. Update this fi
 (`channels/`); this file holds what is true across channels.
 
 ## Goals
+*History (the re-pacer era, before 2026-12-01).* The first three bullets describe the audio-only repo handing over to
+a separate editing agent. *Superseded* by the vision below: one repo does voice, picture and sound, and the
+voice session is the picture stage's own input.
 - Audio-first workflow for faceless documentaries (NEO, Fern, Imperial). Nail the audio (pacing, treatment, score)
   before the visuals.
 - "a polished radio edit before giving the raw files and results to editor to create the visual part and sfx, atmosphere
@@ -86,6 +89,8 @@ Who you work for and what they have decided. Quotes are verbatim. Update this fi
   visuals dictate it. I will try with the editor ai agent first ... it will compose the scoring it self and atmosphere
   tracks, sfx ... give me the final without score". → Default deliverable: voice-only session + `music/BRIEF.md`.
   Whether scoring comes back to this repo depends on how that workflow goes; ask on the next voiceover.
+  *Superseded 2026-12-02 (video round 4)*: scoring is back, composed in code to the picture ("you try composing yourself
+  with code ... without ai generation music for now"; `docs/sound/scoring-in-code.md`).
 
 ## The vision (2026-12-01, when the two repos became one)
 - **One repo**: "now it makes more sense to have one repo that adapts and evolve, than having it separated. its best to do
@@ -190,7 +195,9 @@ Who you work for and what they have decided. Quotes are verbatim. Update this fi
 → First hint: a long hold works when something keeps moving in it; a slow abstract drift wears out sooner.
 
 ## Open (asked, not answered yet)
-- First video and channel, visual sources for it, first references. Render path: code, Remotion planned (2026-12-01).
+- Nothing open as of 2026-12-02. *Answered:* first video Ma-Indar, channel Tarik Dante, references set 1 (7 videos),
+  render path plates on Colab (see below). Open questions now live in the channel bible (for example the round 5
+  "too classic?" question about the score).
 
 ## Picture: first real round (2026-12-01)
 - "make just the first min or so, we dont want to waste time doing everything at once without feedback and iterations."
@@ -231,7 +238,8 @@ Who you work for and what they have decided. Quotes are verbatim. Update this fi
   fullest, for a fast workflow, l4 might be ideal ... make sure when you finish a job that requires to shut it down,
   because it consumes compute units when idle ... we cant continue like this, it will take days at this pace to finish a
   few min video since we are iterating and just experimenting and learning." → Draft previews (960×540), GPU builds on
-  Colab, machines stopped after every job (`docs/environment.md` → Colab). The user signed in to Colab the same day.
+  Colab, machines stopped after every job (`docs/environment.md` → Colab; since 2026-12-02, with the user's "yes", a
+  build machine waits 5 minutes for the next build first). The user signed in to Colab the same day.
 - Machines (2026-12-01): "the studio workflow is unique to you, so pure antigravity cli will work differently since the
   env it will be installed on is persistence through sessions, if I ever load repo in antigravity, it should work as
   expected." → `docs/environment.md` → which machine am I on. Colab sign-in kept on the Studio for Claude cloud sessions

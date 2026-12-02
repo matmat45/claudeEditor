@@ -13,9 +13,11 @@ listens before each next step.
 2. Ask where the files are if not said. Expect: the take (WAV after RVC), the directed script (.md), the Gemini
    transcription export (.json). Resolve the folder with `pacer.drive.resolve(path)` and `pacer.drive.ls(id)`; show the user
    what is there before downloading.
-3. Create `projects/<slug>/` from `projects/ma-indar/project.json` as a template: title, channel (ask; `null` = default), script path, `sources` (Drive ids),
-   `drive.input_folder`, `drive.output_folder` (ask the user where outputs go; Ma-Indar used `<input>/paced`), empty
-   empty `desks`, `status`.
+3. Create `projects/<slug>/` from `projects/ma-indar/project.json` as a template: title, channel (ask only if it is not
+   obvious; `null` = default), script path, `transcript` (the path `script/<slug>_transcript_export.json`, not prose:
+   `pacer transcript` opens it), `sources` (Drive ids), `drive.input_folder`, `drive.output_folder` (the agent's
+   choice, never the user's chore: `Studio/channels/<Channel>/<project>/versions/`, `docs/environment.md` → Drive
+   layout), empty `desks`, `status`.
 4. Put the script in `projects/<slug>/script/`. Download the export to `projects/<slug>/script/<slug>_transcript_export.json`
    (git-ignored), then:
    ```
@@ -51,4 +53,4 @@ take compared with `docs/voice/treatment.md` (it may be a different TTS voice or
 
 ## 4. Round 1
 Create the project's audio Review Desk (`docs/desks.md` → New project desk; URL in `desks.audio`) and publish round 1 with the
-`review-round` skill. Archive `voice_v1.wav` to the Drive output folder; record ids in `project.json`. Commit.
+`voice-review-round` skill. Archive `voice_v1.wav` to the Drive output folder; record ids in `project.json`. Commit.

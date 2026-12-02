@@ -57,5 +57,5 @@ card (`practice/README.md`, skill `practice`). One item can be both: filed here,
 - **Sound**: music on/off share, sections per minute and where they change, thinking vs feeling, SFX per minute at turns,
   music level under the voice, loudness.
 
-Media stays in the user's Drive or the local cache, never in git. Named so far, before any reference was filed: James
+Media stays in the user's Drive or the local cache, never in git. Named before the first references were filed (set 1, 2026-12-01, is in `picture/`): James
 Jani, Johnny Harris, Sam Ellis ("channels that offer good sound candy").

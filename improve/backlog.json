@@ -343,11 +343,11 @@
  {
   "id": "workflow.first-pass-brief",
   "kind": "craft",
-  "status": "idea",
+  "status": "adopted",
   "seen": {
    "project": "ma-indar",
    "when": "picture r7 / video round 5",
-   "what": "Round 5 needed four notes, three of them repeats of a taste the profile now holds (premium, no cliches, no dead air)."
+   "what": "Video round 4 needed four notes, three of them repeats of a taste the profile now holds (premium, no cliches, no dead air)."
   },
   "idea": "Before building any section, write a 5-line brief: feeling, the one picture idea, text (only what the picture can't say), sound role, and which profile rules apply. Check the draft against the brief before the desk.",
   "gain": "Fewer notes per round; the scoreboard shows it.",
@@ -361,7 +361,7 @@
    "plan"
   ],
   "test": "Notes per round falls over the next 2 rounds.",
-  "result": "",
+  "result": "2026-12-02: adopted as AGENTS.md rule 8 (brief before building, check before showing) and step 1 of docs/workflow.md → 2. Picture. Its effect shows in notes per round over the next rounds (scoreboard).",
   "created": "2026-12-02"
  },
  {
@@ -416,6 +416,56 @@
    "gpu"
   ],
   "test": "Identical frames to a single-machine render (PSNR); ledger times; units per build from colab usage.",
+  "result": "",
+  "created": "2026-12-02"
+ },
+ {
+  "id": "workflow.own-drive-quota",
+  "kind": "speed",
+  "status": "ask-user",
+  "seen": {
+   "project": "ma-indar",
+   "when": "audit, 2026-12-02",
+   "what": "Drive calls failed with 403 'Quota exceeded ... Requests per minute' several times in one hour: the gcloud sign-in uses Google's shared OAuth client (consumer project 32555940559), so the per-minute quota is shared with every gcloud user."
+  },
+  "idea": "The user creates a Google Cloud project with an OAuth client (desktop app, Drive API on): about five minutes in the Cloud console. We sign in with that client, and Drive's quota is the user's alone. Until then: back-off and retry (pacer/drive.py) and slower bridge polling.",
+  "gain": "No more stalls on the bridge, uploads or downloads at busy moments.",
+  "impact": 2,
+  "freq": 2,
+  "cost": "S",
+  "try_when": [
+   "drive",
+   "bridge",
+   "upload",
+   "download",
+   "studio"
+  ],
+  "test": "A day of bridge use with no 403 quota errors in the logs.",
+  "result": "",
+  "created": "2026-12-02"
+ },
+ {
+  "id": "qa.coldstart-command",
+  "kind": "tooling",
+  "status": "idea",
+  "seen": {
+   "project": "repo",
+   "when": "audit, 2026-12-02",
+   "what": "The read-only cold-start test (two Gemini models in Antigravity reading the repo with no memory) found about 20 stale or contradictory spots that selftest could not see. It was run by hand through the bridge, and the bridge cut its output at about 30 KB."
+  },
+  "idea": "python -m editor coldstart: packs the committed repo, runs the docs/health.md prompt on Antigravity (Studio, or locally when the agent is Antigravity) with a read-only allow-list, saves each answer to a file and fetches it (no output cap), and summarises new findings against the last run.",
+  "gain": "A cold read after every big change in one command; the docs stay true for every agent.",
+  "impact": 2,
+  "freq": 2,
+  "cost": "S",
+  "try_when": [
+   "qa",
+   "health",
+   "docs",
+   "audit",
+   "antigravity"
+  ],
+  "test": "Run after the next big change: it finds the same class of issues, without hand work.",
   "result": "",
   "created": "2026-12-02"
  }
