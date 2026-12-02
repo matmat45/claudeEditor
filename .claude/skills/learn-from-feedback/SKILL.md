@@ -27,7 +27,9 @@ when the container goes away.
    - `docs/sound/`: anything about music and sound design.
    - `looks/`: when the user approves a video, or says a look is right, save its look as a candidate
      (`python -m editor.looks capture <p> --spec picture/<spec>.json --name "<a short evocative name>" --words "<their words>"`)
-     and tell them in one line. Never from rejected work (`looks/README.md`).
+     and tell them in one line. Never from rejected work (`looks/README.md`). A video made *from* a look, approved,
+     goes into that look only when the user asks (`python -m editor.looks update <slug> <p> --spec … --why "<their words>"`);
+     if the tool says it moved away from the look's core, ask "update it, or keep this as a new look?" first.
    - `improve/backlog.json`: when a note shows a slow or weak *method* (not only a taste call), add an item, and
      close the items this round judged (`docs/improve.md`). At the end of a video, write `projects/<p>/retro.md`.
 3. **Re-validate** if detection or rendering code changed: run the regression set (old user marks) and `pacer check`;

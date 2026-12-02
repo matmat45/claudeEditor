@@ -226,13 +226,13 @@ def render_overlay(pj, props, ov, pdir, out, W, T):
     if ov.exists():
         shutil.rmtree(ov)
     ov.mkdir(parents=True); pj.write_text(props)
-    from .cut import _chromium
+    from .media import chromium
     pub = out / 'pub'                       # the type layer needs only the fonts: a tiny public dir renders faster
     pub.mkdir(exist_ok=True)
     if not (pub / 'fonts').exists():
         os.symlink(pdir / '.cache' / 'fonts', pub / 'fonts')
     sh(['npx', 'remotion', 'render', 'src/index.ts', 'Plates', str(ov), '--sequence', '--image-format', 'png',
-        '--scale', str(W / 1920), '--props', str(pj), '--public-dir', str(pub), '--browser-executable', _chromium(),
+        '--scale', str(W / 1920), '--props', str(pj), '--public-dir', str(pub), '--browser-executable', chromium(),
         '--log', 'warn'], cwd=MOTION)
     kept = 0                                # frames with no type are not sent (the GPU job leaves them as they are)
     for f in sorted(ov.glob('*.png')):
@@ -260,9 +260,9 @@ def build_cpu(spec, pdir, out, name, W, H, fps, dur, only_plates, skip_plates):
              'counters': spec.get('counters', []), 'fonts': spec.get('fonts', [['Alexandria', 'fonts/Alexandria[wght].ttf', '100 900']])}
     pj = out / 'props.json'; json.dump(props, open(pj, 'w'), ensure_ascii=False)
     comp = out / 'comp.mp4'
-    from .cut import _chromium
+    from .media import chromium
     sh(['npx', 'remotion', 'render', 'src/index.ts', 'Plates', str(comp), '--props', str(pj), '--public-dir', str(pdir / '.cache'),
-        '--browser-executable', _chromium(), '--codec', 'h264', '--crf', '12', '--scale', str(W / 1920), '--log', 'warn'], cwd=MOTION)
+        '--browser-executable', chromium(), '--codec', 'h264', '--crf', '12', '--scale', str(W / 1920), '--log', 'warn'], cwd=MOTION)
     # 3. final finish over everything (type included)
     fin = spec.get('final', {'preset': 'graphic'})
     finished = out / 'finished.mp4'

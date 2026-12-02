@@ -111,6 +111,14 @@ def frame_slow(src, n, out_png):
     return out_png
 
 
+def chromium():
+    """the preinstalled headless Chromium (Remotion's --browser-executable); '' lets Remotion fetch its own"""
+    import glob
+    c = sorted(glob.glob('/opt/pw-browsers/chromium_headless_shell-*/chrome-*/chrome-headless-shell')) + \
+        sorted(glob.glob('/opt/pw-browsers/chromium-*/chrome-linux*/chrome'))
+    return c[0] if c else ''
+
+
 def screenshot(url, out, width=1440, height=900):
     """Full-page screenshot of a web page with Playwright (Node). Returns the output path."""
     js = ("const { chromium } = require('playwright');(async()=>{const b=await chromium.launch();"

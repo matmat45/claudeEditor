@@ -11,7 +11,7 @@ This file is the entry point for any agent (Claude Code reads it through `CLAUDE
 others read `AGENTS.md`). Skills live in `.claude/skills/`, linked as `.agents/skills/`.
 
 ## Start of every session (any agent, any machine)
-1. `bash setup.sh` — installs what is missing and ends with `python -m editor doctor` (what this machine can do, what
+1. `bash setup.sh` — installs what is missing (`requirements.txt`, Node packages, tools) and ends with `python -m editor doctor` (what this machine can do, what
    is missing, how to provide it).
 2. `python -m editor status` — every project with its channel, stage and **next step**. Continue from there unless the
    user says otherwise. The checkpoint lives in `projects/<p>/project.json → status` and the project's `README.md`.
@@ -49,16 +49,21 @@ start straight away. The user's own guide is `GUIDE.md`.
    - text: only what the picture cannot say;
    - the sound's role;
    - the rules from the channel bible and the rejected directions (`Don'ts`) that apply;
-   - when the user asked for a look from `looks/` as inspiration: what is kept (the feel) and what is re-derived for
-     this topic (palette, type scale, camera, pacing, score).
+   - when the user asked for a look from `looks/` as inspiration (`python -m editor.looks use`): what is kept (its
+     core, or with one version its feel) and what is re-derived for this topic (palette, type scale, camera, pacing,
+     score).
 
    Before the desk, check the draft against that brief. A shortcut a fresh pair of eyes would call generic (a default
    font, a stock track, a counter, a template move, a generated texture) needs a reason written in the brief, or it
    does not ship. This rule exists because a stale or skipped check let a bible rule slip once (`docs/health.md`).
-9. **One source of truth; slips become checks.** When something you change is described elsewhere (a doc, a README, a
-   table, the user's guide), update it in the same change. Better still, generate one from the other. Every slip found
-   is fixed and turned into a check or a sharper rule, so the same kind of slip cannot happen twice
-   (`docs/health.md` → the ratchet).
+9. **One source of truth; slips become checks; the brain keeps its shape.** When something you change is described
+   elsewhere (a doc, a README, a table, the user's guide), update it in the same change; better still, generate one
+   from the other. Every slip found is fixed and turned into a check or a sharper rule, so the same kind of slip cannot
+   happen twice (`docs/health.md` → the ratchet). As the brain grows: one home for each kind of thing, one current way
+   for each job (retire the old one in the same change), required reading under its ceilings (records go under a
+   `## History` heading), and nothing that lives only in a conversation: a question the user asks about the brain is
+   answered in `GUIDE.md` too (`docs/health.md` → growing without spaghetti). Before every merge:
+   `python -m editor checkpoint`.
 
 ## Who does what (the user asked, 2026-12-01)
 The user wants to create, not administer: "I just want to make sure that this can be taken care off without me worrying
@@ -71,11 +76,12 @@ about it".
   asset licences, research, Colab, new tools and models, recording what was learned, and **all of GitHub**: the user
   is not a coder and gave standing permission (2026-12-01: "I dont want to be involved in this github technicalities,
   I am no coder, so please, onwards handle it for me"). Work on the session's branch; at every checkpoint open a pull
-  request into `main` and merge it yourself once it is clean, so `main` always holds the latest state for the next
-  session or agent. Never ask the user to manage files, the repo's structure or anything on GitHub; ask only what needs
+  request into `main` and merge it yourself once it is clean (`python -m editor checkpoint` passes, and its closeout
+  questions are answered in the pull request), so `main` always holds the latest state for the next session or agent. Never ask the user to manage files, the repo's structure or anything on GitHub; ask only what needs
   their taste, their decision or their account, and explain choices in plain words.
 - **The user's guide** (`GUIDE.md`, plain words: setup, everyday use, what to expect, trust) must stay true. Any change
-  the user would notice (a new phrase, step, tool or habit) updates it in the same pull request.
+  the user would notice (a new phrase, step, tool or habit), and any answer to a question they ask about how the
+  brain works, updates it in the same pull request (lesson 48).
 
 ## The services the agent drives
 Google Drive (`gcloud`), Google Colab (the official Colab CLI: GPU runtimes), APIs with free material (Pexels, Pixabay,
@@ -148,8 +154,8 @@ it is out of date.
 | path | what |
 |---|---|
 | `pacer/` | voice stage (`python -m pacer <cmd> <p>`): fetch, transcript, analyze, align, prepare, inventory, render, chain, check, round (audio desk), session |
-| `editor/` | picture stage, desks, environment (`python -m editor <cmd>`). Build commands: `python -m editor.plates` (the picture build, `--draft --gpu`), `round` (video desk), `desk serve` (the desks for agents without Claude's artifacts). Checks and status: `marks`, `frame`, `doctor`, `status`, `selftest`, `improve`. Drills: `practice`. Legacy v1 engine: `cut`. |
-| `motion/` | Remotion: the type layer of plates builds (`src/plates.tsx`: labels, credits, alert card). The v1 shot kinds (`board`, `count`, `type` …) are legacy: their look was rejected (`docs/picture.md`) |
+| `editor/` | picture stage, desks, environment (`python -m editor <cmd>`). Build commands: `python -m editor.plates` (the picture build, `--draft --gpu`), `round` (video desk), `desk serve` (the desks for agents without Claude's artifacts). Checks and status: `marks`, `frame`, `doctor`, `status`, `selftest`, `checkpoint` (before every merge), `improve`. Drills: `practice`. |
+| `motion/` | Remotion: the type layer of plates builds (`src/plates.tsx`: labels, credits, alert card) |
 | `score/` | scores composed in code to the picture: tempo map, recorded samples (VSCO 2 CE, Salamander), performance, mix (`docs/sound/scoring-in-code.md`); libraries via `python -m score.libs` |
 | `colab/` | the jobs that run on Colab machines: `render_job.py` (plates on a GPU), `depth_job.py` (depth maps), `drive_io.py` |
 | `bridge/` | the Studio bridge, for Claude cloud sessions only (`docs/environment.md` → which machine am I on) |
@@ -212,6 +218,7 @@ behind the projects.
 - **Where things run:** Claude cloud sessions use the user's Lightning Studio through a Drive bridge. A persistent
   machine (Antigravity on the user's computer, the Studio itself) runs everything locally (`docs/environment.md` →
   which machine am I on).
-- **New loops:** the improvement loop (`docs/improve.md`: backlog and ledger), practice drills (`practice/`), and repo
-  health (`python -m editor selftest`, `docs/health.md`).
+- **New loops:** the improvement loop (`docs/improve.md`: backlog and ledger), practice drills (`practice/`), repo
+  health (`python -m editor selftest`, `docs/health.md`), the shape rules and the merge gate
+  (`python -m editor checkpoint`), and the looks catalogue (`looks/`, with versions).
 - `projects/desk-test`: the video desk test (rounds 0–1), done.

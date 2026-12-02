@@ -202,3 +202,18 @@ music work. 28 onwards: picture, desks and tooling.
     `editor/studio_layout.py`. The READ ME is generated from it; the doctor and the setup checklist compare it with
     Drive at every session start; `selftest` checks the environment doc against it. Wider rule: a fact needed in two
     places is generated from one of them, or the pair gets a check (`docs/health.md` → the ratchet).
+48. **An answer given in chat never reached the user's guide** (found by the user, 2026-12-02). Asked how slips are
+    caught and whether complexity would break the brain, I explained the five layers in chat and recorded the question
+    in the profile, but `GUIDE.md` (the user's own reference, which the rules say every user-visible change updates)
+    stayed silent on it. The user: "you sliped when i asked about these issues and didnt update the guide ... the issue
+    is if it happened for something critical related to actual code, creativity, pipelines". The cause: the rule named
+    changes the user would *notice*, not answers the user *asked for*; and nothing mechanical linked a recorded question
+    to its answer. Wider: the next agent reads only the repo, so whatever is said only in a conversation (an answer, an
+    explanation, a promise) is lost to it. → A question about how the brain works is recorded in the profile as
+    "asked", with the guide section that answers it; `selftest` fails when the pointer is missing or the section does
+    not exist. `python -m editor checkpoint` runs before every merge: the full `selftest`, the docs that describe each
+    changed file (update or confirm), and five closeout questions, the first being "said in chat → in the brain?". The
+    same day, the new shape checks (`docs/health.md` → growing without spaghetti) found nine older problems on their
+    first run: three 3D tools no doc pointed to (and, behind them, a library entry claiming the 3D place was "not yet
+    tried"), the default bible keeping copies of the first channel's notes, the Drive READ ME missing from the guide, a
+    skill the guide gave no phrase for, and `requirements.txt` missing from `AGENTS.md`.

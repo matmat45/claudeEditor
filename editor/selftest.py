@@ -1,6 +1,6 @@
-"""Repo health: catch rot before it misleads the next agent (docs/health.md).
+"""Repo health: catch rot and sprawl before they mislead the next agent (docs/health.md).
 
-    python -m editor selftest [--quick] [--fix]
+    python -m editor selftest [--quick] [--fix] [--shape]
 
 Finds what a fresh agent (Claude, Antigravity, anyone) would trip on:
 - **Paths**: a path named in the docs or skills that does not exist.
@@ -12,8 +12,15 @@ Finds what a fresh agent (Claude, Antigravity, anyone) would trip on:
   that channel's round notes were saved (this is how the bible fell two rounds behind in December 2026).
 - **Privacy**: tokens, keys, emails or the signed-in account's email in tracked files; media in git.
 - **Code**: every tracked Python file compiles.
+- **Coupled pairs**: things that must change together (the ratchet: each pair that slipped once).
+- **Shape** (growing without spaghetti): no orphan folder, doc or module (each is on the map or used); reading
+  budgets on what agents must read; no passage duplicated across docs; every skill and user phrase reachable from
+  the user's guide; every question the user asked about the brain answered there.
+Text under a `## History` (or `## Audit log`, or a bible's evidence log) heading is a record, not an instruction: its
+paths and commands are not checked, and it does not count against a budget.
 `--quick` skips the slower checks (the full staleness history). `--fix` repairs what is safe to repair: the skills link.
-The doctor runs the quick version on every session start.
+`--shape` prints the brain's size numbers (the deep review logs them). The doctor runs the quick version on every
+session start; `python -m editor checkpoint` runs the full one before every merge.
 """
 import argparse, glob, json, os, re, shutil, subprocess, sys
 
@@ -44,6 +51,13 @@ def rel(p):
 
 
 HISTORY = {'docs/lessons.md', 'docs/sound/score-attempts-2026.md', 'docs/voice/session-package.md'}   # records of the past or of a format
+HISTORY_HEAD = re.compile(r'^(?:## (?:History|Audit log)\b|\d+\. \*\*Evidence log\*\*)', re.M)
+
+
+def required(text):
+    """the part of a doc an agent must follow: everything above its History (or Audit log, or evidence log)"""
+    m = HISTORY_HEAD.search(text)
+    return text[:m.start()] if m else text
 SKIP_PATHS = ('.lightning_studio/', 'channels/_unassigned', 'matmat45/', 'work/', 'pacer-session/')
 
 
@@ -59,7 +73,7 @@ def check_paths(problems):
         doc = doc if os.path.isabs(doc) else os.path.join(REPO, doc)
         if not os.path.exists(doc) or rel(doc) in HISTORY:
             continue
-        text = open(doc, encoding='utf-8').read(); bases = _bases(doc)
+        text = required(open(doc, encoding='utf-8').read()); bases = _bases(doc)
         for tok in re.findall(r'`([^`\n]+)`', text):
             t = tok.strip().rstrip('.,;:)').split('#')[0]
             if (' ' in t or '/' not in t.strip('/') or PATTERN.search(t) or t.startswith(SKIP_PREFIX + SKIP_PATHS)
@@ -79,7 +93,7 @@ def cli_commands():
     src = open(os.path.join(REPO, 'editor', '__main__.py'), encoding='utf-8').read()
     m = re.search(r"choices=\[([^\]]*)\]", src)
     cmds = set(re.findall(r"'([a-z-]+)'", m.group(1))) if m else set()
-    return cmds | {'desk', 'practice', 'selftest', 'checklist'}
+    return cmds | set(re.findall(r"if sub == '([a-z-]+)'", src))
 
 
 def check_commands(problems):
@@ -91,7 +105,7 @@ def check_commands(problems):
         doc = doc if os.path.isabs(doc) else os.path.join(REPO, doc)
         if not os.path.exists(doc) or rel(doc) in HISTORY:
             continue
-        text = open(doc, encoding='utf-8').read()
+        text = required(open(doc, encoding='utf-8').read())
         for mod, sub in re.findall(r'python3? -m (editor|score|pacer)(?:\.([a-z_]+))?', text):
             if sub and not os.path.exists(os.path.join(REPO, mod, sub + '.py')):
                 problems.append(f'command: `python -m {mod}.{sub}` named in {rel(doc)}: no {mod}/{sub}.py')
@@ -270,18 +284,180 @@ def check_coupled(problems):
         problems.append(f'coupled: could not read the Studio layout ({str(e)[:60]})')
 
 
+# --- shape: growing without spaghetti (docs/health.md → the shape rules) ------------------------------------------------
+# Ceilings on what agents must read (lines above History). They only go down: lowering one is a deep review's win;
+# raising one is a deep review's decision with its reason in the audit log, never a way to make a check pass.
+BUDGET = [('AGENTS.md', 230), ('CLAUDE.md', 15), ('docs/user-profile.md', 90), ('channels/*/bible.md', 70),
+          ('projects/*/README.md', 40), ('.claude/skills/*/SKILL.md', 60), ('docs/workflow.md', 115),
+          ('docs/picture.md', 60), ('docs/picture-craft.md', 100), ('GUIDE.md', 350), ('docs/environment.md', 400)]
+ANY_DOC = 300                                               # any other doc that is not a record of the past
+INTERNAL_SKILLS = {'learn-from-feedback', 'session-export'}  # run by the agent itself, never asked for by the user
+CODE_DIRS = ('editor', 'pacer', 'score', 'colab', 'bridge')
+
+
+def _read(f):
+    return open(os.path.join(REPO, f), encoding='utf-8').read()
+
+
+def _budget_of(f):
+    for pat, n in BUDGET:
+        if glob.fnmatch.fnmatch(f, pat):
+            return n
+    return ANY_DOC
+
+
+def _all_docs(files):
+    return [f for f in files if f.endswith('.md') and not f.startswith(('projects/', 'references/', 'looks/', 'practice/'))
+            or re.match(r'projects/[^/]+/README\.md$', f) or f in ('references/README.md', 'looks/README.md', 'practice/README.md')]
+
+
+def check_budget(problems, files):
+    for f in _all_docs(files):
+        if f in HISTORY or not os.path.exists(os.path.join(REPO, f)):
+            continue
+        n = required(_read(f)).count('\n'); cap = _budget_of(f)
+        if n > cap:
+            problems.append(f'shape: {f} has {n} lines to read (ceiling {cap}): move detail to the doc it belongs to, put '
+                            'records under a "## History" heading, or distil (ceilings only go down)')
+
+
+def check_orphans(problems, files):
+    """every folder, doc and module is on the map or used: nothing lives where no agent will find it"""
+    agents = _read('AGENTS.md')
+    for d in sorted({f.split('/')[0] for f in files if '/' in f and not f.startswith('.')}):
+        if f'`{d}/' not in agents:
+            problems.append(f'shape: the folder {d}/ is not on the AGENTS.md map')
+    for f in files:
+        if '/' not in f and not f.startswith('.') and f not in ('AGENTS.md', 'README.md') and f not in agents:
+            problems.append(f'shape: the file {f} is not named in AGENTS.md')
+        if f.startswith('docs/') and f.endswith('.md') and f not in agents and os.path.dirname(f) + '/' not in agents:
+            problems.append(f'shape: {f} is not on the AGENTS.md map (an agent would never find it)')
+    corpus = {f: _read(f) for f in files if f.endswith(EXT) and os.path.isfile(os.path.join(REPO, f))
+              and os.path.getsize(os.path.join(REPO, f)) < 3_000_000}
+    for f in files:
+        top, _, name = f.partition('/')
+        if top not in CODE_DIRS or not f.endswith('.py') or '/' in name or name in ('__init__.py', '__main__.py'):
+            continue
+        mod = name[:-3]
+        keys = [f, f'{top}.{mod}']
+        local = [rf'from \.{mod}\b', rf'from \. import [^\n]*\b{mod}\b', rf'^\s*import {mod}\b', rf'from {mod} import']
+        used = any(k in t for g, t in corpus.items() if g != f for k in keys) or \
+            any(re.search(r, t, re.M) for g, t in corpus.items() if g != f and g.startswith(top + '/') for r in local)
+        if not used:
+            problems.append(f'shape: {f} is used by nothing and named nowhere (retire it, or put it on the map)')
+    for f in files:
+        if f.startswith('motion/src/') and f.endswith('.tsx'):
+            stem = os.path.splitext(os.path.basename(f))[0]
+            if not any(f"from './{stem}'" in t for g, t in corpus.items() if g.startswith('motion/src/') and g != f):
+                problems.append(f'shape: {f} is imported by nothing (the Remotion root no longer uses it)')
+
+
+def _sentences(text):
+    t = re.sub(r'`[^`]*`', ' ', text)                     # code and paths are pointers, not prose
+    t = re.sub(r'"[^"\n]{0,400}"|“[^”]{0,400}”', ' ', t)   # the user's words are quoted on purpose, as evidence
+    t = re.sub(r'[*#|>_]', ' ', t); t = re.sub(r'\s+', ' ', t)
+    for x in re.split(r'(?<=[.!?;:])\s|\s-\s|\s→\s|\s\d+\.\s', t):
+        w = re.findall(r"[\w'’-]+", x.lower())
+        if len(w) >= 14:
+            yield ' '.join(w)
+
+
+def check_duplicates(problems, files):
+    """the same passage in two docs drifts apart: keep one home, link from the other (rule 9)"""
+    seen = {}
+    for f in _all_docs(files):
+        if f in HISTORY or f == 'GUIDE.md' or not os.path.exists(os.path.join(REPO, f)):
+            continue                                         # the guide retells in plain words, on purpose
+        for sen in set(_sentences(required(_read(f)))):
+            seen.setdefault(sen, set()).add(f)
+    for sen, where in sorted(seen.items()):
+        if len(where) > 1:
+            problems.append(f'shape: the same passage is in {" and ".join(sorted(where))} ("{sen[:70]}…"): keep it in one, point to it from the other')
+
+
+def _norm(t):
+    t = t.replace('**', '')
+    t = re.sub(r'\*[^*\n]+\*', ' ', t)                     # italics are placeholders (*name*, *Night alert*)
+    t = t.replace('…', ' ').replace('...', ' ').lower()
+    return re.sub(r'\s+', ' ', re.sub(r'[^\w/ ]+', ' ', t)).strip()
+
+
+def check_guide(problems):
+    """everything the user is meant to say, use or ask about is in their guide (GUIDE.md)"""
+    gpath = os.path.join(REPO, 'GUIDE.md')
+    if not os.path.exists(gpath):
+        return problems.append('guide: GUIDE.md is missing')
+    guide = open(gpath, encoding='utf-8').read(); g = ' ' + re.sub(r'\s+', ' ', _norm(guide)) + ' '
+    sections = set(re.findall(r'^## (\d+)\.', guide, re.M))
+    for d in sorted(os.listdir(os.path.join(REPO, '.claude', 'skills'))):
+        f = os.path.join(REPO, '.claude', 'skills', d, 'SKILL.md')
+        if d in INTERNAL_SKILLS or not os.path.exists(f):
+            continue
+        desc = re.search(r'^description:(.*)$', open(f, encoding='utf-8').read(), re.M)
+        phrases = [x for x in re.findall(r'"([^"]{3,60})"', desc.group(1) if desc else '')]
+        if not any(f' {_norm(x)} ' in g for x in phrases):
+            problems.append(f'guide: the user has no way to ask for skill {d}: none of its phrases ({", ".join(phrases[:4])}) is in GUIDE.md')
+    for doc in glob.glob(os.path.join(REPO, '*', 'README.md')) + glob.glob(os.path.join(REPO, 'docs', '*.md')):
+        block = open(doc, encoding='utf-8').read().split('\n## Phrases', 1)
+        if len(block) < 2:
+            continue
+        for ph in re.findall(r'^- \*\*(.+?)\*\*', block[1].split('\n## ', 1)[0], re.M):
+            if f' {_norm(ph)} ' not in g:
+                problems.append(f'guide: the phrase "{ph}" ({rel(doc)}) is not in GUIDE.md → phrases')
+    try:
+        from editor.studio_layout import LAYOUT
+        for name, _, owner, *_ in LAYOUT:
+            if owner == 'you' and name.lower() not in guide.lower():
+                problems.append(f"guide: '{name}' is the user's own place in Drive but GUIDE.md never mentions it")
+    except Exception:                                        # noqa: BLE001 (check_coupled reports a broken layout)
+        pass
+    prof = os.path.join(REPO, 'docs', 'user-profile.md')
+    if os.path.exists(prof):
+        for item in re.split(r'\n(?=- |#)', open(prof, encoding='utf-8').read()):
+            m = re.search(r'\*\*([^*]+)\*\* \(asked (20\d\d-\d\d-\d\d)\)', item)
+            if not m:
+                continue
+            refs = re.findall(r'GUIDE §(\d+)(?:, §(\d+))?', item)
+            nums = {n for pair in refs for n in pair if n}
+            if not nums:
+                problems.append(f'guide: the user asked about "{m.group(1)}" ({m.group(2)}), and the profile does not say where '
+                                'GUIDE.md answers it (add "GUIDE §N", and the answer to that section)')
+            for n in sorted(nums - sections):
+                problems.append(f'guide: "{m.group(1)}" points to GUIDE §{n}, which does not exist')
+
+
+def shape(files=None):
+    """the numbers a deep review logs: is the brain growing in the right places?"""
+    files = files or tracked()
+    agents_read = ['AGENTS.md', 'CLAUDE.md', 'docs/user-profile.md', 'docs/workflow.md']
+    biggest = lambda pat: max((required(_read(f)).count('\n') for f in files if glob.fnmatch.fnmatch(f, pat)), default=0)
+    start = sum(required(_read(f)).count('\n') for f in agents_read if f in files) + biggest('channels/*/bible.md') + biggest('projects/*/README.md')
+    cat = json.load(open(os.path.join(REPO, 'library', 'catalog.json'), encoding='utf-8'))
+    st = {}
+    for e in cat:
+        st[e.get('status')] = st.get(e.get('status'), 0) + 1
+    mods = [f for f in files if f.split('/')[0] in CODE_DIRS and f.endswith('.py') and not f.endswith(('__init__.py', '__main__.py'))]
+    return dict(session_start_reading=start, docs=len(_all_docs(files)), history_docs=len(HISTORY), modules=len(mods),
+                skills=len(glob.glob(os.path.join(REPO, '.claude', 'skills', '*', 'SKILL.md'))), library=st,
+                code_lines=sum(_read(f).count('\n') for f in mods))
+
+
 def run(quick=False, fix=False):
     problems = []; files = tracked()
     check_paths(problems); check_commands(problems); check_json(problems, files); check_skills(problems, fix)
     check_stale(problems, quick); check_privacy(problems, files); check_code(problems, files); check_library(problems)
     check_coupled(problems)
+    check_budget(problems, files); check_orphans(problems, files); check_duplicates(problems, files); check_guide(problems)
     return problems
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='python -m editor selftest')
     ap.add_argument('--quick', action='store_true'); ap.add_argument('--fix', action='store_true')
+    ap.add_argument('--shape', action='store_true')
     a = ap.parse_args(argv)
+    if a.shape:
+        return print(json.dumps(shape(), indent=1)) or 0
     probs = run(a.quick, a.fix)
     for p in probs:
         print('  ✗', p)

@@ -468,5 +468,23 @@
   "test": "Run after the next big change: it finds the same class of issues, without hand work.",
   "result": "",
   "created": "2026-12-02"
+ },
+ {
+  "id": "qa.ci-selftest",
+  "kind": "tooling",
+  "status": "idea",
+  "seen": {
+   "project": "(the brain)",
+   "when": "2026-12-02, building the shape rules",
+   "what": "the merge gate (`python -m editor checkpoint`) runs only when an agent runs it; nothing on GitHub checks a change by itself"
+  },
+  "idea": "Run the offline selftest on GitHub for every pull request and every push to main, so a change is checked even when an agent skips `python -m editor checkpoint` (an Antigravity direct push included).",
+  "gain": "enforcement that does not depend on any agent remembering; a red mark before the merge instead of at the next session start",
+  "impact": 3,
+  "freq": 5,
+  "cost": 2,
+  "try_when": "after checking that the GitHub App may write workflow files, and that failure e-mails would not land on the user (they asked not to deal with GitHub)",
+  "test": "a pull request with a planted broken path turns red; a clean one stays green in under a minute",
+  "result": null
  }
 ]

@@ -46,31 +46,17 @@ goes on top, then a final finish over everything. The sound is mixed alongside. 
 | the type layer (labels, credits, the alert card) | `motion/src/plates.tsx`, rendered by Remotion, cached by a hash of its props |
 | the GPU job | `colab/render_job.py`, driven by `editor/colab_gpu.py` (warm window, watchdog) |
 
-## Legacy: the v1 shot-kind engine (`python -m editor cut`)
-Its look was **rejected whole in round 1** ("amateurish, no premium taste at all"). The code still runs. Do not start
-new work from these shot kinds; they are kept as a record of what not to repeat.
+## History
+Records of what was tried. Not instructions: paths and commands here may no longer exist.
 
-### The v1 engine (`motion/`, Remotion 4, React)
-A cut is data: `projects/<p>/picture/cut_vN.json`. `python -m editor cut` resolves word anchors to seconds, writes the
-props, renders with Remotion (headless Chrome, `--public-dir projects/<p>/.cache`), mixes the voice with the cut's audio
-clips in Python and muxes. Remotion licence: free for individuals and companies of up to 3 people (remotion.dev/license).
+### The v1 shot-kind engine: retired 2026-12-02
+Round 1 used a Remotion engine of shot kinds (board, photo, video, map, tv, count, type, chain; `python -m editor cut`,
+`picture/cut_vN.json` with word anchors). Its look was rejected whole ("amateurish, no premium taste at all") and the
+plates pipeline replaced it in round 4. Its code (`editor/cut.py`, `motion/src/shots.tsx`, `map.tsx`, `lib.tsx`) was
+removed on 2026-12-02 so that there is one current way to build a picture (`docs/health.md` → the shape rules); it is in
+git history up to commit 04db85d. The library keeps its retired entries with the reasons.
 
-Shot kinds (`motion/src/shots.tsx`, `map.tsx`); each is a recipe, adapted per beat, never a stamp:
-| kind | what | key fields |
-|---|---|---|
-| `board` | printed clippings (crops of screenshots) dropped on a dark desk; marker highlight, hand-drawn circle, underline or strike timed to words; date/place tags; a red string with a label between clippings | `items[{src, crop, w, x, y, rot, at, marks, stamp}]`, `links` |
-| `photo` | full-frame photo with a slow camera move and a grade | `src, crop, cam, grade` |
-| `video` | a source clip in its own time (e.g. the Ministry demo) | `src, from, cam` |
-| `map` | Natural Earth countries (channel's point of view), camera in projected degrees, country fill, draw-on outline, pins with labels, expanding rings, place texts | `view{from,to}, highlight, draw, pins, rings, texts` |
-| `tv` | a weather bulletin on an old screen, pulled back into a dark room | `title, ticker, zones, pull, zoom` |
-| `count` | a number the voice says, with one tick per unit | `big, unit, ticks, tick0, tick1` |
-| `type` | a sentence on the desk; a strike and a verdict line | `lines[{at, size, parts[{text, strike}]}]` |
-| `chain` | the links of a chain, one missing and blinking | `links[{text, at, missing}]` |
-Any shot can take `fadeIn`, `fadeOut`, `caption` (name tag) and `counter` (a number counting over the shot). The cut
-takes `flashes` (2-frame white hits) and `fadeOut`. Camera: `cam {from:[scale, cx, cy], to:[...], ease}` with (cx, cy) the
-point of the 1920×1080 content brought to the frame centre; every shot drifts slightly (deterministic "handheld").
-
-## Ma-Indar picture v1 (round 1, 0:00–1:22): REJECTED whole
+### Ma-Indar picture v1 (round 1, 0:00–1:22): REJECTED whole
 The user: "the entire thing is bad, looks amateurish, no premium taste at all, i couldn't leave any note because the entire thing was that bad, just scrap this try". Kept below as a record of what not to repeat; do not reuse this direction.
 
 The direction that was proposed:

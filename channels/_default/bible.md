@@ -1,21 +1,18 @@
-# Default style bible (for projects with no channel yet)
+# Default style bible (a project with no channel yet)
 
-The first channel, Tarik Dante, started from this file (2026-12-01).
+Used only while a project has no channel. When the user names the channel, start `channels/<slug>/bible.md` in the
+format of `channels/README.md`, with its `inherits` line (what it takes from an existing channel, and studio craft). A
+new channel never starts from scratch (`channels/README.md` → inheritance).
 
-No channel is set yet. Use the global knowledge and the user's stated references, and copy this file to
-`channels/<slug>/bible.md` when the user names the channel.
-
-1. **Identity**: faceless investigative documentaries and explainers (NEO, Fern, Imperial; James Jani, Johnny Harris, Sam
-   Ellis for sound). First project: Ma-Indar, Moroccan Darija, Morocco's emergency alert system.
-2. **Voice and pacing**: Gemini TTS + RVC v2; `docs/voice/pacing.md` (brisk baseline, contrast at turns, scene turns
-   2.5–4 s held for the score).
-3. **Picture language**: not decided. Topic-specific choices every time (anti-template rule, `library/README.md`).
-   Provisional, test clip only: a fade-in from black opened better than a hard cut with a slide (desk-test r0, blind);
-   a long hold worked when something kept moving in it, a slow abstract drift did not.
-4. **Sound**: designed with the picture. Premium and modern; thinking music under information, feeling music only where
-   earned; no constant bed, no drone, no frantic stops, not orchestral; sound candy at turns
-   (`docs/sound/score-attempts-2026.md`, `music/BRIEF.md` in each voice session).
-5. **Structure**: from the script (the user writes it with a listener map).
-6. **References**: none filed yet; named: James Jani, Johnny Harris, Sam Ellis.
-7. **Don'ts**: anything that looks templated; music synthesised from scratch; music that stops abruptly.
-8. **Evidence log**: 2026-12-01 created from the merged voice + picture knowledge.
+1. **Identity**: ask the user (topic territory, audience, language and dialect, the channel's promise, tone).
+2. **Voice and pacing**: studio defaults, `docs/voice/pacing.md`.
+3. **Picture language**: not decided: topic-specific choices every time (anti-template rule, `library/README.md`), with
+   the studio craft rules (`docs/picture-craft.md`).
+4. **Sound**: designed with the picture and composed in code (`docs/sound/scoring-in-code.md`).
+5. **Structure**: from the script.
+6. **References**: what the user names (`references/`).
+7. **Don'ts**: what bothers the user on every channel (`docs/user-profile.md` → sensitivities); anything that looks
+   templated.
+8. **Evidence log**: 2026-12-01 created from the merged voice + picture knowledge. 2026-12-02 made channel-neutral: it
+   had kept copies of Tarik Dante's first notes, which now live only in `channels/tarik-dante/bible.md` (one home per
+   fact, `docs/health.md` → the shape rules).
