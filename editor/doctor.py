@@ -134,6 +134,14 @@ def doctor(online=False):
         drive, _ = _run(['gcloud', 'auth', 'print-access-token'], env)
     have['drive'] = drive
     line(drive, 'Google Drive (gcloud sign-in)', '' if drive else 'sign in once per machine: docs/environment.md → Google Drive')
+    if drive:
+        try:                                # the Studio folder against its generated READ ME (editor/studio_layout.py)
+            from . import studio_layout as SL
+            extra, missing = SL.check()
+            line(not extra and not missing, 'Studio folder matches its READ ME',
+                 '' if not extra and not missing else f"not described: {extra or '—'}; missing: {missing or '—'} → add to editor/studio_layout.py, then python -m editor.studio_layout write")
+        except Exception as e:              # noqa: BLE001
+            line(False, 'Studio folder vs READ ME', str(e)[:100])
     try:                                    # the user's own OAuth client: their own Drive quota (pacer/drive_auth.py)
         import sys as _s; _s.path.insert(0, REPO)
         from pacer import drive_auth

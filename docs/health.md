@@ -34,6 +34,43 @@ user already corrected.
    - **Antigravity**: run on the Studio through `editor/agy_research.py`, with the prompt in this file's audit log.
    - **Claude**: run in a new session.
 
+## The ratchet: how slips are caught, and why they do not pile up
+The user (2026-12-02), after noticing the Drive READ ME had not been updated when `bridge/` was added: "what if this
+behavior is present through all the repo ... does it catch it anyways in next runs or the slips are consolidated ...
+as it improves, will grow stronger ... but also more complex, and that complexity is what I am afraid that might
+break".
+
+The defence has five layers. Each one catches what the one before it misses:
+1. **One source of truth, generated copies.** When the same fact must appear in two places, one is generated from the
+   other:
+   - the Drive READ ME from `editor/studio_layout.py`;
+   - the setup checklist from the doctor's own checks;
+   - each deployed tool's version stamp from its files.
+
+   There is nothing to forget to copy.
+2. **Coupled-change rules.** Where generation is not practical, the pair is named: skills ↔ the skills table; tools ↔
+   setup, doctor and selftest (the setup contract); user-visible changes ↔ `GUIDE.md`; the Studio layout ↔ the Drive
+   layout section.
+3. **Checks at every session start.**
+   - `selftest` (offline): paths, commands, JSON, skills, staleness, privacy, code, library paths, and coupled pairs.
+   - The doctor (online): the Studio folder against its READ ME, deployed tools against the repo, sign-ins.
+
+   A slip that gets past one session is reported at the start of the next.
+4. **Deep reviews with other eyes.** Semantic drift that no mechanical check sees: a rule contradicted elsewhere, a doc
+   describing an old way. Found by a cold read from another model family and a reviewer at the highest reasoning
+   level.
+5. **The ratchet.** Every slip found, by the user, an agent or a check, is fixed *and* turned into a new check or a
+   sharper rule, logged in the audit log or the lessons. So slips do not consolidate: each class can happen at most
+   once. The READ ME slip became `studio_layout.py`, a doctor check and a selftest check. The new check at once found
+   four more gaps of the same kind in `docs/environment.md`.
+
+**Complexity**: the deep review also *simplifies*:
+- it retires tools nobody used (the ledger and `used_in` show it) and merges duplicates;
+- it keeps `AGENTS.md` short (details live in the docs it points to);
+- it prefers generating to copying.
+
+Growth is fine as long as every new part comes with its checks (the setup contract) and dead parts leave.
+
 ## Skills and tools improve too
 A skill step that was skipped, or that misled, becomes one of three things:
 - a sharper step in the skill;

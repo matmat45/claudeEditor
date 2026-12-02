@@ -249,10 +249,32 @@ def check_library(problems):
                     problems.append(f"sources: {x['id']} needs {k}, which the doctor does not list (editor/doctor.py → CREDS)")
 
 
+def check_coupled(problems):
+    """files that must change together (docs/health.md → the ratchet): each pair that slipped once gets a check here"""
+    agents = open(os.path.join(REPO, 'AGENTS.md'), encoding='utf-8').read()
+    listed = set(re.findall(r'^\| `([a-z-]+)` \|', agents.split('## Skills', 1)[-1].split('\n## ', 1)[0], re.M))
+    have = {d for d in os.listdir(os.path.join(REPO, '.claude', 'skills')) if os.path.exists(os.path.join(REPO, '.claude', 'skills', d, 'SKILL.md'))}
+    for s in sorted(have - listed):
+        problems.append(f'coupled: skill {s} is missing from the skills table in AGENTS.md')
+    for s in sorted(listed - have):
+        problems.append(f'coupled: AGENTS.md lists a skill {s} that does not exist')
+    try:
+        sys.path.insert(0, REPO)
+        from editor.studio_layout import LAYOUT
+        env = open(os.path.join(REPO, 'docs', 'environment.md'), encoding='utf-8').read()
+        block = env.split('## Drive layout', 1)[-1].split('\n## ', 1)[0]
+        for name, *_ in LAYOUT:
+            if name not in block:
+                problems.append(f"coupled: Studio item '{name}' (editor/studio_layout.py) is missing from docs/environment.md → Drive layout")
+    except Exception as e:                                # noqa: BLE001
+        problems.append(f'coupled: could not read the Studio layout ({str(e)[:60]})')
+
+
 def run(quick=False, fix=False):
     problems = []; files = tracked()
     check_paths(problems); check_commands(problems); check_json(problems, files); check_skills(problems, fix)
     check_stale(problems, quick); check_privacy(problems, files); check_code(problems, files); check_library(problems)
+    check_coupled(problems)
     return problems
 
 

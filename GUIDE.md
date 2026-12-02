@@ -135,6 +135,14 @@ It studies the moment frame by frame, rebuilds it as a reusable tool, and shows 
 by side, sometimes as a blind test. Once you say it's nailed, it files the tool with notes on when to use it and when
 not. Every video re-tunes these tools to its own look, so nothing ends up looking like a template or a Frankenstein.
 
+**The looks catalogue**: when you approve a video, or say a look is right, its whole look is saved (grade, type,
+camera, pacing, sound), with stills in Drive → Studio → **looks**. It's never used on its own; every video starts
+fresh from its topic. When you want it, say:
+> use the *Night alert* look as inspiration
+
+The brain keeps the feel and re-makes the palette, type, camera, pacing and score for the new topic: inspired, never
+pasted. You curate it: **show me the looks**, **keep / rename / delete the … look**.
+
 ---
 
 ## 6. Claude or Antigravity: one brain
@@ -247,6 +255,7 @@ odd for the next one.
 | **check the inbox** | files and learns from what you dropped |
 | **practice: (link or file) — what you like** | a practice drill |
 | **here's a tutorial: (link)** | learns from the explanation, then practices it |
+| **save this look** / **use the … look as inspiration** / **delete the … look** | the looks catalogue |
 | **deep review** | the top-to-bottom check, at the highest reasoning level |
 | **start the scout** | starts the inbox scout on your Studio and puts its link in your Drive (Studio → Inbox scout link) |
 | **something feels off about …** | investigates, explains, fixes the cause |

@@ -196,3 +196,9 @@ music work. 28 onwards: picture, desks and tooling.
     for an hour after the change, instead of trusting it. → Only the user's own actions count as activity (requests
     with the key, not polling; `editor/scout.py → _touch`). A cost-saving change is verified on the real machine over
     its real idle window. An open IDE tab keeps a Lightning Studio awake too: close it once the link is copied.
+47. **The Drive READ ME fell behind the folder it describes** (found by the user, 2026-12-02). `bridge/` (2026-12-01)
+    and the "Inbox scout link" doc (2026-12-02) were added to `Studio/` while the READ ME stayed as written by hand
+    once. The Drive layout section of `docs/environment.md` had the same gaps. → The layout has one source,
+    `editor/studio_layout.py`. The READ ME is generated from it; the doctor and the setup checklist compare it with
+    Drive at every session start; `selftest` checks the environment doc against it. Wider rule: a fact needed in two
+    places is generated from one of them, or the pair gets a check (`docs/health.md` → the ratchet).

@@ -48,11 +48,17 @@ start straight away. The user's own guide is `GUIDE.md`.
    - the one idea;
    - text: only what the picture cannot say;
    - the sound's role;
-   - the rules from the channel bible and the rejected directions (`Don'ts`) that apply.
+   - the rules from the channel bible and the rejected directions (`Don'ts`) that apply;
+   - when the user asked for a look from `looks/` as inspiration: what is kept (the feel) and what is re-derived for
+     this topic (palette, type scale, camera, pacing, score).
 
    Before the desk, check the draft against that brief. A shortcut a fresh pair of eyes would call generic (a default
    font, a stock track, a counter, a template move, a generated texture) needs a reason written in the brief, or it
    does not ship. This rule exists because a stale or skipped check let a bible rule slip once (`docs/health.md`).
+9. **One source of truth; slips become checks.** When something you change is described elsewhere (a doc, a README, a
+   table, the user's guide), update it in the same change. Better still, generate one from the other. Every slip found
+   is fixed and turned into a check or a sharper rule, so the same kind of slip cannot happen twice
+   (`docs/health.md` → the ratchet).
 
 ## Who does what (the user asked, 2026-12-01)
 The user wants to create, not administer: "I just want to make sure that this can be taken care off without me worrying
@@ -147,6 +153,7 @@ it is out of date.
 | `score/` | scores composed in code to the picture: tempo map, recorded samples (VSCO 2 CE, Salamander), performance, mix (`docs/sound/scoring-in-code.md`); libraries via `python -m score.libs` |
 | `colab/` | the jobs that run on Colab machines: `render_job.py` (plates on a GPU), `depth_job.py` (depth maps), `drive_io.py` |
 | `bridge/` | the Studio bridge, for Claude cloud sessions only (`docs/environment.md` → which machine am I on) |
+| `looks/` | the looks catalogue: whole looks of ours the user approved (grade, type, camera, pacing, sound, stills in Drive), used only when the user asks, as inspiration, never pasted (`looks/README.md`, `python -m editor.looks`) |
 | `practice/` | practice drills: techniques the user likes, studied by imitation until we can do them, filed as technique cards (`practice/README.md`) |
 | `editor/scout.py`, `review-desk/scout.html` | the inbox scout on the Studio: the user marks links, videos, pictures and sounds, and sends compact notes to the Drive inbox (`docs/inbox.md`) |
 | `review-desk/` | the two Review Desks (claude.ai artifacts with a notes database): `audio.html`, `video.html` |
