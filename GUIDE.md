@@ -262,11 +262,9 @@ at the latest, and once caught, its kind is closed for good. Your eye counts too
 ask about how the brain works is recorded with the section of this guide that answers it, and a check fails if it
 isn't there.
 
-**One more guard, off for now.** GitHub, where the brain is stored, could also run these checks by itself on every
-change, whichever AI made it. It is off because when one of its checks fails, GitHub sends an email to the account the
-work was done under, and the AI works under yours: you would get an occasional "Run failed" email about something you
-asked not to deal with. Without it, a slip an AI let through is still caught at the start of the next session. If
-you'd rather have it anyway, say **turn on the GitHub checks**.
+**GitHub checks too.** GitHub, where the brain is stored, runs the same checks by itself on every change, whichever
+AI made it. When one fails, GitHub may email you "Run failed". You can ignore it: the AI fixes it before anything else
+is merged.
 
 ### How it stays simple as it grows
 New tools, pipelines, looks, drills and examples will keep arriving. Size isn't the danger; mess is. Five rules keep

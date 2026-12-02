@@ -38,6 +38,8 @@ staying on top. Channel taste belongs in the channel bible (`channels/`), not he
 - They value iteration speed: drafts, GPUs, machines stopped after jobs. They offer access readily ("ask me anytime if
   you need antigravity cli access or colab. or need api key").
 - A question about how the brain works is answered in chat **and** in `GUIDE.md`, in the same change (lesson 48).
+- Don't shield them from small annoyances (an email, a notification): say it once, in a line, and act. Keep caution
+  for their work, their accounts and their privacy ("you are a bit overblown here, I can just ignore the emails").
 
 ## Sensitivities (what they notice at once)
 - **Voice**: clipped words (the highest priority); metallic or robotic sound; breaths ("uncanny" on a dry voice);
@@ -222,7 +224,9 @@ voice session is the picture stage's own input.
 - **GitHub checks** (asked 2026-12-02), about "I'll only set it up once I'm sure it won't send you GitHub emails": "I
   dont understand this" → plain words: GitHub could run the checks on every change by itself, but a failed check
   emails the account the work was done under, which is the user's (checked: the agent's pull requests and merges are
-  credited to their account, not to a bot). Off unless they ask (`improve/backlog.json` → qa.ci-selftest); GUIDE §9.
+  credited to their account, not to a bot). Their answer: "you are a bit overblown here, I can just ignore the emails,
+  i dont care, its not like the email will go out from my phone and slap me in the face" → on since 2026-12-02
+  (`.github/workflows/health.yml`; `docs/health.md` → the gate); GUIDE §9.
 - **Warm GPU window** (2026-12-02): asked whether to keep a GPU for up to 5 min between back-to-back builds (about
   0.1 units each time), they said "yes". On using all 3 Colab machines at once: "you decide the best"
   (`improve/backlog.json` → workflow.parallel-machines).

@@ -21,7 +21,8 @@ user already corrected.
      every skill, phrase and question the user asked about the brain (below: growing without spaghetti).
 
    A problem it reports is fixed before the next step. `python -m editor checkpoint` runs the full version before
-   every merge, with the closeout questions.
+   every merge, with the closeout questions, and GitHub runs it again on every pull request and every push to `main`,
+   whichever agent made the change (`.github/workflows/health.yml`, the check named `brain health`).
 2. **The learning steps write where agents read.** Each round's notes are recorded in:
    - the project (rounds, README);
    - `docs/lessons.md` (mistakes);
@@ -109,6 +110,12 @@ relying on anyone's memory:
 - for each changed file, the docs that describe it and were not touched (update each, or confirm it is still true);
 - five closeout questions;
 - the shape numbers.
+
+Then GitHub's `brain health` check (the same full `selftest`) must be green on the pull request before the merge:
+`gh api repos/matmat45/claudeEditor/commits/<sha>/check-runs` (or `gh pr checks` where `gh` has full access). After a
+direct push to `main`, look at the run on `main`. A red check is reproduced by running `python -m editor selftest` on
+that commit: the output is the same. GitHub emails the user "Run failed" when it fails; they agreed (2026-12-02,
+`docs/user-profile.md` → GitHub checks), so fix it and do not mention each email.
 
 This is where "changed A, forgot B" is caught for code, pipelines and creative rules, not only for a READ ME.
 

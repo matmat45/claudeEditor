@@ -76,9 +76,11 @@ about it".
   asset licences, research, Colab, new tools and models, recording what was learned, and **all of GitHub**: the user
   is not a coder and gave standing permission (2026-12-01: "I dont want to be involved in this github technicalities,
   I am no coder, so please, onwards handle it for me"). Work on the session's branch; at every checkpoint open a pull
-  request into `main` and merge it yourself once it is clean (`python -m editor checkpoint` passes, and its closeout
-  questions are answered in the pull request), so `main` always holds the latest state for the next session or agent. Never ask the user to manage files, the repo's structure or anything on GitHub; ask only what needs
-  their taste, their decision or their account, and explain choices in plain words.
+  request into `main` and merge it yourself once it is clean (`python -m editor checkpoint` passes, its closeout
+  questions are answered in the pull request, and GitHub's `brain health` check is green: `docs/health.md` → the
+  gate), so `main` always holds the latest state for the next session or agent. Never ask the user to manage files,
+  the repo's structure or anything on GitHub; ask only what needs their taste, their decision or their account, and
+  explain choices in plain words.
 - **The user's guide** (`GUIDE.md`, plain words: setup, everyday use, what to expect, trust) must stay true. Any change
   the user would notice (a new phrase, step, tool or habit), and any answer to a question they ask about how the
   brain works, updates it in the same pull request (lesson 48).
