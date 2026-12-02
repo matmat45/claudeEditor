@@ -1,0 +1,26 @@
+# The brain's health check, run by GitHub on every change to main, whichever agent made it (docs/health.md).
+# It is the same full selftest the agents run before merging (python -m editor checkpoint), so a slip an agent let
+# through is caught here too. Standard library only: nothing to install. The user agreed to the occasional
+# "Run failed" email (2026-12-02, docs/user-profile.md); the agent reads the failure and fixes it.
+name: brain health
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: health-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0            # the staleness check reads when files last changed
+      - name: selftest
+        run: python3 -m editor selftest

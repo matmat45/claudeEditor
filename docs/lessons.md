@@ -217,3 +217,8 @@ music work. 28 onwards: picture, desks and tooling.
     first run: three 3D tools no doc pointed to (and, behind them, a library entry claiming the 3D place was "not yet
     tried"), the default bible keeping copies of the first channel's notes, the Drive READ ME missing from the guide, a
     skill the guide gave no phrase for, and `requirements.txt` missing from `AGENTS.md`.
+49. **A check passed only because this machine had run things before** (found 2026-12-02, running `selftest` in a
+    fresh copy before turning on GitHub's check). `practice/README.md` names `practice/.cache/`, a cache folder git
+    ignores. It existed in this container, so `selftest` passed here; on GitHub, or on any new machine, it would have
+    failed. → A path git ignores is not expected to exist (`editor/selftest.py` → `_ignored`). Wider: a check proves
+    itself in a fresh checkout, and GitHub's `brain health` run now gives every change one (`.github/workflows/health.yml`).

@@ -22,7 +22,7 @@ paths and commands are not checked, and it does not count against a budget.
 `--shape` prints the brain's size numbers (the deep review logs them). The doctor runs the quick version on every
 session start; `python -m editor checkpoint` runs the full one before every merge.
 """
-import argparse, glob, json, os, re, shutil, subprocess, sys
+import argparse, fnmatch, glob, json, os, re, shutil, subprocess, sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = (['AGENTS.md', 'README.md', 'CLAUDE.md', 'GUIDE.md'] + sorted(glob.glob(os.path.join(REPO, 'docs', '**', '*.md'), recursive=True))
@@ -85,8 +85,17 @@ def check_paths(problems):
             last = segs[-1]
             if '.' in last and not last.startswith('.') and not last.endswith(EXT):
                 continue                                   # module.function, not a file
-            if not any(os.path.exists(os.path.join(b, t).rstrip('/')) or glob.glob(os.path.join(b, t)) for b in bases):
+            if not any(os.path.exists(os.path.join(b, t).rstrip('/')) or glob.glob(os.path.join(b, t)) for b in bases) \
+                    and not _ignored(t, doc):
                 problems.append(f'path: `{t}` named in {rel(doc)} does not exist')
+
+
+def _ignored(t, doc):
+    """a path git ignores (a cache, a local .env) exists only once something has run: a fresh checkout (GitHub's run,
+    a new machine) does not have it, and that is not a broken pointer (lesson 49)"""
+    cands = {t, os.path.relpath(os.path.join(os.path.dirname(doc), t), REPO) + ('/' if t.endswith('/') else '')}
+    return any(subprocess.run(['git', '-C', REPO, 'check-ignore', '-q', '--no-index', c], capture_output=True).returncode == 0
+               for c in cands if not c.startswith('..'))
 
 
 def cli_commands():
@@ -301,7 +310,7 @@ def _read(f):
 
 def _budget_of(f):
     for pat, n in BUDGET:
-        if glob.fnmatch.fnmatch(f, pat):
+        if fnmatch.fnmatch(f, pat):
             return n
     return ANY_DOC
 
@@ -430,7 +439,7 @@ def shape(files=None):
     """the numbers a deep review logs: is the brain growing in the right places?"""
     files = files or tracked()
     agents_read = ['AGENTS.md', 'CLAUDE.md', 'docs/user-profile.md', 'docs/workflow.md']
-    biggest = lambda pat: max((required(_read(f)).count('\n') for f in files if glob.fnmatch.fnmatch(f, pat)), default=0)
+    biggest = lambda pat: max((required(_read(f)).count('\n') for f in files if fnmatch.fnmatch(f, pat)), default=0)
     start = sum(required(_read(f)).count('\n') for f in agents_read if f in files) + biggest('channels/*/bible.md') + biggest('projects/*/README.md')
     cat = json.load(open(os.path.join(REPO, 'library', 'catalog.json'), encoding='utf-8'))
     st = {}
