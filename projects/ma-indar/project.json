@@ -75,8 +75,8 @@
   }
  },
  "status": {
-  "stage": "picture + score: opening minute r7 with an original score on the video desk (round 5)",
-  "next": "read the user's notes on video round 5 (skill video-review-round): on claude.ai the notes are in the artifact; another agent asks the user to paste them or re-serves the round with `editor desk serve`. Before building the next minute: python -m editor improve --for <task>, and borrow before building where our method is new or weak (skill borrow). Score code in score/ (renders wherever the libraries are: python -m score.libs)",
+  "stage": "picture + score: round 5 notes read and answered with a plan (2026-12-03); next: stills for the new map look, then r8",
+  "next": "Build r8 from the round 5 notes (rounds/video/notes_r5.json, replies on the desk give the plan): 1) two brighter relief-map looks of Africa as stills, blind A/B on the desk; 2) the alert as a phone notification (no fades) that hands off to the map pull-back; 3) a real picture of Abdellah Nassif with name and role (licence first; ask the user if only press/TV frames exist); 4) the 12 regional relief platforms placed on the Morocco map (research their locations); 5) a re-scored cue in a modern palette (felt/processed piano, textured strings, pulse, sound design). Before building: python -m editor improve --for <task>, skill borrow for the map animation.",
   "updated": "2026-12-03"
  },
  "archive": {

@@ -168,6 +168,9 @@ voice session is the picture stage's own input.
   Whether scoring comes back to this repo depends on how that workflow goes; ask on the next voiceover.
   *Superseded 2026-12-02 (video round 4)*: scoring is back, composed in code to the picture ("you try composing yourself
   with code ... without ai generation music for now"; `docs/sound/scoring-in-code.md`).
+- **Confirmed (video r7, 2026-12-03):** strings and grand piano, even small and close, still read as "too classic ...
+  in this case it feels just a bit off" (lesson 54). Not a lifelong ban ("I dont mean i will never use classic
+  scores"); the default for these topics is a modern palette.
 
 ### The vision (2026-12-01, when the two repos became one)
 - **One repo**: "now it makes more sense to have one repo that adapts and evolve, than having it separated. its best to do

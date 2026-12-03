@@ -27,7 +27,13 @@ provisional until a Tarik Dante video confirms it.
    - photos move with depth parallax;
    - institutional material is remastered in our type: the alert card keeps the official words, without device chrome
      or badges;
-   - satellite night maps are graded to the film (graphite land, warm sodium lights, a thin warm outline);
+   - maps: REJECTED in r7 (desk round 5), the graded night maps: "too dark and not clear. and does not communicate the
+     idea". A map must make its sentence's point visible (Africa: Morocco first; the 12 platforms: where they are).
+     Next try: a brighter relief map, shown as stills in a blind A/B first;
+   - an element that only fades in and out reads as lazy (r7: "it just have this fading transitions"): give it an
+     entrance that belongs to it (the alert arrives like a phone notification);
+   - when the narrator quotes someone, show who (r7: "a viewer would likely want to see [who] said the quote"): a real
+     picture with name and role, never the name alone over b-roll;
    - big camera moves get time: one 8.6 s pull-back instead of a 2.9 s zoom;
    - Arabic text is right-aligned in Alexandria, with a strong shadow and a soft scrim over bright footage, never a box;
    - source credits are small, bottom-left;
@@ -44,12 +50,11 @@ provisional until a Tarik Dante video confirms it.
    - **Scores are composed in code to the picture** (round 4, the user: "you try composing yourself with code ...
      without ai generation music for now ... a premium way must exist"). Stock tracks are retired: "it does not offer
      freedom for a true contextual premium experience. it feels off and abrubt".
-   - **Open question, watch it in round 5:** the r12 words "other than this orchestra stuff, it feels too classic for
-     me" (Scott Buckley's cinematic orchestra) still stand. The r7 score uses recorded strings and a grand piano,
-     written as a small, close, modern-leaning palette, but it is still strings and piano.
-     - If the user hears "classic", move to a modern palette: felt or processed piano, textured and granular strings,
-       pulses, sound design from recorded sources.
-     - The rule until then: no big romantic orchestra, no film-trailer clichés.
+   - **Not classic** (confirmed twice: audio r12 "other than this orchestra stuff, it feels too classic for me"; video
+     r7 "the score does feel a bit too classic for this ... in this case it feels just a bit off"). Strings and grand
+     piano, even small and close, read as classic here. Use a modern palette: felt or processed piano, textured and
+     granular strings, pulses, sound design from recorded sources. Not a ban on classical colours forever ("I dont
+     mean i will never use classic scores"), but the default for this channel's tense, contemporary topics.
 5. **Structure**: from the script (the user writes it with a listener map).
 6. **References**: set 1 (7 videos, 2026-12-01): Long Haul, Johnny Harris ×3, Moon, Sam Ellis, Hoog (`references/picture/`).
 7. **Don'ts**: counting numbers, title slides and typed quotes ("PowerPoint", video r4); animating a number the narrator
@@ -65,5 +70,8 @@ provisional until a Tarik Dante video confirms it.
    overlapped (lesson 43).
    2026-12-02 r6 (desk round 4): counters, slide text and typed quotes are "PowerPoint"; stock music "off and abrupt";
    the dead air before the quake (lesson 44). The music route: composed in code.
-   2026-12-02 r7 (desk round 5): no PowerPoint; an original score in code (strings and piano); waiting for the notes.
+   2026-12-02 r7 (desk round 5): no PowerPoint; an original score in code (strings and piano).
+   2026-12-03 r7 notes: score "too classic" (second time → rule); night maps "too dark and not clear"; the alert's
+   fades lazy; show who is quoted; place the 12 platforms on the map. Kept (not criticised): the footage, the finish,
+   the type, the remastered alert's words, the pacing of the minute.
    2026-12-02 audit: this bible had fallen two rounds behind the project; `python -m editor selftest` now flags that.

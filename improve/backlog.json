@@ -273,7 +273,7 @@
   "seen": {
    "project": "ma-indar",
    "when": "picture r7 / video round 5",
-   "what": "Rules from lessons 43-44 (no animated numbers the narrator says, no title slides or typed quotes, big camera moves take time, no dead air) are checked by me by hand. The user had to point out the PowerPoint feel ('you did a lot of powerpoint stuff')."
+   "what": "Rules from lessons 43-44 (no animated numbers the narrator says, no title slides or typed quotes, big camera moves take time, no dead air) are checked by me by hand. The user had to point out the PowerPoint feel ('you did a lot of powerpoint stuff'). Round 5 notes (2026-12-03): the score went back to strings and piano although the profile said 'not orchestral' since r12 (lesson 54); the lint should also check a cue's instruments against the channel's sound rules."
   },
   "idea": "A command, 'python -m editor lint <timeline.json>', that checks a timeline against the rules in docs before a build: counters, text items per minute, zoom speed per second, overlapping text spans, silence gaps longer than 0.6 s in the mix.",
   "gain": "Old rules can no longer come back as user notes.",
