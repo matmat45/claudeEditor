@@ -301,3 +301,25 @@ music work. 28 onwards: picture, desks and tooling.
     carries the others; `editor.plates` names every missing file before a machine starts); the desk reused a cached
     preview when only its quality changed (the quality is now in the cache name); a `colab exec` hung 20 min without
     starting the job (`colab_gpu._exec_started` checks at 2 min and sends it again).
+57. **A new chat used what it had instead of making things ready; Colab was asked once per GPU** (found 2026-12-03,
+    the user, the chat after video rounds 5–8: "I thought it would make sure everything is ready, but it didnt" and "i
+    cant weight an hour just to preview one minute"). What went wrong, in that chat's own record:
+    - It deferred the Drive and Colab sign-ins ("asking you for two sign-ins would have held things up"; GUIDE §2 even
+      said Colab comes back by itself and Drive asks "only when needed"), then built round 7 on a desk copy (lesson 56).
+    - Round 8, rebuilt properly, took 53 minutes: 11 of sign-ins in the middle of the work (the doctor waited 3.5 min
+      on a sleeping Studio for the Colab copy); a `colab exec` that never started, unnoticed for 20 min (the agent
+      waited in 10-minute blocks with no expected time); then T4, L4 and A100 asked one after the other for 3, 2 and
+      1.5 min, all refused (Colab's 503s are usually brief), and only then 6 min on the CPU.
+    - The hang check added that day could never fire (it took the watchdog's /content/.lease, written as soon as a
+      machine is taken, as a sign of life). My first replacement, a second exec, waited behind a running job, so a long
+      job would have looked unstarted and been sent twice: found by testing on a machine, before it shipped.
+    - The kit stopped at the first refused download (a news site's 403 for Nassif's photo, never kept in Drive), and
+      round 8's own shots existed only on that chat's machine: the next chat could not have rebuilt the minute.
+    → Checks, not intentions. `python -m editor ready` is the first command of a working chat and prints every missing
+    sign-in link at once, for the first reply. `editor round` refuses a video without a build stamp (or a written
+    `made` line) and shows the user how each round was made. Builds ask for T4 and L4 side by side from their first
+    second, again and again, while this machine's CPU starts the same job; the first finished wins (`colab_gpu.Ask`,
+    `plates.race`), with a progress line every 30 s. A job that never starts is caught in about a minute through the
+    machine's file list. The kit carries on past a refused download, makes our own shots (`made_by`), and `kit --keep`
+    puts what we made or fetched into Drive. Measured after: the one-minute draft in 2 min 46 s with a T4 refused once,
+    2 min 28 s on a warm T4.

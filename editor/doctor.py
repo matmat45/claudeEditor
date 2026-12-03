@@ -169,7 +169,11 @@ def doctor(online=False):
             bal = next((l.strip() for l in out.splitlines() if 'balance' in l.lower()), '')
             live = CG.sessions() if have['colab'] else []
             line(have['colab'], 'Colab GPUs (colab CLI)', (bal + (f'; RUNNING: {live} → python -m editor.colab_gpu sweep' if live else '')) if have['colab']
-                 else 'sign in: run `colab usage` and give the user the link (docs/environment.md → Colab)')
+                 else 'sign in: python -m editor ready (it gives the link; docs/environment.md → Colab)')
+            n = CG.strays() if have['colab'] else 0
+            if n:                                  # never stopped blindly: it may be the user's own notebook
+                line(False, f'{n} Colab machine(s) running with no name here', "the user's own notebook, or one a crashed "
+                     'build lost: ask the user to check colab.research.google.com → Runtime → Manage sessions')
         else:
             have['colab'] = False; line(False, 'Colab GPUs (colab CLI)', 'bash setup.sh installs it')
     except Exception as e:

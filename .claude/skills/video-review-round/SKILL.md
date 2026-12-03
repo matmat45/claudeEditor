@@ -7,13 +7,18 @@ description: Publish a video version to the project's Video Review Desk and proc
 
 Reference: `docs/desks.md` → Video Review Desk. The desk URL is in `projects/<p>/project.json → desks.video.url`.
 
+**Before anything**, even before reading notes: `python -m editor ready <p>`; any sign-in links it prints go to the
+user in your first reply, all at once (lesson 57). Read and plan while they sign in.
+
 Before building: `python -m editor improve --for <build|type|score|qa>`. Take at most one or two items on the path
 (`docs/improve.md` → triage); one experiment per round.
 
 ## Publish a round
-0. Build from the sources through the real pipeline (`python -m editor.plates`), never by splicing into a desk copy or
-   another compressed render (lesson 56). If a sign-in is missing (Drive, Colab), ask for it before building. Say in
-   the round's asks anything that limits what the user sees or hears.
+0. Build from the sources through the real pipeline (`python -m editor.plates <spec> --draft --gpu`: it asks Colab for
+   T4 and L4 from its first second and races this machine's CPU; watch its 30 s progress lines and act on a stall
+   within minutes). `editor round` refuses a video without its build stamp, and shows the user how each was made; a
+   video made another way needs the track's `made` line saying how. Never a desk copy or another compressed render
+   (lesson 56). Say in the round's asks anything else that limits what the user sees or hears.
 1. Write `projects/<p>/rounds/video/roundK.json` (desk_title, round {title, asks (3 short asks: what to watch for, always
    including "check the spots from the previous notes"), locked}, tracks, shots, scenes, words, tests). Blind-test key
    → `rounds/video/roundK_key.json`.

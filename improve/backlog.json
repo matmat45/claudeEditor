@@ -406,17 +406,18 @@
   "freq": 2,
   "cost": "M",
   "try_when": [
-   "build",
-   "render",
    "1080p",
-   "final",
+   "batch",
+   "build",
    "colab",
-   "model",
    "depth",
-   "gpu"
+   "final",
+   "gpu",
+   "model",
+   "render"
   ],
   "test": "Identical frames to a single-machine render (PSNR); ledger times; units per build from colab usage.",
-  "result": "",
+  "result": "2026-12-03: two of the three slots now ask side by side (workflow.gpu-asking, adopted). Splitting one build over machines is not built: a one-minute draft spends about 65 s on the GPU, so it would save about 30 s for two extra start-ups. Build it before the first 1080p final (about 4 min of GPU work) or a batch of model jobs, and measure it there.",
   "created": "2026-12-02"
  },
  {
@@ -524,6 +525,104 @@
    "deep review"
   ],
   "test": "run both and ours on skill-creator and Remotion's skills: adopt one if it finds a real issue ours missed, without burying it in false alarms",
+  "created": "2026-12-03"
+ },
+ {
+  "id": "workflow.gpu-asking",
+  "kind": "speed",
+  "status": "adopted",
+  "seen": {
+   "project": "ma-indar",
+   "when": "video round 8 (2026-12-03)",
+   "what": "Round 8 asked T4, L4 and A100 one after the other (3, 2, 1.5 min), all refused, and only then ran 6 min on the CPU; an exec that never started went unnoticed for 20 min. The user: 'usually its just temporary unavailable, especially for T4 and L4'."
+  },
+  "idea": "Ask for T4 and L4 side by side from the build's first second, one try per request (Colab answers 503 in about 30 s), again every 5 s, in a detached asker that never kills a request half-way; start the same job on this machine's CPU once packed; the first finished wins. Catch a job that never starts through the machine's file list.",
+  "gain": "A busy Colab costs at most the CPU's time (about 6 min) instead of waiting first and rendering after (12.7 min in round 8); a GPU that comes within a few minutes wins.",
+  "impact": 3,
+  "freq": 3,
+  "cost": "M",
+  "try_when": [
+   "build",
+   "colab",
+   "gpu",
+   "render"
+  ],
+  "test": "Real builds of the Ma-Indar minute: T4 refused once then ready; a warm T4; no machine at all (CPU wins).",
+  "result": "2026-12-03, editor/colab_gpu.py (Ask, acquirer) and editor/plates.py (race): 2 min 46 s with the T4 refused once (GPU won at 131 s), 2 min 28 s on a warm T4; the no-machine run in the ledger. Stuck-job check: a 45 s job seen running at 10 s, a never-started job caught in 19 s.",
+  "created": "2026-12-03"
+ },
+ {
+  "id": "workflow.ready-first",
+  "kind": "workflow",
+  "status": "adopted",
+  "seen": {
+   "project": "ma-indar",
+   "when": "video rounds 7-8 (2026-12-03)",
+   "what": "A new chat deferred the Drive and Colab sign-ins, built round 7 on a desk copy (lesson 56), then lost 11 min to sign-ins mid-work; the kit stopped at a refused download and round 8's shots existed on one machine only."
+  },
+  "idea": "`python -m editor ready` as the first command of every working chat: all sign-in links at once for the first reply, the project's files fetched in the background; the desk refuses a video without a build stamp and shows how each round was made; the kit keeps our own shots and fetched assets in Drive.",
+  "gain": "No mid-work sign-in waits and no lesser copies; a fresh machine can rebuild a round at once.",
+  "impact": 3,
+  "freq": 3,
+  "cost": "S",
+  "try_when": [
+   "session",
+   "start",
+   "desk",
+   "round",
+   "kit"
+  ],
+  "test": "The next working chat: its first reply carries the links; the build needs no other sign-in; the desk shows how the round was made.",
+  "result": "2026-12-03: built and tested here (ready, stamp, kit --keep); to confirm in the next chat (lesson 57).",
+  "created": "2026-12-03"
+ },
+ {
+  "id": "picture.remotion-concurrency",
+  "kind": "speed",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "2026-12-03 review",
+   "what": "When the text changes, the type layer takes about 4 of the 6-7 minutes of a minute build (Remotion, 2,043 frames on this machine's 4 cores). render_overlay passes no --concurrency, and Remotion's default renders on about half the cores."
+  },
+  "idea": "Pass --concurrency to the type-layer render (all cores), and measure; with picture.type-static-layers it could fall under a minute.",
+  "gain": "Perhaps 1-2 min per build that changes text.",
+  "impact": 2,
+  "freq": 3,
+  "cost": "S",
+  "try_when": [
+   "type",
+   "build",
+   "remotion",
+   "text"
+  ],
+  "test": "Same frames (byte-identical PNGs on 20 sampled frames); type_layer seconds in the ledger, before and after.",
+  "result": "",
+  "created": "2026-12-03"
+ },
+ {
+  "id": "picture.generated-shots-on-colab",
+  "kind": "speed",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "video round 8 (2026-12-03)",
+   "what": "Round 8's four new shots (relief globe, parallax portrait) were drawn on this machine's 4 CPU cores in about 5 min, before the build could start; a Colab L4 runtime has 12 vCPUs, and the shots are independent of each other."
+  },
+  "idea": "Run a round's shot scripts on Colab machines in parallel with the build's own packing (one shot per machine when they are free), or at least on the machine that will run the build.",
+  "gain": "About 3-4 min per round that makes new generated shots.",
+  "impact": 2,
+  "freq": 2,
+  "cost": "M",
+  "try_when": [
+   "shots",
+   "map",
+   "parallax",
+   "generated",
+   "round"
+  ],
+  "test": "The same shot files (frame PSNR > 50 dB) and the wall time before the build starts.",
+  "result": "",
   "created": "2026-12-03"
  }
 ]

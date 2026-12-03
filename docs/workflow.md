@@ -73,9 +73,10 @@ are 960×540 drafts until the user approves a direction; then 1080p.
    card (type layer), room beds, effects, score. Format: `docs/picture.md` → plates spec. Every change carries a
    `why` ("round K: …").
 4. **Build**: `python -m editor.plates projects/<p>/picture/<name>.json --draft --gpu`.
-   - The plates, type and finish render on a Colab T4, with a local CPU fallback; the sound is mixed here meanwhile.
-   - About 3 min with the type layer cached, 6 min when the text changes. Each build logs its time to
-     `improve/ledger.jsonl`.
+   - Colab is asked for a T4 or L4 from the first second; this machine's CPU races it, and the first finished wins
+     (`docs/environment.md` → Colab). Its progress lines every 30 s show a stall within a minute.
+   - About 2½ min with the type layer cached, 6–7 min when the text changes. Each build logs its time to
+     `improve/ledger.jsonl` and leaves a build stamp the desk shows the user.
    - Then check frames yourself (`python -m editor frame`), at every cut and every text entry.
    - A Hydrogen QA pass (`editor/agy_research.py`) is a screen, not a judge: verify each claim on the frame
      (lesson 43).

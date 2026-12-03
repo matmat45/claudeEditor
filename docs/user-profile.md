@@ -39,7 +39,9 @@ staying on top. Channel taste belongs in the channel bible (`channels/`), not he
 - They ask "why" and "are you sure": give the reason with the answer, in plain words, no hype and no technical detail
   they did not ask for.
 - They value iteration speed: drafts, GPUs, machines stopped after jobs. They offer access readily ("ask me anytime if
-  you need antigravity cli access or colab. or need api key").
+  you need antigravity cli access or colab. or need api key"). Make everything ready at the start of a chat, all
+  sign-ins at once (2026-12-03: "you should always make sure everything is ready for me"), and keep Colab working for
+  them: "i cant weight an hour just to preview one minute" (lesson 57).
 - A question about how the brain works is answered in chat **and** in `GUIDE.md`, in the same change (lesson 48).
 - Don't shield them from small annoyances (an email, a notification): say it once, in a line, and act. Keep caution
   for their work, their accounts and their privacy ("you are a bit overblown here, I can just ignore the emails").
@@ -364,6 +366,17 @@ voice session is the picture stage's own input.
   task opens the rest. 516 lines read at session start on 2026-12-02, 534 a day later with new abilities. The risk is
   stale or clashing rules, not size: checks catch the structure, the deep review the meaning; `AGENTS.md` and the
   guide are at their ceilings, so new rules now replace or merge old ones. GUIDE §9.
+- **A chat that was not ready, and slow Colab** (asked 2026-12-03, about the chat of video rounds 5–8): "I thought it
+  would make sure everything is ready, but it didnt"; "I thought i discussed this already and it promised to use it
+  efficiently like using available T4 which gets temporary unavailable but keeps trying, because the wait out weighs
+  the slow local rendering for the preview, and about the optimal use of 3 concurrent available instances on colab to
+  speed things up when it makes economic sense. and its use of tools in colab, appropriate gpu selection...etc";
+  "i cant weight an hour just to preview one minute"; "I am afraid this might have messed up the repo". In that chat:
+  "how long was colab unavailable, was there retries? cause usually its just temporary unavailable, especially for T4
+  and L4". → The repo was not damaged (five merges, consistent; round 7's compressed copy replaced by round 8). Lesson
+  57: `python -m editor ready` first, all links at once; builds ask for T4 and L4 side by side and race this machine's
+  CPU (2½ min a minute of draft); a stuck job is caught in a minute; each round says how it was made; three machines
+  for one build only where it pays (finals). GUIDE §2, §4, §8.
 
 ### Picture side: goals
 - A brain that persists across sessions and agents: "since the env is temporary, I connected a repo so I can continue

@@ -8,10 +8,12 @@
   shot <url> --out page.png            full-page screenshot with Playwright (references, layouts)
   status                               every project: channel, stage, next step, desks
   cache [<p>] [--clean]                local working files per project; --clean <p> frees its regenerable cache
-  kit <p>                              fonts, map data, textures, assets and voice for the picture stage (fresh machine)
+  kit <p> [--keep]                     fonts, map data, textures, assets and voice for the picture stage (fresh machine);
+                                       --keep puts the files we made (assets.json made_by) into the project's Drive
   improve [ledger|all] [--for word]    the improvement loop (docs/improve.md): better methods to try, time per job
   desk serve|notes|reply <p> ...       the Review Desks without Claude's artifacts (editor/desk_local.py)
   practice new|study|compare|list ...  practice drills: learn a technique by imitating it (practice/README.md)
+  ready [<p>] [--code drive=..|colab=..]   first command of a working chat: sign-in links, the project's files
   borrow fetch|screen|adopt|list|check|retire|validate ...   ready-made skills and tools, pinned and read before use (skill borrow)
   selftest [--quick] [--shape]         repo health: stale docs, broken paths, skills, privacy, shape (docs/health.md)
   checkpoint [--base origin/main]      the gate before every merge: selftest, docs to confirm, the closeout questions
@@ -20,8 +22,8 @@
 The user's Lightning Studio (unblocked network, extra machine): python -m editor.bridge status | run "<cmd>" | put | get
 (editor/bridge.py; the Studio side is bridge/studio_bridge.py; docs/environment.md → Studio bridge).
 """
-import argparse, json
-from . import Project
+import argparse, json, os
+from . import Project, REPO
 
 
 def main():
@@ -33,6 +35,9 @@ def main():
     if sub == 'practice':                               # practice drills (editor/practice.py, practice/README.md)
         from . import practice
         return practice.main(sys.argv[2:])
+    if sub == 'ready':                                  # the first command of a working chat (editor/ready.py)
+        from . import ready
+        return sys.exit(ready.main(sys.argv[2:]))
     if sub == 'borrow':                                 # borrow before building (editor/borrow.py, skill borrow)
         from . import borrow
         return sys.exit(borrow.main(sys.argv[2:]))
@@ -51,6 +56,7 @@ def main():
     ap.add_argument('--online', action='store_true'); ap.add_argument('--clean', action='store_true')
     ap.add_argument('--n', type=int); ap.add_argument('--meta'); ap.add_argument('--notes'); ap.add_argument('--round')
     ap.add_argument('--preview', action='store_true'); ap.add_argument('--video'); ap.add_argument('--frame', type=int); ap.add_argument('--out')
+    ap.add_argument('--keep', action='store_true', help='kit: put the files we made into the project\'s Drive work folder')
     ap.add_argument('--for', dest='for_', metavar='WORD')
     a = ap.parse_args()
     if a.cmd == 'shot':
@@ -69,7 +75,7 @@ def main():
         return doctor(a.online) if a.cmd == 'doctor' else status()
     if a.cmd == 'kit':
         from . import kit
-        return kit.ensure(a.project)
+        return kit.keep(os.path.join(REPO, 'projects', a.project)) if a.keep else kit.ensure(a.project)
     P = Project(a.project)
     if a.cmd == 'testclip':
         from .testclip import make; make(P)

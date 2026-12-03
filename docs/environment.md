@@ -48,8 +48,14 @@ using gcloud, google colab, any sites that need api ... I can authenticate you s
   uploads).
 - **Colab in Claude cloud sessions** (the user approved, 2026-12-01: "about the colab sign in, sure, do it"): the sign-in
   is kept on the user's Studio (`~/.config/claude-colab/`, mode 600; it travels once through the bridge's transfer
-  folder and that copy is deleted). The doctor restores it at session start (`python -m editor.colab_gpu load-token`);
-  after a fresh sign-in, `save-token`. Drive and Antigravity still ask in a new container.
+  folder and that copy is deleted). It can only be fetched through Drive and only while the Studio is running: the
+  Studio is not woken for it (that took 3.5 min on 2026-12-03 and still failed). Otherwise Colab asks with its own link.
+- **The first command of a working chat**: `python -m editor ready [<p>]` (lesson 57). It reads what the project's
+  next step needs (picture, sound and mix: Drive and Colab; voice: Drive), checks each, and on a fresh machine starts
+  every missing sign-in at once and prints the links. The agent gives the user all of them in its first reply, before
+  reading notes or building, and finishes each with `python -m editor ready <p> --code drive=<code>` (or `colab=`).
+  With Drive in, it fetches the project's working files in the background (`python -m editor kit <p>`). Exit code 0
+  means ready; nothing is built until it is (never a workaround with a lesser copy: lesson 56).
 
 ### Which machine am I on (the user, 2026-12-01: "the studio workflow is unique to you")
 `python -m editor doctor` prints it on its first line. It reports one of:
@@ -167,6 +173,8 @@ screenshot (references, layouts, a creator's page). Pages that refuse automated 
 The user (2026-12-01): "utilize what we have to the fullest, for a fast workflow ... make sure when you finish a job that
 requires to shut it down, because it consumes compute units when idle ... you can run up to 3 instances at once ... a
 certain gpu might not be available, but you need to keep trying if waiting for is worth it more than taking the lesser".
+2026-12-03, after round 8 tried each GPU once and then rendered on the CPU: "usually its just temporary unavailable,
+especially for T4 and L4" and "i cant weight an hour just to preview one minute" (lesson 57).
 
 - **Tool**: Google's official Colab CLI (`colab`, PyPI `google-colab-cli`, Apache-2.0; v0.8.0 tested). `bash setup.sh`
   installs it with `keyrings.alt` (a file keyring: containers have no system keyring; `editor/colab_gpu.py` sets
@@ -174,12 +182,24 @@ certain gpu might not be available, but you need to keep trying if waiting for i
 - **Sign-in** (once per machine): run `colab usage`; it prints a Google link and waits for a code. Give the user the
   link, they paste the code in chat, feed it to the waiting process (a fifo works). Scopes: Colab, Drive (files it
   creates), Cloud. The token stays in `~/.local/share/python_keyring/` on that machine only.
-- **A job that never starts** (seen 2026-12-03: `colab exec` hung 20 min with the job uploaded but not unpacked):
-  `run_job` asks the machine after 2 min whether the job began and sends it again if not (`_exec_started`).
-- **Driver**: `editor/colab_gpu.py`. `with gpu('draft') as (name, kind)` asks for GPUs in a policy order and **always
-  stops the machine** when the block ends, also on failure; at most 3 machines at once; `run_job` packs a folder,
+- **Asking for a machine** (`colab_gpu.Ask`, 2026-12-03): the kinds a job can use are asked **side by side, again and
+  again** (builds: T4 and L4, first come; models: L4 and T4; `big-model` adds an A100, never builds: it adds nothing
+  there). Colab answers 503 after about 30 s when it has no machine; the next try follows 5 s later. A detached asker
+  never kills a request half-way (that can bring a machine nobody knows) and stops any machine that comes after the
+  race is decided. Same day: both refused twice, a T4 on the third try (1 min 35 s); in a build, ready on the second.
+- **Builds race this machine's CPU** (`editor/plates.py → race`): asking starts with the build; the packed job (draft
+  size) also starts here on the CPU; a GPU that comes in time runs it too; the first finished wins, the other stops.
+  A busy Colab never costs more than the CPU's time (about 6 min for a one-minute draft); full-size builds start the
+  CPU after 10 min without a GPU. A progress line every 30 s says what the CPU and Colab are doing.
+- **A job that never starts** (2026-12-03: an exec hung 20 min, unnoticed): the job's first line writes
+  `/content/claude/started_<mark>`; after a minute `run_job` reads the machine's file list (`colab ls`, which does not
+  wait behind a running job) and sends the job again, twice, then fails (the CPU run carries the build). Tested: a 45 s
+  job seen running at 10 s; a job that never began caught in 19 s.
+- **Driver**: `editor/colab_gpu.py`. `with gpu('model') as (name, kind)` waits for a machine (Ask) and **always
+  stops it** when the block ends, also on failure; at most 3 machines at once; `run_job` packs a folder,
   uploads it, runs a script on the GPU and fetches `out/`. `python -m editor.colab_gpu usage | sessions | sweep` —
-  `sweep` stops anything left running; the doctor lists running machines.
+  `sweep` stops anything left running; the doctor lists running machines, and `strays` counts machines on the
+  account with no name here (the user's own notebook in a browser, or one a crashed build lost: never stopped blindly).
 - **Warm window for builds** (the user, 2026-12-02: "yes" to keeping a GPU for up to 5 min between back-to-back
   builds). After a `draft` or `render` job the machine is kept for `WARM_S` (300 s), and the next build in that window
   reuses it (`claim`). Model jobs (L4/A100) still stop at once. Two guards stop it:
@@ -190,31 +210,24 @@ certain gpu might not be available, but you need to keep trying if waiting for i
     of busy), then renews the lease when it ends. This covers a cloud container that disappears: nothing on the user's
     account stays billed.
 
-  Tested 2026-12-02 on a plain runtime, because T4 and L4 both answered "Service Unavailable" for over 3 minutes that
-  day:
-  - a warm reuse was ready in 2.9 s, against 9.7 s for a new machine;
-  - the reaper stopped the machine at the end of the window;
-  - with the reaper killed, the machine released itself about 2 min after its last job (usage 0.00/h).
 
   A reused machine's job folder is cleared before each job. `python -m editor.colab_gpu warm` lists warm machines.
   `CLAUDE_COLAB_WARM_S` changes the window (tests only).
-- **GPU choice** (`POLICIES`, measured 2026-12-01): an L4 was ready in 44 s and costs 2.33 units/h; once it was refused
-  ("Service Unavailable") after a 3-minute wait. A T4 was ready in 4 s and did the 15 s finish job in 11.5 s against
-  the L4's 8.9 s. So drafts and finishes take a T4 first (an L4 adds nothing there); open-source models wait up to 10
-  min for an L4 (24 GB, faster), then an A100. Balance on 2026-12-01: 651 units.
+- **GPU choice** (`POLICIES`, measured 2026-12-01): a T4 did the 15 s finish job in 11.5 s, an L4 (2.33 units/h) in
+  8.9 s, so for builds either is right and the first that comes is taken. Balance on 2026-12-03: 650.7 units.
+- **Three machines at once** (the user, 2026-12-02: "you decide the best"): a build asks with two of the three slots.
+  Splitting one build over machines would save about 30 s on a draft (65 s of GPU work) for two extra start-ups; it
+  pays for 1080p finals and model batches (`improve/backlog.json → workflow.parallel-machines`, before the first final).
 - **Machine**: L4 runtime = 12 vCPUs, 52 GB RAM, NVENC (h264/hevc/av1), torch 2.14 (CUDA), OpenCV 4.14 preinstalled.
 - **Drive on a Colab machine** without a sign-in link: `run_job(..., drive=True)` hands the job a short-lived Drive token
   (about an hour) from the driving machine and `colab/drive_io.py` (`get`, `put`, `ls`) uses it. Measured 2026-12-01:
   a 171 MB file came down in 3.6 s (48 MB/s), far faster than `colab upload` from a cloud session, so large inputs go
   Drive → Colab directly. `colab drivemount` is not used: it asks for the user's consent in a browser on every new
   machine. Same Drive rules as everywhere (read input, write the output folder).
-- **Plain runtime**: `gpu([('CPU', 2)])` for I/O-only jobs (download, transcode); ready in 4 s.
+- **Plain runtime**: `gpu((('CPU',), 5))` for I/O-only jobs (download, transcode); ready in 4–10 s.
 - **Big job packages go through Drive** (`colab_gpu.BIG_MB`, 30 MB): Colab's upload refused an 81 MB package (HTTP 500,
   2026-12-02); the package goes to the bridge's transfer folder, the machine fetches it (40 MB in 0.8 s), the copy is
   deleted. One `colab exec` stalled once: the fetch retries.
-- **Measured, Ma-Indar minute r5 (81.7 s, 23 plates, 960×540, T4)**: GPU work 49–59 s; total 1 min 50 s – 2 min with the
-  type layer reused, 5–6.5 min when the type changed (Remotion drawing 2,043 frames here + WebP: ~4 min, the slow part
-  now). The GPU is requested after the type layer so it never waits idle.
 - **Picture builds**: `python -m editor.plates <spec> --draft --gpu` (below, Rendering). Each new open-source tool gets
   a script under `colab/` and a library entry (`AGENTS.md` → extending the toolbox).
 
@@ -334,9 +347,7 @@ set up without the user; the user then switched the permission mode and approved
 - **Setup on a Studio** (the user pastes one line in its terminal, then the code Google shows):
   `cd /teamspace/studios/this_studio 2>/dev/null || cd ~; export CLOUDSDK_CONFIG=$PWD/.gcloud; [ -x google-cloud-sdk/bin/gcloud ] || (curl -sSL https://sdk.cloud.google.com | bash -s -- --disable-prompts --install-dir=$PWD >/dev/null 2>&1); google-cloud-sdk/bin/gcloud auth login --enable-gdrive-access --no-launch-browser && curl -sfo studio_bridge.py -H "Authorization: Bearer $(google-cloud-sdk/bin/gcloud auth print-access-token)" "https://www.googleapis.com/drive/v3/files/<studio.json → bridge.script>?alt=media" && python3 studio_bridge.py install`
 - After changing `bridge/studio_bridge.py`: `put` the new file, copy it over `studio_bridge.py`, then run
-  `python3 "$BRIDGE" restart` through the bridge (detached; see the 2026-12-01 evening note below). *Superseded:* the
-  first method (`… stop; sleep 1; … ensure` as one command) could kill the bridge running that command.
-- Tested 2026-12-01 on a stand-in here: commands, a 300 kB file both ways (identical), restart via on_start.sh.
+  `python3 "$BRIDGE" restart` through the bridge (detached; see the 2026-12-01 evening note below).
 - **Live on claudeArm since 2026-12-01**: HOME = `/teamspace/studios/this_studio` (persistent, 369 GB disk), 4 cores,
   15 GB RAM, conda Python 3.14 (persistent), node 22, git. Installed for the agent: yt-dlp (pip, persistent), ffmpeg
   (apt; `on_start.sh` reinstalls it if a restart drops it). YouTube and Wikimedia downloads work from there (Wikimedia
@@ -379,18 +390,29 @@ Drive (≈5 TB) is the store; the machine holds only what the current step needs
   cover-fit each clip (ffmpeg), draw the type layer alone (Remotion PNGs with alpha, only frames that carry type are
   sent), mix the sound. There (`colab/render_job.py`): finish every plate and the photo depth moves on the GPU
   (`editor/gpu_finish.py`, a PyTorch port of `finish.py`/`parallax.py`: 66–70 dB PSNR against them, same grain
-  strength), lay the type over, final finish, NVENC. The GPU is requested once the type layer is ready (so it never waits idle).
-  **Measured, Ma-Indar test_r4 (15 s)**: CPU 1080p 3–6 min a build; GPU draft 1 min 43 s total (L4: GPU work 9 s,
-  upload 21 MB) and ~50 s of local work (type layer 18–22 s, clip cuts 3–4 s, sound 2.5 s). The machine then waits
-  5 minutes for the next build and stops (Colab → warm window; until 2026-12-02 it stopped after every build).
-- **Measured (Ma-Indar picture v1, 4 cores here)**: 81.7 s at 0.5 scale (960×540) in 158–185 s; at 2/3 scale
-  (1280×720) in 234 s; a single still in ~15 s (each still re-bundles). Remotion-only cuts stay
-  here; anything with a per-frame finish or footage goes to Colab (above).
+  strength), lay the type over, final finish, NVENC. Colab is asked from the build's first second and this machine's
+  CPU races it (Colab above); one-minute draft, measured 2026-12-03: 2 min 28 s to 2 min 46 s with the type reused.
 - **Picture kit** (`python -m editor kit <p>`): Arabic fonts (Alexandria, Noto Kufi/Naskh Arabic, IBM Plex Sans
   Arabic, Aref Ruqaa; SIL OFL) from github.com/google/fonts, Natural Earth borders (public domain; point-of-view edition
-  per channel) and 10m relief rasters (naciscdn.org, ~1 GB unpacked), seeded textures, the cut's assets from Drive (or
-  their public `fetch_url`). NASA's eoimages host reset every download from a cloud session (2026-12-03). Wikimedia downloads fail from cloud sessions (lesson 35).
+  per channel), 10m relief rasters (naciscdn.org, ~1 GB), seeded textures, the assets from Drive (or their public
+  `fetch_url`, kept in Drive after: `kit --keep`), depth maps, and our own shots (`made_by`). NASA's eoimages host
+  and Wikimedia refuse cloud-session downloads (2026-12-03; lesson 35); a refused download no longer stops the kit.
 
-## Costs measured
-Voice (4 cores, 10.5 min take): analyze 2 s · align 2.5 min · prepare 10 s · render ~20 s · chain ~15 s · audio round
-~20 s. Video desk round for a 72 s clip: 12 s (preview, filmstrip, waveform). `setup.sh` on a warm container: 30 s.
+## History
+Records, not instructions: measurements and tests that the rules above came from.
+
+- **Warm window, tested 2026-12-02** on a plain runtime (T4 and L4 refused for over 3 minutes that day): a warm
+  reuse was ready in 2.9 s against 9.7 s new; the reaper stopped the machine at the end of the window; with the
+  reaper killed, the machine released itself about 2 min after its last job (usage 0.00/h).
+- **Ma-Indar minute r5, 2026-12-02 (81.7 s, 23 plates, 960×540, T4)**: GPU work 49–59 s; total 1 min 50 s – 2 min with the
+  type layer reused, 5–6.5 min when the type changed (Remotion drawing 2,043 frames here + WebP: ~4 min, the slow part
+  now). The GPU is requested after the type layer so it never waits idle.
+- **Ma-Indar test_r4 (15 s), 2026-12-01**: CPU 1080p 3–6 min a build; GPU draft 1 min 43 s total (L4: GPU work 9 s,
+  upload 21 MB) and ~50 s of local work (type layer 18–22 s, clip cuts 3–4 s, sound 2.5 s). The machine then waits
+  5 minutes for the next build and stops (Colab → warm window; until 2026-12-02 it stopped after every build).
+- **Ma-Indar picture v1, 4 cores here**: 81.7 s at 0.5 scale (960×540) in 158–185 s; at 2/3 scale
+  (1280×720) in 234 s; a single still in ~15 s (each still re-bundles). Remotion-only cuts stay
+  here; anything with a per-frame finish or footage goes to Colab (above).
+- **Costs measured** (voice, desk): Voice (4 cores, 10.5 min take): analyze 2 s · align 2.5 min · prepare 10 s · render ~20 s · chain ~15 s · audio round ~20 s. Video desk round for a 72 s clip: 12 s (preview, filmstrip, waveform). `setup.sh` on a warm container: 30 s.
+- **Studio bridge, 2026-12-01**: tested on a stand-in here (commands, a 300 kB file both ways, identical; restart via
+  on_start.sh). The first restart method (`… stop; sleep 1; … ensure` as one command) could kill the bridge running it.
