@@ -340,6 +340,13 @@ voice session is the picture stage's own input.
   claude have, its just not published in a dedicated library?" → right: built into Antigravity (`agy-customizations`,
   `/learn`), not a published library. Not quite automatic (`/learn` shows a proposal to approve) and not the same as
   Claude's (no test step); its output now goes where every agent reads it (lesson 53, addendum). GUIDE §6.
+- **Can I stop overthinking and start?** (asked 2026-12-03): "ok, now the brain is ready, I can start working,
+  everything is taken care off and I should trust its evolution and how it gets better and faster, and deep review
+  does its job effectively? should I stop overthinking and start? nothing will slip, the brain plans, decides, checks,
+  evolves, better itself...etc?" → yes, start; but not "nothing will slip": that day four slips surfaced (two by
+  checks, one by re-checking after a summary, one by the user's memory of `/learn`), each fixed and turned into a
+  check or rule. Taste stays theirs; the brain learns while they work, nothing runs between chats; deep reviews start
+  when they say so (status says when). GUIDE §7, §8, §9.
 
 ### Picture side: goals
 - A brain that persists across sessions and agents: "since the env is temporary, I connected a repo so I can continue
