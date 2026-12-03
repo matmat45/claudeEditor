@@ -1,0 +1,104 @@
+{
+ "desk_title": "Ma-Indar Video Desk",
+ "round": {
+  "title": "Round 9: Nassif three ways (blind)",
+  "asks": [
+   "0:52 to 1:00, Nassif: the same minute in three versions (1, 2, 3; switch at the same playhead). Which one introduces him best: premium, effortless, nothing odd on his hands or head? The Blind test tab has the shot alone.",
+   "Each version uses a different method, and not all of them are 2.5D. Say what you feel about each, even vaguely.",
+   "Check the spots from the previous notes (0:59 hands and head). Mark anything that feels off anywhere in the minute."
+  ],
+  "locked": [
+   [
+    "Size",
+    "960x540 on purpose (a fast draft). Full 1080p once you approve the direction."
+   ],
+   [
+    "Sound",
+    "Still the round 5 score: the new, modern score comes after this picture fix."
+   ],
+   [
+    "Everything else",
+    "As in round 8: only Nassif's shot changed."
+   ]
+  ]
+ },
+ "tracks": [
+  {
+   "id": "minute_r9_1",
+   "label": "Opening minute r9, version 1",
+   "short": "v1",
+   "video": ".cache/minute_r9a_draft/minute_r9a_draft.mp4",
+   "height": 540,
+   "crf": 23,
+   "made": "Built 2026-12-03 from the original footage, photos and voice through the plates pipeline, at 960x540 (a draft: full HD once a direction is approved). Nassif's shot made on Colab GPUs (T4) from his photo; everything else is round 8's."
+  },
+  {
+   "id": "minute_r9_2",
+   "label": "Opening minute r9, version 2",
+   "short": "v2",
+   "video": ".cache/minute_r9b_draft/minute_r9b_draft.mp4",
+   "height": 540,
+   "crf": 23,
+   "made": "Built 2026-12-03 from the original footage, photos and voice through the plates pipeline, at 960x540 (a draft: full HD once a direction is approved). Nassif's shot made on Colab GPUs (T4) from his photo; everything else is round 8's."
+  },
+  {
+   "id": "minute_r9_3",
+   "label": "Opening minute r9, version 3",
+   "short": "v3",
+   "video": ".cache/minute_r9c_draft/minute_r9c_draft.mp4",
+   "height": 540,
+   "crf": 23,
+   "made": "Built 2026-12-03 from the original footage, photos and voice through the plates pipeline, at 960x540 (a draft: full HD once a direction is approved). Nassif's shot made on Colab GPUs (T4) from his photo; everything else is round 8's."
+  }
+ ],
+ "shots": "rounds/video/shots_minute_r9.json",
+ "words": "rounds/video/words_minute_r5.json",
+ "scenes": [
+  {
+   "n": 1,
+   "name": "The hook",
+   "t": 0
+  },
+  {
+   "n": 2,
+   "name": "Always too late",
+   "t": 19.8
+  },
+  {
+   "n": 3,
+   "name": "Al Haouz",
+   "t": 37.6
+  },
+  {
+   "n": 4,
+   "name": "Planning",
+   "t": 52.6
+  },
+  {
+   "n": 5,
+   "name": "The missing link",
+   "t": 69.4
+  }
+ ],
+ "tests": [
+  {
+   "id": "nassif_way",
+   "question": "Which Nassif feels premium and effortless?",
+   "hint": "The same 7.7 seconds, three methods. Watch his hands, his head and how the room moves.",
+   "options": [
+    {
+     "label": "1",
+     "video": ".cache/r9/test_nassif_1.mp4"
+    },
+    {
+     "label": "2",
+     "video": ".cache/r9/test_nassif_2.mp4"
+    },
+    {
+     "label": "3",
+     "video": ".cache/r9/test_nassif_3.mp4"
+    }
+   ]
+  }
+ ]
+}

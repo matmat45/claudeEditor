@@ -351,3 +351,13 @@ music work. 28 onwards: picture, desks and tooling.
     line, never a veto on quality; `borrow adopt --install` runs a tool from its source under any licence (only copying
     its files into the repo needs a free licence). Assets that appear in the video (footage, music, fonts) keep their
     own rule: source, licence and credit (AGENTS.md → hard rules).
+60. **A GPU job threw away finished work because its last step failed** (found 2026-12-03, video round 9). The first
+    `colab/still_motion_job.py` rendered both SHARP moves for Nassif (after gsplat compiled its CUDA kernels for 782 s
+    on a T4), then failed installing the layers' libraries (`simple-lama-inpainting` pins an old pillow that does not
+    build on Colab's Python 3.13). The job exited 1, `run_job` raised before downloading, the machine was stopped, and
+    about 20 minutes of GPU work were lost. Two setup slips in the same session: `setup.sh` never installed
+    `lightning-sdk`, and `ready` only recognised Google's sign-in links, so the Studio's sign-in silently failed.
+    → A job's independent parts run on their own (`part()` in `still_motion_job.py`: a failure is recorded in
+    `timing.json`, the rest still comes back); independent parts go to separate machines in parallel; a slow one-time
+    build (gsplat's kernels) comes back with the results and goes up with the next job. `setup.sh` installs
+    `lightning-sdk`, `doctor` checks it on a cloud machine, and `ready` reads Lightning's link too.

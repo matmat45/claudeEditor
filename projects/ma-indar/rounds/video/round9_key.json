@@ -1,0 +1,13 @@
+{
+ "nassif_way": {
+  "1": "SHARP (Apple): the photo rebuilt as 3D Gaussians, a real camera slide past the armchair with a push, focus pulled from SHARP's own depth (colab/still_motion_job.py, move slide_m)",
+  "2": "layered: BiRefNet cut-out, LaMa fill behind him, Depth Anything V2 Large on the room; he moves as one rigid layer, the room softens behind him",
+  "3": "no depth: the office wide with a slow drift, a hard cut on his name to a closer frame with a slower push"
+ },
+ "tracks": {
+  "minute_r9_1": "option 1 = a",
+  "minute_r9_2": "option 2 = b",
+  "minute_r9_3": "option 3 = c"
+ },
+ "note": "r9_shots.py builds a, b, c; minute_r9<x>.json holds each; the desk shows them as 1, 2, 3"
+}

@@ -628,7 +628,7 @@
  {
   "id": "picture.layered-2p5d",
   "kind": "engineer",
-  "status": "idea",
+  "status": "trying",
   "seen": {
    "project": "ma-indar",
    "when": "video round 8 (2026-12-03)",
@@ -650,6 +650,26 @@
    "nassif"
   ],
   "test": "The Nassif shot rebuilt this way next to the round 8 version, blind on the desk.",
+  "result": "",
+  "created": "2026-12-03",
+  "trial": "round 9 (2026-12-03): three ways blind on the desk: a SHARP (technique.photo-3d-sharp), b layered (technique.photo-layered-2p5d), c no depth, an editor's two frames cut on his name. Layers job: 69 s on a T4; SHARP: gsplat's kernel build 782 s on first use."
+ },
+ {
+  "id": "colab.gsplat-build-cache",
+  "kind": "speed",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "video round 9 (2026-12-03)",
+   "what": "Every fresh Colab machine compiles gsplat's CUDA kernels before SHARP can render: 782 s on a T4, 829 s the second time (the render of the first move includes it). SHARP itself predicts in 13 s and renders a 193-frame move in 63 s."
+  },
+  "idea": "Keep the compiled build (out/torch_extensions.tar, 43 MB, comes back with every SHARP job) in the project's Drive work folder, keyed by Python, torch and CUDA versions; still_motion_job.py restores it from JOBDIR/cache/ when the versions match. Or a prebuilt gsplat wheel for Colab's torch, if one exists.",
+  "gain": "About 13 minutes off every SHARP job on a fresh machine (a 17 min job becomes about 3 min).",
+  "impact": 3,
+  "freq": 2,
+  "cost": "S",
+  "try_when": "the next SHARP job",
+  "test": "time of the sharp part with and without the cache on a T4",
   "result": "",
   "created": "2026-12-03"
  }

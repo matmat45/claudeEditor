@@ -380,6 +380,39 @@
    "drive_id": "14RlkKrAU0GDdHs4-kaR5Mo_F0eWwO4Eb"
   },
   {
+   "file": ".cache/r9/nassif_a.mp4",
+   "id": "r9_nassif_a",
+   "made_by": "picture/r9_shots.py",
+   "made_arg": "a",
+   "what": "Abdellah Nassif's photo, round 9 option a: SHARP 3D Gaussians, a camera slide and push with a focus pull; role and name (A_nassif)",
+   "source": "ours (picture/r9_shots.py, 960 wide; inputs from colab/still_motion_job.py)",
+   "licence": "ours; our type (SIL OFL); the photo is A_nassif's (its licence and credit apply)",
+   "use": "minute_r9 plate (round 9 blind test)",
+   "drive_id": "18S9WCWaRLxva0w-mK9xcjJU-xQQwcSoL"
+  },
+  {
+   "file": ".cache/r9/nassif_b.mp4",
+   "id": "r9_nassif_b",
+   "made_by": "picture/r9_shots.py",
+   "made_arg": "b",
+   "what": "Abdellah Nassif's photo, round 9 option b: layered: cut-out, filled room, his own layer; role and name (A_nassif)",
+   "source": "ours (picture/r9_shots.py, 960 wide; inputs from colab/still_motion_job.py)",
+   "licence": "ours; our type (SIL OFL); the photo is A_nassif's (its licence and credit apply)",
+   "use": "minute_r9 plate (round 9 blind test)",
+   "drive_id": "101bluOwO-OMWaV_LATDSsQGI2nCKi4uC"
+  },
+  {
+   "file": ".cache/r9/nassif_c.mp4",
+   "id": "r9_nassif_c",
+   "made_by": "picture/r9_shots.py",
+   "made_arg": "c",
+   "what": "Abdellah Nassif's photo, round 9 option c: two frames cut on his name, no depth; role and name (A_nassif)",
+   "source": "ours (picture/r9_shots.py, 960 wide; inputs from colab/still_motion_job.py)",
+   "licence": "ours; our type (SIL OFL); the photo is A_nassif's (its licence and credit apply)",
+   "use": "minute_r9 plate (round 9 blind test)",
+   "drive_id": "1qisgsw8O9ikXglaZuYjBwzpVqjfHf-RI"
+  },
+  {
    "file": ".cache/r8/platforms.mp4",
    "id": "r8_platforms",
    "made_by": "picture/r8_shots.py",
