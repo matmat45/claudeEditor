@@ -76,6 +76,7 @@ staying on top. Channel taste belongs in the channel bible (`channels/`), not he
 | tools | the best tool for the result; a tool's licence is noted, never a veto ("allow using it in content creation even on youtube, everyone does it") | 2026-12-03 |
 | picture | a still is not 2.5D by default; strong models on Colab for any job, not only depth ("you have access to google colab, so you should be able to utilize better models for any job") | video r8 desk note |
 | picture | a person in a still: SHARP's real camera move with a soft background (picked blind over layered and over an editor's cut-in) | video r9 blind test |
+| tools | heavy setups (compiled kernels, weights, wheels) kept in Drive `Studio/library/tools` when they save time, for any GPU provider; stills batched in one job | 2026-12-03 |
 
 Channel style (type, palette, music family, rejected directions): the channel bible.
 
@@ -422,7 +423,8 @@ also when I say dont make a still picture look boring, I dont mean default to 2.
 
 ### Video desk, round 9 (2026-12-03, Nassif three ways, blind: picked 1 = SHARP)
 "I chose my pick. not much difference between option 1 and 2 but option 1 have a little background blur which added depth and made the subject stand out. option 3 didnt feel right, that cut was not that expected or contextual, such type of cuts are more useful when emphasizing something, especially on video with motion to show the viewer the action or emotion or subject at question where there is too much distraction. in a still scene like this where the subject is clear, its not useful and there is no emotional beat or joke or anything that requires such cut to happen on a still. anyways that what I  think, i am not a derictor and just improving myself."
-Then, asked in chat: "a side question, the elephant in the room, why just 7 seconds too so long? it was just an image to work with, not making some crazy animation. even with that 20 min aside, that means it took about or over 40 min, thats very steep. so why?" (asked: GUIDE §8, "A new tool's first time")
+Then, asked in chat: "a side question, the elephant in the room, why just 7 seconds too so long? it was just an image to work with, not making some crazy animation. even with that 20 min aside, that means it took about or over 40 min, thats very steep. so why?" (asked: GUIDE §8, "A new tool's first run")
+Then, asked in chat: "So, the new estimation is for one job right, but if there are multiple scences to take care of in one go, the time per one significantly drops right? Anyways, since you saved in drive to speed up things, a dedicated folder or place where any tool that produced good results and is helpful as part of the tooling we gather must be saved in drive too right, if it makes sense for time gain. You understand what I mean, since i have plenty of storage on my drive, its fine I guess specifically for tools and heavy setups ready to run on colab or any gpu provider right?" → yes to both: `Studio/library/tools` in Drive with its manifest `library/toolcache.json` (`python -m editor.toolcache`, gsplat's kernels first), kept only when it saves time; the stills of a video go in one job (asked: GUIDE §8, "Speed")
 
 ### Picture side: goals
 - A brain that persists across sessions and agents: "since the env is temporary, I connected a repo so I can continue

@@ -139,6 +139,7 @@ Studio/
   channels/<Channel Name>/<project>/versions/  agent: every round's previews, versioned, never overwritten
   channels/<Channel Name>/<project>/work/      agent: working files during the project; cleaned when it is done
   library/{footage,photos,textures,sounds,music,fonts,luts,models}/   agent: curated assets (catalogued in library/catalog.json)
+  library/tools/                          agent: heavy setups for GPU machines (editor/toolcache.py, library/toolcache.json)
   references/                             agent: reference material the user sent, filed
   looks/                                  agent: the looks catalogue (stills and notes), created with the first look kept
   practice/                               agent: practice drills' media, created with the first drill that needs it
@@ -184,18 +185,27 @@ especially for T4 and L4" and "i cant weight an hour just to preview one minute"
 - **Sign-in** (once per machine): run `colab usage`; it prints a Google link and waits for a code. Give the user the
   link, they paste the code in chat, feed it to the waiting process (a fifo works). Scopes: Colab, Drive (files it
   creates), Cloud. The token stays in `~/.local/share/python_keyring/` on that machine only.
+- **Heavy setups are kept in Drive** (`python -m editor.toolcache`, the user's request, 2026-12-03): what a fresh GPU
+  machine would spend minutes making or downloading (compiled kernels, model weights, built wheels) is kept in
+  `Studio/library/tools/`, listed in `library/toolcache.json` with the versions it fits and its measured gain, and sent
+  with the next job (`toolcache.get`), which uses it only when its machine matches. Kept only when Drive beats remaking it
+  (Drive → Colab ~48 MB/s). First item: `gsplat-kernels` (SHARP's renderer, 782 s of compiling; the SHARP part 993 s →
+  407 s). Any GPU provider can take the same files.
+- **Batch the stills of a video in one job**: a machine's fixed costs (queue, installs, model load, first-render
+  set-up: 3-6 min) are paid once; each further SHARP move then costs ~1 min (63 s for 193 frames on a T4), each layered
+  photo ~8 s. `still_motion` takes many photos and moves in one params file.
 - **Asking for a machine** (`colab_gpu.Ask`, 2026-12-03): the kinds a job can use are asked **side by side, again and
   again** (builds: T4 and L4, first come; models: L4 and T4; `big-model` adds an A100, never builds: it adds nothing
   there). Colab answers 503 after about 30 s when it has no machine; the next try follows 5 s later. A detached asker
   never kills a request half-way (that can bring a machine nobody knows) and stops any machine that comes after the
-  race is decided. Same day: both refused twice, a T4 on the third try (1 min 35 s); in a build, ready on the second.
+  race is decided.
 - **Builds race this machine's CPU** (`editor/plates.py → race`): asking starts with the build; the packed job (draft
   size) also starts here on the CPU; a GPU that comes in time runs it too; the first finished wins, the other stops.
   A busy Colab never costs more than the CPU's time (about 6 min for a one-minute draft); full-size builds start the
   CPU after 10 min without a GPU. A progress line every 30 s says what the CPU and Colab are doing.
 - **A job that never starts** (an exec hung 20 min, unnoticed): it first writes `/content/claude/started_<mark>`; at
   1 min `run_job` reads the file list (`colab ls`, never stuck behind a running job), resends twice, then fails and the
-  CPU run carries the build. Tested: a long job seen running at 10 s; one that never began caught in 19 s.
+  CPU run carries the build.
 - **Driver**: `editor/colab_gpu.py`. `with gpu('model') as (name, kind)` waits for a machine (Ask) and **always
   stops it** when the block ends, also on failure; at most 3 machines at once; `run_job` packs a folder,
   uploads it, runs a script on the GPU and fetches `out/`. `python -m editor.colab_gpu usage | sessions | sweep` —
@@ -211,23 +221,19 @@ especially for T4 and L4" and "i cant weight an hour just to preview one minute"
     of busy), then renews the lease when it ends. This covers a cloud container that disappears: nothing on the user's
     account stays billed.
 
-
   A reused machine's job folder is cleared before each job. `python -m editor.colab_gpu warm` lists warm machines.
   `CLAUDE_COLAB_WARM_S` changes the window (tests only).
-- **GPU choice** (`POLICIES`, measured 2026-12-01): a T4 did the 15 s finish job in 11.5 s, an L4 (2.33 units/h) in
-  8.9 s, so for builds either is right and the first that comes is taken. Balance on 2026-12-03: 650.7 units.
+- **GPU choice** (`POLICIES`): for builds a T4 and an L4 are both right (History), so the first that comes is taken.
 - **Three machines at once** (the user: "you decide the best"): a build asks with two of the slots; splitting one build
   pays for 1080p finals and model batches, not drafts (backlog `workflow.parallel-machines`, before the first final).
 - **Machine**: L4 runtime = 12 vCPUs, 52 GB RAM, NVENC (h264/hevc/av1), torch 2.14 (CUDA), OpenCV 4.14 preinstalled.
 - **Drive on a Colab machine** without a sign-in link: `run_job(..., drive=True)` hands the job a short-lived Drive token
-  (about an hour) from the driving machine and `colab/drive_io.py` (`get`, `put`, `ls`) uses it. Measured 2026-12-01:
-  a 171 MB file came down in 3.6 s (48 MB/s), far faster than `colab upload` from a cloud session, so large inputs go
-  Drive → Colab directly. `colab drivemount` is not used: it asks for the user's consent in a browser on every new
-  machine. Same Drive rules as everywhere (read input, write the output folder).
+  (about an hour) from the driving machine and `colab/drive_io.py` (`get`, `put`, `ls`) uses it: ~48 MB/s, far faster
+  than `colab upload` from a cloud session, so large inputs go Drive → Colab directly. `colab drivemount` is not used
+  (a browser consent on every new machine). Same Drive rules as everywhere (read input, write the output folder).
 - **Plain runtime**: `gpu((('CPU',), 5))` for I/O-only jobs (download, transcode); ready in 4–10 s.
-- **Big job packages go through Drive** (`colab_gpu.BIG_MB`, 30 MB): Colab's upload refused an 81 MB package (HTTP 500,
-  2026-12-02); the package goes to the bridge's transfer folder, the machine fetches it (40 MB in 0.8 s), the copy is
-  deleted. One `colab exec` stalled once: the fetch retries.
+- **Big job packages go through Drive** (`colab_gpu.BIG_MB`, 30 MB; Colab's upload refused 81 MB): the package goes to
+  the bridge's transfer folder, the machine fetches it, the copy is deleted; the fetch retries.
 - **Picture builds**: `python -m editor.plates <spec> --draft --gpu` (below, Rendering). Each new open-source tool gets
   a script under `colab/` and a library entry (`AGENTS.md` → extending the toolbox).
 
@@ -319,10 +325,8 @@ When the session *is* Antigravity, do the same work directly; nothing in this re
   `upload_file` / `download_file`.
 - Not usable: an API key saved as a proxy network secret (Lightning wants it exchanged for a token first; sent as a
   header it gets 401). SSH (port 22 is not proxied).
-- 2026-12-01: Lightning's platform was in an **API lockdown** (`/v1/config` → `apiLockdown: true`). Studio commands
-  were refused ("Studio command access refused", 403); sandboxes, jobs, SSH and file transfer were closed. Status and
-  start/stop as API calls were not verified. Check `~/.lightning/lockdown_flags.json` after any CLI call before
-  debugging further.
+- Lightning can lock its API (History, 2026-12-01): check `~/.lightning/lockdown_flags.json` after any CLI call
+  before debugging further.
 - Claude Code on the Studio plus `claude remote-control` is another route. It is independent of Lightning's API, but
   the user's sign-in there failed twice (the localhost callback, then the paste prompt).
 
@@ -347,19 +351,14 @@ set up without the user; the user then switched the permission mode and approved
 - **Setup on a Studio** (the user pastes one line in its terminal, then the code Google shows):
   `cd /teamspace/studios/this_studio 2>/dev/null || cd ~; export CLOUDSDK_CONFIG=$PWD/.gcloud; [ -x google-cloud-sdk/bin/gcloud ] || (curl -sSL https://sdk.cloud.google.com | bash -s -- --disable-prompts --install-dir=$PWD >/dev/null 2>&1); google-cloud-sdk/bin/gcloud auth login --enable-gdrive-access --no-launch-browser && curl -sfo studio_bridge.py -H "Authorization: Bearer $(google-cloud-sdk/bin/gcloud auth print-access-token)" "https://www.googleapis.com/drive/v3/files/<studio.json → bridge.script>?alt=media" && python3 studio_bridge.py install`
 - After changing `bridge/studio_bridge.py`: `put` the new file, copy it over `studio_bridge.py`, then run
-  `python3 "$BRIDGE" restart` through the bridge (detached; see the 2026-12-01 evening note below).
+  `python3 "$BRIDGE" restart` through the bridge (detached; it matches the loop by exact argv). Never
+  `pkill -f 'studio_bridge.py run'` from a bridge command: the command's own shell matches and dies first.
 - **Live on claudeArm since 2026-12-01**: HOME = `/teamspace/studios/this_studio` (persistent, 369 GB disk), 4 cores,
   15 GB RAM, conda Python 3.14 (persistent), node 22, git. Installed for the agent: yt-dlp (pip, persistent), ffmpeg
   (apt; `on_start.sh` reinstalls it if a restart drops it). YouTube and Wikimedia downloads work from there (Wikimedia
   wants a descriptive User-Agent: `TarikDanteStudio/1.0 (documentary research; low volume)`). Lightning's own
   `on_start.sh` template confirms it runs on every Studio start. Work files go under `work/`.
-
-- 2026-12-01 (evening): the loop sat on Drive 401s for 20 minutes (gcloud handed out a token close to expiry and the
-  bridge cached it for 25 min). Fixed: on a 401 it fetches a fresh token and retries. A Studio stop/start brought the
-  bridge back by itself (on_start.sh), ffmpeg included. To update the bridge: `put` the new file, copy it over
-  `studio_bridge.py`, then `python3 "$BRIDGE" restart` (detached; it matches the loop by exact argv). Never
-  `pkill -f 'studio_bridge.py run'` from a bridge command: the command's own shell matches and dies first (that took
-  the bridge down once; the user had to open a terminal).
+  On a Drive 401 the bridge fetches a fresh token and retries; a Studio stop/start brings it back by itself.
 - Lightning's terminal is **zsh**: the bridge's start hook goes into `.zshrc` too (`python3 "$BRIDGE" hooks`). Opening a
   terminal before that fix did not start it; a Studio stop/start always does (on_start.sh), and the agent can do that
   itself: `Studio(name='claudeArm', teamspace='training-optimization-project', org=<user>-org)` (the teamspace belongs
@@ -400,6 +399,17 @@ Drive (≈5 TB) is the store; the machine holds only what the current step needs
 
 ## History
 Records, not instructions: measurements and tests that the rules above came from.
+
+- **Colab, 2026-12-01 to 03**: a T4 did the 15 s finish job in 11.5 s, an L4 (2.33 units/h) in 8.9 s; Drive → Colab:
+  171 MB in 3.6 s (48 MB/s); a big package through Drive: 40 MB in 0.8 s (Colab's upload gave HTTP 500 on 81 MB,
+  2026-12-02; one `colab exec` stalled once). Asking side by side, 2026-12-03: both refused twice, a T4 on the third
+  try (1 min 35 s); in a build, ready on the second. The start check: a long job seen running at 10 s, one that never
+  began caught in 19 s. Balance on 2026-12-03: 650.7 units.
+- **Lightning API lockdown, 2026-12-01** (`/v1/config` → `apiLockdown: true`): Studio commands refused (403);
+  sandboxes, jobs, SSH and file transfer closed; status and start/stop kept working.
+- **Bridge, 2026-12-01 evening**: the loop sat on Drive 401s for 20 minutes (gcloud handed out a token close to expiry
+  and the bridge cached it for 25 min); a `pkill -f` from a bridge command once took the bridge down (the user had to
+  open a terminal).
 
 - **Warm window, tested 2026-12-02** on a plain runtime (T4 and L4 refused for over 3 minutes that day): a warm
   reuse was ready in 2.9 s against 9.7 s new; the reaper stopped the machine at the end of the window; with the

@@ -682,8 +682,8 @@
    "when": "video round 9 retro (2026-12-03)",
    "what": "SHARP's 2.6 GB checkpoint downloads from Apple's CDN on every fresh machine: 47 s on a T4, 136 s on an L4."
   },
-  "idea": "Keep sharp_2572gikvuh.pt in Studio/library/models and send it with the job (Drive to Colab measured 48 MB/s), or a warm machine kept for a batch of stills.",
-  "gain": "About 1-2 min per SHARP job.",
+  "idea": "Keep sharp_2572gikvuh.pt as a toolcache item (python -m editor.toolcache, Studio/library/tools) and send it with the job: 2.6 GB at Drive's ~48 MB/s is ~55 s, so it beats the CDN on an L4 (136 s) but not on a T4 (47 s): measure both before keeping it.",
+  "gain": "About 1 min per SHARP job on an L4; none on a T4.",
   "impact": 2,
   "freq": 2,
   "cost": "S",
