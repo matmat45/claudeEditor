@@ -172,6 +172,8 @@ voice session is the picture stage's own input.
   in this case it feels just a bit off" (lesson 54). Not a lifelong ban ("I dont mean i will never use classic
   scores"); the default for these topics is a modern palette. Clarified the same day: "maybe in future a topic or
   specific scene or segment in a project will call for it. the idea is the overall quality."
+- **Everything ready, nothing confusing** (video round 7, 2026-12-03): "you should always make sure everything is ready
+  for me. you confused me" (a preview spliced into a compressed copy felt off; lesson 56). Ask for sign-ins first.
 - **Stills do not show a move** (video round 6, 2026-12-03): "about the ma-indar, i cant judge with stills". Motion
   ideas go to the desk in motion; stills only for a look (the map A/B worked as stills: they picked one).
 - **Names in the script are the user's call** (2026-12-03): "its نصيف not ناصف. cause also other outlets use نصيف, and

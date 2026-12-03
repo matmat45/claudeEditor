@@ -11,6 +11,9 @@ Before building: `python -m editor improve --for <build|type|score|qa>`. Take at
 (`docs/improve.md` → triage); one experiment per round.
 
 ## Publish a round
+0. Build from the sources through the real pipeline (`python -m editor.plates`), never by splicing into a desk copy or
+   another compressed render (lesson 56). If a sign-in is missing (Drive, Colab), ask for it before building. Say in
+   the round's asks anything that limits what the user sees or hears.
 1. Write `projects/<p>/rounds/video/roundK.json` (desk_title, round {title, asks (3 short asks: what to watch for, always
    including "check the spots from the previous notes"), locked}, tracks, shots, scenes, words, tests). Blind-test key
    → `rounds/video/roundK_key.json`.

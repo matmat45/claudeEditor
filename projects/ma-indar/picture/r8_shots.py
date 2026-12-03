@@ -1,7 +1,8 @@
 """Ma-Indar picture r8: the four shots the round 5 notes and the round 6 answers changed, in motion (video desk round 7).
 
     python projects/ma-indar/picture/r8_shots.py [alert nassif platforms end] [--w 960]
-    python projects/ma-indar/picture/r8_shots.py splice      # into the r7 minute → .cache/r8/minute_r8_draft.mp4
+    The shots go into the minute as plates of the spec (`python -m editor.plates`), never spliced into a desk copy
+    (lesson 56: the round 7 preview was, and felt off).
 
 The map language is the atlas relief look (the user's blind pick, round 6, option 2). Times are the minute's (s).
 - alert (5.55-14.2): the alert's outline traced by light over Morocco, its surface swept in right to left (the way Arabic
@@ -12,7 +13,7 @@ The map language is the atlas relief look (the user's blind pick, round 6, optio
 - platforms (64.85-69.4): Morocco in the same look; on "12 منصة إغاثة جهوية" one light per region, north to south,
   at the regional capital (only Ameur, Salé, is a published site: there the light sits on it, labelled سلا).
 - end (78.3-81.72): the alert drawn again over Morocco on "كيفاش توصل الإنذار", held to the minute's last frame.
-Sound in the splice: the r7 mix with its alert tone removed (853 + 960 Hz notched, 5.9-7.6 s): the user, round 6.
+Sound: no alert tone (the user, round 6); the spec's sfx entry is removed, not notched out of a mix.
 """
 import math, subprocess, sys
 from multiprocessing import Pool
@@ -273,42 +274,10 @@ def render(shot, Wd=960, procs=4):
     return out
 
 
-def splice(src, out):
-    """the r7 minute (desk copy) with the new shots in place, and the alert tone notched out of its mix"""
-    pr = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', str(src)],
-                        capture_output=True, text=True, check=True).stdout.strip().split(',')
-    Wd, Hd = int(pr[0]), int(pr[1]); fsz = Wd * Hd * 3
-    new = {}
-    for shot in SHOTS:
-        ks = frames_of(shot)
-        rd = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(OUT / f'{shot}.mp4'), '-vf', f'scale={Wd}:{Hd}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
-                            capture_output=True, check=True).stdout
-        for i, k in enumerate(ks):
-            new[k] = rd[i * fsz:(i + 1) * fsz] if (i + 1) * fsz <= len(rd) else None
-    rd = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', str(src), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
-    notch = ','.join(f'bandreject=f={f}:width_type=h:w=60' for f in (853, 960, 853, 960, 1706, 1920))
-    af = (f"[1:a]asplit=2[x][y];[x]atrim=0:5.9,asetpts=PTS-STARTPTS[a0];[y]atrim=5.9,asetpts=PTS-STARTPTS,asplit=2[m][z];"
-          f"[m]atrim=0:1.7,asetpts=PTS-STARTPTS,{notch}[a1];[z]atrim=1.7,asetpts=PTS-STARTPTS[a2];[a0][a1][a2]concat=n=3:v=0:a=1[a]")
-    wr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{Wd}x{Hd}', '-r', str(FPS), '-i', '-',
-                           '-i', str(src), '-filter_complex', af, '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-crf', '16',
-                           '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', str(out)], stdin=subprocess.PIPE)
-    k = 0
-    while True:
-        b = rd.stdout.read(fsz)
-        if len(b) < fsz:
-            break
-        wr.stdin.write(new.get(k) or b); k += 1
-    wr.stdin.close(); wr.wait(); rd.wait()
-    print('spliced', k, 'frames →', out)
-
-
 if __name__ == '__main__':
     argv = sys.argv[1:]; Wd = 960
     if '--w' in argv:
         i = argv.index('--w'); Wd = int(argv[i + 1]); del argv[i:i + 2]
     args = argv
-    if args[:1] == ['splice']:
-        splice(Path(args[1]), OUT / 'minute_r8_draft.mp4')
-    else:
-        for shot in (args or list(SHOTS)):
-            render(shot, Wd)
+    for shot in (args or list(SHOTS)):
+        render(shot, Wd)

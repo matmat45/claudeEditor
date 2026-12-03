@@ -75,8 +75,8 @@
   }
  },
  "status": {
-  "stage": "picture: round 7 on the video desk (the r7 minute with the alert, the maps and Nassif rebuilt in motion, atlas look), waiting for the user's notes",
-  "next": "Read round 7 (skill video-review-round). Shots: picture/r8_shots.py (renders here on the CPU, ~5 min; `splice` puts them into a minute). Then: a new score with a modern palette for the opening (Studio), the whole minute rebuilt in the plates pipeline with these shots (needs Drive and Colab sign-ins), 1080p once approved. The voice says 'والي'; the user keeps نصيف.",
+  "stage": "picture: round 7 felt off (spliced into a compressed copy, lesson 56); rebuilding the minute properly",
+  "next": "Sign in Drive (and Colab) in this session, put the four r8 shots (picture/r8_shots.py renders) into the plates spec as plates (minute_r8.json: no alert-tone sfx), build the whole minute with `python -m editor.plates --draft --gpu`, publish round 8 with the limits said plainly. Then the modern score.",
   "updated": "2026-12-03"
  },
  "archive": {
