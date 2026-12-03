@@ -293,12 +293,12 @@ the brain tidy, and each one has an automatic check:
 - **Everything has one home**, listed in the brain's index: nothing is left where no one will find it.
 - **One current way to do each job.** When a better way arrives, the old one is retired in the same step. It stays in
   the history, so nothing is lost, but no one can pick it by mistake.
-- **What the brain must read stays short.** Each working document has a size limit; history is kept below that part,
-  out of the way. Your profile, for example, went from 293 lines to read to 70, with nothing deleted.
+- **What the brain must read stays short.** Each working document has a size limit; history is kept below it and
+  looked up only when needed. Your profile went from 293 lines to read to 70, with nothing deleted.
 - **Each fact is written once.** Everything else points to it, so no two copies can disagree.
 - **Nothing lives only in a chat.** What you say, ask or decide is written into the brain before a change is saved.
 
-Every change passes these checks, and each deep review measures the brain: it grows in ability, not in clutter.
+Every change passes these checks; each deep review measures and distils the brain: it grows in ability, not clutter.
 
 ---
 
