@@ -150,7 +150,9 @@ had no desk, so there is now `desk serve`. Proactive ideas live in `docs/improve
 
 ### Making or changing a skill
 The method is Anthropic's skill-creator (Apache-2.0), pinned in `library/skills/skill-creator/` so every agent uses the
-same version (Claude Code may also have it installed; Antigravity has no official one). Follow its SKILL.md, adapted:
+same version. Claude Code may also have it installed. For Antigravity no official skill creator was found (2026-12-03:
+Google's codelab on writing skills by hand, and community ones): check its skills list, and keep this method either
+way. Follow its SKILL.md, adapted:
 - **Intent from the conversation.** The user's words are the spec: quote them in the skill as its reason. Ask the user
   only what needs their taste or decision, never to review test files.
 - **Description**: what it does and when, a little pushy (skills tend to under-trigger), with at least one of the
