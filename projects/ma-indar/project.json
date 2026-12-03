@@ -80,8 +80,8 @@
   }
  },
  "status": {
-  "stage": "picture + sound: round 11 published (r7's score re-spotted to the story, score/ma_indar_r11.py; track 2 = the earlier score for comparison); the picture is r9a",
-  "next": "First `python -m editor ready ma-indar`. Read the round 11 desk (skill video-review-round): apply the notes to score/ma_indar_r11.py (one pass, objective checks, `editor.plates picture/minute_r11.json --draft --reuse-picture minute_r9a.json`); 1080p once picture and score are approved.",
+  "stage": "picture + sound: round 12 published (a new score in the genre the user picked, the investigative pulse: score/ma_indar_r12.py); the picture is r9a",
+  "next": "First `python -m editor ready ma-indar`. Read the round 12 desk (skill video-review-round): apply the notes to score/ma_indar_r12.py (one pass, objective checks, `editor.plates picture/minute_r12.json --draft --reuse-picture minute_r9a.json`); 1080p once picture and score are approved.",
   "updated": "2026-12-03"
  },
  "archive": {

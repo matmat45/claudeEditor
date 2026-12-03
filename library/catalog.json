@@ -1061,5 +1061,26 @@
     "how": "the opening minute, round 10, two palettes blind"
    }
   ]
+ },
+ {
+  "id": "technique.investigative-pulse",
+  "name": "The investigative pulse (a documentary score genre)",
+  "kind": "technique",
+  "domain": "sound",
+  "status": "trial",
+  "channels": [
+   "tarik-dante"
+  ],
+  "what": "a score that works as a clock: a plucked eighth-note ostinato (kalimba, mbira interlocking a sixteenth later), pizzicato bass, a muted frame drum as heartbeat, shaker; a 4-chord loop whose colour changes per scene; density follows the story sheet; the pulse stops only where the story earns it (the quake) and restarts on the realisation; low hits and reversed swells at the turns",
+  "where": "score/ma_indar_r12.py, score/sampler.py (folder); docs/sound/scoring-in-code.md",
+  "licence": "own code; VCSL CC0, VSCO 2 CE CC0, Salamander CC BY 3.0",
+  "avoid": "",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "video r12 (picked by the user as the genre, 2026-12-03)",
+    "result": "waiting for the desk"
+   }
+  ]
  }
 ]

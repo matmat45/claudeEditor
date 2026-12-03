@@ -520,6 +520,25 @@
    "used_in": [
     "read 2026-12-03: the guide (agy-customizations, docs/skills.md, docs/rules.md) on the Studio"
    ]
+  },
+  {
+   "id": "vcsl",
+   "name": "Versilian Community Sample Library (VCSL)",
+   "url": "https://github.com/sgossner/VCSL",
+   "kinds": [
+    "instrument-samples"
+   ],
+   "licence": "CC0",
+   "attribution": "credit requested",
+   "commercial_ok": "yes",
+   "access": "python -m score.libs (sparse checkout of the folders the scores use)",
+   "quality": "world and percussion one-shots, named by note; no SFZ maps for the folders we use",
+   "best_for": "plucked ostinatos (kalimba, mbira), hand drums, shakers, concert bass drum",
+   "avoid": "",
+   "status": "trial",
+   "used_in": [
+    "ma-indar: r12 score"
+   ]
   }
  ]
 }

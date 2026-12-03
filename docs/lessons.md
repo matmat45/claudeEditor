@@ -379,3 +379,11 @@ music work. 28 onwards: picture, desks and tooling.
     the direction). → A cue starts from a story spotting sheet: for each scene, what we see, what the narrator says,
     what the viewer should feel, and what the music does (enters, holds, lifts, turns, steps back). The music is
     written from that sheet; the sound world is chosen per scene to serve it, never swapped in wholesale.
+63. **"The previous one was better" read as "do more of the previous one"** (found 2026-12-03, video round 11). After
+    round 10 was rejected, round 11 reworked r7's score scene by scene instead of writing anything new. The user: "i
+    expected you to make something new, q new more fitting genre, I didn't expect you to just recycle the older one
+    because I just said that its better than the bad stuff you created earlier". A comparison between two rejected
+    things is not an approval (lesson 25 a third time). → After a rejection, the next version is new work aimed at what
+    the user asked for in the first place; an earlier version is a base only when the user says so. When the direction
+    itself is open (a genre, a channel's sound), the user picks it at the fork, in one question, before the build
+    (round 12: the investigative pulse, picked over a modern Moroccan palette).

@@ -50,15 +50,15 @@ provisional until a Tarik Dante video confirms it.
 4. **Sound**: designed with the picture. Premium and modern; thinking music under information, feeling music only where
    earned; no constant bed, no drone, no frantic stops; sound candy at turns (`docs/sound/score-attempts-2026.md`;
    spotting: `docs/sound/scoring-in-code.md`).
+   - **Genre** (the user's pick, 2026-12-03, provisional): the investigative pulse (`docs/sound/scoring-in-code.md`).
    - **Every sound but the narrator ducks under the voice.** Each plate's own sound is used (J/L). Rooms and beds are
      quiet and low-passed.
    - **Scores are composed in code to the picture** (round 4, the user: "you try composing yourself with code ...
      without ai generation music for now ... a premium way must exist"). Stock tracks are retired: "it does not offer
      freedom for a true contextual premium experience. it feels off and abrubt".
-   - **The palette serves the overall quality, chosen per topic and scene, not by genre** (2026-12-03: "i dont mean i
-     will never use classic stuff ... the idea is the overall quality"). Strings and grand piano felt "too classic ... a
-     bit off" twice here (audio r12, video r7) → a modern palette for Ma-Indar: felt or processed piano, textured
-     strings, pulses, sound design from recordings. A classical colour where a scene calls for it, the brief says why.
+   - **The palette serves the overall quality and the story** (2026-12-03: "the idea is the overall quality"): strings
+     and grand piano "too classic" twice; processed timbres on an old score "not contextual" (r10); a classical colour
+     only where a scene calls for it, the brief says why.
    - **No sound that announces itself unless the script does** (2026-12-03): no alert tone the narration never
      introduces ("distracting", "annoy the viewer"); designed sound under the moment, ducked, carries it.
 5. **Structure**: from the script (the user writes it with a listener map).
@@ -85,6 +85,8 @@ Records, not instructions.
    the type, the remastered alert's words, the pacing of the minute.
    2026-12-03 r10: two modern palettes on r7's composition, both rejected: "its bad, even the previous one was
    better. its not contextual at all, it didnt match the story, the visuals vibe" (lesson 62).
+   2026-12-03 r11: r7 re-spotted, rejected as recycled ("i expected you to make something new, q new more fitting
+   genre"); the user picked the investigative pulse for round 12.
    2026-12-02 audit: this bible had fallen two rounds behind the project; `python -m editor selftest` now flags that.
    2026-12-03 r8 stills (desk round 6): two relief-map looks (blind), the alert drawn by light, Nassif shown.
    2026-12-03 r8 desk note (Nassif at 0:59, one image warped by a small depth model): "double hands and double head ...
