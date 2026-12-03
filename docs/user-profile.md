@@ -41,7 +41,8 @@ staying on top. Channel taste belongs in the channel bible (`channels/`), not he
 - They value iteration speed: drafts, GPUs, machines stopped after jobs. They offer access readily ("ask me anytime if
   you need antigravity cli access or colab. or need api key"). Make everything ready at the start of a chat, all
   sign-ins at once (2026-12-03: "you should always make sure everything is ready for me"), and keep Colab working for
-  them: "i cant weight an hour just to preview one minute" (lesson 57).
+  them: "i cant weight an hour just to preview one minute" (lesson 57). Their eyes point, the brain focuses there: no
+  frame-by-frame checking ("my role is to pinpoint if anything my eyes sees feel off"); the best tool for the result.
 - A question about how the brain works is answered in chat **and** in `GUIDE.md`, in the same change (lesson 48).
 - Don't shield them from small annoyances (an email, a notification): say it once, in a line, and act. Keep caution
   for their work, their accounts and their privacy ("you are a bit overblown here, I can just ignore the emails").
@@ -377,6 +378,33 @@ voice session is the picture stage's own input.
   57: `python -m editor ready` first, all links at once; builds ask for T4 and L4 side by side and race this machine's
   CPU (2½ min a minute of draft); a stuck job is caught in a minute; each round says how it was made; three machines
   for one build only where it pays (finals). GUIDE §2, §4, §8.
+- **The Studio in the start-of-chat check** (asked 2026-12-03): "so now it will make sure everything is ready including
+  studio since its a Claude unique thing that is necessary when for example machine gets blocked to download something
+  or using antigravity capabilities...etc I believe you know what I am taking about?" → `ready` asks Lightning's
+  sign-in with the others, starts a stopped Studio in the background, and `ready --studio` checks its bridge and
+  Antigravity (tested: up after 88 s, Antigravity signed in). GUIDE §2.
+- **Frame-by-frame checking** (asked 2026-12-03): "how it spends time in rechecking frames even for fine details, that
+  is inefficient, checking frame by frame again and again is slow and burns quota, most AI models can one shot stuff
+  like that, even at lower that "high" effort, it should have a more efficient iteration process for this, not checking
+  every single pixel and making sure its pixel perfect. the AI vision is not that perfect, cause sometimes it get stuck,
+  or even make a good result bad. that why the desk for, my role is to pinpoint if anything my eyes sees feel off so it
+  can focus on it. a pixel perfect long iterations might be more useful in reverse engineering a look or sound in
+  practice drills from example." → `python -m editor qc` and one contact sheet (lesson 59). GUIDE §4.
+- **A desk that loads everything first** (asked 2026-12-03): "it does have now to download video to review, the entirety
+  of it. right now its 70+ mb for just about a min, imagine how annoying that would be when I continue adding the rest,
+  and having to wait for entire thing to start my review. you see the problem?" → the desk streams (lesson 58). GUIDE §4.
+- **Best tools, kept for every video** (asked 2026-12-03): "will also chose the best tools and decide to use what in
+  colab, I mean the depth map it used to create 2.5D for nassif image gave bad result. I am not talking just about depth
+  map tool obviously, I am talking about any possible tool. so methods and pipelines that produce best results can be
+  saved and reused in any project and for any project/video" → choose by the result (AGENTS.md), library cards with
+  `avoid`, backlog `picture.layered-2p5d`. GUIDE §9.
+- **Ready anywhere; old chats; deep review with chat records** (asked 2026-12-03): "is everything ready now, I can use
+  the brain anywhere in claude and also pure antigravity.? can I delete the chat I already started and open a new one and
+  type "check the desk" with a peace of mind?"; "Can I also keep our conversation and comeback later after a video or two
+  to review records of chats ... or I should use deep review? ... should deep review have latest chat records also from
+  any agent? deep review can be gemini 4 carbon at highest effort or opus 5.5 at max efforet or any newer smarter model
+  I gain access to." → yes; the deep review reads the chat records of any agent, at any top model's highest setting.
+  GUIDE §7.
 
 ### Picture side: goals
 - A brain that persists across sessions and agents: "since the env is temporary, I connected a repo so I can continue

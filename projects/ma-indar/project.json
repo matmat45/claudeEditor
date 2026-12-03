@@ -81,7 +81,7 @@
  },
  "status": {
   "stage": "picture: round 8 on the video desk (the minute rebuilt from the originals with the alert, the atlas maps and Nassif in motion), waiting for the user's notes",
-  "next": "First `python -m editor ready ma-indar` (sign-in links in the first reply). Then read round 8 (skill video-review-round). Then the modern-palette score for the opening (Studio), 1080p once the picture is approved. Spec: picture/minute_r8.json (shots from picture/r8_shots.py, kept in Drive). The voice says 'والي'; the user keeps نصيف.",
+  "next": "First `python -m editor ready ma-indar` (sign-in links in the first reply). Then read round 8 (skill video-review-round; the desk now streams). Already said in chat: Nassif's 2.5D 'gave bad result' -> round 9 rebuilds that shot as a layered 2.5D (backlog picture.layered-2p5d). Then the modern-palette score for the opening (Studio), 1080p once the picture is approved. Spec: picture/minute_r8.json. The voice says 'والي'; the user keeps نصيف.",
   "updated": "2026-12-03"
  },
  "archive": {

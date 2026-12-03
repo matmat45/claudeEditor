@@ -15,6 +15,12 @@ miss.
 
    Fix what it finds, or note why not.
 3. **Read what happened since the last review**:
+   - **the chat records** of every working chat since then, from any agent (the user, 2026-12-03: "should deep review
+     have latest chat records also from any agent?"). Claude: `list_sessions` (mine), then per session `list_events`
+     with kinds `result` (each turn's answer, with its user message ids for `get_event`); the event times show the
+     waits. Antigravity keeps its conversations on the machine it ran on (its built-in `conversations` skill); from
+     elsewhere, ask the user to drop an export in the Drive inbox. Look for the user's frustration or confusion, asks
+     repeated, long waits, workarounds, rules skipped: each becomes a fix and a check (as lessons 56–59 did);
    - each project's rounds and notes (verbatim), README history, `docs/lessons.md`;
    - `improve/ledger.jsonl` (are we faster?) and `improve/backlog.json`;
    - "For the next deep review" in `docs/health.md`.

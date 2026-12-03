@@ -801,7 +801,7 @@ function renderRound(){ if (!S.cfg) return; const R=S.cfg.round; $('roundInfo').
     el('li',{text:'Rate each shot: “Feels right” keeps it, “Too long” means it drags and Claude shortens it, “Too short” means it needs more time, “Wrong visual” means the picture should change. Add a note if you have something specific in mind.'}),
     el('li',{text:'Notes, marks and ratings save as you make them. Claude reads them directly and sees your marks drawn on the full-quality frame, so when you are done just say so in chat. Replies show up under your notes.'}),
     el('li',{text:'Keys: Space play/pause · , . one frame · ← → 5 s (Shift 1 s) · R replay 3 s · + − zoom · N new note · V B O A P I tools · Ctrl/⌘ Z undo a mark · F full screen.'}),
-    el('li',{text:'This page plays a small preview (480p). The full-quality render stays in your Drive.'})))); }
+    el('li',{text:'This page streams a preview of the render: it starts at once and a jump loads only that part. The full-quality render stays in your Drive.'})))); }
 
 /* ---------- tabs ---------- */
 function switchTab(t){ for (const b of document.querySelectorAll('.tabs [data-tab]')) b.setAttribute('aria-selected',String(b.dataset.tab===t));
@@ -829,7 +829,54 @@ let trackTok=0;
 function renderTrackBar(){ const T=S.cfg.tracks, bar=$('trackBar'); bar.hidden=T.length<2; if (T.length<2) return;
   bar.replaceChildren(...T.map(tr=>el('button',{'aria-pressed':String(tr.id===S.track.id),title:tr.label,onclick:()=>{ if (tr.id!==S.track.id) loadTrack(tr,true); }},tr.short||tr.label))); }
 function progress(got,total){ $('loadMsg').textContent=`Loading the video… ${(got/1e6).toFixed(1)} of ${(total/1e6).toFixed(1)} MB`; $('loadBar').style.width=Math.min(100,got/total*100).toFixed(1)+'%'; }
+/* The streamed preview (2026-12-03: the user waited for all 72.7 MB of round 8 before it would start). The video is in
+   4 s segments (editor/media.py → stream): Media Source plays as soon as the first one is in, a seek loads its own
+   segment first, and a long video keeps only about two minutes behind the playhead. A browser without Media Source
+   (iPhones before iOS 17.1) loads the whole file, as before. */
+const AHEAD=90, BEHIND=120, LONG=240;
+function streamURL(tr,tok){ const M=tr.video&&tr.video.mse, MS=window.ManagedMediaSource||window.MediaSource;
+  if (!M||!MS||!MS.isTypeSupported||!MS.isTypeSupported(M.mime)) return null;
+  if (S.stream) S.stream.dead=true;
+  const ms=new MS(), st={tok,ms,M,tr,sb:null,busy:false,dead:false};
+  if (window.ManagedMediaSource&&ms instanceof window.ManagedMediaSource) vid.disableRemotePlayback=true;
+  S.stream=st;
+  ms.addEventListener('sourceopen',async()=>{ if (st.sb||st.dead) return;
+    try { st.sb=ms.addSourceBuffer(M.mime); st.sb.mode='segments'; ms.duration=tr.duration;
+      await sbDo(st,()=>st.sb.appendBuffer(st.init||new Uint8Array(0))); pump(st); }
+    catch(e){ console.warn('stream',e); $('loadMsg').textContent='The video didn’t load. Reload the page; if it keeps happening, tell Claude in chat.'; } },{once:true});
+  return fetch(M.init).then(r=>{ if (!r.ok) throw new Error('HTTP '+r.status); return r.arrayBuffer(); }).then(b=>{ st.init=b; return URL.createObjectURL(ms); }); }
+function sbDo(st,op){ return new Promise((res,rej)=>{ const sb=st.sb; const done=()=>{ sb.removeEventListener('updateend',done); sb.removeEventListener('error',bad); res(); };
+  const bad=()=>{ sb.removeEventListener('updateend',done); sb.removeEventListener('error',bad); rej(new Error('append failed')); };
+  sb.addEventListener('updateend',done); sb.addEventListener('error',bad); try{ op(); }catch(e){ sb.removeEventListener('updateend',done); sb.removeEventListener('error',bad); rej(e); } }); }
+function buffered(st,t){ const b=st.sb?st.sb.buffered:null; if (!b) return false; for (let i=0;i<b.length;i++) if (t>=b.start(i)-0.01&&t<b.end(i)-0.01) return true; return false; }
+function nextSeg(st){ const segs=st.M.segs, t=S.pendingSeek!=null?S.pendingSeek:vid.currentTime;
+  let i=segs.findIndex(x=>t<x[1]+x[2]); if (i<0) i=segs.length-1;
+  for (let k=i;k<segs.length&&segs[k][1]<t+AHEAD;k++) if (!buffered(st,segs[k][1]+segs[k][2]/2)) return k;
+  if (st.tr.duration<=LONG) for (let k=0;k<segs.length;k++) if (!buffered(st,segs[k][1]+segs[k][2]/2)) return k;   // short: fill it all
+  return -1; }
+async function pump(st){ if (st.busy||st.dead||!st.sb) return; st.busy=true;
+  try { for(;;){ if (st.dead||st.tok!==trackTok) return; const k=nextSeg(st); if (k<0) break;
+      st.cur=k; st.ctrl=new AbortController(); let b;
+      try { const r=await fetch(st.M.segs[k][0],{signal:st.ctrl.signal}); if (!r.ok) throw new Error('HTTP '+r.status+' for '+st.M.segs[k][0]); b=await r.arrayBuffer(); }
+      catch(e){ if (e.name==='AbortError') continue; throw e; }        // a jump elsewhere: fetch that part first
+      finally { st.ctrl=null; }
+      if (st.dead||st.tok!==trackTok) return;
+      try { await sbDo(st,()=>st.sb.appendBuffer(b)); }
+      catch(e){ await evict(st,10); await sbDo(st,()=>st.sb.appendBuffer(b)); }     // full: drop more behind, then again
+      if (st.tr.duration>LONG) await evict(st,BEHIND); }
+    const last=st.M.segs[st.M.segs.length-1];                     // the end is in: the video may end (and play on after a seek back)
+    if (st.ms.readyState==='open'&&!st.sb.updating&&(st.tr.duration<=LONG?st.M.segs.every(x=>buffered(st,x[1]+x[2]/2)):buffered(st,last[1]+last[2]/2))) try{ st.ms.endOfStream(); }catch(e){} }
+  catch(e){ console.warn('stream',e); }
+  finally { st.busy=false; } }
+async function evict(st,keep){ const t=vid.currentTime-keep; if (t>1&&st.sb.buffered.length&&st.sb.buffered.start(0)<t) await sbDo(st,()=>st.sb.remove(0,t)); }
+vid.addEventListener('seeking',()=>{ const st=S.stream; if (!st||st.dead) return; const k=nextSeg(st);
+  if (st.ctrl&&k>=0&&k!==st.cur) st.ctrl.abort(); pump(st); });
+for (const ev of ['timeupdate','play']) vid.addEventListener(ev,()=>{ if (S.stream&&!S.stream.dead) pump(S.stream); });
+vid.addEventListener('waiting',()=>{ if (S.stream&&!S.switching){ $('loadMsg').textContent='Loading this part…'; $('loadbox').hidden=false; } });
+for (const ev of ['canplay','playing','seeked']) vid.addEventListener(ev,()=>{ if (S.stream&&!S.switching) $('loadbox').hidden=true; });
 async function videoURL(tr){ if (tr.video&&tr.video.stream) return tr.video.stream;   // long sources stream (the server answers byte ranges)
+  const st=streamURL(tr,trackTok); if (st) return st;
+  if (S.stream) { S.stream.dead=true; S.stream=null; }
   if (S.blobs.has(tr.id)) return S.blobs.get(tr.id); const V=tr.video; const total=V.bytes||1; let got=0; const bufs=[];
   for (const p of V.parts){ const r=await fetch(p); if (!r.ok) throw new Error('HTTP '+r.status+' for '+p);
     if (r.body&&r.body.getReader){ const rd=r.body.getReader(); for(;;){ const {done,value}=await rd.read(); if (done) break; bufs.push(value); got+=value.length; progress(got,total); } }

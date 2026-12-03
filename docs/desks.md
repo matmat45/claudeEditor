@@ -81,7 +81,13 @@ gestures, words and data shapes where they apply.
    `peaks/<track>.json` + `_hi.json`, `tests/*.mp4`. It prints the file list to publish. Each track's video needs its
    build stamp (`<video>.build.json`, written by `editor.plates`) or a `made` line saying how it was made; either
    becomes the round's "How it was made" line on the desk (where it ran, from what, at what size), and a video with
-   neither is refused (lesson 56: a desk copy is never a source). A track's `crf` (default 23)
+   neither is refused (lesson 56: a desk copy is never a source). Each track **streams** (lesson 58): the preview is
+   cut in 4 s segments (`video/<track>_init.mp4` + `<track>_NNN.mp4`, `media.stream`), the page plays as soon as the
+   first is in (2.5 s at 20 Mbit/s for round 8, against about 30 s for the whole file), a jump loads its own segment
+   first, and a video over 4 min keeps about two minutes behind the playhead. Frames stay exact: no B-frames, and the
+   sound is shifted 21 ms so frame n starts at n / fps (tested frame by frame in Chromium). All of a round's versions
+   share 200 MB (an artifact version holds 256 MB): a longer round gets a lower bitrate by itself. A browser without
+   Media Source (iPhones before iOS 17.1) loads the whole file. A track's `crf` (default 23)
    sets the preview's quality and is part of its cache name; one publish carries at most 64 MB, so a bigger round goes
    up in two publishes (the later video parts first, then the page's `review.json` with the rest).
 3. Publish with the Artifact tool: `file_path` = `projects/<p>/.cache/video_desk/index.html`, `files` = every printed path

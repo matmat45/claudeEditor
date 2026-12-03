@@ -323,3 +323,23 @@ music work. 28 onwards: picture, desks and tooling.
     machine's file list. The kit carries on past a refused download, makes our own shots (`made_by`), and `kit --keep`
     puts what we made or fetched into Drive. Measured after: the one-minute draft in 2 min 46 s with a T4 refused once,
     2 min 28 s on a warm T4.
+58. **The desk made the user wait for the whole video before it played** (found 2026-12-03, the user's screenshot of
+    round 8: "Loading the video... 28.0 of 72.7 MB"; "imagine how annoying that would be when I continue adding the
+    rest, and having to wait for entire thing to start my review"). The page fetched every byte-split part, joined them
+    and only then played: about 30 s for one minute at 20 Mbit/s, and a whole video would not even fit an artifact.
+    → The desk streams (`media.stream`, `review-desk/video.html`): 4 s fragmented-MP4 segments in Media Source, playing
+    after the first (2.5 s), a jump loading its own segment first (1.8 s), memory kept bounded on long videos, and a
+    per-round byte budget. Two traps found on the way, both now in the code: a B-frame offset and AAC priming moved
+    every frame (by 2 frames, then by 21 ms: a parked desk showed the frame before), so there are no B-frames and the
+    sound is shifted instead; and artifacts serve files by extension, so segments are `.mp4`, not `.m4s` (a playlist,
+    `.m3u8`, cannot be published at all). Checked in the real artifact viewer, not only a local copy.
+59. **Checks done frame by frame, and a shortcut tool where the user would see it** (found 2026-12-03, the user after
+    rounds 7–8). The chat of those rounds re-checked frames over and over for fine detail: "slow and burns quota ... the
+    AI vision is not that perfect, cause sometimes it get stuck, or even make a good result bad. that why the desk for".
+    And Nassif's 2.5D used the smallest depth model on a CPU, one image warped: "the depth map it used to create 2.5D
+    for nassif image gave bad result", though the library already named the layered pipeline. → Before a desk round,
+    `python -m editor qc` (automatic checks, about 10 s) and one look at one contact sheet of what changed; frame-exact
+    looks only for the user's marks and in practice drills, where imitating a look pixel by pixel is the point. Tools
+    are chosen by the result (AGENTS.md → extending the toolbox): the best one the licence allows, on a GPU when it
+    needs one; each technique's library card records where it fails (`technique.photo-depth-parallax` → avoid people
+    close-up; backlog `picture.layered-2p5d`).

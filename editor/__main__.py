@@ -14,6 +14,7 @@
   desk serve|notes|reply <p> ...       the Review Desks without Claude's artifacts (editor/desk_local.py)
   practice new|study|compare|list ...  practice drills: learn a technique by imitating it (practice/README.md)
   ready [<p>] [--code drive=..|colab=..]   first command of a working chat: sign-in links, the project's files
+  qc <video> [--project p] [--spec s] [--changed a-b,..]   the check before a desk round: automatic, one contact sheet
   borrow fetch|screen|adopt|list|check|retire|validate ...   ready-made skills and tools, pinned and read before use (skill borrow)
   selftest [--quick] [--shape]         repo health: stale docs, broken paths, skills, privacy, shape (docs/health.md)
   checkpoint [--base origin/main]      the gate before every merge: selftest, docs to confirm, the closeout questions
@@ -35,6 +36,9 @@ def main():
     if sub == 'practice':                               # practice drills (editor/practice.py, practice/README.md)
         from . import practice
         return practice.main(sys.argv[2:])
+    if sub == 'qc':                                     # the cheap check before a desk round (editor/qc.py)
+        from . import qc
+        return sys.exit(qc.main(sys.argv[2:]))
     if sub == 'ready':                                  # the first command of a working chat (editor/ready.py)
         from . import ready
         return sys.exit(ready.main(sys.argv[2:]))

@@ -1,9 +1,10 @@
-"""Media helpers built on ffmpeg: probing, the 480p review preview, thumbnail sprites, waveform peaks, exact frames.
+"""Media helpers built on ffmpeg: probing, the review preview (streamed: `stream`), thumbnail sprites, waveform peaks,
+exact frames.
 
 Frame convention used everywhere (desk, notes, marks): frame n of a constant-frame-rate render starts at n / fps
 seconds from the first video frame. The desk parks a paused video at (n + 0.5) / fps so browsers show frame n.
 """
-import base64, json, math, os, shutil, subprocess, tempfile
+import base64, json, math, os, re, shutil, subprocess, tempfile
 from fractions import Fraction
 import numpy as np
 
@@ -43,18 +44,63 @@ def preview(src, dst, height=480, crf=23):
     return out
 
 
-def split(path, out_dir, stem, max_bytes=14_000_000):
-    """Byte-split a file into parts the artifact server accepts (≤ 15 MB per file). The desk fetches the parts in
-    order and joins them into one blob, so the split points need no alignment."""
+def stream(src, out_dir, stem, height=480, crf=23, seg_s=4, max_bytes=None):
+    """The desk's streamed preview (2026-12-03: the user waited for all 72.7 MB of round 8 before it could start):
+    fragmented MP4 cut in seg_s-second segments (<stem>_NNN.mp4) and an init segment, so the desk plays at once and
+    seeks without loading the rest. H.264 high WITHOUT B-frames: in a browser's Media Source a B-frame offset is not
+    undone by an edit list, so every frame would sit two frames late; without them frame n starts at n / fps exactly.
+    1 s keyframes (frame-accurate scrubbing), AAC 128k. `max_bytes` caps the bitrate so a whole round fits the
+    artifact (256 MB a version). Returns {mime, init, segs: [[file, t0, dur]], bytes, playlist}."""
+    info = probe(src)
+    vf = [f'scale=-2:{height}:flags=lanczos'] if info['h'] > height else ['scale=trunc(iw/2)*2:trunc(ih/2)*2']
+    g = max(1, round(info['fps']))
     os.makedirs(out_dir, exist_ok=True)
-    for f in os.listdir(out_dir):
-        if f.startswith(stem + '.p') and f.endswith('.mp4'):
+    for f in os.listdir(out_dir):                  # this track's earlier segments (and the old byte parts)
+        if re.fullmatch(re.escape(stem) + r'(_init\.mp4|_\d{3}\.(mp4|m4s)|\.m3u8|\.p\d+\.mp4)', f):
             os.remove(os.path.join(out_dir, f))
-    data = open(path, 'rb').read(); names = []
-    for i in range(0, len(data), max_bytes):
-        name = f'{stem}.p{i // max_bytes}.mp4'
-        open(os.path.join(out_dir, name), 'wb').write(data[i:i + max_bytes]); names.append(name)
-    return names, len(data)
+    rate = []
+    if max_bytes:
+        kbps = int(max_bytes * 8 / max(1.0, info['duration']) / 1000) - 160
+        rate = ['-maxrate', f'{max(600, kbps)}k', '-bufsize', f'{2 * max(600, kbps)}k']
+    # AAC's 1024-sample priming would make the segmenter start everything 21.3 ms late (measured: first video frame at
+    # 0.021 s, so a paused desk showed the frame before). The audio input is shifted by that much instead: video frame
+    # n starts at exactly n / fps, the sound plays 21 ms late (inaudible).
+    cmd = FF + ['-i', src] + (['-itsoffset', '0.021333', '-i', src] if info['has_audio'] else []) + [
+                '-map', '0:v:0', '-vf', ','.join(vf) + ',format=yuv420p',
+                '-c:v', 'libx264', '-preset', 'medium', '-crf', str(crf), '-profile:v', 'high', '-bf', '0', *rate,
+                '-g', str(g), '-keyint_min', str(g), '-sc_threshold', '0', '-fps_mode', 'passthrough']
+    if info['has_audio']:
+        cmd += ['-map', '1:a:0', '-c:a', 'aac', '-b:a', '128k', '-ac', '2', '-ar', '48000']
+    pl = os.path.join(out_dir, stem + '.m3u8')
+    subprocess.run(cmd + ['-f', 'hls', '-hls_time', str(seg_s), '-hls_playlist_type', 'vod', '-hls_segment_type', 'fmp4',
+                          '-hls_fmp4_init_filename', f'{stem}_init.mp4',
+                          '-hls_segment_filename', os.path.join(out_dir, f'{stem}_%03d.mp4'), pl], check=True)
+    # .mp4, not .m4s: artifacts (and the viewer) serve files by their extension, and .m4s is not one they serve
+    segs, t0, dur = [], 0.0, None
+    for line in open(pl).read().splitlines():
+        if line.startswith('#EXTINF:'):
+            dur = float(line[8:].split(',')[0])
+        elif line and not line.startswith('#') and dur is not None:
+            segs.append([line, round(t0, 4), round(dur, 4)]); t0 += dur; dur = None
+    head = os.path.join(out_dir, f'.{stem}_head.mp4')               # the init segment alone carries no level: probe init + seg 0
+    with open(head, 'wb') as o:
+        for f in (f'{stem}_init.mp4', segs[0][0]):
+            o.write(open(os.path.join(out_dir, f), 'rb').read())
+    v = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=profile,level',
+                                   '-of', 'json', head], capture_output=True, text=True, check=True).stdout)['streams'][0]
+    os.remove(head)
+    prof = {'High': 0x64, 'Main': 0x4d, 'Baseline': 0x42, 'Constrained Baseline': 0x42}.get(v.get('profile'), 0x64)
+    mime = f'video/mp4; codecs="avc1.{prof:02x}00{int(v.get("level", 30)):02x}' + (', mp4a.40.2"' if info['has_audio'] else '"')
+    size = os.path.getsize(os.path.join(out_dir, f'{stem}_init.mp4')) + sum(os.path.getsize(os.path.join(out_dir, s[0])) for s in segs)
+    return dict(mime=mime, init=f'{stem}_init.mp4', segs=segs, bytes=size, playlist=f'{stem}.m3u8')
+
+
+def joined(out_dir, st, dst):
+    """the streamed preview as one file (init + segments): a valid MP4 for thumbnails, peaks and the frame-count check"""
+    with open(dst, 'wb') as o:
+        for f in [st['init']] + [s[0] for s in st['segs']]:
+            o.write(open(os.path.join(out_dir, f), 'rb').read())
+    return dst
 
 
 def thumbs(src, out_jpg, info, th=90, cols=20, quality=4):

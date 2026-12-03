@@ -55,7 +55,8 @@ start straight away. The user's own guide is `GUIDE.md`.
 
    Before the desk, check the draft against that brief. A shortcut a fresh pair of eyes would call generic (a default
    font, a stock track, a counter, a template move, a generated texture) needs a reason written in the brief, or it
-   does not ship. This rule exists because a stale or skipped check let a bible rule slip once (`docs/health.md`).
+   does not ship. The check is cheap: `python -m editor qc` and one look at its contact sheet; never frame-by-frame
+   passes (the user's eyes on the desk find the rest; frame-exact looks are for their marks and drills: lesson 59).
 9. **One source of truth; slips become checks; the brain keeps its shape.** When something you change is described
    elsewhere (a doc, a README, a table, the user's guide), update it in the same change; better still, generate one
    from the other. Every slip found is fixed and turned into a check or a sharper rule, so the same kind of slip cannot
@@ -126,11 +127,11 @@ Delegated work is checked before the user sees it: a fast model's claims are ver
 
 ## Extending the toolbox
 Production will need tools that are not here yet: open-source models on a Colab GPU (image to 3D, depth, relighting,
-upscaling, interpolation, stem separation, voice and sound models), new APIs, new techniques. The user does not plan for
-these; propose one when a moment in the video calls for it. Path: a ready-made skill, plugin or tool from a maker we
-trust first (skill `borrow`), research → **licence check** (commercial use on YouTube; many research releases forbid
-it) → trial on one shot or moment → the user judges it on a desk → a library entry (`trial` → `proven` or `retired`)
-with its setup (`colab/<tool>.ipynb` or code in `editor/`) so the next video reuses it in minutes.
+upscaling, interpolation, stem separation, voice and sound models), new APIs, new techniques; propose one when a moment
+calls for it. **Choose by the result**: the best tool whose licence allows YouTube use, on a Colab GPU when it needs
+one, never a small or CPU variant to save minutes on what the user sees (lesson 59). Path: a ready-made one from a maker
+we trust first (skill `borrow`), research → **licence check** → trial on one moment → the user judges it on a desk →
+a library card (`trial` → `proven` or `retired`, with where it fails: `avoid`) and its setup, reused by every video.
 
 **The setup contract** (so a fresh session on any agent finds everything ready, as the setup evolves). A tool is
 finished only when:
