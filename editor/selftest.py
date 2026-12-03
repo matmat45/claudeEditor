@@ -17,7 +17,7 @@ Finds what a fresh agent (Claude, Antigravity, anyone) would trip on:
 - **Code**: every tracked Python file compiles.
 - **Coupled pairs**: things that must change together (the ratchet: each pair that slipped once).
 - **Shape** (growing without spaghetti): no orphan folder, doc or module (each is on the map or used); reading
-  budgets on what agents must read; no passage duplicated across docs; every skill and user phrase reachable from
+  budgets on what agents must read, and `AGENTS.md` under the 24,000 bytes Antigravity reads of a rule file; no passage duplicated across docs; every skill and user phrase reachable from
   the user's guide; every question the user asked about the brain answered there.
 Text under a `## History` (or `## Audit log`, or a bible's evidence log) heading is a record, not an instruction: its
 paths and commands are not checked, and it does not count against a budget.
@@ -352,6 +352,7 @@ BUDGET = [('AGENTS.md', 230), ('CLAUDE.md', 15), ('docs/user-profile.md', 90), (
           ('projects/*/README.md', 40), ('.claude/skills/*/SKILL.md', 60), ('docs/workflow.md', 115),
           ('docs/picture.md', 60), ('docs/picture-craft.md', 100), ('GUIDE.md', 350), ('docs/environment.md', 400)]
 ANY_DOC = 300                                               # any other doc that is not a record of the past
+RULE_BYTES = 24000                                          # Antigravity truncates AGENTS.md and GEMINI.md beyond this
 INTERNAL_SKILLS = {'learn-from-feedback', 'session-export'}  # run by the agent itself, never asked for by the user
 CODE_DIRS = ('editor', 'pacer', 'score', 'colab', 'bridge')
 
@@ -381,6 +382,10 @@ def check_budget(problems, files):
         if n > cap:
             problems.append(f'shape: {f} has {n} lines to read (ceiling {cap}): move detail to the doc it belongs to, put '
                             'records under a "## History" heading, or distil (ceilings only go down)')
+    size = os.path.getsize(os.path.join(REPO, 'AGENTS.md')) if os.path.exists(os.path.join(REPO, 'AGENTS.md')) else 0
+    if size > RULE_BYTES:                          # Antigravity cuts a rule file at this size: the end never reaches it
+        problems.append(f'shape: AGENTS.md is {size} bytes; Antigravity reads only the first {RULE_BYTES} of a rule file '
+                        '(its built-in agy-customizations guide, docs/rules.md), so the end would be lost: distil it')
 
 
 def check_orphans(problems, files):

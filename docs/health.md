@@ -19,8 +19,9 @@ user already corrected.
    - a channel bible is not older than that channel's round notes (full run only);
    - no tokens, keys, emails or the signed-in account's email are in tracked files, and no media is in git;
    - every Python file compiles;
-   - the shape: no orphan folder, doc or module; reading budgets; no duplicated passage; the user's guide covers
-     every skill, phrase and question the user asked about the brain (below: growing without spaghetti).
+   - the shape: no orphan folder, doc or module; reading budgets, and `AGENTS.md` under the 24,000 bytes Antigravity
+     reads of a rule file; no duplicated passage; the user's guide covers every skill, phrase and question the user
+     asked about the brain (below: growing without spaghetti).
 
    A problem it reports is fixed before the next step. `python -m editor checkpoint` runs the full version before
    every merge, with the closeout questions, and GitHub runs it again on every pull request and every push to `main`,
@@ -150,9 +151,13 @@ had no desk, so there is now `desk serve`. Proactive ideas live in `docs/improve
 
 ### Making or changing a skill
 The method is Anthropic's skill-creator (Apache-2.0), pinned in `library/skills/skill-creator/` so every agent uses the
-same version. Claude Code may also have it installed. For Antigravity no official skill creator was found (2026-12-03:
-Google's codelab on writing skills by hand, and community ones): check its skills list, and keep this method either
-way. Follow its SKILL.md, adapted:
+same version. Claude Code may also have it installed. Antigravity ships its own, built in (CLI 1.5.22, read on the
+Studio 2026-12-03): the skill `agy-customizations` (`~/.gemini/antigravity-cli/builtin/skills/`), a guide to writing
+skills, rules, plugins, hooks and MCP servers, and the command `/learn`, which proposes a rule or skill from the session
+and saves it once approved. Both are good for the writing; neither tests a skill, so the test steps below apply in
+every agent. Some of their default save places are read by Antigravity alone (`GEMINI.md`, `.agents/rules/<name>.md`,
+`~/.gemini/config/`): put a skill in `.claude/skills/` (= `.agents/skills/`) and a rule in the doc agents read for its
+topic. Follow skill-creator's SKILL.md, adapted:
 - **Intent from the conversation.** The user's words are the spec: quote them in the skill as its reason. Ask the user
   only what needs their taste or decision, never to review test files.
 - **Description**: what it does and when, a little pushy (skills tend to under-trigger), with at least one of the
