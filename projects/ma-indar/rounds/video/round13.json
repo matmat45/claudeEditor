@@ -1,0 +1,64 @@
+{
+ "desk_title": "Ma-Indar Video Desk",
+ "round": {
+  "title": "Round 13: a new score, atmospheric",
+  "asks": [
+   "A new score in the direction you picked: atmospheric and cinematic. Slow bowed and glass tones, deep low swells, a quiet close piano, and a beat only in the build to the quake and under the planning. Does it feel premium, and does it fit the story and the pictures?",
+   "Say what feels off, even vaguely, and where: too thin, too heavy, a moment that should hit harder or sit back."
+  ],
+  "locked": [
+   [
+    "Picture",
+    "Round 9's minute with Nassif by SHARP (your pick). Unchanged."
+   ],
+   [
+    "Size",
+    "960x540 on purpose (a fast draft). Full 1080p once you approve picture and sound."
+   ],
+   [
+    "Level",
+    "The score sits at the same overall loudness as the earlier ones."
+   ]
+  ]
+ },
+ "tracks": [
+  {
+   "id": "minute_r13",
+   "label": "Opening minute r13, new score",
+   "short": "r13",
+   "video": ".cache/minute_r13_draft/minute_r13_draft.mp4",
+   "height": 540,
+   "crf": 23,
+   "made": "Built 2026-12-03: round 9's picture reused exactly as built; voice and a new score mixed. The score is composed in code and played from recordings on your Studio (bowed vibraphone, bowed psaltery, wine glasses, gong, ocean drum, bass drum: VCSL, CC0; low strings: VSCO 2 CE; piano: Salamander); 960x540 draft."
+  }
+ ],
+ "shots": "rounds/video/shots_minute_r13.json",
+ "words": "rounds/video/words_minute_r5.json",
+ "scenes": [
+  {
+   "n": 1,
+   "name": "The hook",
+   "t": 0
+  },
+  {
+   "n": 2,
+   "name": "Always too late",
+   "t": 19.8
+  },
+  {
+   "n": 3,
+   "name": "Al Haouz",
+   "t": 37.6
+  },
+  {
+   "n": 4,
+   "name": "Planning",
+   "t": 52.6
+  },
+  {
+   "n": 5,
+   "name": "The missing link",
+   "t": 69.4
+  }
+ ]
+}

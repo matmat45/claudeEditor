@@ -73,7 +73,7 @@ It also prints which agent features apply: Claude's artifacts, or the local desk
   YouTube directly. When the agent *is* Antigravity, Hydrogen work is done directly, not through `agy -p`. On a desktop
   the Colab CLI uses the system keyring (`editor/colab_gpu.py → file_keyring()`).
   - **Review Desks**: `python -m editor desk serve <p>` (`docs/desks.md`); claude.ai artifacts are Claude-only.
-  - **Score libraries**: `python -m score.libs` once (about 6.6 GB; the Studio already has them).
+  - **Score libraries**: `python -m score.libs` once (about 7 GB; the Studio already has them).
   - **Skills**: Antigravity reads `AGENTS.md` and `.agents/skills/` (verified in its docs, 2026-12-02);
     `.agents/skills` is a link to `.claude/skills`. A Windows checkout without symlink support turns the link into a
     small text file. `bash setup.sh` (Git Bash or WSL) or `python -m editor selftest --fix` replaces it with a copy, and

@@ -43,9 +43,10 @@ picture existed: `projects/ma-indar/session/music/BRIEF.md`.
 The Tarik Dante bible keeps the verdicts on strings and piano: "too classic for me" (r12, a cinematic orchestra) and
 "too classic ... a bit off" (video r7, a small close palette). Both are about overall quality, not a
 genre: round 10 re-voiced r7 in processed timbres and was worse ("not contextual at all, it didnt match the story, the
-visuals vibe"), and round 11's rework of r7 was "recycled". Tarik Dante's genre is now the user's pick, the
-**investigative pulse** (round 12, `score/ma_indar_r12.py`): a plucked clock (kalimba, mbira), pizzicato bass, hand
-drums, hits and reversed swells, piano for feeling; loops whose density and colour follow the story sheet. Each cue's
+visuals vibe"), and round 11's rework of r7 was "recycled". Round 12's investigative pulse (a plucked clock) was "annoying, and does not feel premium". Tarik Dante's direction is
+now the user's pick, **atmospheric and cinematic** (round 13, `score/ma_indar_r13.py`): bowed vibraphone, bowed psaltery
+and wine glasses for the air, low strings very soft as the floor (never the melody), a close quiet piano, deep hits and
+reversed swells; a beat only in build-ups. Each cue's
 brief (`AGENTS.md` rule 8) names its palette per scene and why it serves that scene.
 
 ## Files
@@ -54,8 +55,10 @@ brief (`AGENTS.md` rule 8) names its palette per scene and why it serves that sc
 - `score/sampler.py`, `score/dsp.py`: the SFZ sample player and DSP, carried over from the retired re-pacer engine.
 - `score/ma_indar_r7.py`: the opening minute's cue as delivered in round 5.
 - `score/ma_indar_r11.py`: r7 re-spotted to the story (round 11, rejected as recycled).
-- `score/ma_indar_r12.py`: the investigative pulse (round 12); its docstring holds the idea and the story sheet, the
-  model for every cue. `sampler.folder`: VCSL's folders of named one-shots (pitched by note name, round robins).
+- `score/ma_indar_r12.py`: the investigative pulse (round 12, rejected: "annoying").
+- `score/ma_indar_r13.py`: atmospheric (round 13); its docstring holds the story sheet, the model for every cue.
+  `sampler.folder`: VCSL's folders of named one-shots (pitched by note name, round robins); `held()` in the cue chains
+  a recorded sustain past its length.
 - `score/modern.py`, `score/ma_indar_r10.py`: processing tools (grain freeze, reversed blooms, tape wobble) and the
   rejected round 10 cue; tools for a scene that calls for them, not a palette.
 - `score/fader.py`: rides a score to a reference's section contour and loudness (fair blind tests).

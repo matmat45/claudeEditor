@@ -36,7 +36,7 @@ one step at a time, never a wall of instructions.
 
      Say where to get each key (the checklist lists it).
    - **Persistent machine**, ask first:
-     - the score libraries (`python -m score.libs`, about 6.6 GB);
+     - the score libraries (`python -m score.libs`, about 7 GB);
      - the inbox scout (`python -m editor.scout install` on a Studio; on a computer, serve it when wanted).
    - **Optional**: Drive on the user's own Google client (`docs/environment.md` → Google Drive → own client).
 4. **Verify**: `python -m editor checklist` again, then `python -m editor doctor` for the detail. Nothing "needed now"

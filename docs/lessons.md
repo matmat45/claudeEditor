@@ -387,3 +387,9 @@ music work. 28 onwards: picture, desks and tooling.
     the user asked for in the first place; an earlier version is a base only when the user says so. When the direction
     itself is open (a genre, a channel's sound), the user picks it at the fork, in one question, before the build
     (round 12: the investigative pulse, picked over a modern Moroccan palette).
+64. **A genre shipped against a rejection already on record** (found 2026-12-03, video round 12). The investigative
+    pulse rests on a steady ostinato under the voice; the music brief already held "a constant track becomes boring
+    after a while and paradoxically distracting" and a busy beat "too distracting". The risk was named in the chat and
+    shipped anyway. The user: "this clock one is annoying, and does not feel premium". → When a genre's core goes
+    against a recorded rejection, say so at the fork, with the user's words, before they pick; a pick does not cancel
+    the rejection.

@@ -12,7 +12,8 @@ where they are already installed (docs/sound/scoring-in-code.md → where it run
 - **Salamander Grand Piano V3** (Alexander Holm). CC BY 3.0: credit in the video description. The SFZ edition from
   freepats.zenvoid.org (~1.9 GB unpacked).
 - **VCSL** (Versilian Community Sample Library, Sam Gossner). CC0. A sparse git checkout of github.com/sgossner/VCSL
-  with only the folders the scores use (~190 MB): kalimba, mbira, frame drum, bass drum, shaker, toms, a cymbal. Its
+  with only the folders the scores use: kalimba, mbira, hand drums, bass drum, shaker, toms, cymbal, wine glasses,
+  bowed psaltery, vibraphone (bowed), ocean drum, gong. Its
   instruments are folders of named one-shots, played by `sampler.folder` (added for round 12, 2026-12-03).
 These are the commands that installed them on the Studio on 2026-12-02, made repeatable.
 """
@@ -28,14 +29,16 @@ VCSL_PATHS = ['Idiophones/Plucked Idiophones/Kalimba, Kenya',
               'Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B',
               'Membranophones/Struck Membranophones/Frame Drum', 'Membranophones/Struck Membranophones/Bass Drum 1',
               'Idiophones/Struck Idiophones/Shaker, Small', 'Idiophones/Struck Idiophones/Suspended Cymbal 1',
-              'Membranophones/Struck Membranophones/Tom 1']
+              'Membranophones/Struck Membranophones/Tom 1', 'Idiophones/Friction Idiophones/Wine Glasses',
+              'Chordophones/Zithers/Psaltery, Bowed and Plucked', 'Idiophones/Struck Idiophones/Vibraphone',
+              'Membranophones/Other Membranophones/Ocean Drum', 'Idiophones/Struck Idiophones/Gong 1']
 SALAMANDER_PAGE = 'https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html'
 # files the current cues need: a check fails loudly instead of a cue failing halfway through a render
 NEEDED = {'vsco2ce': ['CelloEnsSusVib-Quiet.sfz', 'ViolinEnsSusVib-Quiet.sfz', 'ViolaEnsSusVib-Quiet.sfz',
                       'ContrabassSusVB-Quiet.sfz', 'CelloEnsSpic.sfz', 'ViolinEnsSpic.sfz', 'ContrabassSpic.sfz',
                       'ViolinEnsTrem.sfz', 'CelloEnsTrem.sfz', 'UprightPiano.sfz'],
           'salamander': ['**/SalamanderGrandPianoV3.sfz'],
-          'vcsl': [p + '/*.wav' for p in VCSL_PATHS[:6]] + [VCSL_PATHS[6] + '/Mallet/*.wav']}
+          'vcsl': [p + '/**/*.wav' for p in VCSL_PATHS]}
 
 
 def _size_gb(d):
