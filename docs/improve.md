@@ -29,10 +29,14 @@ measured, then **adopted or dropped**. A **ledger** of how long each job took sh
 
    Mark it `trying`.
 
-   When the task is new to us and has no method yet, take a few minutes to find the best way before building. The
-   user: "a premium way must exist".
+   When the task is new to us and has no method yet, or ours is weak, take a few minutes to find the best way before
+   building. The user: "a premium way must exist".
    - **Research** how the best people do it.
-   - **Engineer** it when the web does not have it. The user (2026-12-02): "not just search but obviously engineer,
+   - **Borrow** what others already solved (skill `borrow`). The user (2026-12-03): "why not cheating by looking at
+     reputable ready made skills". A skill, plugin, MCP server or open-source tool from a maker we trust may do the
+     job, or its hard part: take it whole, or learn the part we need, after reading it. The view above lists what the
+     library already holds for the task, borrowed skills included.
+   - **Engineer** it when nobody has it. The user (2026-12-02): "not just search but obviously engineer,
      cause the web does not have the la cream de la cream for everything". Start from first principles: what the
      viewer's eye and ear actually perceive, what a real player or editor does, and what our machines can compute.
      Then design the method, prototype it on one shot or a few bars, and measure it against the known way.
@@ -70,7 +74,7 @@ measured, then **adopted or dropped**. A **ledger** of how long each job took sh
 ## A backlog item (`improve/backlog.json`, a list)
 ```
 { "id": "area.short-name",                 area: picture | sound | voice | workflow | qa
-  "kind": "speed" | "quality" | "craft" | "tooling" | "engineer" | "research" | "measure",
+  "kind": "speed" | "quality" | "craft" | "tooling" | "engineer" | "borrow" | "research" | "measure",
   "status": "idea" | "trying" | "adopted" | "dropped" | "ask-user",
   "seen":  {"project", "when", "what"},     the observation that started it, with numbers
   "idea":  "the better way",
@@ -85,8 +89,8 @@ measured, then **adopted or dropped**. A **ledger** of how long each job took sh
   example keeping a GPU warm, when they asked for machines to stop after every job) are `ask-user`: they are raised
   with the user, never done silently.
 - Items come from my retros, from the user's notes (when a note reveals a slow or weak method, not only a taste call),
-  from QA passes, from research, and from methods I design myself. Ideas without numbers are fine; the trial adds the
-  numbers.
+  from QA passes, from research, from ready-made skills and tools worth trying (kind `borrow`), and from methods I
+  design myself. Ideas without numbers are fine; the trial adds the numbers.
 
 ## Skills, tools and docs are part of the loop
 A step that was skipped, a doc that misled, or a check done by hand twice becomes a sharper skill step, a `selftest`

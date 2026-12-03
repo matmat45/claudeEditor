@@ -12,6 +12,7 @@
   improve [ledger|all] [--for word]    the improvement loop (docs/improve.md): better methods to try, time per job
   desk serve|notes|reply <p> ...       the Review Desks without Claude's artifacts (editor/desk_local.py)
   practice new|study|compare|list ...  practice drills: learn a technique by imitating it (practice/README.md)
+  borrow fetch|screen|adopt|list|check|retire|validate ...   ready-made skills and tools, pinned and read before use (skill borrow)
   selftest [--quick] [--shape]         repo health: stale docs, broken paths, skills, privacy, shape (docs/health.md)
   checkpoint [--base origin/main]      the gate before every merge: selftest, docs to confirm, the closeout questions
   checklist [--json]                   what this machine and agent need before work, in plain words (skill setup)
@@ -32,6 +33,9 @@ def main():
     if sub == 'practice':                               # practice drills (editor/practice.py, practice/README.md)
         from . import practice
         return practice.main(sys.argv[2:])
+    if sub == 'borrow':                                 # borrow before building (editor/borrow.py, skill borrow)
+        from . import borrow
+        return sys.exit(borrow.main(sys.argv[2:]))
     if sub == 'checklist':                              # the setup checklist (editor/checklist.py, skill setup)
         from . import checklist
         return checklist.main(sys.argv[2:])

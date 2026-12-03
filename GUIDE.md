@@ -16,8 +16,7 @@ channels:
 - every reference you liked;
 - every technique and tool that worked.
 
-It works the same with **Claude Code** or **Antigravity**, because the knowledge lives in the repo, not in any one AI's
-memory.
+It works the same with **Claude Code** or **Antigravity**: the knowledge lives in the repo, not in an AI's memory.
 
 | You bring | The brain does everything else |
 |---|---|
@@ -40,7 +39,7 @@ Most parts came from your ideas. Each answers a need of the work, and studios ke
 | **Inbox and scout** | one place to hand over anything; the scout sends only the moments you marked (ingest) |
 | **References** | what you admire elsewhere, measured, so the brain learns your taste (a reference reel) |
 | **Channel style guide** | your taste as rules that every video on the channel follows (a show bible) |
-| **Library** | what worked, ready to reuse, with its licence (an asset library) |
+| **Library** | what worked, ready to reuse, with its licence, including skills and tools borrowed from other makers (an asset library) |
 | **Practice drills** | a technique learned by imitation before it goes into a video (R&D) |
 | **Looks** | a whole look you loved, kept to be inspired by when you ask (a look book) |
 | **Lessons, improvement list** | no mistake twice; faster methods, measured (post-mortems, pipeline work) |
@@ -131,8 +130,8 @@ channel's: **input** (your take, script and transcript), **versions** (every rou
 **final** (the finished video, ready for you to upload). Please don't delete or rename anything there: ask in chat,
 and it is done cleanly. If you see something in Studio that the READ ME doesn't explain, say so: that's a slip, and it
 gets fixed for good. Outside the Studio folder, keep your **rvc_project** folder: Ma-Indar's original take, script and
-voice versions live there, and Studio only links to them. The old re-pacer repo on GitHub is no longer needed. Deleting
-it is yours to do, as GitHub doesn't let the brain delete a repo: on GitHub, its **Settings** → **Delete this repository**.
+voice versions live there, and Studio only links to them. The old re-pacer repo on GitHub is no longer needed; GitHub
+doesn't let the brain delete a repo, so that click is yours: its **Settings** → **Delete this repository**.
 
 **Starting a new video.** Put three files in the inbox, loose or in one folder: the voice take (the WAV after RVC),
 the direction script you gave Gemini, and Gemini's word-timed transcript. Then say **new project: …** with its title
@@ -169,6 +168,12 @@ It studies the moment frame by frame, rebuilds it as a reusable tool, and shows 
 by side, sometimes as a blind test. Once you say it's nailed, it files the tool with notes on when to use it and when
 not. Every video re-tunes these tools to its own look, so nothing ends up looking like a template or a Frankenstein.
 
+**Ready-made skills and tools.** When a job is new to the brain (a complex animation, a 3D shot, a tool it lacks), it
+first looks for one already made by the tool's own maker, Anthropic, Google, OpenAI or well-known community makers.
+Some published skills are malicious, so it reads every file before anything runs, and keeps a skill only while what it
+helps make passes your review; otherwise it improves it, swaps it or builds its own. To point it at one, say **learn
+from this skill: (link)**, or ask **is there a ready-made skill for this?**
+
 **The looks catalogue**: when you approve a video, or say a look is right, its whole look is saved (grade, type,
 camera, pacing, sound), with stills in Drive → Studio → **looks**. It's never used on its own; every video starts
 fresh from its topic. When you want it, say:
@@ -196,8 +201,7 @@ video moved far from the look's feel, the brain asks first: update the look, or 
     Antigravity's fast Hydrogen helpers for bulk work.
   - Antigravity (for example the Neon orchestrator) does those directly and hands bulk work to its own helpers.
 - **Review Desks:** in Claude, pages in your Claude account; in Antigravity, the same desk, with a link it gives you.
-- **One catch:** if you left notes on a Claude desk and switch to Antigravity before Claude read them, paste the notes
-  in.
+- **One catch:** notes you left on a Claude desk that Claude hasn't read yet: paste them into Antigravity.
 
 ---
 
@@ -257,6 +261,8 @@ it fixes what drifted and tells you in plain words what it found. Between review
   - your Drive files are never deleted or renamed by the agent.
 - **Licences:** every outside asset is recorded with its source, licence and credit. Before publishing, it goes through
   the credits and any news excerpts with you.
+- **Borrowed skills and tools:** only from makers with a reputation, at one fixed version, read in full before use;
+  your verdicts decide whether they stay (section 5).
 - **Honesty:** it reports what was verified and how, says plainly when something failed, and writes each mistake down
   as a lesson with the rule that prevents it. For example, after a tool kept your Lightning Studio awake for an hour,
   it found why, fixed it, and added the check.
@@ -275,28 +281,23 @@ misses an answer, a promise nothing keeps. Five layers catch them, each catching
 Honestly: nothing catches every slip the moment it happens. Automatic checks see what is missing; whether what is
 written is still right, the deep review reads. A slip is caught by the next session's checks or the next deep review
 at the latest, and once caught, its kind is closed for good. Your eye counts too: if something looks off, say so. On
-2 December your questions found two kinds. An answer given only in chat: now every question you ask is recorded with
-the section of this guide that answers it. And two promises nothing kept (a new video's folders filled from the inbox,
-and a bridge folder that never emptied itself): both now work, and each promise in the READ ME names what keeps it.
+2 December your questions found two kinds (an answer given only in chat, promises nothing kept); both now have checks.
 
-**GitHub checks too.** GitHub, where the brain is stored, runs the same checks by itself on every change, whichever
-AI made it. When one fails, GitHub may email you "Run failed". You can ignore it: the AI fixes it before anything else
-is merged.
+**GitHub checks too.** GitHub, where the brain is stored, runs the same checks on every change, whichever AI made it.
+If one fails, GitHub may email you "Run failed": ignore it; the AI fixes it before anything else is merged.
 
 ### How it stays simple as it grows
 New tools, pipelines, looks, drills and examples will keep arriving. Size isn't the danger; mess is. Five rules keep
 the brain tidy, and each one has an automatic check:
 - **Everything has one home**, listed in the brain's index: nothing is left where no one will find it.
 - **One current way to do each job.** When a better way arrives, the old one is retired in the same step. It stays in
-  the history, so nothing is lost, but no one can pick it by mistake. For example, the first picture engine (the look
-  you rejected in round 1) was still sitting next to the current one; it is now retired.
+  the history, so nothing is lost, but no one can pick it by mistake.
 - **What the brain must read stays short.** Each working document has a size limit; history is kept below that part,
   out of the way. Your profile, for example, went from 293 lines to read to 70, with nothing deleted.
 - **Each fact is written once.** Everything else points to it, so no two copies can disagree.
 - **Nothing lives only in a chat.** What you say, ask or decide is written into the brain before a change is saved.
 
-Every change passes these checks before it is saved, and each deep review measures the brain, so it grows in
-ability, not in clutter. Their first run found nine older problems of this kind; all are fixed.
+Every change passes these checks, and each deep review measures the brain: it grows in ability, not in clutter.
 
 ---
 
@@ -334,6 +335,8 @@ ability, not in clutter. Their first run found nine older problems of this kind;
 | **keep / rename / delete the … look** | curating the catalogue |
 | **deep review** | the top-to-bottom check, at the highest reasoning level |
 | **start the scout** | starts the inbox scout on your Lightning Studio; its link lands in Drive (Studio → Inbox scout link) |
+| **is there a ready-made skill for this?** | looks for one others already made, reads it, tries it on the task (section 5) |
+| **learn from this skill: (link)** | reads it, then takes the skill, or the part we need, into the brain |
 | **something feels off about …** | investigates, explains, fixes the cause |
 
 ## 12. If something goes wrong
@@ -344,5 +347,4 @@ writes it down so it doesn't happen again. Common cases:
 - **The scout link no longer works**: it closed after 15 unused minutes. Say **start the scout** again.
 - **A review page won't load**: reload it, and say so if it persists.
 - **Drive is slow**: it waits and retries by itself.
-- **Something is out of date** (the READ ME, this guide, an answer you were given): say so. It is fixed, and a check is
-  added so that kind of slip can't come back.
+- **Something is out of date** (the READ ME, this guide, an answer you were given): say so. It is fixed, with a check.

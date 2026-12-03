@@ -8,6 +8,7 @@ from when creating stuff, or trying to one shot stuff". The catalog is in git (`
 ## Entry (`catalog.json`, a list)
 ```
 { "id": "kind.short-name",             kind: method | recipe | technique | code | tool | preset | asset | example
+                                       | pipeline | skill | plugin | mcp
   "name": "...", "what": "one line",
   "status": "proven" | "trial" | "retired",
   "domain": "voice" | "picture" | "sound" | "workflow",
@@ -18,7 +19,10 @@ from when creating stuff, or trying to one shot stuff". The catalog is in git (`
   "used_in": [ {"project", "channel", "date", "how it was adapted"} ],
   "retired_because": "...",             retired only
   "function": "...",  "when": "...",  "avoid": "...",  "knobs": "...",  "adapt": "...",  "pairs_with": "..."
-}                                       the technique card fields (below), for picture and sound techniques
+                                        the technique card fields (below), for picture and sound techniques
+  "trust": "...", "for": [], "setup": "...", "learned": "...", "source": "...", "ref": "..."
+                                        borrowed only (below: borrowed skills and tools)
+}
 ```
 **Technique cards** (every picture or sound technique, and every practice drill that passes): what it does for the
 viewer (`function`, for example a reveal, a jump in time, scale, emphasis, tension or release); `when` to use it;
@@ -72,3 +76,38 @@ Every source we have used or vetted:
 
   The doctor lists the keys it knows (`editor/doctor.py → CREDS`), and `selftest` checks that every `api_key:` source
   is in that list.
+
+## Borrowed skills and tools (`skills/`)
+Ready-made skills, plugins, MCP servers and tools from other makers, taken when a task needs them (skill `borrow`,
+`python -m editor borrow`). The user (2026-12-03): "if it didnt work or i dont like a result produced with help of a
+skill/plugin the brain used, then the brain decides to discard or improve it or engineer new solution."
+
+**Why the care.** Published skills are a known attack route. Snyk's ToxicSkills audit (February 2026) found 76
+malicious payloads, and critical issues in 13.4 % of 3,984 public skills; Unit 42 found malicious skills that had passed
+antivirus screening. A skill is instructions an agent follows with the user's access, so it is read like code before
+anything of it runs, and taken only from makers with a reputation. Scanners give a second opinion, never the verdict.
+
+**Three ways to take one** (`python -m editor borrow adopt`):
+
+| way | when | what is kept |
+|---|---|---|
+| a copy | a free licence (MIT, Apache-2.0, BSD, ISC, MPL-2.0, CC0, CC BY) and we want the whole skill | `skills/<name>/`: the maker's files, licence and NOTICE, and `PROVENANCE.json` |
+| from its source | an MCP server, plugin or tool that runs on a machine (copyleft is fine: we run it, we do not ship it) | the catalog entry: source, pinned commit, `setup` (how, on which machine) |
+| learned from | no licence, one we cannot copy, or one good idea in a big package | the catalog entry: source, pinned commit, `learned` (what we took, where it went) |
+
+**`PROVENANCE.json`** (a copy): `source`, `path`, `ref` (the pinned commit), `fetched`, `licence`, `trust`, `screened`,
+`stop_signs` with `cleared` (why each is fine), `left_out` (media not copied) and `changes`.
+
+**Our changes to a copy.** Each one is a `changes` row `{date, file, what, why}`, and the changed file carries the line
+`Changed by the studio brain, <date>: <what>` (Apache-2.0 asks modified files to say so; `selftest` checks the line).
+`python -m editor borrow check` shows what the maker changed since our version, next to what we changed.
+
+**Catalog fields.** Besides the usual ones: `kind` (skill, plugin, mcp, tool), `trust` (official: the tool's own
+maker, Anthropic, Google, OpenAI; community: well known and kept up), `licence`, `for` (task words, which
+`python -m editor improve --for` matches), and `setup` or `learned` for the two ways that copy nothing. Status works as
+for any reusable: `trial` until the user approves a round it helped make.
+
+**Using one.** Only our own skills (`.claude/skills/`) are offered to an agent in every session; a borrowed one is read
+from `skills/<name>/SKILL.md` when a task calls for it, so it costs nothing until then. Its rules yield to ours: the hard
+rules, the channel bible, the user's taste. `selftest` checks every copy for its source, pinned commit, licence file,
+catalog entry and the open Agent Skills spec.

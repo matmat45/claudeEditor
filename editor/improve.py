@@ -1,6 +1,7 @@
 """The improvement loop (docs/improve.md): the backlog of better methods and the ledger of how long jobs take.
 
-    python -m editor improve [--for score]       open items, best value first (impact x freq / cost), filtered by task
+    python -m editor improve [--for score]       what the library already has for the task (methods, recipes, borrowed
+                                                 skills and tools), then open items, best value first (impact x freq / cost)
     python -m editor improve ledger [--for build] time per job, oldest to newest, with the slowest steps
     python -m editor improve all                 every item, closed ones too (adopted / dropped, with results)
 
@@ -10,6 +11,7 @@ import datetime, json, os
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BACKLOG = os.path.join(REPO, 'improve', 'backlog.json')
+CATALOG = os.path.join(REPO, 'library', 'catalog.json')
 LEDGER = os.path.join(REPO, 'improve', 'ledger.jsonl')
 COST = {'S': 1, 'M': 2, 'L': 3}
 OPEN = ('idea', 'trying', 'ask-user')
@@ -30,9 +32,26 @@ def matches(b, word):
     return any(w in t.lower() for t in b.get('try_when', [])) or w in b['id'].lower() or w in b.get('kind', '')
 
 
+def ready(word):
+    """what the library already holds for a task: methods, recipes, borrowed skills and tools (retired ones left out)"""
+    if not word or not os.path.exists(CATALOG):
+        return []
+    w = word.lower(); keys = ('id', 'name', 'what', 'for', 'domain', 'function', 'when')
+    return [e for e in json.load(open(CATALOG, encoding='utf-8'))
+            if e.get('status') != 'retired' and any(w in json.dumps(e.get(k, ''), ensure_ascii=False).lower() for k in keys)]
+
+
 def show(word=None, every=False):
     rows = [b for b in items() if (every or b.get('status') in OPEN) and matches(b, word)]
     rows.sort(key=lambda b: (b.get('status') != 'trying', -value(b)))
+    lib = sorted(ready(word), key=lambda e: e.get('status') != 'proven')
+    if lib:
+        print(f"In the library for '{word}' (library/catalog.json):")
+        for e in lib[:10]:
+            print(f"  · {e['id']}  [{e.get('status')}]  {e.get('what', '')[:100]}  → {e.get('where', '')[:60]}")
+        print()
+    if word:                                    # borrow before building (docs/improve.md → triage; skill borrow)
+        print("No method here, or a weak one? Look for a ready-made skill, plugin or tool first (skill borrow), then engineer.\n")
     if not rows:
         return print(f"no open items{' for ' + word if word else ''} (improve/backlog.json)")
     for b in rows:

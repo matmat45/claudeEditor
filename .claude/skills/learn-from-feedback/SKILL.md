@@ -23,6 +23,7 @@ when the container goes away.
    - `docs/voice/treatment.md` / `docs/voice/upstream.md`: new source defects, thresholds, upstream advice.
    - `docs/lessons.md`: a numbered entry for every mistake we made (what happened, how found, rule, where in code).
    - `library/catalog.json`: promote (`trial` → `proven`) or retire reusables the round judged; log uses in `used_in`.
+     Borrowed skills and tools too: a verdict on what one helped make is its evidence (skill `borrow` → step 5).
    - `docs/desks.md` / `review-desk/*.html`: UX feedback.
    - `docs/sound/`: anything about music and sound design.
    - `looks/`: when the user approves a video, or says a look is right, save its look as a candidate

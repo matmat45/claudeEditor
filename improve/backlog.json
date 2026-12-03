@@ -502,5 +502,28 @@
   "freq": 2,
   "cost": 1,
   "try_when": "the next deep review, or when the user asks about storage again"
+ },
+ {
+  "id": "qa.skill-scanner",
+  "kind": "borrow",
+  "status": "idea",
+  "seen": {
+   "project": "brain",
+   "when": "2026-12-03",
+   "what": "our screen (editor/borrow.py) is patterns plus reading; studies of public skills found malicious ones that passed antivirus screening, and a June 2026 research note shows skill scanners can be bypassed too"
+  },
+  "idea": "a second opinion next to our screen: Cisco skill-scanner (Apache-2.0, PyPI cisco-ai-skill-scanner) or NVIDIA SkillSpector (Apache-2.0), run in the quarantine on what we borrow",
+  "gain": "catches what our patterns miss (for example prompt injection phrased in new words), in under a minute per skill",
+  "impact": 2,
+  "freq": 1,
+  "cost": "S",
+  "try_when": [
+   "borrow",
+   "skill",
+   "screen",
+   "deep review"
+  ],
+  "test": "run both and ours on skill-creator and Remotion's skills: adopt one if it finds a real issue ours missed, without burying it in false alarms",
+  "created": "2026-12-03"
  }
 ]
