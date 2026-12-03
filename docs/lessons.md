@@ -296,3 +296,8 @@ music work. 28 onwards: picture, desks and tooling.
     is asked for at the start of the task, before building (session start, step 4), never worked around with a
     degraded copy. Anything that limits what the user sees or hears (a draft size, an old mix, a re-encode) is said
     plainly in the round's asks, in words the user can act on. `r8_shots.py` no longer splices.
+    Addendum, rebuilding it the same day, three more gaps that would have cost the user time, each now a check: the kit
+    did not restore depth maps, a renamed photo or the score (it now remakes depth maps on the CPU and the asset list
+    carries the others; `editor.plates` names every missing file before a machine starts); the desk reused a cached
+    preview when only its quality changed (the quality is now in the cache name); a `colab exec` hung 20 min without
+    starting the job (`colab_gpu._exec_started` checks at 2 min and sends it again).

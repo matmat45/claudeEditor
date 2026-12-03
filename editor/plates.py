@@ -117,9 +117,21 @@ def room_tone(dur, sr=48000, seed=5):
     return np.stack([b * env, np.roll(b, 37) * env], 1)
 
 
+def _files(x):
+    """every project file a spec names (strings under .cache/)"""
+    if isinstance(x, dict):
+        return [f for v in x.values() for f in _files(v)]
+    if isinstance(x, list):
+        return [f for v in x for f in _files(v)]
+    return [x] if isinstance(x, str) and x.startswith('.cache/') and '.' in x.rsplit('/', 1)[-1] else []
+
+
 def build(spec_path, only_plates=False, skip_plates=False, draft=False, gpu=False):
     sp = Path(spec_path).resolve(); spec = json.load(open(sp))
     pdir = sp.parent.parent                       # projects/<p>
+    missing = sorted(set(m for m in _files(spec) if not (pdir / m).exists()))
+    if missing:                                   # say what is missing before any machine starts (lesson 56)
+        raise SystemExit(f'missing for this build: {missing}\n→ python -m editor kit {pdir.name} (Drive sign-in needed for assets)')
     W, H = (960, 540) if draft else (1920, 1080)
     name = sp.stem + ('_draft' if draft else ''); out = pdir / '.cache' / name; out.mkdir(parents=True, exist_ok=True)
     fps = spec.get('fps', 25); dur = spec['duration']; T = {}; t_start = time.time()

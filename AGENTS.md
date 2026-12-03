@@ -219,7 +219,7 @@ behind the projects.
   - **Voice:** done (v9 session).
   - **Picture:** the opening minute (0:00–1:21.7) is built with the plates pipeline: real footage and photos, finish in
     code, a remastered alert card, relief maps (atlas look), and an original score.
-  - **Round 7 felt off** (spliced into a compressed copy, lesson 56). **Next:** rebuild through the plates pipeline (round 8).
+  - **Round 8 (the minute rebuilt from the originals) is on the video desk** (2026-12-03). **Next:** its notes.
 - **Builds:** 960×540 drafts on a Colab T4 (`python -m editor.plates <spec> --draft --gpu`, 3–6 min a minute of
   picture); the machine stops 5 min after the last build; 1080p once a direction is approved.
 - **Where things run:** Claude cloud sessions use the user's Lightning Studio through a Drive bridge; a persistent

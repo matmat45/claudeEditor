@@ -145,7 +145,10 @@
    "author": "Fathzer / Jean-Marc Astesana from Bretonneux, France",
    "credit": "Ourika berbere village by Fathzer / Jean-Marc Astesana from Bretonneux, France, CC BY-SA 2.0, via Wikimedia Commons",
    "drive_path": "Studio/channels/Tarik Dante/ma-indar/work/assets/X07_ourika_village.jpg",
-   "caution": "CC BY-SA (share-alike): prefer a CC BY / CC0 / public-domain replacement before publishing; if kept, credit it in the description."
+   "caution": "CC BY-SA (share-alike): prefer a CC BY / CC0 / public-domain replacement before publishing; if kept, credit it in the description.",
+   "drive_ids": {
+    ".cache/photos/ourika.jpg": "1X8NefoSOzYNuX7G65raE_7npOtxY1pgb"
+   }
   },
   {
    "id": "C_AmU7ULVMPSY",
@@ -342,6 +345,16 @@
    "credit": "MAP",
    "identity_check": "lead photo of an article about him on the day of the interview; no second independent photo found to compare (2026-12-03)",
    "use": "round 8: the speaker of the quote, name and role beside him (picture/stills_r8.py)"
+  },
+  {
+   "file": ".cache/score/minute_r7_score.wav",
+   "id": "score_r7",
+   "drive_id": "1AXZEC78rrmEb051r6tGo63hsvADKXYU9",
+   "what": "the r7 score render (composed in code, score/ma_indar_r7.py, rendered on the Studio)",
+   "source": "ours",
+   "licence": "ours (VSCO 2 CE, CC0; Salamander, CC BY 3.0: credit in the description)",
+   "author": "ours",
+   "use": "the minute's score until the modern-palette score replaces it"
   }
  ],
  "publish_checklist": "Before the public upload: every CC BY / CC BY-SA credit and each library credit in the description; the news excerpts reviewed with the user (fair use is a judgement, not a licence: keep each excerpt short, transformed and credited)."

@@ -62,6 +62,11 @@
   "session_v9/voice_v9.wav": {
    "drive_id": "12H3uxJlS3UzxDOdWGCm9uf8yQmvCVRpd",
    "what": "final voice, 48 kHz 24-bit, -19.4 LUFS, no music"
+  },
+  "picture_r8_minute_draft/minute_r8_draft.mp4": {
+   "drive_id": "1nCKt5KMObX_4Dvas5ASfT7epPxwScTRd",
+   "round": "video desk round 8",
+   "what": "the opening minute r8, built from the originals (local CPU: no Colab GPU free)"
   }
  },
  "desks": {
@@ -71,12 +76,12 @@
   },
   "video": {
    "url": "https://claude.ai/artifact/GMdftcNEwT1hqabwQDzHHv",
-   "rounds": 7
+   "rounds": 8
   }
  },
  "status": {
-  "stage": "picture: round 7 felt off (spliced into a compressed copy, lesson 56); rebuilding the minute properly",
-  "next": "Sign in Drive (and Colab) in this session, put the four r8 shots (picture/r8_shots.py renders) into the plates spec as plates (minute_r8.json: no alert-tone sfx), build the whole minute with `python -m editor.plates --draft --gpu`, publish round 8 with the limits said plainly. Then the modern score.",
+  "stage": "picture: round 8 on the video desk (the minute rebuilt from the originals with the alert, the atlas maps and Nassif in motion), waiting for the user's notes",
+  "next": "Read round 8 (skill video-review-round). Then the modern-palette score for the opening (Studio), 1080p once the picture is approved. Spec: picture/minute_r8.json (shots from picture/r8_shots.py). The voice says 'والي'; the user keeps نصيف.",
   "updated": "2026-12-03"
  },
  "archive": {

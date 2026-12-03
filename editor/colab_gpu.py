@@ -290,6 +290,31 @@ def gpu(policy='draft', name=None, warm=None):
 BIG_MB = 30   # larger packages go through the user's Drive: Colab's upload refused 81 MB (HTTP 500, 2026-12-02)
 
 
+def _exec_started(name, cf, timeout_s, check_after=120, tries=2):
+    """`colab exec` of a job script, restarted when the job never began: on 2026-12-03 an exec hung 20 min with the
+    tar uploaded and nothing unpacked (the machine idle, no output). After `check_after` s a second exec asks the
+    machine whether the job wrote /content/.busy; if not, the stalled exec is stopped and sent again."""
+    probe = cf.parent / (cf.stem + '_probe.py')
+    probe.write_text("import os\nprint('STARTED' if os.path.exists('/content/.busy') or os.path.exists('/content/.lease') else 'IDLE')\n")
+    for attempt in range(tries):
+        p = subprocess.Popen(['colab', 'exec', '-s', name, '-f', str(cf), '--timeout', '900'], stdout=subprocess.PIPE,
+                             stderr=subprocess.STDOUT, text=True, env=env(), stdin=subprocess.DEVNULL)
+        t0 = time.time(); started = False
+        while p.poll() is None:
+            time.sleep(5)
+            if not started and time.time() - t0 > check_after:
+                started = 'STARTED' in colab('exec', '-s', name, '-f', str(probe), '--timeout', '60', timeout=120, check=False, quiet=True)
+                if not started:
+                    print(f'job did not start on {name} after {check_after} s (try {attempt + 1}): sending it again'); p.kill(); break
+            if time.time() - t0 > timeout_s:
+                p.kill(); raise RuntimeError(f'remote job still running after {timeout_s} s')
+        if p.returncode is not None and p.returncode >= 0 or started:
+            out = p.communicate()[0] or ''
+            sys.stdout.write(''.join(l + '\n' for l in out.splitlines() if l.strip()))
+            return out
+    raise RuntimeError(f'the job never started on {name} ({tries} tries)')
+
+
 def run_job(name, jobdir, script, remote='/content/job', timeout_s=1800, drive=False):
     """pack jobdir, upload, run `script` (a path inside the pack) on the GPU, fetch jobdir/out back; returns seconds per phase.
     drive=True: the job can read and write the user's Drive (colab/drive_io.py) with a short-lived token from here."""
@@ -349,7 +374,7 @@ def run_job(name, jobdir, script, remote='/content/job', timeout_s=1800, drive=F
             f"subprocess.run(['tar', '-cf', '/content/out.tar', '-C', '{remote}', 'out'])\n"
             f"os.remove('/content/.busy'); open('/content/.lease', 'w').write('job done')\n")
     cf = jobdir.parent / (jobdir.name + '_exec.py'); cf.write_text(code)
-    out = colab('exec', '-s', name, '-f', str(cf), '--timeout', '900', timeout=timeout_s)
+    out = _exec_started(name, cf, timeout_s)
     T['remote'] = time.time() - t0
     if 'EXIT 0' not in out:
         raise RuntimeError('remote job failed:\n' + out[-3000:])
