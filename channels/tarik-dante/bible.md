@@ -85,6 +85,6 @@ Records, not instructions.
    the type, the remastered alert's words, the pacing of the minute.
    2026-12-02 audit: this bible had fallen two rounds behind the project; `python -m editor selftest` now flags that.
    2026-12-03 r8 stills (desk round 6): two relief-map looks (blind), the alert drawn by light, Nassif shown.
-- Video r8 desk note (2026-12-03, Nassif at 0:59, one warped image with a small depth model): "double hands and double head
-  ... when I say dont make a still picture look boring, I dont mean default to 2.5D. 2.5D has its ideal uses, you can use
-  any good method you can think off. I dont mean scrap 2.5D tho". Round 9 shows three ways blind (SHARP 3D, layered, no depth).
+   2026-12-03 r8 desk note (Nassif at 0:59, one image warped by a small depth model): "double hands and double head ...
+   when I say dont make a still picture look boring, I dont mean default to 2.5D. 2.5D has its ideal uses, you can use any
+   good method you can think off. I dont mean scrap 2.5D tho". Round 9: three ways blind (SHARP 3D, layered, no depth).
