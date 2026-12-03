@@ -8,7 +8,8 @@ Real footage and photographs carry the film. Every plate is finished in code: to
 aberration, vignette, weave, flicker, grain (`editor/finish.py`, and its GPU port `editor/gpu_finish.py`). A type layer
 goes on top, then a final finish over everything. The sound is mixed alongside. One command:
 `python -m editor.plates projects/<p>/picture/<name>.json --draft --gpu` (`docs/workflow.md` → 2. Picture; timings in
-`docs/environment.md` → Colab).
+`docs/environment.md` → Colab). A spec that changes only sound (score, room, sfx, levels): `--reuse-picture <spec>`
+mixes it under that spec's finished picture in seconds, and refuses when any picture key differs.
 
 ### Plates spec (`projects/<p>/picture/<name>.json`; real example: `projects/ma-indar/picture/minute_r7.json`)
 - **Top level**:

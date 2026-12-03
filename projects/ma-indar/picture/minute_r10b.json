@@ -1,0 +1,973 @@
+{
+ "about": "picture r7 (video desk round 5): round 4 notes applied: no counting numbers or slide-like text (PowerPoint), the alert card carries the name, no dead silence before the quake, a score composed in code from recorded instruments (score/). Rules: docs/picture-craft.md. | r8: four shots rebuilt (alert drawn by light, atlas maps, Nassif in depth, 12 platforms); the alert tone removed (the user, round 6) | r9a: Nassif rebuilt (Apple's SHARP: the photo as 3D Gaussians, a real camera slide and push, focus from SHARP's depth); everything else as r8 | r10b: the modern score, palette B (score/ma_indar_r10.py, levelled to r7's section contour by score/fader.py); the picture is r9a's",
+ "t0": 0.0,
+ "duration": 81.72,
+ "fps": 25,
+ "voice": ".cache/voice/voice_v9.wav",
+ "gpu_policy": "draft",
+ "plates": [
+  {
+   "id": "pol1",
+   "src": ".cache/clips/09_e_polisario_al24_AmU7ULVMPSY.mp4",
+   "from": 19.4,
+   "start": 0,
+   "end": 2.9,
+   "crop": {
+    "scale": 1.25,
+    "x": 1.0,
+    "y": 1.0
+   },
+   "finish": {
+    "preset": "archive",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "weave": {
+      "amp": 0
+     },
+     "tone": {
+      "sat": 0.82
+     }
+    }
+   },
+   "fade_in": 0.3,
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "pol2",
+   "src": ".cache/clips/09_e_polisario_al24_AmU7ULVMPSY.mp4",
+   "from": 28.4,
+   "start": 2.9,
+   "end": 5.55,
+   "crop": {
+    "scale": 1.25,
+    "x": 1.0,
+    "y": 1.0
+   },
+   "finish": {
+    "preset": "archive",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "weave": {
+      "amp": 0
+     },
+     "tone": {
+      "sat": 0.82
+     }
+    }
+   },
+   "sound": {
+    "mute": true
+   },
+   "fade_out": 0.2
+  },
+  {
+   "id": "night_r8",
+   "src": ".cache/r8/alert.mp4",
+   "from": 0,
+   "start": 5.55,
+   "end": 14.2,
+   "finish": {
+    "preset": "none"
+   },
+   "why": "round 5: 'just fading transitions', the map 'too dark and not clear'; round 6: atlas (blind pick), no notification, no tone (built by picture/r8_shots.py, already finished: no second finish)"
+  },
+  {
+   "id": "tanks",
+   "src": ".cache/clips/09_e_polisario_al24_AmU7ULVMPSY.mp4",
+   "from": 38.0,
+   "start": 14.2,
+   "end": 19.5,
+   "speed": 0.8,
+   "crop": {
+    "scale": 1.25,
+    "x": 1.0,
+    "y": 1.0
+   },
+   "finish": {
+    "preset": "archive",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "weave": {
+      "amp": 0
+     },
+     "tone": {
+      "sat": 0.82
+     }
+    }
+   },
+   "fade_out": 0.9
+  },
+  {
+   "id": "guelmim",
+   "photo": ".cache/photos/guelmim.jpg",
+   "depth": ".cache/photos/guelmim_depth.png",
+   "start": 19.8,
+   "end": 23.0,
+   "fade_in": 0.5,
+   "parallax": {
+    "zoom": [
+     1.03,
+     1.09
+    ],
+    "shift": [
+     -6,
+     2
+    ],
+    "focus": 0.6,
+    "dof": 4,
+    "center": [
+     0.5,
+     0.55
+    ],
+    "zc": [
+     0.5,
+     0.55
+    ]
+   },
+   "finish": {
+    "preset": "archive",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "weave": {
+      "amp": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "tata",
+   "photo": ".cache/photos/tata.jpg",
+   "depth": ".cache/photos/tata_depth.png",
+   "start": 23.0,
+   "end": 26.0,
+   "parallax": {
+    "zoom": [
+     1.03,
+     1.09
+    ],
+    "shift": [
+     7,
+     1
+    ],
+    "focus": 0.6,
+    "dof": 4,
+    "center": [
+     0.5,
+     0.55
+    ],
+    "zc": [
+     0.5,
+     0.55
+    ]
+   },
+   "finish": {
+    "preset": "archive",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "weave": {
+      "amp": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "safi_flood",
+   "src": ".cache/clips/05_c_safi_floods_snrt_18vaUneWHbc.mp4",
+   "from": 50.0,
+   "start": 26.0,
+   "end": 28.55,
+   "crop": {
+    "scale": 1.3,
+    "x": 0.3,
+    "y": 0.6
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "sound": {
+    "gain_db": -18,
+    "lead": 0.25,
+    "tail": 0.3
+   }
+  },
+  {
+   "id": "crescent",
+   "src": ".cache/clips/05_c_safi_floods_snrt_18vaUneWHbc.mp4",
+   "from": 64.2,
+   "start": 28.55,
+   "end": 30.5,
+   "crop": {
+    "scale": 1.3,
+    "x": 0.3,
+    "y": 0.6
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "sound": {
+    "gain_db": -20,
+    "lead": 0.0,
+    "tail": 0.05
+   }
+  },
+  {
+   "id": "bulletin",
+   "src": ".cache/clips/02_a_2m_orange_warning_ljNLqOKqGU4.mp4",
+   "from": 11.0,
+   "start": 30.5,
+   "end": 34.5,
+   "crop": {
+    "scale": 1.5,
+    "x": 0.55,
+    "y": 0.3
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "ourika",
+   "photo": ".cache/photos/ourika.jpg",
+   "depth": ".cache/photos/ourika_depth.png",
+   "start": 34.5,
+   "end": 37.6,
+   "parallax": {
+    "zoom": [
+     1.02,
+     1.08
+    ],
+    "shift": [
+     -8,
+     2
+    ],
+    "focus": 0.5,
+    "dof": 4,
+    "center": [
+     0.5,
+     0.55
+    ],
+    "zc": [
+     0.5,
+     0.5
+    ]
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "cctv",
+   "src": ".cache/clips/03_b_haouz_cctv_bbc_XpFQLS99cFQ.mp4",
+   "from": 4.0,
+   "start": 37.6,
+   "end": 41.73,
+   "crop": {
+    "scale": 1.35,
+    "x": 0.45,
+    "y": 0.5
+   },
+   "finish": {
+    "preset": "cctv",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     }
+    }
+   },
+   "sound": {
+    "gain_db": -4,
+    "lead": 0.0,
+    "tail": 0.8
+   },
+   "credit": "CCTV · VIA BBC NEWS ARABIC"
+  },
+  {
+   "id": "talat",
+   "photo": ".cache/photos/talat.jpg",
+   "depth": ".cache/photos/talat_depth.png",
+   "start": 41.73,
+   "end": 45.57,
+   "parallax": {
+    "zoom": [
+     1.02,
+     1.09
+    ],
+    "shift": [
+     -9,
+     2
+    ],
+    "focus": 0.31,
+    "dof": 7,
+    "center": [
+     0.3,
+     0.6
+    ],
+    "zc": [
+     0.12,
+     0.62
+    ]
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     }
+    }
+   },
+   "credit": "TALAT N'YAAQOUB · PHOTO LUCYIN · CC BY-SA 4.0"
+  },
+  {
+   "id": "rescue",
+   "src": ".cache/clips/04_b_haouz_rubble_rescue_2w5bpQJpawM.mp4",
+   "from": 14.0,
+   "start": 45.57,
+   "end": 48.82,
+   "crop": {
+    "scale": 1.36,
+    "x": 0.55,
+    "y": 0.5
+   },
+   "finish": {
+    "preset": "archive",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "weave": {
+      "amp": 0
+     },
+     "tone": {
+      "sat": 0.82
+     }
+    }
+   },
+   "sound": {
+    "audio": ".cache/clips/rescue_13_voices.wav",
+    "audio_from": 1.0,
+    "gain_db": -20,
+    "lead": 0.45,
+    "tail": 0.7,
+    "note": "Demucs voices stem of 13.0-18.0 s: the rescuers' Darija, without Al Jazeera's music bed"
+   },
+   "credit": "AL JAZEERA"
+  },
+  {
+   "id": "aerial",
+   "src": ".cache/clips/10_b_moulay_brahim_f24_xmarTgk-8XM.mp4",
+   "from": 43.6,
+   "start": 48.82,
+   "end": 52.6,
+   "crop": {
+    "scale": 1.36,
+    "x": 0.8,
+    "y": 0.15
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85,
+      "warm": 0.025
+     }
+    }
+   },
+   "sound": {
+    "mute": true,
+    "note": "France 24 reporter voice-over in the clip: replaced by wind in code"
+   },
+   "credit": "FRANCE 24"
+  },
+  {
+   "id": "nassif_r9a",
+   "src": ".cache/r9/nassif_a.mp4",
+   "from": 0,
+   "start": 52.6,
+   "end": 60.3,
+   "finish": {
+    "preset": "none"
+   },
+   "why": "round 5: show who said the quote; round 6: not a 'boring stock pic'; round 8 note: 'double hands and double head ... utilize better models ... dont default to 2.5D'. Round 9, option a: Apple's SHARP: the photo as 3D Gaussians, a real camera slide and push, focus from SHARP's depth (picture/r9_shots.py; already finished: no second finish)"
+  },
+  {
+   "id": "tents1",
+   "src": ".cache/clips/06_c_ksar_el_kebir_2m_2zgSFNfB_sU.mp4",
+   "from": 21.3,
+   "start": 60.3,
+   "end": 64.85,
+   "crop": {
+    "scale": 1.25,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "morocco_r8",
+   "src": ".cache/r8/platforms.mp4",
+   "from": 0,
+   "start": 64.85,
+   "end": 69.4,
+   "finish": {
+    "preset": "none"
+   },
+   "why": "round 5: 'indicate on map neatly the locations'; round 6: the same map language (built by picture/r8_shots.py, already finished: no second finish)"
+  },
+  {
+   "id": "souk",
+   "src": ".cache/clips/05_c_safi_floods_snrt_18vaUneWHbc.mp4",
+   "from": 294.85,
+   "start": 69.4,
+   "end": 73.75,
+   "speed": 0.58,
+   "crop": {
+    "scale": 1.3,
+    "x": 0.3,
+    "y": 0.6
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   }
+  },
+  {
+   "id": "ksar",
+   "src": ".cache/clips/06_c_ksar_el_kebir_2m_2zgSFNfB_sU.mp4",
+   "from": 93.0,
+   "start": 73.75,
+   "end": 78.3,
+   "crop": {
+    "scale": 1.25,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "night_end_r8",
+   "src": ".cache/r8/end.mp4",
+   "from": 0,
+   "start": 78.3,
+   "end": 81.72,
+   "finish": {
+    "preset": "none"
+   },
+   "why": "one map language (round 6): the alert drawn again over the atlas Morocco (built by picture/r8_shots.py, already finished: no second finish)"
+  }
+ ],
+ "texts": [
+  {
+   "text": "AL24 NEWS",
+   "mono": true,
+   "at": 0.3,
+   "out": 5.3,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "AL24 NEWS",
+   "mono": true,
+   "at": 14.4,
+   "out": 17.6,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "كلميم · 2014",
+   "at": 20.4,
+   "out": 22.8,
+   "size": 56,
+   "weight": 700,
+   "bottom": 120,
+   "align": "right",
+   "shadow": "strong",
+   "scrim": true,
+   "right": 120
+  },
+  {
+   "text": "HESPRESS",
+   "mono": true,
+   "at": 20.4,
+   "out": 25.7,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "طاطا · 2024",
+   "at": 23.2,
+   "out": 25.7,
+   "size": 56,
+   "weight": 700,
+   "bottom": 120,
+   "align": "right",
+   "shadow": "strong",
+   "scrim": true,
+   "right": 120
+  },
+  {
+   "text": "SNRT NEWS",
+   "mono": true,
+   "at": 26.2,
+   "out": 30.3,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "2M",
+   "mono": true,
+   "at": 30.7,
+   "out": 34.3,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "OURIKA · PHOTO FATHZER · CC BY-SA 2.0",
+   "mono": true,
+   "at": 34.7,
+   "out": 37.4,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "CCTV · VIA BBC NEWS ARABIC",
+   "mono": true,
+   "at": 37.8,
+   "out": 41.4,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "TALAT N'YAAQOUB · PHOTO LUCYIN · CC BY-SA 4.0",
+   "mono": true,
+   "at": 42.0,
+   "out": 45.25,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "AL JAZEERA",
+   "mono": true,
+   "at": 45.7,
+   "out": 48.55,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "FRANCE 24",
+   "mono": true,
+   "at": 48.95,
+   "out": 52.2,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "2M",
+   "mono": true,
+   "at": 60.5,
+   "out": 64.6,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "آسفي · دجنبر 2025",
+   "at": 70.9,
+   "out": 73.5,
+   "size": 56,
+   "weight": 700,
+   "bottom": 120,
+   "align": "right",
+   "shadow": "strong",
+   "scrim": true,
+   "right": 120
+  },
+  {
+   "text": "SNRT NEWS",
+   "mono": true,
+   "at": 69.6,
+   "out": 73.6,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "القصر الكبير · يناير 2026",
+   "at": 74.1,
+   "out": 77.9,
+   "size": 56,
+   "weight": 700,
+   "bottom": 120,
+   "align": "right",
+   "shadow": "strong",
+   "scrim": true,
+   "right": 120
+  },
+  {
+   "text": "2M",
+   "mono": true,
+   "at": 73.9,
+   "out": 78.1,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "08 · 09 · 2023",
+   "at": 39.35,
+   "out": 41.35,
+   "size": 44,
+   "weight": 600,
+   "color": "#ffc21a",
+   "right": 124,
+   "bottom": 352,
+   "align": "right",
+   "dir": "ltr",
+   "tracking": 0.08,
+   "shadow": "strong",
+   "rise": 8
+  },
+  {
+   "text": "زلزال الحوز",
+   "at": 38.95,
+   "out": 41.35,
+   "size": 150,
+   "weight": 800,
+   "right": 120,
+   "bottom": 150,
+   "align": "right",
+   "shadow": "strong",
+   "scrim": true
+  },
+  {
+   "text": "ماي 2025",
+   "at": 62.9,
+   "out": 64.6,
+   "size": 56,
+   "weight": 700,
+   "right": 120,
+   "bottom": 118,
+   "align": "right",
+   "shadow": "strong",
+   "scrim": true
+  },
+  {
+   "text": "البوليساريو · 10 نونبر 2026",
+   "at": 1.0,
+   "out": 5.2,
+   "size": 56,
+   "weight": 700,
+   "right": 120,
+   "bottom": 118,
+   "align": "right",
+   "shadow": "strong",
+   "scrim": true,
+   "why": "round 4: the counter read as PowerPoint; the date stays as a quiet place label like the others"
+  }
+ ],
+ "counters": [],
+ "final": {
+  "preset": "graphic",
+  "set": {
+   "grain": {
+    "amount": 0.045,
+    "size": 1.3,
+    "chroma": 0.15
+   },
+   "vignette": {
+    "amount": 0.38,
+    "inner": 0.5,
+    "outer": 1.2
+   },
+   "halation": {
+    "amount": 0.12,
+    "threshold": 0.72,
+    "radius": 0.015,
+    "tint": [
+     1.0,
+     0.5,
+     0.22
+    ]
+   }
+  }
+ },
+ "room": [
+  {
+   "kind": "wind",
+   "start": 0.0,
+   "end": 5.6,
+   "gain_db": -37
+  },
+  {
+   "start": 5.55,
+   "end": 14.3,
+   "gain_db": -41
+  },
+  {
+   "kind": "wind",
+   "start": 14.2,
+   "end": 20.2,
+   "gain_db": -36
+  },
+  {
+   "start": 19.8,
+   "end": 26.1,
+   "gain_db": -43
+  },
+  {
+   "start": 30.4,
+   "end": 37.7,
+   "gain_db": -41
+  },
+  {
+   "start": 41.6,
+   "end": 45.8,
+   "gain_db": -39
+  },
+  {
+   "kind": "wind",
+   "start": 48.3,
+   "end": 52.6,
+   "gain_db": -35
+  },
+  {
+   "start": 52.5,
+   "end": 69.5,
+   "gain_db": -41
+  },
+  {
+   "kind": "wind",
+   "start": 73.6,
+   "end": 78.4,
+   "gain_db": -37
+  },
+  {
+   "start": 78.2,
+   "end": 81.72,
+   "gain_db": -43
+  }
+ ],
+ "sfx": [],
+ "lufs": -15,
+ "end_fade": 0.6,
+ "alerts": [],
+ "fonts": [
+  [
+   "Alexandria",
+   "fonts/Alexandria[wght].ttf",
+   "100 900"
+  ],
+  [
+   "Noto Kufi Arabic",
+   "fonts/NotoKufiArabic[wght].ttf",
+   "100 900"
+  ]
+ ],
+ "score": {
+  "file": ".cache/score/r10/score_B_rode.wav",
+  "gain_db": -19,
+  "why": "round 10: the r7 score was 'too classic' (video r7); the same composition in a modern palette made from recordings"
+ }
+}

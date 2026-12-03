@@ -1027,5 +1027,34 @@
     "how it was adapted": "Nassif, round 9 blind test (option b)"
    }
   ]
+ },
+ {
+  "id": "technique.modern-palette-from-recordings",
+  "name": "A modern score palette made from recordings",
+  "kind": "technique",
+  "domain": "sound",
+  "status": "trial",
+  "channels": [
+   "tarik-dante"
+  ],
+  "what": "the same composition re-voiced without orchestral sound: felt piano (soft layers, slow hammer, dark, a little saturation and tape wobble), frozen piano (a note's decay held by long even grains), muted pulses (piano or marimba) with echoes on the section tempo, processed percussion (log drums, a pitched-down bass drum), pitched-down metal (bowed cymbal, gong) and reversed blooms; levelled to an approved contour before a blind test",
+  "where": "score/modern.py, score/ma_indar_r10.py (palettes A felt, B pulse), score/fader.py; docs/sound/scoring-in-code.md",
+  "licence": "own code; VSCO 2 CE CC0 (credit requested); Salamander Grand CC BY 3.0 (credit in the description)",
+  "avoid": "string sustains as grain clouds (read as synth strings); several detuned grain streams (chorus phasing at ~1.5 Hz); a held pad under every section (a wall of sound)",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "Hydrogen QA r10 (three blind passes)",
+    "result": "B (pulse) preferred 95/70/90 %; string clouds and pads called synthetic: replaced before the desk"
+   }
+  ],
+  "used_in": [
+   {
+    "project": "ma-indar",
+    "channel": "tarik-dante",
+    "date": "2026-12-03",
+    "how": "the opening minute, round 10, two palettes blind"
+   }
+  ]
  }
 ]

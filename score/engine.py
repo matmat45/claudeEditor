@@ -98,8 +98,9 @@ class Score:
         ph = 2 * np.pi * np.cumsum(f) / SR; x = np.sin(ph) * np.exp(-tt * 1.4) * np.clip(tt / 0.01, 0, 1)
         self.add(np.vstack([x, x]), t, 'low', gain_db)
 
-    def render(self, out_dir, voice=None):
-        """mix the buses: room/hall, voice pocket, glue, limiter; writes stems and the mix"""
+    def render(self, out_dir, voice=None, chains=None):
+        """mix the buses: room/hall, voice pocket, glue, limiter; writes stems and the mix.
+        chains: {bus: {'fx': Pedalboard, 'hall': send, 'room': send}} for buses a cue adds or re-voices (score/modern.py)"""
         from pedalboard import Pedalboard, HighpassFilter, LowShelfFilter, PeakFilter, HighShelfFilter, Compressor
         os.makedirs(out_dir, exist_ok=True)
         hall = dsp.reverb_ir(np.random.default_rng(3), seconds=3.6, predelay=0.03, damp_hz=5200, low_rt_mult=1.1)
@@ -109,6 +110,8 @@ class Score:
               'piano': Pedalboard([HighpassFilter(55), LowShelfFilter(260, 1.5), PeakFilter(2400, -2.5, 0.8), HighShelfFilter(4000, -3.5)]),
               'low': Pedalboard([HighpassFilter(24), PeakFilter(90, 1.5, 0.8)]),
               'high': Pedalboard([HighpassFilter(300), PeakFilter(3000, -3.0, 0.8)])}
+        for name, c in (chains or {}).items():
+            eq[name] = c.get('fx', Pedalboard([])); sends[name] = (c.get('hall', 0.3), hall, c.get('room', 0.0))
         mix = np.zeros((2, self.n)); stems = {}
         for name, x in self.buses.items():
             y = eq.get(name, Pedalboard([]))(x.astype(np.float32), SR).astype(np.float64)

@@ -1,0 +1,11 @@
+{
+ "score_world": {
+  "1": "B 'pulse': soft marimba and log-drum pulse with a low bass-drum heartbeat on downbeats, motif on marimba with echoes on the tempo, strings only as grain clouds, felt piano for the lament (score/ma_indar_r10.py --palette B)",
+  "2": "A 'felt': felt piano carries motif and harmony, muted felt-piano pulses, strings only as grain clouds, bowed cymbal an octave down for air, reversed piano blooms; no drums (--palette A)"
+ },
+ "tracks": {
+  "minute_r10_1": "score 1 = B (minute_r10b.json)",
+  "minute_r10_2": "score 2 = A (minute_r10a.json)"
+ },
+ "note": "blind order drawn at random (BA); both levelled to the r7 score section contour by score/fader.py"
+}

@@ -92,13 +92,10 @@ are 960×540 drafts until the user approves a direction; then 1080p.
 - **Score**: composed in code to the cut (`score/`, `docs/sound/scoring-in-code.md`):
   - sections on a tempo map, so cuts land on beats;
   - one motif developed through the story;
-  - recorded instruments (VSCO 2 CE, Salamander);
-  - rendered where the libraries are (`python -m score.libs` installs them on any machine; in a Claude cloud session
-    the Studio renders it).
-- **Not used:**
-  - stock tracks: retired for this channel in round 4 ("it does not offer freedom ... off and abrupt");
-  - AI music generation: not for now (the user, 2026-12-02);
-  - the old synthesised sketches (`docs/sound/score-attempts-2026.md`).
+  - recorded instruments (VSCO 2 CE, Salamander), for Tarik Dante in a modern palette made from them (`score/modern.py`);
+  - a score-only round: levelled with `python -m score.fader`, mixed under the finished picture (`--reuse-picture`);
+  - rendered where the libraries are (from a cloud session, the Studio: `docs/sound/scoring-in-code.md`).
+- **Not used:** stock tracks (retired in round 4: "off and abrupt"), AI music (not for now), the synthesised sketches.
 - **Sound design**: each plate's own sound (J/L), quiet room beds, designed effects (`sfx`). Drops are short and
   earned by a build; no dead air (lesson 44).
 - **In the spec**: `score: {file, gain_db}` rides the music bus with a gentle duck (`music_duck`); everything else
