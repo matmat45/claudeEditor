@@ -220,7 +220,7 @@ behind the projects.
   - **Voice:** done (v9 session).
   - **Picture:** the opening minute (0:00–1:21.7) is built with the plates pipeline: real footage and photos, finish in
     code, a remastered alert card, relief maps (atlas look), and an original score.
-  - **Round 10 published** (2026-12-03): the modern score, two palettes blind (felt, pulse). **Next:** the user's pick.
+  - **Round 10 rejected** (both modern scores "not contextual"). **Next:** round 11, a score from a story sheet.
 - **Builds:** 960×540 drafts (`python -m editor.plates <spec> --draft --gpu`): Colab asked for a T4 or L4 from the first
   second while this machine's CPU races it, about 2½ min a minute of picture; 1080p once a direction is approved.
 - **Where things run:** Claude cloud sessions use the user's Lightning Studio through a Drive bridge; a persistent

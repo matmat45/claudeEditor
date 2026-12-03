@@ -1,0 +1,13 @@
+[
+ {
+  "id": "chat-r10",
+  "data": {
+   "round": "r10",
+   "track": "both",
+   "source": "chat (no notes on the desk)",
+   "text": "ok, I listened to both, its bad, even the previous one was better. its not contextual at all, it didnt match the story, the visuals vibe. its truly a bad one. i think the method was at fault, trusting a model to hear for you? that was a big mistake",
+   "verdict": "both rejected; r7's score better",
+   "created": "2026-12-03"
+  }
+ }
+]
