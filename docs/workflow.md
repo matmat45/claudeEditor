@@ -75,7 +75,8 @@ are 960×540 drafts until the user approves a direction; then 1080p.
 4. **Build**: `python -m editor.plates projects/<p>/picture/<name>.json --draft --gpu`.
    - Colab is asked for a T4 or L4 from the first second; this machine's CPU races it, and the first finished wins
      (`docs/environment.md` → Colab). Its progress lines every 30 s show a stall within a minute.
-   - About 2½ min with the type layer cached, 6–7 min when the text changes. Each build logs its time to
+   - About 2 min with the type layer cached (kept by its content, shared by every spec of the project: 116 s vs 312 s,
+     round 9), 5 min when the text changes. Each build logs its time to
      `improve/ledger.jsonl` and leaves a build stamp the desk shows the user.
    - Then `python -m editor qc <video> --project <p> --spec <spec> --changed <ranges>` (about 10 s): length, black or
      frozen stretches, silence, loudness, and ONE contact sheet of what changed. Look at it once, fix only clear errors

@@ -56,14 +56,25 @@ def part(fn):
 
 
 # gsplat compiles its CUDA kernels on first use (782 s on a T4, 2026-12-03): the build comes back with the results
-# (out/torch_extensions.tar) and goes up with the next job (JOBDIR/cache/), for the same Python, torch and CUDA
+# (out/torch_extensions.tar + .json) and goes up with the next job (JOBDIR/cache/) when Python, torch and CUDA match;
+# editor/still_motion.py keeps it in the user's Drive (Studio/library/models)
 EXT = os.path.expanduser('~/.cache/torch_extensions')
 
 
+def versions():
+    """what a kernel build depends on (torch's own loader rebuilds on any finer difference)"""
+    import platform, torch
+    return {'python': '.'.join(platform.python_version().split('.')[:2]),
+            'torch': '.'.join(torch.__version__.split('+')[0].split('.')[:2]), 'cuda': torch.version.cuda}
+
+
 def restore_cache():
-    tar = os.path.join(JOB, 'cache', 'torch_extensions.tar')
-    if os.path.exists(tar) and not os.path.isdir(EXT):
-        os.makedirs(os.path.dirname(EXT), exist_ok=True); sh(f'tar -xf {tar} -C {os.path.dirname(EXT)}'); T['ext_cache'] = 'restored'
+    tar = os.path.join(JOB, 'cache', 'torch_extensions.tar'); meta = os.path.join(JOB, 'cache', 'torch_extensions.json')
+    if not (os.path.exists(tar) and os.path.exists(meta)) or os.path.isdir(EXT):
+        return
+    if json.load(open(meta)) != versions():              # another Colab image: build afresh (and send that one back)
+        T['ext_cache'] = 'versions differ'; return
+    os.makedirs(os.path.dirname(EXT), exist_ok=True); sh(f'tar -xf {tar} -C {os.path.dirname(EXT)}'); T['ext_cache'] = 'restored'
 
 
 # ---- SHARP: one photo -> 3D Gaussians -> our own camera path ---------------------------------------------------------
@@ -120,6 +131,7 @@ def sharp():
     del model; torch.cuda.empty_cache()
     if T.get('ext_cache') != 'restored' and os.path.isdir(EXT):
         sh(f'tar -cf {OUT}/torch_extensions.tar -C {os.path.dirname(EXT)} torch_extensions')
+        json.dump(versions(), open(os.path.join(OUT, 'torch_extensions.json'), 'w'))
 
 
 # ---- layers: subject cut out, the room filled behind it, strong depth for both ----------------------------------------

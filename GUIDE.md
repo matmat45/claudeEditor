@@ -227,12 +227,13 @@ in plain words. No need to keep old chats for it. Any top model at its highest s
 
 ## 8. What to expect, honestly
 
-- **Is it ready? Yes.** Proven so far: the voice stage on a whole video, and the picture and score through eight rounds
-  on Ma-Indar's first minute. Still to run for the first time: the rest of a video, 1080p, the final mix and the
-  publishing checklist, so expect a few first-time fixes there. When a chat cuts a corner anyway (one built a round
-  from a compressed copy, 2026-12-03), say so: it is fixed, recorded and turned into a check.
-- **Speed**: a minute of picture in about 2½ minutes (6 to 7 when its text changed), a score in 16 seconds, a YouTube
-  link in the scout in about a minute; a sleeping Lightning Studio wakes in about 3 minutes.
+- **Is it ready? Yes.** Proven: the voice stage on a whole video, picture and score through nine rounds on Ma-Indar's
+  first minute. First times still ahead (the rest of a video, 1080p, the final mix, publishing) may need fixes. When a
+  chat cuts a corner anyway, say so: it is fixed, recorded and turned into a check.
+- **Speed**: a minute of picture in about 2 minutes (5 when its text changed), a score in 16 seconds, a scout link in
+  about a minute, a sleeping Studio up in 3. A new tool's first time is slow, later quick (you asked why Nassif's 7 s took
+  an hour): the shot was under 3 min of GPU; the rest was a one-time setup paid twice, a lost job (a fixed mistake) and
+  text re-drawn three times. Now the setup is kept in your Drive and text is drawn once; Colab's queue varies (0-10 min).
 - **It cannot hear and only sees still frames.** Measurements rule out bad options; your eyes and ears decide. That is
   why the desks exist, and why blind tests are used when choices are close.
 - **First passes are not final**, early in a channel especially; each round makes the next better. It learns while you

@@ -1,0 +1,7 @@
+{"name": "sm",
+ "photos": {"nassif": ".cache/assets/nassif_map_2026-11-23.jpg"},
+ "sharp": [
+  {"photo": "nassif", "name": "slide_s", "frames": 193, "eye0": [-0.025, 0, 0], "eye1": [0.025, -0.004, 0.05], "ease": "inout"},
+  {"photo": "nassif", "name": "slide_m", "frames": 193, "eye0": [-0.045, 0, 0], "eye1": [0.045, -0.006, 0.08], "ease": "inout"}
+ ],
+ "layers": ["nassif"]}

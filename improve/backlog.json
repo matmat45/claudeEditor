@@ -628,7 +628,7 @@
  {
   "id": "picture.layered-2p5d",
   "kind": "engineer",
-  "status": "trying",
+  "status": "adopted",
   "seen": {
    "project": "ma-indar",
    "when": "video round 8 (2026-12-03)",
@@ -650,14 +650,14 @@
    "nassif"
   ],
   "test": "The Nassif shot rebuilt this way next to the round 8 version, blind on the desk.",
-  "result": "",
+  "result": "round 9 (2026-12-03): SHARP picked blind (technique.photo-3d-sharp), layered a close second, no-depth cut-in rejected. Time for the 7.7 s shot: SHARP predict 13 s + render 63 s per move, layers 7 s; the rest was setup (gsplat kernels 782 s, twice), a lost job (lesson 60) and three whole-minute builds re-rendering identical text (~200 s each, now shared by content).",
   "created": "2026-12-03",
   "trial": "round 9 (2026-12-03): three ways blind on the desk: a SHARP (technique.photo-3d-sharp), b layered (technique.photo-layered-2p5d), c no depth, an editor's two frames cut on his name. Layers job: 69 s on a T4; SHARP: gsplat's kernel build 782 s on first use."
  },
  {
   "id": "colab.gsplat-build-cache",
   "kind": "speed",
-  "status": "idea",
+  "status": "adopted",
   "seen": {
    "project": "ma-indar",
    "when": "video round 9 (2026-12-03)",
@@ -670,6 +670,25 @@
   "cost": "S",
   "try_when": "the next SHARP job",
   "test": "time of the sharp part with and without the cache on a T4",
+  "result": "2026-12-03: editor/still_motion.py keeps the build in Drive (Studio/library/models) and sends it up; a fresh L4 restored it (ext_cache: restored). The SHARP part on the machine: 407 s instead of 993 s (first move's render 216 s, gsplat's first-launch init included, instead of 829 s). Remaining: model weights download 136 s, and Colab's queue (10 min that day).",
+  "created": "2026-12-03"
+ },
+ {
+  "id": "colab.sharp-weights-cache",
+  "kind": "speed",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "video round 9 retro (2026-12-03)",
+   "what": "SHARP's 2.6 GB checkpoint downloads from Apple's CDN on every fresh machine: 47 s on a T4, 136 s on an L4."
+  },
+  "idea": "Keep sharp_2572gikvuh.pt in Studio/library/models and send it with the job (Drive to Colab measured 48 MB/s), or a warm machine kept for a batch of stills.",
+  "gain": "About 1-2 min per SHARP job.",
+  "impact": 2,
+  "freq": 2,
+  "cost": "S",
+  "try_when": "the next SHARP job",
+  "test": "sharp_load with and without",
   "result": "",
   "created": "2026-12-03"
  }

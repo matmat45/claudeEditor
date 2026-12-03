@@ -976,19 +976,26 @@
   "status": "trial",
   "domain": "picture",
   "what": "One photo rebuilt as 3D Gaussians by Apple's SHARP in about a second on a GPU, rendered with gsplat along our own camera path (slide, push), with a depth image per frame for a focus pull downstream",
-  "where": "colab/still_motion_job.py (part sharp; params eye0/eye1 in SHARP's lateral unit), projects/ma-indar/picture/r9_shots.py (frame_a: focus pull, crop)",
+  "where": "python -m editor.still_motion <p> <params.json> (colab/still_motion_job.py on Colab GPUs; example projects/ma-indar/picture/still_motion_r9.json), then the shot in code (projects/ma-indar/picture/r9_shots.py, frame_a)",
   "licence": "code: Apple sample-code licence; weights: Apple model licence (research use named). Limits the model, not the shot (the user, 2026-12-03)",
   "function": "a still that moves like a camera was there: true parallax and occlusion, no warping of one image",
   "when": "a person or a room where the camera should move past something in front; moves up to a few % of the frame",
-  "avoid": "not yet known: watch what the move uncovers behind the subject (SHARP has no view there) and large moves. gsplat compiles its CUDA kernels on first use (782 s on a T4): reuse the build (out/torch_extensions.tar)",
+  "avoid": "not yet known: watch what the move uncovers behind the subject (SHARP has no view there) and large moves. gsplat compiles its CUDA kernels on a fresh machine (782 s on a T4): editor/still_motion.py keeps that build in Drive and reuses it",
   "knobs": "eye x 0.025-0.045 of the lateral unit, z push 0.05-0.08 of the nearest depth, focus pull from SHARP's depth",
-  "evidence": [],
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "video r9",
+    "result": "picked blind over layered (close) and an editor's cut-in",
+    "words": "option 1 have a little background blur which added depth and made the subject stand out"
+   }
+  ],
   "used_in": [
    {
     "project": "ma-indar",
     "channel": "tarik-dante",
     "date": "2026-12-03",
-    "how it was adapted": "Nassif, round 9 blind test (option a)"
+    "how it was adapted": "Nassif: slide_m (eye x ±0.045, push 0.08), focus pulled from the armchair onto him from SHARP's depth; the minute's shot from round 9"
    }
   ]
  },
@@ -998,13 +1005,20 @@
   "status": "trial",
   "domain": "picture",
   "what": "BiRefNet cuts the subject out, LaMa fills the room behind them, Depth Anything V2 Large shapes the room; the room moves by its depth, the subject as one rigid layer at their own depth, so nothing of them stretches or doubles",
-  "where": "colab/still_motion_job.py (part layers, 69 s on a T4 with installs), projects/ma-indar/picture/r9_shots.py (frame_b)",
+  "where": "python -m editor.still_motion <p> <params.json> (colab/still_motion_job.py on Colab GPUs; example projects/ma-indar/picture/still_motion_r9.json), then the shot in code (projects/ma-indar/picture/r9_shots.py, frame_b)",
   "licence": "BiRefNet MIT (pinned revision), LaMa Apache-2.0, Depth Anything V2 Large CC BY-NC 4.0 (limits the model, not content)",
   "function": "a person in a still photo with real separation from their room, on a CPU once the GPU made the layers",
   "when": "portraits and people in rooms, where one warped image would tear",
   "avoid": "big moves: LaMa's fill behind a large subject is a soft smear (Nassif: the hole behind him), only a few pixels of it may show; a stronger inpainter (FLUX Fill) if a move needs more",
   "knobs": "zoom 1.0-1.07, shift as round 8, room focus, the subject's softness at the start",
-  "evidence": [],
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "video r9",
+    "result": "close second to SHARP; less depth (the room barely softened)",
+    "words": "not much difference between option 1 and 2"
+   }
+  ],
   "used_in": [
    {
     "project": "ma-indar",

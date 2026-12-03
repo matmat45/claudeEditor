@@ -80,8 +80,8 @@
   }
  },
  "status": {
-  "stage": "picture: round 9 on the video desk (Nassif three ways, blind: SHARP / layered / no depth; everything else as r8), waiting for the user's notes and pick",
-  "next": "First `python -m editor ready ma-indar` (sign-in links in the first reply). Then read round 9 (skill video-review-round): the blind pick `votes/r9__nassif_way` (key rounds/video/round9_key.json: 1=a SHARP, 2=b layered, 3=c no depth) and notes. Keep the picked version's spec (picture/minute_r9<x>.json) as the minute; update the library cards technique.photo-3d-sharp / technique.photo-layered-2p5d and backlog picture.layered-2p5d with the verdict. Then the modern-palette score for the opening (Studio), 1080p once the picture is approved.",
+  "stage": "picture: round 9 decided (Nassif: SHARP, picked blind); the minute is picture/minute_r9a.json",
+  "next": "First `python -m editor ready ma-indar`. Then the modern-palette score for the opening (the user, rounds 5 and 7: the r5 score 'too classic'; Studio, docs/sound/scoring-in-code.md), as the next desk round; 1080p once the picture and score are approved.",
   "updated": "2026-12-03"
  },
  "archive": {
