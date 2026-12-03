@@ -122,6 +122,12 @@ def doctor(online=False):
     line(bool(mms), 'MMS aligner model', '' if mms else 'downloads by itself on the first `pacer align` (1.2 GB)')
     sk = os.path.isdir(os.path.join(REPO, '.agents', 'skills'))
     line(sk, '.agents/skills → .claude/skills', '' if sk else 'run bash setup.sh (other agents find the skills there)')
+    for pj in sorted(glob.glob(os.path.join(REPO, 'projects', '*', 'picture'))):   # the picture kit per project (editor/kit.py)
+        p = os.path.basename(os.path.dirname(pj)); c = os.path.join(os.path.dirname(pj), '.cache')
+        kit = all(os.path.exists(os.path.join(c, f)) for f in ('fonts/Alexandria[wght].ttf', 'relief/HYP_HR_SR_OB_DR.tif',
+                                                               'relief/NE1_HR_LC_SR_W_DR.tif'))
+        line(kit, f'picture kit for {p} (fonts, borders, relief maps)', '' if kit else
+             f'python -m editor kit {p} (public downloads, ~1 GB; Drive assets need the sign-in)')
     print('== disk (Drive is the store; this machine only holds the working set)')
     free = shutil.disk_usage(REPO).free / 1e9
     caches = sum(_size(d) for d in glob.glob(os.path.join(REPO, 'projects', '*', '.cache'))) / 1e9

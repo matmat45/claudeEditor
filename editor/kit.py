@@ -3,8 +3,9 @@
 Into projects/<p>/.cache/ (the motion engine's public dir), idempotent:
   fonts/   open-licence fonts (SIL OFL) from the google/fonts repository on GitHub
   geo/     Natural Earth countries (public domain), point-of-view edition per channel, simplified by editor/geo.py
+  relief/  Natural Earth 10m relief rasters (public domain) for editor/reliefmap.py, ~1 GB unpacked, ~1 min
   tex/     desk, paper and film-grain textures (generated, seeded)
-  assets/  every file listed in picture/assets.json, from Drive
+  assets/  every file listed in picture/assets.json, from Drive (or its public `fetch_url` when it has no Drive copy yet)
   voice/   the signed-off voice from the session (project.json -> previews 'session_vN/voice_vN.wav')
 plus `npm install` in motion/ when node_modules is missing.
 """
@@ -19,7 +20,10 @@ FONTS = {
     'NotoNaskhArabic[wght].ttf': 'ofl/notonaskharabic/NotoNaskhArabic%5Bwght%5D.ttf',
     'ArefRuqaa-Regular.ttf': 'ofl/arefruqaa/ArefRuqaa-Regular.ttf',
     'IBMPlexSansArabic-Bold.ttf': 'ofl/ibmplexsansarabic/IBMPlexSansArabic-Bold.ttf',
+    'Alexandria[wght].ttf': 'ofl/alexandria/Alexandria%5Bwght%5D.ttf',          # the channel's display face (bible)
 }
+NE_RASTER = 'https://naciscdn.org/naturalearth/10m/raster/'
+RELIEF = ['HYP_HR_SR_OB_DR', 'NE1_HR_LC_SR_W_DR']     # reliefmap styles 'atlas' and 'natural'
 NE = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/'
 # which point-of-view edition of the borders a channel uses (Natural Earth publishes one per country)
 POV = {'tarik-dante': 'mar'}
@@ -53,6 +57,27 @@ def textures(d):
     for i in range(8):
         g = rng.normal(128, 26, (540, 960))
         Image.fromarray(np.clip(g, 0, 255).astype('uint8')).resize((W, H), Image.NEAREST).filter(ImageFilter.GaussianBlur(0.5)).save(d / f'grain{i}.png')
+
+
+def relief(d):
+    import zipfile
+    d.mkdir(parents=True, exist_ok=True)
+    for name in RELIEF:
+        if (d / f'{name}.tif').exists():
+            continue
+        z = d / f'{name}.zip'; _get(NE_RASTER + name + '.zip', z)
+        with zipfile.ZipFile(z) as zf:
+            zf.extractall(d)
+        z.unlink()
+
+
+def fetched(pdir):
+    """assets with no Drive copy yet but a public `fetch_url` (picture/assets.json)"""
+    al = Path(pdir) / 'picture' / 'assets.json'
+    for a in (json.load(open(al))['assets'] if al.exists() else []):
+        if a.get('fetch_url') and not a.get('drive_id'):
+            dest = Path(pdir) / a['file'] if a['file'].startswith('.cache/') else Path(pdir) / '.cache' / a['file']
+            dest.parent.mkdir(parents=True, exist_ok=True); _get(a['fetch_url'], dest)
 
 
 def assets(pdir):
@@ -92,6 +117,8 @@ def ensure(p):
     if not (g / 'morocco_fine.json').exists():
         geo.build(g / src, g / 'morocco_fine.json', ['MAR', 'DZA', 'ESP', 'MRT', 'PRT', 'GIB', 'TUN', 'MLI'], tol=0.004, min_area=0.001)
     textures(cache / 'tex')
+    relief(cache / 'relief')
+    fetched(pdir)
     from pacer import drive
     assets(pdir)
     v = cache / 'voice'

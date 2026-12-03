@@ -72,7 +72,9 @@ gestures, words and data shapes where they apply.
 ### Building and publishing a round (Claude side)
 1. Write `projects/<p>/rounds/video/roundK.json` (format in `editor/desk.py`): desk_title, round {title, asks, locked},
    tracks [{id, label, short, video}], shots, scenes, optional words, optional tests. Blind-test keys go in
-   `rounds/video/roundK_key.json`.
+   `rounds/video/roundK_key.json`. A stills round (directions before motion) goes on the same desk: the track is a
+   reel of the stills, each held a few seconds with a slow push and silent audio, and A/B looks are `tests`
+   (Ma-Indar round 6: `projects/ma-indar/picture/stills_r8.py`, `rounds/video/round6.json`).
 2. `python -m editor round <p> --n K --meta rounds/video/roundK.json` → `projects/<p>/.cache/video_desk/`: index.html, review.json,
    `video/<track>.p<k>.mp4` (480p H.264, 1 s keyframes, ≤ 14 MB parts joined in the browser), `thumbs/<track>.jpg`,
    `peaks/<track>.json` + `_hi.json`, `tests/*.mp4`. It prints the file list to publish.

@@ -1,0 +1,62 @@
+[
+ {
+  "id": "m1",
+  "n": 1,
+  "t": 0,
+  "t2": 6,
+  "label": "Map look 1: Africa, Morocco lit, the signal mid-way",
+  "kind": "still",
+  "source": "Natural Earth (public domain)",
+  "why": "round 5: the night map 'too dark and not clear'"
+ },
+ {
+  "id": "m2",
+  "n": 2,
+  "t": 6,
+  "t2": 12,
+  "label": "Map look 2: the same frame in the other look",
+  "kind": "still",
+  "source": "Natural Earth (public domain)",
+  "why": "round 5: blind A/B of the map language"
+ },
+ {
+  "id": "a1",
+  "n": 3,
+  "t": 12,
+  "t2": 16,
+  "label": "Alert, moment 1: its outline traced by light over Morocco",
+  "kind": "still",
+  "source": "the official alert's words, remastered",
+  "why": "round 5: 'just fading transitions'; the user: no notification, no annoying tone"
+ },
+ {
+  "id": "a2",
+  "n": 4,
+  "t": 16,
+  "t2": 20,
+  "label": "Alert, moment 2: held, the words in place, the map breathing behind",
+  "kind": "still",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "a3",
+  "n": 5,
+  "t": 20,
+  "t2": 24,
+  "label": "Alert, moment 3: tipping back onto Rabat, the first ring leaving it",
+  "kind": "still",
+  "source": "",
+  "why": "the alert becomes the map's signal: one move into the Africa pull-back"
+ },
+ {
+  "id": "n1",
+  "n": 6,
+  "t": 24,
+  "t2": 30.02,
+  "label": "Abdellah Nassif: who said it",
+  "kind": "still",
+  "source": "photo with his MAP interview, 2026-11-23",
+  "why": "round 5: 'a viewer would likely want to see [who] said the quote'"
+ }
+]
