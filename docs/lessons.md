@@ -343,3 +343,11 @@ music work. 28 onwards: picture, desks and tooling.
     are chosen by the result (AGENTS.md → extending the toolbox): the best one the licence allows, on a GPU when it
     needs one; each technique's library card records where it fails (`technique.photo-depth-parallax` → avoid people
     close-up; backlog `picture.layered-2p5d`).
+    Addendum, the same day: the fix over-reached. It wrote "the best tool whose licence allows YouTube" into the rules
+    and marked models "not for YouTube". The user: "most tools out there wit non commercial use do have a yearly revenu
+    cap and or mean to not profit from the model like building a saas from, but allow using it in content creation even
+    on youtube, everyone does it. this rule you backed in might become a bottleneck or detrimental to quality results
+    when hit with complex walls that only specific tooling can solve". → A tool's licence is read and noted in one
+    line, never a veto on quality; `borrow adopt --install` runs a tool from its source under any licence (only copying
+    its files into the repo needs a free licence). Assets that appear in the video (footage, music, fonts) keep their
+    own rule: source, licence and credit (AGENTS.md → hard rules).

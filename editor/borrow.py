@@ -17,8 +17,9 @@ the skill `borrow`; how a borrowed skill lives in the brain: library/README.md �
     python -m editor borrow validate [<folder> …]    skills against the open Agent Skills spec, so any agent loads them
 
 The quarantine is the system's temp folder, outside the repo: nothing borrowed runs or is committed before it is read.
-A screen only screens (scanners can be fooled): reading the files decides. Only licences in FREE allow a copy here; a
-tool we only run may also be copyleft (USE); anything else is learned from (the idea in our own words and code).
+A screen only screens (scanners can be fooled): reading the files decides. Only licences in FREE allow a copy of its
+files here (that is shipping them); any tool may be run from its source, its licence noted in one line, never a veto
+(the user, 2026-12-03: most "non-commercial" licences restrict the model, not using it in content); or learned from.
 """
 import argparse, datetime, hashlib, json, os, re, shutil, subprocess, sys, tempfile, unicodedata
 
@@ -27,7 +28,6 @@ BORROWED = os.path.join(REPO, 'library', 'skills')
 CATALOG = os.path.join(REPO, 'library', 'catalog.json')
 QUARANTINE = os.path.join(tempfile.gettempdir(), 'studio-borrow')
 FREE = ('MIT', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause', 'ISC', 'MPL-2.0', 'CC0-1.0', 'CC-BY-4.0', 'Unlicense')
-USE = FREE + ('GPL-2.0', 'GPL-3.0', 'LGPL', 'AGPL-3.0')     # may be run (not shipped, not copied here)
 TRUST = ('official', 'community')   # official: the tool's own maker, Anthropic, Google, OpenAI; community: well known, kept up
 SPEC = {'name', 'description', 'license', 'allowed-tools', 'metadata', 'compatibility'}      # agentskills.io/specification
 MEDIA = re.compile(r'\.(mp4|mov|mkv|webm|wav|mp3|flac|m4a|aif+|png|jpe?g|webp|gif|tif+|exr|npy|tar|zip|7z)$', re.I)
@@ -307,7 +307,7 @@ def _print_screen(r):
     lic = ', '.join(r['licence']) or 'none found'
     print(f"  licence: {lic}{' (' + ', '.join(r['licence_files']) + ')' if r['licence_files'] else ''}"
           + (f"; header says: {r['licence_field']}" if r['licence_field'] else '')
-          + ('  → may be copied into the brain' if r['copy_ok'] else '  → learn from it only: never copy it here'))
+          + ('  → may be copied into the brain' if r['copy_ok'] else '  → run it from its source or learn from it; not copied here'))
     for d, errs in r['spec'].items():
         print(f"  skill {d}: " + ('valid (open spec)' if not errs else 'spec problems: ' + '; '.join(errs)))
     for title, rows in (('STOP: read each line and clear it in writing before any use', r['stop']),
@@ -357,11 +357,9 @@ def adopt(folder, name, trust, words, domain='workflow', kind='skill', cleared=N
     lic = ', '.join(r['licence']) or 'none found'
     if learn_only and not learned:
         raise SystemExit('--learn-only needs --learned "<what we took, and where it went>"')
-    if install and not (r['licence'] and all(i in USE for i in r['licence'])):
-        raise SystemExit(f'licence {lic}: not one we may run. Learn from it instead: --learn-only --learned "…"')
     if not learn_only and not install and not r['copy_ok']:
-        raise SystemExit(f"licence {lic}: it may not be copied here. Use it from its source (--install \"<how, where>\") "
-                         'if it is a tool we only run, or learn from it: --learn-only --learned "<what we took, where>"')
+        raise SystemExit(f"licence {lic}: its files are not copied here. Run it from its source (--install \"<how, where>\"),"
+                         ' its licence noted, or learn from it: --learn-only --learned "<what we took, where>"')
     if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', name or '') or len(name) > 64:
         raise SystemExit('--as: lowercase letters, digits and single hyphens (the open spec)')
     cat = _catalog(); cid = f'{kind}.{name}'

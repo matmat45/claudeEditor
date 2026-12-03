@@ -634,7 +634,7 @@
    "when": "video round 8 (2026-12-03)",
    "what": "Nassif's portrait moved as one image warped by a Depth Anything V2 Small depth map made on the CPU: 'gave bad result'. The brain's own library README already named the right pipeline (segmentation, depth and inpainting on Colab, then layers and a camera move); the shot took the shortcut."
   },
-  "idea": "Layered 2.5D on a Colab GPU: cut the subject out (BiRefNet, MIT; or SAM 2, Apache-2.0), fill the background behind it (LaMa, Apache-2.0), depth per layer (Depth Anything 3 Base, Apache-2.0 on its official card; Mono-Large reported Apache-2.0, to confirm; V2 Small, Apache-2.0), then move the layers apart with a focus pull. Look first for a ready-made, licensed pipeline (skill borrow): 3D Photo Inpainting (Shih et al., CVPR 2020; licence to check). Not usable on YouTube: Depth Pro (Apple, research only), Depth Anything V2/3 Large and Giant (CC BY-NC).",
+  "idea": "Layered 2.5D on a Colab GPU: cut the subject out (BiRefNet; SAM 2), fill the background behind it (LaMa), depth per layer from the strongest model for the job (Depth Pro, Depth Anything 3 Large or Giant, V2 Small as the quick option), then move the layers apart with a focus pull. Look first for a ready-made pipeline (skill borrow): 3D Photo Inpainting (Shih et al., CVPR 2020). Choose by the result; each model's licence noted in one line, not a veto (the user, 2026-12-03).",
   "gain": "Portraits and people that move like a 2.5D shot an editor makes in After Effects, instead of a stretched warp.",
   "impact": 3,
   "freq": 2,
@@ -648,7 +648,7 @@
    "depth",
    "nassif"
   ],
-  "test": "The Nassif shot rebuilt this way next to the round 8 version, blind on the desk; licences checked on each model's own card (lesson 53).",
+  "test": "The Nassif shot rebuilt this way next to the round 8 version, blind on the desk.",
   "result": "",
   "created": "2026-12-03"
  }

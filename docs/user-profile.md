@@ -73,6 +73,7 @@ staying on top. Channel taste belongs in the channel bible (`channels/`), not he
 | workflow | Antigravity (Hydrogen) for YouTube, research and tedious labour; the Studio for what the cloud cannot do | 2026-12-01 |
 | workflow | all GitHub by the agent; in Drive the user only uses the inbox and each video's input and final | 2026-12-01 |
 | workflow | looks: used and updated only on request; deep reviews at the highest reasoning level, on a rhythm | 2026-12-02 |
+| tools | the best tool for the result; a tool's licence is noted, never a veto ("allow using it in content creation even on youtube, everyone does it") | 2026-12-03 |
 
 Channel style (type, palette, music family, rejected directions): the channel bible.
 
@@ -405,6 +406,12 @@ voice session is the picture stage's own input.
   any agent? deep review can be gemini 4 carbon at highest effort or opus 5.5 at max efforet or any newer smarter model
   I gain access to." → yes; the deep review reads the chat records of any agent, at any top model's highest setting.
   GUIDE §7.
+- **Tool licences are not a veto** (said 2026-12-03, after the reply that named non-commercial depth models): "please
+  dont bake in any overblown stuff, cause most tools out there wit non commercial use do have a yearly revenu cap and
+  or mean to not profit from the model like building a saas from, but allow using it in content creation even on
+  youtube, everyone does it. this rule you backed in might become a bottleneck or detrimental to quality results when
+  hit with complex walls that only specific tooling can solve" → removed the veto everywhere it was written (AGENTS.md,
+  the library, the backlog, the borrow tool); a licence is noted in one line (lesson 59, addendum). GUIDE §9.
 
 ### Picture side: goals
 - A brain that persists across sessions and agents: "since the env is temporary, I connected a repo so I can continue

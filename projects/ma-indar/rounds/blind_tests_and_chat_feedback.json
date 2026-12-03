@@ -174,7 +174,7 @@
    "user": [
     "will also chose the best tools and decide to use what in colab, I mean the depth map it used to create 2.5D for nassif image gave bad result. I am not talking just about depth map tool obviously, I am talking about any possible tool. so methods and pipelines that produce best results can be saved and reused in any project and for any project/video"
    ],
-   "decision": "Nassif's 2.5D (one photo warped by a Depth Anything V2 Small depth map, made on the CPU) is a bad result: a person close-up needs a layered 2.5D (subject cut out, background filled, layers moved apart) with the best tools whose licences allow YouTube use, on a Colab GPU. Library: technique.photo-depth-parallax (avoid people close-up); backlog picture.layered-2p5d. Round 9 rebuilds the shot that way unless the round 8 notes say otherwise."
+   "decision": "Nassif's 2.5D (one photo warped by a Depth Anything V2 Small depth map, made on the CPU) is a bad result: a person close-up needs a layered 2.5D (subject cut out, background filled, layers moved apart) with the best tools for the job (licences noted, never a veto: the user, the same day), on a Colab GPU. Library: technique.photo-depth-parallax (avoid people close-up); backlog picture.layered-2p5d. Round 9 rebuilds the shot that way unless the round 8 notes say otherwise."
   }
  ]
 }

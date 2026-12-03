@@ -265,7 +265,7 @@ in plain words. No need to keep old chats for it. Any top model at its highest s
   your verdicts decide whether they stay (section 5).
 - **Honesty:** it reports what was verified and how, says plainly when something failed, and writes each mistake down
   as a lesson with the rule and the check that prevent it.
-- **Best tool for the result:** the best tool whose licence allows YouTube, on Colab's GPUs when it needs them; what
+- **Best tool for the result:** the best tool for the moment (its licence noted, never a veto), on Colab's GPUs; what
   worked or failed is kept in the library for every video (Nassif's flat 2.5D: a layered method next).
 - **You stay in control:** nothing you see or hear changes without a desk round. Taste calls and publishing are yours.
 
