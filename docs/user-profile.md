@@ -58,7 +58,7 @@ staying on top. Channel taste belongs in the channel bible (`channels/`), not he
 - **Picture**: a default-looking font, Arabic above all; flat photos on a flat matte, no texture or life; PowerPoint
   clichés (counters, title slides, typed quotes); stock-documentary clichés (the brown desk, polaroids, cork boards);
   text that overlaps or crowds; frantic moves; institutional footage shown as it is.
-- **Sound**: anything that sounds cheap; a track with no variation ("paradoxically distracting"); frantic music cuts
+- **Sound**: anything that sounds cheap; a steady ticking ostinato ("this clock one is annoying", r12); a track with no variation ("paradoxically distracting"); frantic music cuts
   and long sudden silences; stock tracks cut to the voice; romantic orchestra ("too classic"); music not written to the story and the picture
   ("not contextual", r10).
 
@@ -72,7 +72,7 @@ staying on top. Channel taste belongs in the channel bible (`channels/`), not he
 | process | judge a whole minute, not a 15 s fragment | video r2 |
 | sound | music from the first draft as a pacing aid, composed in code to the picture (no AI music for now); continuous, changing inside; drops short, rare and earned | r10, video r3–r4 |
 | workflow | Antigravity (Hydrogen) for YouTube, research and tedious labour; the Studio for what the cloud cannot do | 2026-12-01 |
-| sound | the score's genre for Tarik Dante: the investigative pulse (plucked clock, bass, hand drums; recordings), picked over a modern Moroccan palette; provisional until the desk | 2026-12-03 |
+| sound | the score's direction for Tarik Dante: atmospheric and cinematic (slow bowed and glass tones, deep swells, sparse piano, rhythm only in build-ups), picked after the investigative pulse was rejected; provisional until the desk | 2026-12-03 |
 | sound | no model listens for the agent: music is composed by craft in one pass and the user's ears are the only listening verdict (lesson 61) | 2026-12-03 |
 | workflow | all GitHub by the agent; in Drive the user only uses the inbox and each video's input and final | 2026-12-01 |
 | workflow | looks: used and updated only on request; deep reviews at the highest reasoning level, on a rhythm | 2026-12-02 |
@@ -547,3 +547,5 @@ Then, asked in chat: "So, the new estimation is for one job right, but if there 
   this video; the scout will bring sound and picture references, tutorials and practices for the next ones.
 - After round 11 (2026-12-03), verbatim: "Well, i expected you to make something new, q new more fitting genre, I didn't expect you to just recycle the older one because I just said that its better than the bad stuff you created earlier" → lesson 63; asked which genre: "Investigative pulse"
   (over a modern Moroccan palette and both blind) → round 12, `score/ma_indar_r12.py`.
+- Round 12 (2026-12-03), verbatim: "try something else, this clock one is annoying, and does not feel premium" → lesson 64; asked which way: "Atmospheric" (over a modern Moroccan palette
+  and lifting the library limits) → round 13, `score/ma_indar_r13.py`.

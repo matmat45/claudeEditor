@@ -1067,18 +1067,39 @@
   "name": "The investigative pulse (a documentary score genre)",
   "kind": "technique",
   "domain": "sound",
-  "status": "trial",
+  "status": "retired",
   "channels": [
    "tarik-dante"
   ],
   "what": "a score that works as a clock: a plucked eighth-note ostinato (kalimba, mbira interlocking a sixteenth later), pizzicato bass, a muted frame drum as heartbeat, shaker; a 4-chord loop whose colour changes per scene; density follows the story sheet; the pulse stops only where the story earns it (the quake) and restarts on the realisation; low hits and reversed swells at the turns",
   "where": "score/ma_indar_r12.py, score/sampler.py (folder); docs/sound/scoring-in-code.md",
   "licence": "own code; VCSL CC0, VSCO 2 CE CC0, Salamander CC BY 3.0",
-  "avoid": "",
+  "avoid": "a steady ostinato under the narration for Tarik Dante: \"this clock one is annoying, and does not feel premium\" (r12)",
   "evidence": [
    {
     "project": "ma-indar",
     "round": "video r12 (picked by the user as the genre, 2026-12-03)",
+    "result": "rejected: \"try something else, this clock one is annoying, and does not feel premium\""
+   }
+  ]
+ },
+ {
+  "id": "technique.atmospheric-score",
+  "name": "An atmospheric, cinematic score from recordings",
+  "kind": "technique",
+  "domain": "sound",
+  "status": "trial",
+  "channels": [
+   "tarik-dante"
+  ],
+  "what": "slow bowed and glass sustains (VCSL bowed vibraphone, bowed psaltery, wine glasses) held past their length by crossfaded copies; low strings very soft as the floor; a close quiet piano; deep hits (bass drum, gong pitched down, low piano, sub) and reversed piano swells at the turns; a beat only in build-ups; each entry placed on the story sheet",
+  "where": "score/ma_indar_r13.py; docs/sound/scoring-in-code.md",
+  "licence": "own code; VCSL CC0, VSCO 2 CE CC0, Salamander CC BY 3.0",
+  "avoid": "",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "video r13 (the user's pick, 2026-12-03)",
     "result": "waiting for the desk"
    }
   ]

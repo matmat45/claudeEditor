@@ -1,0 +1,12 @@
+[
+ {
+  "id": "chat-r12",
+  "data": {
+   "round": "r12",
+   "track": "minute_r12",
+   "source": "chat",
+   "text": "try something else, this clock one is annoying, and does not feel premium",
+   "verdict": "rejected; the user then picked 'Atmospheric'"
+  }
+ }
+]

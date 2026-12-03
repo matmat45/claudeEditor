@@ -2,12 +2,12 @@
  "project": "ما-إنذار",
  "projectLatin": "Ma-Indar",
  "round": {
-  "id": "r12",
-  "n": 12,
-  "title": "Round 12: a new score, the investigative pulse",
+  "id": "r13",
+  "n": 13,
+  "title": "Round 13: a new score, atmospheric",
   "asks": [
-   "A new score in the genre you picked: a steady plucked 'clock' (kalimba, mbira) over bass and hand drums, built and thinned with the story. It stops only at the quake and starts ticking again on 'no longer enough'. Does it fit the story and the vibe of the pictures?",
-   "Say what feels off, even vaguely, and where: too busy under the voice, too light, a moment that should hit harder or sit back."
+   "A new score in the direction you picked: atmospheric and cinematic. Slow bowed and glass tones, deep low swells, a quiet close piano, and a beat only in the build to the quake and under the planning. Does it feel premium, and does it fit the story and the pictures?",
+   "Say what feels off, even vaguely, and where: too thin, too heavy, a moment that should hit harder or sit back."
   ],
   "locked": [
    [
@@ -24,15 +24,15 @@
    ],
    [
     "How it was made",
-    "Built 2026-12-03 22:42 from the original footage, photos and voice, at 960×540 (a draft: full HD once the direction is approved), on this session's own CPU."
+    "Built 2026-12-03 23:03 from the original footage, photos and voice, at 960×540 (a draft: full HD once the direction is approved), on this session's own CPU."
    ]
   ]
  },
  "tracks": [
   {
-   "id": "minute_r12",
-   "label": "Opening minute r12, new score",
-   "short": "r12",
+   "id": "minute_r13",
+   "label": "Opening minute r13, new score",
+   "short": "r13",
    "fps": 25.0,
    "fps_str": "25/1",
    "w": 960,
@@ -41,137 +41,137 @@
    "frames": 2043,
    "video": {
     "parts": [
-     "video/minute_r12_init.mp4",
-     "video/minute_r12_000.mp4",
-     "video/minute_r12_001.mp4",
-     "video/minute_r12_002.mp4",
-     "video/minute_r12_003.mp4",
-     "video/minute_r12_004.mp4",
-     "video/minute_r12_005.mp4",
-     "video/minute_r12_006.mp4",
-     "video/minute_r12_007.mp4",
-     "video/minute_r12_008.mp4",
-     "video/minute_r12_009.mp4",
-     "video/minute_r12_010.mp4",
-     "video/minute_r12_011.mp4",
-     "video/minute_r12_012.mp4",
-     "video/minute_r12_013.mp4",
-     "video/minute_r12_014.mp4",
-     "video/minute_r12_015.mp4",
-     "video/minute_r12_016.mp4",
-     "video/minute_r12_017.mp4",
-     "video/minute_r12_018.mp4",
-     "video/minute_r12_019.mp4",
-     "video/minute_r12_020.mp4"
+     "video/minute_r13_init.mp4",
+     "video/minute_r13_000.mp4",
+     "video/minute_r13_001.mp4",
+     "video/minute_r13_002.mp4",
+     "video/minute_r13_003.mp4",
+     "video/minute_r13_004.mp4",
+     "video/minute_r13_005.mp4",
+     "video/minute_r13_006.mp4",
+     "video/minute_r13_007.mp4",
+     "video/minute_r13_008.mp4",
+     "video/minute_r13_009.mp4",
+     "video/minute_r13_010.mp4",
+     "video/minute_r13_011.mp4",
+     "video/minute_r13_012.mp4",
+     "video/minute_r13_013.mp4",
+     "video/minute_r13_014.mp4",
+     "video/minute_r13_015.mp4",
+     "video/minute_r13_016.mp4",
+     "video/minute_r13_017.mp4",
+     "video/minute_r13_018.mp4",
+     "video/minute_r13_019.mp4",
+     "video/minute_r13_020.mp4"
     ],
-    "bytes": 38042129,
+    "bytes": 38045784,
     "type": "video/mp4",
     "mse": {
      "mime": "video/mp4; codecs=\"avc1.640029, mp4a.40.2\"",
-     "init": "video/minute_r12_init.mp4",
+     "init": "video/minute_r13_init.mp4",
      "segs": [
       [
-       "video/minute_r12_000.mp4",
+       "video/minute_r13_000.mp4",
        0.0,
        4.0
       ],
       [
-       "video/minute_r12_001.mp4",
+       "video/minute_r13_001.mp4",
        4.0,
        4.0
       ],
       [
-       "video/minute_r12_002.mp4",
+       "video/minute_r13_002.mp4",
        8.0,
        4.0
       ],
       [
-       "video/minute_r12_003.mp4",
+       "video/minute_r13_003.mp4",
        12.0,
        4.0
       ],
       [
-       "video/minute_r12_004.mp4",
+       "video/minute_r13_004.mp4",
        16.0,
        4.0
       ],
       [
-       "video/minute_r12_005.mp4",
+       "video/minute_r13_005.mp4",
        20.0,
        4.0
       ],
       [
-       "video/minute_r12_006.mp4",
+       "video/minute_r13_006.mp4",
        24.0,
        4.0
       ],
       [
-       "video/minute_r12_007.mp4",
+       "video/minute_r13_007.mp4",
        28.0,
        4.0
       ],
       [
-       "video/minute_r12_008.mp4",
+       "video/minute_r13_008.mp4",
        32.0,
        4.0
       ],
       [
-       "video/minute_r12_009.mp4",
+       "video/minute_r13_009.mp4",
        36.0,
        4.0
       ],
       [
-       "video/minute_r12_010.mp4",
+       "video/minute_r13_010.mp4",
        40.0,
        4.0
       ],
       [
-       "video/minute_r12_011.mp4",
+       "video/minute_r13_011.mp4",
        44.0,
        4.0
       ],
       [
-       "video/minute_r12_012.mp4",
+       "video/minute_r13_012.mp4",
        48.0,
        4.0
       ],
       [
-       "video/minute_r12_013.mp4",
+       "video/minute_r13_013.mp4",
        52.0,
        4.0
       ],
       [
-       "video/minute_r12_014.mp4",
+       "video/minute_r13_014.mp4",
        56.0,
        4.0
       ],
       [
-       "video/minute_r12_015.mp4",
+       "video/minute_r13_015.mp4",
        60.0,
        4.0
       ],
       [
-       "video/minute_r12_016.mp4",
+       "video/minute_r13_016.mp4",
        64.0,
        4.0
       ],
       [
-       "video/minute_r12_017.mp4",
+       "video/minute_r13_017.mp4",
        68.0,
        4.0
       ],
       [
-       "video/minute_r12_018.mp4",
+       "video/minute_r13_018.mp4",
        72.0,
        4.0
       ],
       [
-       "video/minute_r12_019.mp4",
+       "video/minute_r13_019.mp4",
        76.0,
        4.0
       ],
       [
-       "video/minute_r12_020.mp4",
+       "video/minute_r13_020.mp4",
        80.0,
        1.72
       ]
@@ -179,7 +179,7 @@
     }
    },
    "thumbs": {
-    "src": "thumbs/minute_r12.jpg",
+    "src": "thumbs/minute_r13.jpg",
     "everyFrames": 25,
     "every": 1.0,
     "tw": 160,
@@ -187,11 +187,11 @@
     "cols": 20,
     "count": 82
    },
-   "peaks": "peaks/minute_r12.json",
-   "hi": "peaks/minute_r12_hi.json",
+   "peaks": "peaks/minute_r13.json",
+   "hi": "peaks/minute_r13_hi.json",
    "hiRate": 1000,
    "master": {
-    "path": ".cache/minute_r12_draft/minute_r12_draft.mp4",
+    "path": ".cache/minute_r13_draft/minute_r13_draft.mp4",
     "w": 960,
     "h": 540,
     "frames": 2043

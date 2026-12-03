@@ -50,7 +50,7 @@ provisional until a Tarik Dante video confirms it.
 4. **Sound**: designed with the picture. Premium and modern; thinking music under information, feeling music only where
    earned; no constant bed, no drone, no frantic stops; sound candy at turns (`docs/sound/score-attempts-2026.md`;
    spotting: `docs/sound/scoring-in-code.md`).
-   - **Genre** (the user's pick, 2026-12-03, provisional): the investigative pulse (`docs/sound/scoring-in-code.md`).
+   - **Genre** (the user's pick, 2026-12-03, provisional): atmospheric and cinematic (`docs/sound/scoring-in-code.md`).
    - **Every sound but the narrator ducks under the voice.** Each plate's own sound is used (J/L). Rooms and beds are
      quiet and low-passed.
    - **Scores are composed in code to the picture** (round 4, the user: "you try composing yourself with code ...
@@ -87,6 +87,7 @@ Records, not instructions.
    better. its not contextual at all, it didnt match the story, the visuals vibe" (lesson 62).
    2026-12-03 r11: r7 re-spotted, rejected as recycled ("i expected you to make something new, q new more fitting
    genre"); the user picked the investigative pulse for round 12.
+   2026-12-03 r12: the investigative pulse "annoying, and does not feel premium"; atmospheric picked for r13.
    2026-12-02 audit: this bible had fallen two rounds behind the project; `python -m editor selftest` now flags that.
    2026-12-03 r8 stills (desk round 6): two relief-map looks (blind), the alert drawn by light, Nassif shown.
    2026-12-03 r8 desk note (Nassif at 0:59, one image warped by a small depth model): "double hands and double head ...

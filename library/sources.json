@@ -533,11 +533,12 @@
    "commercial_ok": "yes",
    "access": "python -m score.libs (sparse checkout of the folders the scores use)",
    "quality": "world and percussion one-shots, named by note; no SFZ maps for the folders we use",
-   "best_for": "plucked ostinatos (kalimba, mbira), hand drums, shakers, concert bass drum",
+   "best_for": "bowed vibraphone, bowed psaltery and wine glass sustains (atmosphere); hand drums, gong, concert bass drum",
    "avoid": "",
    "status": "trial",
    "used_in": [
-    "ma-indar: r12 score"
+    "ma-indar: r12 score (rejected genre)",
+    "ma-indar: r13 score"
    ]
   }
  ]
