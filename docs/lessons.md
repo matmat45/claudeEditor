@@ -272,3 +272,10 @@ music work. 28 onwards: picture, desks and tooling.
     installed tool, which sat on the Studio all along. → Before saying a tool lacks something, read the maker's own docs
     for the capability and, when we have it installed, look in the tool itself. Reading that guide also gave a check:
     Antigravity cuts a rule file at 24,000 bytes, so `selftest` now keeps `AGENTS.md` under it (20,498 bytes today).
+54. **A recorded taste rule was softened into an open question** (found 2026-12-03, video round 5 notes: "the score
+    does feel a bit too classic for this"). Since audio r12 the profile said "Not orchestral ... modern sound world
+    first". The r7 score was still strings and grand piano, "written small and close", and the bible turned the rule
+    into "open question, watch it in round 5". The user spent a note on something already known. → A recorded "no"
+    stays a "no" until the user reverses it; a re-interpretation that keeps the rejected colour (here: a smaller
+    orchestra) needs the user's yes before it is built, as a blind A/B or a question. Before scoring, the brief lists
+    the profile's score rules verbatim (rule 8, the brief).

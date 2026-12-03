@@ -219,8 +219,7 @@ behind the projects.
   - **Voice:** done (v9 session).
   - **Picture:** the opening minute (0:00–1:21.7) is built with the plates pipeline: real footage and photos, finish in
     code, a remastered alert card, night maps, and an original score.
-  - **Round 5 is on the video desk** (r7), waiting for the user's notes; the round 3–4 notes were applied.
-  - **Next:** round 5's notes (`video-review-round`), then the next minute.
+  - **Round 5's notes are answered with a plan** (2026-12-03). **Next:** build r8 from it (`project.json → status`).
 - **Builds:** 960×540 drafts on a Colab T4 (`python -m editor.plates <spec> --draft --gpu`, 3–6 min a minute of
   picture); the machine stops 5 min after the last build; 1080p once a direction is approved.
 - **Where things run:** Claude cloud sessions use the user's Lightning Studio through a Drive bridge; a persistent
