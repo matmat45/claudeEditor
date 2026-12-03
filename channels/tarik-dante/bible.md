@@ -29,7 +29,7 @@ provisional until a Tarik Dante video confirms it.
      or badges;
    - maps: REJECTED in r7 (desk round 5), the graded night maps: "too dark and not clear. and does not communicate the
      idea". A map must make its sentence's point visible (Africa: Morocco first; the 12 platforms: where they are).
-     Next try: a brighter relief map, shown as stills in a blind A/B first;
+     Chosen blind (r8 stills, 2026-12-03): the **atlas relief globe** (`editor/reliefmap.py`, style `atlas`);
    - **one map language per video** (2026-12-03: "we dont want a Frankenstein map, it should respect same aesthetic as
      the one showed in beginning"): every map in a video shares the first map's look (terrain, palette, lines, type,
      markers); a map that has to show more (places, routes) adds to that look, never switches it;

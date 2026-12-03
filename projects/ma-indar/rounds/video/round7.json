@@ -1,0 +1,69 @@
+{
+ "desk_title": "Ma-Indar Video Desk",
+ "round": {
+  "title": "Round 7: the alert, the maps and Nassif in motion (atlas look)",
+  "asks": [
+   "Watch 0:05 to 0:15 on your phone: the alert is drawn by light, held, then tips onto Rabat and becomes the signal as we pull back to Africa. Does the move feel premium and seamless?",
+   "0:52 to 1:00 (Nassif) and 1:05 to 1:09 (the 12 platforms): does he feel alive rather than a stock photo, and do the lights show the places neatly?",
+   "Check the spots from the previous notes, and the closing alert at 1:18. Mark anything that feels off."
+  ],
+  "locked": [
+   [
+    "Picture",
+    "Only four shots changed: 0:05.5-0:14.2, 0:52.6-1:00.3, 1:04.9-1:09.4, 1:18.3-end. The rest is r7."
+   ],
+   [
+    "Sound",
+    "The r7 mix for now, with its alert beep filtered out. The new score (modern palette) comes once the picture holds."
+   ],
+   [
+    "Draft",
+    "960x540 on purpose."
+   ],
+   [
+    "Platforms",
+    "One light per region, at the regional capital: only the Rabat-Salé-Kénitra site (Ameur, Salé) is published."
+   ]
+  ]
+ },
+ "tracks": [
+  {
+   "id": "minute_r8",
+   "label": "Opening minute r8 (alert, maps, Nassif in motion)",
+   "short": "r8",
+   "video": ".cache/r8/minute_r8_draft.mp4",
+   "height": 540,
+   "crf": 25
+  }
+ ],
+ "shots": "rounds/video/shots_minute_r8.json",
+ "scenes": [
+  {
+   "n": 1,
+   "name": "The hook",
+   "t": 0
+  },
+  {
+   "n": 2,
+   "name": "Always too late",
+   "t": 19.8
+  },
+  {
+   "n": 3,
+   "name": "Al Haouz",
+   "t": 37.6
+  },
+  {
+   "n": 4,
+   "name": "Planning",
+   "t": 52.6
+  },
+  {
+   "n": 5,
+   "name": "The missing link",
+   "t": 69.4
+  }
+ ],
+ "words": "rounds/video/words_minute_r5.json",
+ "tests": []
+}

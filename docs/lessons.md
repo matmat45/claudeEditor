@@ -282,3 +282,9 @@ music work. 28 onwards: picture, desks and tooling.
     Addendum, the same day: the fix over-corrected. The desk reply called "not classic" "a rule for this channel";
     the user: "i dont mean i will never use classic stuff ... the idea is the overall quality". → The rule is about
     fit and quality, recorded as such (bible → sound); a note about one piece is not a genre ban (lesson 25).
+55. **A spelling "fact" overrode the user's script** (found 2026-12-03, video round 6). Three outlets wrote the
+    official's name ناصف, so the desk, the README and the card changed the script's نصيف and called it a fix. The user:
+    "its نصيف not ناصف. cause also other outlets use نصيف, and its also pronounced like that in the audio". Press
+    spellings of Arabic names vary; the narrator's audio is the user's. → When sources disagree on a name, keep the
+    script's spelling (it matches the voice) and mention the variants once; only a clear error (wrong person, wrong
+    post) is changed, and then with the user.

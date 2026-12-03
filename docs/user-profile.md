@@ -172,6 +172,10 @@ voice session is the picture stage's own input.
   in this case it feels just a bit off" (lesson 54). Not a lifelong ban ("I dont mean i will never use classic
   scores"); the default for these topics is a modern palette. Clarified the same day: "maybe in future a topic or
   specific scene or segment in a project will call for it. the idea is the overall quality."
+- **Stills do not show a move** (video round 6, 2026-12-03): "about the ma-indar, i cant judge with stills". Motion
+  ideas go to the desk in motion; stills only for a look (the map A/B worked as stills: they picked one).
+- **Names in the script are the user's call** (2026-12-03): "its نصيف not ناصف. cause also other outlets use نصيف, and
+  its also pronounced like that in the audio" (lesson 55). And a photo of a person must not "look boring stock pic".
 
 ### The vision (2026-12-01, when the two repos became one)
 - **One repo**: "now it makes more sense to have one repo that adapts and evolve, than having it separated. its best to do
