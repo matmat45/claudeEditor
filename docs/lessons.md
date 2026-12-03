@@ -371,3 +371,11 @@ music work. 28 onwards: picture, desks and tooling.
     A score is composed with craft and taste in one pass, rendered, checked only for objective faults a number settles
     (clipping, loudness against the target, the voice pocket, nothing playing past the picture), and published. The
     user's ears tune it, round by round.
+62. **"Too classic" answered with new timbres on the old score, written to the cut list** (found 2026-12-03, video
+    round 10). Both modern palettes kept r7's composition and only re-voiced it (felt piano, frozen piano, marimba,
+    gong), darkened with filters; the effort went into processing, levelling and checks, not into the story. The
+    user: "its bad, even the previous one was better. its not contextual at all, it didnt match the story, the visuals
+    vibe". The bible already said the point was "the overall quality", not a genre (lesson 25 again: a mechanism, not
+    the direction). → A cue starts from a story spotting sheet: for each scene, what we see, what the narrator says,
+    what the viewer should feel, and what the music does (enters, holds, lifts, turns, steps back). The music is
+    written from that sheet; the sound world is chosen per scene to serve it, never swapped in wholesale.

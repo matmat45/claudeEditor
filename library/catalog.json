@@ -1033,19 +1033,24 @@
   "name": "A modern score palette made from recordings",
   "kind": "technique",
   "domain": "sound",
-  "status": "trial",
+  "status": "retired",
   "channels": [
    "tarik-dante"
   ],
   "what": "the same composition re-voiced without orchestral sound: felt piano (soft layers, slow hammer, dark, a little saturation and tape wobble), frozen piano (a note's decay held by long even grains), muted pulses (piano or marimba) with echoes on the section tempo, processed percussion (log drums, a pitched-down bass drum), pitched-down metal (bowed cymbal, gong) and reversed blooms; levelled to an approved contour before a blind test",
   "where": "score/modern.py, score/ma_indar_r10.py (palettes A felt, B pulse), score/fader.py; docs/sound/scoring-in-code.md",
   "licence": "own code; VSCO 2 CE CC0 (credit requested); Salamander Grand CC BY 3.0 (credit in the description)",
-  "avoid": "string sustains as grain clouds (read as synth strings); several detuned grain streams (chorus phasing at ~1.5 Hz); a held pad under every section (a wall of sound)",
+  "avoid": "answering \"too classic\" by re-voicing an old composition in processed timbres: the user heard both palettes as \"not contextual at all\", worse than r7. Also: string grain clouds (synth strings), detuned streams (chorus phasing), a pad under every section",
   "evidence": [
    {
     "project": "ma-indar",
     "round": "Hydrogen QA r10 (three blind passes)",
     "result": "B (pulse) preferred 95/70/90 %; string clouds and pads called synthetic: replaced before the desk"
+   },
+   {
+    "project": "ma-indar",
+    "round": "video r10 (the user, 2026-12-03)",
+    "result": "both rejected: \"ok, I listened to both, its bad, even the previous one was better. its not contextual at all, it didnt match the story, the visuals vibe. its truly a bad one. i think the method was at fault, trusting a model to hear for you? that was a big mistake\""
    }
   ],
   "used_in": [

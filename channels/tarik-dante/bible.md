@@ -67,7 +67,7 @@ provisional until a Tarik Dante video confirms it.
    says (r4); official clips shown as they are (r3: "they dont use good editors or fund good aesthetics, its ugly");
    fast zooms over a tinted satellite map (r3: "frantic, not seamless"); a kicker or date touching a title (r3); stock
    music tracks (r4); a silence before an impact with nothing carrying it (r4: "the sudden silence feels weird and
-   frantic"); anything that looks templated; a UI sans as the Arabic display face (r2: "the font of arabic feels cheap, its just default"); generated images for textures or light effects, and stock overlay packs for effects code can do (r3); the brown wooden desk and other stock-doc clichés (photo-print-on-desk, polaroids, generic dust-and-scratches, cork boards with string) (r3); flat layers on a flat matte with no surface or light (r2); the v1 look (code-drawn screenshots on a desk, flat vector maps, big plain numbers, a TV drawn in CSS) — amateurish; music synthesised from scratch; music that stops abruptly.
+   frantic"); anything that looks templated; a UI sans as the Arabic display face (r2: "the font of arabic feels cheap, its just default"); generated images for textures or light effects, and stock overlay packs for effects code can do (r3); the brown wooden desk and other stock-doc clichés (photo-print-on-desk, polaroids, generic dust-and-scratches, cork boards with string) (r3); flat layers on a flat matte with no surface or light (r2); the v1 look (code-drawn screenshots on a desk, flat vector maps, big plain numbers, a TV drawn in CSS) — amateurish; music synthesised from scratch; music that stops abruptly; a score re-voiced in processed timbres instead of written to the story (video r10: "not contextual at all").
 ## History
 Records, not instructions.
 
@@ -83,6 +83,8 @@ Records, not instructions.
    2026-12-03 r7 notes: score "too classic" (second time; the user: overall quality, not a genre ban); night maps "too dark and not clear"; the alert's
    fades lazy; show who is quoted; place the 12 platforms on the map. Kept (not criticised): the footage, the finish,
    the type, the remastered alert's words, the pacing of the minute.
+   2026-12-03 r10: two modern palettes on r7's composition, both rejected: "its bad, even the previous one was
+   better. its not contextual at all, it didnt match the story, the visuals vibe" (lesson 62).
    2026-12-02 audit: this bible had fallen two rounds behind the project; `python -m editor selftest` now flags that.
    2026-12-03 r8 stills (desk round 6): two relief-map looks (blind), the alert drawn by light, Nassif shown.
    2026-12-03 r8 desk note (Nassif at 0:59, one image warped by a small depth model): "double hands and double head ...

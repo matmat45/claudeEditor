@@ -59,7 +59,8 @@ staying on top. Channel taste belongs in the channel bible (`channels/`), not he
   clichés (counters, title slides, typed quotes); stock-documentary clichés (the brown desk, polaroids, cork boards);
   text that overlaps or crowds; frantic moves; institutional footage shown as it is.
 - **Sound**: anything that sounds cheap; a track with no variation ("paradoxically distracting"); frantic music cuts
-  and long sudden silences; stock tracks cut to the voice; romantic orchestra ("too classic").
+  and long sudden silences; stock tracks cut to the voice; romantic orchestra ("too classic"); music not written to the story and the picture
+  ("not contextual", r10).
 
 ## Decisions in force (the evidence is in History and in the docs named)
 | area | decision | since |
@@ -537,3 +538,5 @@ Then, asked in chat: "So, the new estimation is for one job right, but if there 
   relying on a model for hearing is a bad approach.  the hearing verdict is me. this took too long as it should don't
   you think? I didn't check the desk yet, will do soon I just want to say this first." → No model listening passes;
   compose in one pass, objective checks only, publish (lesson 61; backlog `qa.hydrogen-listening` dropped).
+- Video round 10, after listening (2026-12-03), verbatim: "ok, I listened to both, its bad, even the previous one was better. its not contextual at all, it didnt match the story, the visuals vibe. its truly a bad one. i think the method was at fault, trusting a model to hear for you? that was a big mistake" → both scores rejected, r7's better; a cue starts
+  from a story spotting sheet (lesson 62); no model listening (lesson 61).

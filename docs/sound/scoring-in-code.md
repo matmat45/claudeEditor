@@ -32,12 +32,36 @@ Compose with craft in one pass: brief, cue, render (seconds), objective checks o
 the voice pocket, nothing past the picture), publish. No model listening passes and no analysis scripts chasing what
 something sounds like: the user's ears are the verdict, and their notes tune the next round.
 
-## Spotting (before the cue's brief)
-Mark each scene as thinking or feeling music (the channel bible's sound rules), and lift in the voice session's music
+## Spotting (before the cue's brief; lesson 62)
+First a story spotting sheet, with the picture: for each scene, what we see, what the narrator says, what the viewer
+should feel, and what the music does (enters, holds, lifts, turns, steps back). The cue is written from it. Then mark
+each scene as thinking or feeling music (the channel bible's sound rules), and lift in the voice session's music
 rooms (`markers.json → music_room`: scene breaks left 2.5–4 s long for the score). Ma-Indar's map, made before the
 picture existed: `projects/ma-indar/session/music/BRIEF.md`.
 
-## The modern palette (round 10, `score/modern.py`, cue `score/ma_indar_r10.py`)
+## Palette and the channel bible (read before writing a cue)
+The Tarik Dante bible keeps the verdicts on strings and piano: "too classic for me" (r12, a cinematic orchestra) and
+"too classic ... a bit off" (video r7, a small close palette). Both are about overall quality, not a
+genre: round 10 re-voiced r7 in processed timbres and was worse ("not contextual at all, it didnt match the story, the
+visuals vibe"). Each cue's brief (`AGENTS.md` rule 8) names its palette per scene and why it serves that scene.
+
+## Files
+- `score/engine.py`: `Tempo` (sections → bars, bpm per section), `Score.note/chord/sub`, `render` (buses, reverb, EQ,
+  voice pocket, limiter).
+- `score/sampler.py`, `score/dsp.py`: the SFZ sample player and DSP, carried over from the retired re-pacer engine.
+- `score/ma_indar_r7.py`: the opening minute's cue (the spotting is in its docstring and comments).
+- `score/modern.py`, `score/ma_indar_r10.py`: processing tools (grain freeze, reversed blooms, tape wobble) and the
+  rejected round 10 cue; tools for a scene that calls for them, not a palette.
+- `score/fader.py`: rides a score to a reference's section contour and loudness (fair blind tests).
+
+## Credits (video description)
+VSCO 2 Community Edition by Versilian Studios (Sam Gossner) and Ivy Audio (Simon Dalzell), CC0 (credit requested).
+Salamander Grand Piano by Alexander Holm, CC BY 3.0 (when used).
+
+## History
+Records of what was tried. Not instructions.
+
+### The modern palette (round 10, rejected; `score/modern.py`, cue `score/ma_indar_r10.py`)
 Made from the same recordings, processed, never synthesised:
 - **felt piano**: the softest Salamander layers, a slow hammer (12 ms), dark (ladder low-pass ~2 kHz), a little
   saturation and tape wobble (5 cents);
@@ -49,21 +73,3 @@ Made from the same recordings, processed, never synthesised:
 What failed on the way: string sustains as grain clouds read as synth strings, and three streams 6 cents apart beat
 at ~1.5 Hz (chorus phasing); pads under every section made a 43 s wall. Now: harmony on the felt piano left to ring; held sound only where feeling is earned.
 Before a blind test both palettes are levelled to one contour (`python -m score.fader IN SECTIONS REF OUT --trim`).
-
-## Palette and the channel bible (read before writing a cue)
-The Tarik Dante bible keeps the verdicts on strings and piano: "too classic for me" (r12, a cinematic orchestra) and
-"too classic ... a bit off" (video r7, a small close palette). The default is the modern palette above; a classical
-colour only where a scene calls for it. Each new cue's brief (`AGENTS.md` rule 8) names its palette and says why it is
-not "classic". Round 10 asks the user to pick between felt (A) and pulse (B) blind.
-
-## Files
-- `score/engine.py`: `Tempo` (sections → bars, bpm per section), `Score.note/chord/sub`, `render` (buses, reverb, EQ,
-  voice pocket, limiter).
-- `score/sampler.py`, `score/dsp.py`: the SFZ sample player and DSP, carried over from the retired re-pacer engine.
-- `score/ma_indar_r7.py`: the opening minute's cue (the spotting is in its docstring and comments).
-- `score/modern.py`, `score/ma_indar_r10.py`: the modern palette and the round 10 cue (palettes A felt, B pulse).
-- `score/fader.py`: rides a score to a reference's section contour and loudness (fair blind tests).
-
-## Credits (video description)
-VSCO 2 Community Edition by Versilian Studios (Sam Gossner) and Ivy Audio (Simon Dalzell), CC0 (credit requested).
-Salamander Grand Piano by Alexander Holm, CC BY 3.0 (when used).
