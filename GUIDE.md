@@ -230,10 +230,10 @@ in plain words. No need to keep old chats for it. Any top model at its highest s
 - **Is it ready? Yes.** Proven: the voice stage on a whole video, picture and score through nine rounds on Ma-Indar's
   first minute. First times still ahead (the rest of a video, 1080p, the final mix, publishing) may need fixes. When a
   chat cuts a corner anyway, say so: it is fixed, recorded and turned into a check.
-- **Speed**: a minute of picture in about 2 minutes (5 when its text changed), a score in 16 seconds, a scout link in
-  about a minute, a sleeping Studio up in 3. A new tool's first time is slow, later quick (you asked why Nassif's 7 s took
-  an hour): the shot was under 3 min of GPU; the rest was a one-time setup paid twice, a lost job (a fixed mistake) and
-  text re-drawn three times. Now the setup is kept in your Drive and text is drawn once; Colab's queue varies (0-10 min).
+- **Speed**: a minute of picture in about 2 minutes (5 when its text changed), a score in 16 s, a scout link in about a
+  minute. A new tool's first run is slow (Nassif's 7 s took an hour: one-time setups, a lost job, text re-drawn); now
+  heavy setups wait in your Drive (`Studio/library/tools`), text is drawn once, and many stills share one job: the
+  machine's start (3-6 min, plus Colab's queue) is paid once, then ~1 min per shot.
 - **It cannot hear and only sees still frames.** Measurements rule out bad options; your eyes and ears decide. That is
   why the desks exist, and why blind tests are used when choices are close.
 - **First passes are not final**, early in a channel especially; each round makes the next better. It learns while you
@@ -247,8 +247,8 @@ in plain words. No need to keep old chats for it. Any top model at its highest s
 - **Costs**:
   - **Colab:** a build machine stops 5 minutes after the last build.
   - **Your Lightning Studio:** it sleeps after 10 idle minutes; close its tab when done. The scout stops by itself.
-  - **Drive space:** moving and linking files costs nothing; each video's versions, footage and final file grow. Ma-Indar
-    so far takes about 2.7 GB of your 5 TB; a whole video roughly 5 to 15 GB. Old drafts can be re-made if needed.
+  - **Drive space:** each video's versions, footage and final file grow (Ma-Indar so far about 2.7 GB of your 5 TB; a
+    whole video 5 to 15 GB). Tool setups are kept only when they save time. Old drafts can be re-made if needed.
 
 ---
 
@@ -267,7 +267,7 @@ in plain words. No need to keep old chats for it. Any top model at its highest s
 - **Honesty:** it reports what was verified and how, says plainly when something failed, and writes each mistake down
   as a lesson with the rule and the check that prevent it.
 - **Best tool for the result:** the best tool for the moment (its licence noted, never a veto), on Colab's GPUs; what
-  worked or failed is kept in the library for every video (Nassif's flat 2.5D: a layered method next).
+  worked or failed is kept in the library for every video (Nassif: SHARP's real 3D camera beat the flat 2.5D, picked blind).
 - **You stay in control:** nothing you see or hear changes without a desk round. Taste calls and publishing are yours.
 
 ### How slips are caught

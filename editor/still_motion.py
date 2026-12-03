@@ -9,9 +9,9 @@
 
 SHARP and the layers run on separate machines at the same time (the layers take about a minute, SHARP longer). gsplat,
 which renders SHARP's Gaussians, compiles its CUDA kernels on a fresh machine (782 s on a T4, round 9): the build comes
-back with the results, stays on this machine (~/.cache/claude-colab/gsplat/) and in the user's Drive
-(Studio/library/models/gsplat_torch_extensions.tar + .json), and goes up with every later SHARP job, which uses it when
-Python, torch and CUDA match the Colab image.
+back with the results and is kept with the heavy setups (editor/toolcache.py: Studio/library/tools in Drive, item
+gsplat-kernels); every later SHARP job takes it up and uses it when Python, torch and CUDA match the Colab image
+(round 9: the SHARP part 993 s → 407 s on the machine).
 """
 import argparse, json, shutil, sys, threading, time
 from pathlib import Path
@@ -19,50 +19,29 @@ from . import REPO as _REPO
 from . import colab_gpu as CG
 REPO = Path(_REPO)
 
-LOCAL = Path.home() / '.cache' / 'claude-colab' / 'gsplat'
-DRIVE_NAME = 'gsplat_torch_extensions'
-
-
-def _models_folder():
-    return json.load(open(REPO / 'studio.json'))['library']['models']
+GSPLAT = 'gsplat-kernels'          # the item in editor/toolcache.py (Studio/library/tools in Drive)
 
 
 def cache_in(jobdir):
-    """put the kept gsplat build into jobdir/cache/ (from this machine, else from Drive); False when there is none"""
-    c = Path(jobdir) / 'cache'; c.mkdir(parents=True, exist_ok=True)
-    if not (LOCAL / 'torch_extensions.tar').exists() or not (LOCAL / 'torch_extensions.json').exists():
-        try:
-            from pacer import drive
-            LOCAL.mkdir(parents=True, exist_ok=True)
-            for ext in ('json', 'tar'):
-                f = drive.find(f'{DRIVE_NAME}.{ext}', _models_folder())
-                if not f:
-                    return False
-                drive.download(f['id'], str(LOCAL / f'torch_extensions.{ext}'))
-        except Exception as e:
-            print('gsplat build: none from Drive', e); return False
-    for ext in ('json', 'tar'):
-        shutil.copy(LOCAL / f'torch_extensions.{ext}', c / f'torch_extensions.{ext}')
+    """hand the kept gsplat build and its versions to the job (jobdir/cache/); False when there is none"""
+    from . import toolcache
+    c = Path(jobdir) / 'cache'
+    tar, versions = toolcache.get(GSPLAT, c)
+    if not tar:
+        return False
+    (c / 'torch_extensions.json').write_text(json.dumps(versions))
     return True
 
 
 def cache_out(jobdir):
-    """a fresh gsplat build came back: keep it here and in Drive (the older copy in Drive is replaced)"""
+    """a fresh gsplat build came back (the kept one did not fit, or there was none): keep it for the next jobs"""
+    from . import toolcache
     out = Path(jobdir) / 'out'
     if not (out / 'torch_extensions.tar').exists():
         return
-    LOCAL.mkdir(parents=True, exist_ok=True)
-    for ext in ('json', 'tar'):
-        shutil.copy(out / f'torch_extensions.{ext}', LOCAL / f'torch_extensions.{ext}')
     try:
-        from pacer import drive
-        folder = _models_folder()
-        for ext in ('json', 'tar'):
-            old = drive.find(f'{DRIVE_NAME}.{ext}', folder)
-            drive.upload(str(LOCAL / f'torch_extensions.{ext}'), folder, name=f'{DRIVE_NAME}.{ext}')
-            if old:
-                drive.delete(old['id'])
-        print('gsplat build kept in Drive (Studio/library/models)')
+        toolcache.put(GSPLAT, out / 'torch_extensions.tar', "gsplat's compiled CUDA kernels (renders SHARP's Gaussians)",
+                      json.load(open(out / 'torch_extensions.json')))
     except Exception as e:
         print('gsplat build: not kept in Drive', e)
 

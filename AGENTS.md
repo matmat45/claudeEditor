@@ -160,7 +160,7 @@ it is out of date.
 | path | what |
 |---|---|
 | `pacer/` | voice stage (`python -m pacer <cmd> <p>`): fetch, transcript, analyze, align, prepare, inventory, render, chain, check, round (audio desk), session |
-| `editor/` | picture stage, desks, environment (`python -m editor <cmd>`). Build commands: `python -m editor.plates` (the picture build, `--draft --gpu`), `still_motion` (stills into motion on Colab: SHARP, layers), `round` (video desk), `desk serve` (the desks for agents without Claude's artifacts). Checks and status: `marks`, `frame`, `doctor`, `status`, `selftest`, `checkpoint` (before every merge), `improve`. Drills: `practice`. |
+| `editor/` | picture stage, desks, environment (`python -m editor <cmd>`). Build commands: `python -m editor.plates` (the picture build, `--draft --gpu`), `still_motion` (stills into motion on Colab: SHARP, layers; batch a video's stills), `toolcache` (heavy GPU setups kept in Drive), `round` (video desk), `desk serve` (the desks for agents without Claude's artifacts). Checks and status: `marks`, `frame`, `doctor`, `status`, `selftest`, `checkpoint` (before every merge), `improve`. Drills: `practice`. |
 | `motion/` | Remotion: the type layer of plates builds (`src/plates.tsx`: labels, credits, alert card) |
 | `score/` | scores composed in code to the picture: tempo map, recorded samples (VSCO 2 CE, Salamander), performance, mix (`docs/sound/scoring-in-code.md`); libraries via `python -m score.libs` |
 | `colab/` | the jobs that run on Colab machines: `render_job.py` (plates on a GPU), `depth_job.py` (depth maps), `drive_io.py` |

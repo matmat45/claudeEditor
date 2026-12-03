@@ -57,7 +57,7 @@ def part(fn):
 
 # gsplat compiles its CUDA kernels on first use (782 s on a T4, 2026-12-03): the build comes back with the results
 # (out/torch_extensions.tar + .json) and goes up with the next job (JOBDIR/cache/) when Python, torch and CUDA match;
-# editor/still_motion.py keeps it in the user's Drive (Studio/library/models)
+# editor/still_motion.py keeps it in the user's Drive (Studio/library/tools, editor/toolcache.py)
 EXT = os.path.expanduser('~/.cache/torch_extensions')
 
 
