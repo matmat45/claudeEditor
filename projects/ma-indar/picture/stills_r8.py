@@ -193,8 +193,9 @@ def nassif():
     im = Image.fromarray(fin(Image.fromarray((a * 255).astype(np.uint8)), 'photo'))
     name = font(ALEX, 64, 700); role = font(ALEX, 34, 500)
     xr = 730                                                          # clear of his face and hands
-    lay = text_layer([((xr, 880), 'عبد الله ناصف', name, (250, 247, 240, 255), 'rs'),
+    lay = text_layer([((xr, 880), 'عبد الله نصيف', name, (250, 247, 240, 255), 'rs'),
                       ((xr, 936), 'مدير تدبير المخاطر الطبيعية بوزارة الداخلية', role, (241, 237, 230, 240), 'rs')])
+    # (round 6: superseded by the moving shot in r8_shots.py; the name is the user's spelling, نصيف)
     im = Image.alpha_composite(im.convert('RGBA'), lay).convert('RGB')
     credit(im, 'MAP').save(OUT / 'nassif.png')
 

@@ -5,6 +5,7 @@ video (bible): every map of a video is built here with the same style, so a late
 
     python -m editor.reliefmap RASTER.tif COUNTRIES.geojson OUT.png --style atlas --center 8 14 --radius 1400 \
         [--focus MAR] [--rings 0.55] [--size 1920 1080] [--ss 2]
+    build(..., out=None) returns the frame (float RGB) for moving shots (projects/ma-indar/picture/r8_shots.py).
 
 Rasters (public domain, Natural Earth 10m, naciscdn.org/naturalearth/10m/raster/):
   atlas   HYP_HR_SR_OB_DR.tif   cross-blended hypsometric tints with shaded relief (a printed atlas)
@@ -62,9 +63,14 @@ def forward(lon, lat, W, H, lon0, lat0, R, cx=None, cy=None):
     return x, y, vis
 
 
+_GEO = {}
+
+
 def polygons(geo, test):
     out = []
-    for f in json.load(open(geo))['features']:
+    if geo not in _GEO:
+        _GEO[geo] = json.load(open(geo))['features']     # parsed once per process (frames call this many times)
+    for f in _GEO[geo]:
         if not test(f['properties']):
             continue
         g = f['geometry']; polys = g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']]
@@ -153,7 +159,7 @@ def build(src, geo, out, style='atlas', center=(8.0, 14.0), radius=1400.0, size=
             wdt = 0.18 + 0.006 * r
             s += np.exp(-((d - r) / wdt) ** 2) * (1 - r / 80) ** 2 * (0.8 - 0.3 * k)
         s = s.astype(np.float32) * (0.12 + 0.18 * (1 - land_all) + 0.70 * cont)   # the signal reads over Africa
-        a = a + np.clip(s, 0, 1)[..., None] * light * 0.6
+        a = a + np.clip(s, 0, 1)[..., None] * light * 0.8
     # the globe's limb: a thin atmosphere, then space
     if (~disc).any():
         limb = np.clip((rho - 0.985) / 0.015, 0, 1).astype(np.float32)
@@ -161,6 +167,8 @@ def build(src, geo, out, style='atlas', center=(8.0, 14.0), radius=1400.0, size=
         sky = np.array((0.025, 0.03, 0.035), np.float32)
         a = np.where(disc[..., None], a * (1 - 0.35 * limb[..., None]), sky + atmo[..., None] * np.array((0.25, 0.32, 0.38), np.float32) * 0.6)
     a = cv2.resize(np.clip(a, 0, 1).astype(np.float32), (W0, H0), interpolation=cv2.INTER_AREA)
+    if out is None:                                  # frames: the float RGB image, for a caller that composes on it
+        return a
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     cv2.imwrite(str(out), cv2.cvtColor((a * 255 + 0.5).astype(np.uint8), cv2.COLOR_RGB2BGR))
     return {'size': [W0, H0], 'center': list(center), 'radius': radius, 'style': style}

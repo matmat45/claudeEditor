@@ -40,7 +40,7 @@ goes on top, then a final finish over everything. The sound is mixed alongside. 
 | part | where |
 |---|---|
 | finish presets (archive, cctv, photo, graphic …) | `editor/finish.py` (CPU), `editor/gpu_finish.py` (GPU) |
-| depth maps for photos | `colab/depth_job.py` (Depth Anything V2 Small, Apache-2.0, on Colab) |
+| depth maps for photos | `colab/depth_job.py` (Depth Anything V2 Small, Apache-2.0, on Colab); one photo on the CPU: `python -m editor.depth PHOTO OUT.png` (seconds) |
 | depth parallax moves | `editor/parallax.py`, `gpu_finish.parallax_frames` |
 | relief maps on a globe (Natural Earth rasters, public domain; one country lifted, signal rings; the night maps it replaced were "too dark and not clear", round 5) | `editor/reliefmap.py` (`python -m editor kit <p>` fetches the rasters) |
 | the type layer (labels, credits, the alert card) | `motion/src/plates.tsx`, rendered by Remotion, cached by a hash of its props |

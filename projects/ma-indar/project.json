@@ -71,12 +71,12 @@
   },
   "video": {
    "url": "https://claude.ai/artifact/GMdftcNEwT1hqabwQDzHHv",
-   "rounds": 6
+   "rounds": 7
   }
  },
  "status": {
-  "stage": "picture: round 6 stills on the video desk (map look A/B, the alert drawn by light, Nassif), waiting for the user's picks and notes",
-  "next": "Read round 6 (skill video-review-round): the blind map pick (key rounds/video/round6_key.json), notes on the alert idea and Nassif. Then r8 in motion: the alert move into the Africa pull-back in the picked look; the Morocco map in the same look for the 12 platforms (their sites are unpublished except Ameur, Salé: one light per region, not invented points); Nassif with depth and a type build; a new score with a modern palette. Tell the user the voice says 'والي' while he is a governor (عامل). Builds need Drive and Colab sign-ins in a fresh cloud session.",
+  "stage": "picture: round 7 on the video desk (the r7 minute with the alert, the maps and Nassif rebuilt in motion, atlas look), waiting for the user's notes",
+  "next": "Read round 7 (skill video-review-round). Shots: picture/r8_shots.py (renders here on the CPU, ~5 min; `splice` puts them into a minute). Then: a new score with a modern palette for the opening (Studio), the whole minute rebuilt in the plates pipeline with these shots (needs Drive and Colab sign-ins), 1080p once approved. The voice says 'والي'; the user keeps نصيف.",
   "updated": "2026-12-03"
  },
  "archive": {

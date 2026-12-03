@@ -17,7 +17,7 @@ CREDS = [  # (env var, what it unlocks, how to get it, online probe url or None)
     ('FREESOUND_API_KEY', 'CC-licensed sound effects and ambiences (Freesound API)', 'https://freesound.org/apiv2/apply', None),
     ('ELEVENLABS_API_KEY', 'optional: generated music / SFX (paid plans allow sync to video)', 'https://elevenlabs.io → profile → API keys', None),
 ]
-PY = ['numpy', 'scipy', 'soundfile', 'librosa', 'pyloudnorm', 'parselmouth', 'uroman', 'torch', 'torchaudio', 'PIL', 'cv2', 'pedalboard']
+PY = ['numpy', 'scipy', 'soundfile', 'librosa', 'pyloudnorm', 'parselmouth', 'uroman', 'torch', 'torchaudio', 'PIL', 'cv2', 'pedalboard', 'transformers']
 
 
 def load_env():

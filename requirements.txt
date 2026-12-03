@@ -10,5 +10,6 @@ pillow>=11
 # picture stage (plates, finish, maps, practice tools) and the score engine; versions verified 2026-12-02
 opencv-python-headless==5.1.0.95
 pedalboard==0.9.26
+transformers==5.25.1   # editor/depth.py: one photo's depth on the CPU (Depth Anything V2 Small)
 # optional: editor/refstudy.py (shot detection on references) needs scenedetect; editor/studio.py needs lightning-sdk
 # (Claude cloud sessions only, to start the user's Studio)
