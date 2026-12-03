@@ -29,7 +29,8 @@
    "short": "r8",
    "video": ".cache/minute_r8_draft/minute_r8_draft.mp4",
    "height": 540,
-   "crf": 23
+   "crf": 23,
+   "made": "Built 2026-12-03 from the original footage, photos and voice, at 960×540 (a draft: full HD once the direction is approved), on the session's own CPU: Colab had no GPU free then."
   }
  ],
  "shots": "rounds/video/shots_minute_r8.json",

@@ -3,6 +3,8 @@
     python -m editor ready [<project>]                  # checks; starts the missing sign-ins and prints their links
     python -m editor ready <project> --code drive=<code>   # the code the user pasted for Google Drive
     python -m editor ready <project> --code colab=<code>   # ... for Google Colab
+    python -m editor ready <project> --code lightning=<code>   # ... for Lightning (the Studio, Claude cloud only)
+    python -m editor ready <project> --studio              # waits for the Studio, checks its bridge and Antigravity
 
 Why (2026-12-03, lesson 57): a new Claude cloud chat starts on a fresh machine without the Google sign-ins. One chat
 waited to ask until a build needed them, then built a round from a compressed desk copy instead, and later lost 11
@@ -13,6 +15,12 @@ building anything; the work it can do meanwhile (reading notes, planning) goes o
 What the next step needs comes from `projects/<p>/project.json → status.stage`: the picture, sound and mix stages need
 Google Drive (the original footage, photos, voice) and Colab (the GPU builds); the voice stage needs Drive. With Drive
 in, the project's working files are fetched in the background (`python -m editor kit <p>`) when any is missing.
+In a Claude cloud chat the user's Lightning Studio is part of being ready (the user, 2026-12-03: blocked downloads,
+Antigravity's models, score renders): Lightning's own sign-in is asked with the others, and a stopped Studio is started
+in the background (about 3 min), so it is up when a step needs it; `--studio` then checks its bridge and the Antigravity
+CLI on it (whose sign-in only the user can do, in a Studio terminal: `~/.local/bin/agy`, once).
+On a persistent machine (Antigravity on the user's computer or the Studio) sign-ins last; on Windows, where this
+cannot hold a sign-in open, it prints the command to run instead.
 Exit code 0: ready; 1: something the user must do; 2: something this machine must still finish (the kit).
 """
 import argparse, json, os, re, shutil, subprocess, sys, time
@@ -72,7 +80,10 @@ def colab_ok():
 SIGNIN = {
     'drive': ['gcloud', 'auth', 'login', '--enable-gdrive-access', '--no-launch-browser'],
     'colab': ['colab', 'usage'],
+    'lightning': ['lightning', 'login', '--no-browser', '--no-keychain'],
 }
+BY_HAND = {   # where a sign-in cannot be held open here (Windows): what to run in a terminal on this machine
+    'drive': 'gcloud auth login --enable-gdrive-access', 'colab': 'colab usage', 'lightning': 'lightning login'}
 
 
 def _paths(svc):
@@ -88,6 +99,8 @@ def _alive(svc):
 
 def start(svc):
     """start the sign-in in the background (once) and return its link"""
+    if os.name == 'nt':                                  # no fifo or bash on Windows: the command is run by hand
+        return None
     RUN.mkdir(parents=True, exist_ok=True)
     fifo, log, pid = _paths(svc)
     if not _alive(svc):
@@ -122,7 +135,7 @@ def finish(svc, code):
         time.sleep(1)
         if not _alive(svc):
             break
-    ok = drive_ok() if svc == 'drive' else colab_ok()
+    ok = {'drive': drive_ok, 'colab': colab_ok, 'lightning': lambda: studio_state() is not None}[svc]()
     if ok and svc == 'colab':
         try:                                             # keep a copy on the Studio for the next chats, when it is up
             from editor import colab_gpu as CG
@@ -134,13 +147,38 @@ def finish(svc, code):
     return ok
 
 
-def studio_up():
-    """the user's Studio running now (never woken here: waking takes minutes and costs credits)"""
+def studio_state():
+    """the Studio's state through Lightning ('Running', 'Stopped', ...), or None without a Lightning sign-in here"""
     try:
         from editor import studio
-        return 'Running' in studio.status()
+        return str(studio.status())
     except Exception:
-        return False
+        return None
+
+
+def studio_up():
+    return 'Running' in (studio_state() or '')
+
+
+def studio_wake():
+    """start a stopped Studio in the background: up in about 3 min, when a step needs it (its own bridge starts with it)"""
+    RUN.mkdir(parents=True, exist_ok=True)
+    subprocess.Popen([sys.executable, '-c', 'import sys; sys.path.insert(0, "."); from editor import studio; '
+                      'studio.ensure(wait_bridge=False); print("started")'], cwd=str(REPO), stdout=open(RUN / 'studio.log', 'w'),
+                     stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
+
+
+def studio_check():
+    """wait for the Studio and its bridge (needs Drive), then ask the Antigravity CLI on it whether it is signed in"""
+    from editor import studio, bridge
+    studio.ensure(wait_bridge=True, timeout=600)
+    r = bridge.run('~/.local/bin/agy models >/dev/null 2>&1 && echo AGY_OK || echo AGY_NO', timeout=240)
+    agy = 'AGY_OK' in (r.get('out') or '')
+    print('  ok   Studio and its bridge')
+    print('  ok   Antigravity on the Studio' if agy else
+          '  MISS Antigravity on the Studio: ask the user to open the Studio in the browser, a terminal there, and run '
+          '~/.local/bin/agy once (its sign-in waits only 60 s, too short to pass through chat)')
+    return agy
 
 
 def kit_missing(p):
@@ -156,17 +194,23 @@ def kit_missing(p):
 def main(argv=None):
     ap = argparse.ArgumentParser(description='is this machine ready for the next step?')
     ap.add_argument('project', nargs='?'); ap.add_argument('--code', action='append', default=[],
-                                                          help='drive=<code> or colab=<code>, as the user pasted it')
+                                                          help='drive=, colab= or lightning=<code>, as the user pasted it')
+    ap.add_argument('--studio', action='store_true', help='wait for the Studio; check its bridge and Antigravity')
     a = ap.parse_args(argv)
     for c in a.code:
         svc, _, code = c.partition('=')
         if svc not in SIGNIN or not code:
-            raise SystemExit('--code drive=<code> or --code colab=<code>')
+            raise SystemExit('--code drive=<code>, colab=<code> or lightning=<code>')
         finish(svc, code)
+    if a.studio:
+        return 0 if studio_check() else 1
     from editor import doctor
     where = doctor.machine(); p = _project(a.project); need, stage = needs(p)
+    if where == 'claude-cloud' and 'colab' in need:      # picture, sound, mix: the Studio too (Claude cloud only)
+        need = need + ['lightning']
     print(f'== ready? project {p or "(none)"}, stage {stage}, machine {where}: needs ' + ' + '.join(need))
-    have = {'drive': drive_ok(), 'colab': colab_ok() if 'colab' in need else True}
+    have = {'drive': drive_ok(), 'colab': colab_ok() if 'colab' in need else True,
+            'lightning': studio_state() is not None if 'lightning' in need else True}
     if not have['colab'] and have['drive'] and where == 'claude-cloud' and studio_up():
         try:                                             # the Studio keeps the Colab sign-in for cloud chats
             from editor import colab_gpu as CG
@@ -180,17 +224,27 @@ def main(argv=None):
             continue
         link = start(svc) if shutil.which(SIGNIN[svc][0]) or svc == 'colab' else None
         links[svc] = link
-        print(f'  MISS {svc}: ' + (link or 'could not start its sign-in (bash setup.sh installs the tool)'))
+        print(f'  MISS {svc}: ' + (link or (f'run in a terminal here: {BY_HAND[svc]}' if os.name == 'nt' else
+                                            'could not start its sign-in (bash setup.sh installs the tool)')))
     status = 0
     if links:
         status = 1
         print('\nGive the user every link above in ONE message, before reading notes or building anything:')
-        print('  "Two quick sign-ins so this round is built from your Drive originals on Colab: open each link, approve,'
-              ' and paste the code it shows here."' if len(links) > 1 else
+        print(f'  "{len(links)} quick sign-ins so this round is built from your Drive originals on Colab'
+              + (' (and your Studio is ready)' if 'lightning' in links else '') + ': open each link, approve, and paste'
+              ' the code it shows here."' if len(links) > 1 else
               '  "One quick sign-in: open the link, approve, and paste the code it shows here."')
         print('Then: python -m editor ready ' + (p or '') + ' ' + ' '.join(f'--code {s}=<code>' for s in links))
         print('Until then: read the notes and plan; never build or publish a round without them (lesson 56).')
-    elif p and 'colab' in need:
+    if have.get('lightning') and 'lightning' in need:
+        st = studio_state() or ''
+        if 'Running' in st:
+            print('  ok   Studio running (python -m editor ready --studio checks its Antigravity sign-in)')
+        else:
+            studio_wake()
+            print(f'  ...  Studio {st.lower() or "not running"}: starting it in the background (about 3 min); '
+                  '`python -m editor ready --studio` checks it and its Antigravity sign-in once Drive is in')
+    if not links and p and 'colab' in need:
         miss = kit_missing(p)
         if miss:
             status = 2

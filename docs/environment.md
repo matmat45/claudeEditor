@@ -55,7 +55,9 @@ using gcloud, google colab, any sites that need api ... I can authenticate you s
   every missing sign-in at once and prints the links. The agent gives the user all of them in its first reply, before
   reading notes or building, and finishes each with `python -m editor ready <p> --code drive=<code>` (or `colab=`).
   With Drive in, it fetches the project's working files in the background (`python -m editor kit <p>`). Exit code 0
-  means ready; nothing is built until it is (never a workaround with a lesser copy: lesson 56).
+  means ready; nothing is built until it is (never a workaround with a lesser copy: lesson 56). In a Claude cloud chat
+  it covers the Studio too: Lightning's sign-in with the others, a stopped Studio started in the background, and
+  `ready --studio` waits for it (88 s from Pending in the test) and checks its bridge and the Antigravity CLI on it.
 
 ### Which machine am I on (the user, 2026-12-01: "the studio workflow is unique to you")
 `python -m editor doctor` prints it on its first line. It reports one of:
@@ -191,10 +193,9 @@ especially for T4 and L4" and "i cant weight an hour just to preview one minute"
   size) also starts here on the CPU; a GPU that comes in time runs it too; the first finished wins, the other stops.
   A busy Colab never costs more than the CPU's time (about 6 min for a one-minute draft); full-size builds start the
   CPU after 10 min without a GPU. A progress line every 30 s says what the CPU and Colab are doing.
-- **A job that never starts** (2026-12-03: an exec hung 20 min, unnoticed): the job's first line writes
-  `/content/claude/started_<mark>`; after a minute `run_job` reads the machine's file list (`colab ls`, which does not
-  wait behind a running job) and sends the job again, twice, then fails (the CPU run carries the build). Tested: a 45 s
-  job seen running at 10 s; a job that never began caught in 19 s.
+- **A job that never starts** (an exec hung 20 min, unnoticed): it first writes `/content/claude/started_<mark>`; at
+  1 min `run_job` reads the file list (`colab ls`, never stuck behind a running job), resends twice, then fails and the
+  CPU run carries the build. Tested: a long job seen running at 10 s; one that never began caught in 19 s.
 - **Driver**: `editor/colab_gpu.py`. `with gpu('model') as (name, kind)` waits for a machine (Ask) and **always
   stops it** when the block ends, also on failure; at most 3 machines at once; `run_job` packs a folder,
   uploads it, runs a script on the GPU and fetches `out/`. `python -m editor.colab_gpu usage | sessions | sweep` —
@@ -215,9 +216,8 @@ especially for T4 and L4" and "i cant weight an hour just to preview one minute"
   `CLAUDE_COLAB_WARM_S` changes the window (tests only).
 - **GPU choice** (`POLICIES`, measured 2026-12-01): a T4 did the 15 s finish job in 11.5 s, an L4 (2.33 units/h) in
   8.9 s, so for builds either is right and the first that comes is taken. Balance on 2026-12-03: 650.7 units.
-- **Three machines at once** (the user, 2026-12-02: "you decide the best"): a build asks with two of the three slots.
-  Splitting one build over machines would save about 30 s on a draft (65 s of GPU work) for two extra start-ups; it
-  pays for 1080p finals and model batches (`improve/backlog.json → workflow.parallel-machines`, before the first final).
+- **Three machines at once** (the user: "you decide the best"): a build asks with two of the slots; splitting one build
+  pays for 1080p finals and model batches, not drafts (backlog `workflow.parallel-machines`, before the first final).
 - **Machine**: L4 runtime = 12 vCPUs, 52 GB RAM, NVENC (h264/hevc/av1), torch 2.14 (CUDA), OpenCV 4.14 preinstalled.
 - **Drive on a Colab machine** without a sign-in link: `run_job(..., drive=True)` hands the job a short-lived Drive token
   (about an hour) from the driving machine and `colab/drive_io.py` (`get`, `put`, `ls`) uses it. Measured 2026-12-01:

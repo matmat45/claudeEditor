@@ -928,5 +928,46 @@
   "when": "a country- or continent-scale point the narration makes (first in Africa; where the platforms are)",
   "avoid": "a second map language in the same video (bible: one map language per video); fast zooms; dark grades that hide the land",
   "knobs": "style, centre, radius (the camera), focus country, continent, ring progress, step-back levels"
+ },
+ {
+  "id": "technique.photo-depth-parallax",
+  "name": "Photo depth parallax (one layer)",
+  "status": "trial",
+  "domain": "picture",
+  "what": "A still photo moved by its depth map: a slow camera slide or push with a focus pull, one image warped (editor/parallax.py, colab/render_job.py on a GPU)",
+  "where": "editor/parallax.py; editor/gpu_finish.py (parallax_frames); depth from colab/depth_job.py or editor/depth.py",
+  "licence": "ours; depth models: Depth Anything V2 Small (Apache-2.0). V2 Base/Large/Giant are CC BY-NC 4.0: not for YouTube",
+  "function": "life in a still: places and objects get depth without a cut",
+  "when": "landscapes, buildings, rooms, objects: wide frames with gentle depth",
+  "avoid": "a person in close-up: one warped image stretches and tears around them, and a small depth model makes it worse (Nassif, round 8: 'the depth map it used to create 2.5D for nassif image gave bad result'). Use a layered 2.5D there (backlog picture.layered-2p5d)",
+  "knobs": "zoom 1.03-1.10, shift a few px at 1920, focus 0-1, dof",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "video r5-r7",
+    "result": "kept (not criticised) on the place photos (Guelmim, Tata, Ourika, Talat)",
+    "words": ""
+   },
+   {
+    "project": "ma-indar",
+    "round": "video r8",
+    "result": "rejected on a portrait (Nassif)",
+    "words": "the depth map it used to create 2.5D for nassif image gave bad result"
+   }
+  ],
+  "used_in": [
+   {
+    "project": "ma-indar",
+    "channel": "tarik-dante",
+    "date": "2026-12-02",
+    "how it was adapted": "place photos in the opening minute"
+   },
+   {
+    "project": "ma-indar",
+    "channel": "tarik-dante",
+    "date": "2026-12-03",
+    "how it was adapted": "Nassif's portrait, depth from V2 Small on the CPU (bad)"
+   }
+  ]
  }
 ]

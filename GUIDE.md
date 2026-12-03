@@ -1,9 +1,7 @@
 # Your guide to the studio brain
 
-This guide is for you, not for the agents. It explains how to set things up, how to work with the brain day to day,
-what to expect, and why you can trust it. Whenever something you see changes, or you ask how something works, the
-answer goes into this guide; a check makes sure each of your questions has its section, and a deep review checks that
-what is written is still true.
+This guide is for you: setup, everyday work, what to expect, and why you can trust it. Whenever something you see
+changes, or you ask how something works, the answer goes here; checks and the deep review keep it true.
 
 ---
 
@@ -75,7 +73,7 @@ What happens:
 It takes about 10 to 15 minutes the first time. Then open another chat and start working.
 
 **How long sign-ins last.** On your own computer or the Lightning Studio, they stay. A new Claude chat starts fresh: its
-**first reply** asks for every sign-in the work needs at once (about a minute), and nothing is built before they're in.
+**first reply** asks for every sign-in at once (Drive, Colab, Lightning; about a minute) and wakes your Studio.
 
 You can always ask **"is everything ready?"** to see the checklist.
 
@@ -117,6 +115,8 @@ the next version, and writes down what it learned, so the same note never has to
 **What to expect**:
 - Previews are **960×540 drafts** built from your originals: about 2½ minutes a minute of picture (6 to 7 when the
   text changed); 1080p once you like the direction. Each round says how it was made: where it ran, from what.
+- The desk **streams**: it plays within seconds, and a jump loads only that part. Before a round the brain runs one
+  quick check and looks at one sheet of frames, not frame by frame: your eyes point it at what feels off.
 - The first rounds of a new video or a new channel need several notes. The trend is **fewer notes per round**, because
   your taste is written into the channel's style guide.
 
@@ -218,9 +218,10 @@ fresh chat at the **highest reasoning level** and say:
 
 > **deep review**
 
-It goes through everything: checks itself, gets a second opinion from another AI family, reconciles every guide with
-what you said, curates the library, retires what nothing uses, and checks that work gets faster without clutter. Then
-it fixes what drifted and tells you in plain words what it found. Between reviews, sessions note anything odd for it.
+It goes through everything: checks itself, gets a second opinion from another AI family, **reads the records of
+recent chats** (Claude's itself; Antigravity's from its machine, or an export you drop in the inbox), reconciles every
+guide with what you said, curates the library and retires what nothing uses. Then it fixes what drifted and tells you
+in plain words. No need to keep old chats for it. Any top model at its highest setting can run it.
 
 ---
 
@@ -252,11 +253,8 @@ it fixes what drifted and tells you in plain words what it found. Between review
 
 ## 9. Why you can trust it
 
-- **Nothing is lost:**
-  - every version is kept;
-  - your takes and footage are never modified;
-  - decisions are saved as files with the reason ("round 4: …");
-  - any step can be undone.
+- **Nothing is lost:** every version is kept; your takes and footage are never modified; decisions are saved with
+  their reason ("round 4: …"); any step can be undone.
 - **Your accounts and privacy:**
   - no keys or passwords in chat or in the repo;
   - no emails or account names in files;
@@ -266,8 +264,9 @@ it fixes what drifted and tells you in plain words what it found. Between review
 - **Borrowed skills and tools:** only from makers with a reputation, at one fixed version, read in full before use;
   your verdicts decide whether they stay (section 5).
 - **Honesty:** it reports what was verified and how, says plainly when something failed, and writes each mistake down
-  as a lesson with the rule that prevents it. For example, after a tool kept your Lightning Studio awake for an hour,
-  it found why, fixed it, and added the check.
+  as a lesson with the rule and the check that prevent it.
+- **Best tool for the result:** the best tool whose licence allows YouTube, on Colab's GPUs when it needs them; what
+  worked or failed is kept in the library for every video (Nassif's flat 2.5D: a layered method next).
 - **You stay in control:** nothing you see or hear changes without a desk round. Taste calls and publishing are yours.
 
 ### How slips are caught
@@ -281,8 +280,8 @@ misses an answer, a promise nothing keeps. Five layers catch them, each catching
 
 Honestly: nothing catches every slip the moment it happens. Automatic checks see what is missing; whether what is
 written is still right, the deep review reads. A slip is caught by the next session's checks or the next deep review
-at the latest, and once caught, its kind is closed for good. Your eye counts too: if something looks off, say so. On
-2 December your questions found two kinds (an answer given only in chat, promises nothing kept); both now have checks.
+at the latest, and once caught, its kind is closed for good. Your eye counts too: if something looks off, say so, as
+on 3 December (sign-ins put off, a 20-minute stuck job, a desk that loaded everything): each now has a check.
 
 **GitHub checks too.** GitHub, where the brain is stored, runs the same checks on every change, whichever AI made it.
 If one fails, GitHub may email you "Run failed": ignore it; the AI fixes it before anything else is merged.
@@ -293,8 +292,8 @@ the brain tidy, and each one has an automatic check:
 - **Everything has one home**, listed in the brain's index: nothing is left where no one will find it.
 - **One current way to do each job.** When a better way arrives, the old one is retired in the same step. It stays in
   the history, so nothing is lost, but no one can pick it by mistake.
-- **What the brain must read stays short.** Each working document has a size limit; history is kept below it and
-  looked up only when needed. Your profile went from 293 lines to read to 70, with nothing deleted.
+- **What the brain must read stays short.** Each working document has a size limit; history sits below it, looked up
+  only when needed.
 - **Each fact is written once.** Everything else points to it, so no two copies can disagree.
 - **Nothing lives only in a chat.** What you say, ask or decide is written into the brain before a change is saved.
 

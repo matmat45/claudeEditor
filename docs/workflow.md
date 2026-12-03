@@ -77,7 +77,11 @@ are 960×540 drafts until the user approves a direction; then 1080p.
      (`docs/environment.md` → Colab). Its progress lines every 30 s show a stall within a minute.
    - About 2½ min with the type layer cached, 6–7 min when the text changes. Each build logs its time to
      `improve/ledger.jsonl` and leaves a build stamp the desk shows the user.
-   - Then check frames yourself (`python -m editor frame`), at every cut and every text entry.
+   - Then `python -m editor qc <video> --project <p> --spec <spec> --changed <ranges>` (about 10 s): length, black or
+     frozen stretches, silence, loudness, and ONE contact sheet of what changed. Look at it once, fix only clear errors
+     (a wrong word, a missing or black shot, a broken layout), and let the user's notes direct anything finer. No
+     frame-by-frame passes: they cost time and quota, and a model's eye can make a good result worse (the user,
+     2026-12-03; lesson 59). Frame-exact looks are for the user's drawn marks (`editor marks`) and practice drills.
    - A Hydrogen QA pass (`editor/agy_research.py`) is a screen, not a judge: verify each claim on the frame
      (lesson 43).
 5. **Round** (skill `video-review-round`, video desk): notes, drawn marks, shot ratings. Then `learn-from-feedback`,

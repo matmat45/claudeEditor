@@ -24,8 +24,9 @@ Before building: `python -m editor improve --for <build|type|score|qa>`. Take at
    → `rounds/video/roundK_key.json`.
 2. `python -m editor round <p> --n K --meta rounds/video/roundK.json` (prints the files to publish).
 3. Artifact publish: `file_path` = `projects/<p>/.cache/video_desk/index.html`, `files` = the printed paths mapped to
-   `projects/<p>/.cache/video_desk/<path>`, plus `null` for the previous round's video/thumbs/peaks files. New conversation:
-   `Artifact action:"read"` the URL first, then publish with `url`. Do not pass `capabilities` after the first publish.
+   `projects/<p>/.cache/video_desk/<path>`, plus `null` for the previous round's video/thumbs/peaks files. Over 64 MB:
+   two publishes (the later segments with the old page first, then the page, `review.json` and the rest). New
+   conversation: `Artifact action:"read"` the URL first, then publish with `url`. Do not pass `capabilities` again.
 4. Upload the full-quality render to the project's Drive output folder when there is one; record it in `project.json`.
 5. Tell the user in a few lines what changed and what to watch for.
 
@@ -41,7 +42,8 @@ Without Claude's Artifact tools (Antigravity, other agents): after step 2, serve
    what you see under each mark before deciding what the note asks for.
 3. For each note and rating decide: timing (cut, hold, pace), picture (replace, reframe, grade), text, motion, sound, or
    taste. Too long ≈ cut 15–25 % of the shot; too short ≈ +0.5–1 s; wrong visual → propose a replacement.
-4. Build the next version from data (edit timeline JSON with `why: "round K: ..."`), render, check frames.
+4. Build the next version from data (edit timeline JSON with `why: "round K: ..."`), render, then `python -m editor qc`
+   and one look at its contact sheet (no frame-by-frame passes: lesson 59).
 5. Reply to every note (`ArtifactData batch`, `update` with `if_version`: `reply` = what it was + what you did + where it is
    now, `status: "done"`).
 6. Publish round K+1. Record what was learned (`docs/user-profile.md`, `docs/lessons.md`, style rules with evidence).

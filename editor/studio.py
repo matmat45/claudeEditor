@@ -26,10 +26,17 @@ def status():
 
 def ensure(wait_bridge=True, timeout=600):
     """start the Studio if it is not running; then wait for the bridge heartbeat (the bridge starts on Studio start)"""
-    s = studio(); st = str(s.status)
-    if 'Running' not in st:
-        print('Studio is', st, '-> starting', flush=True); t0 = time.time()
+    s = studio(); st = str(s.status); t0 = time.time()
+    if 'Running' not in st and 'Stopped' in st:
+        print('Studio is', st, '-> starting', flush=True)
         s.start()
+        print(f'Studio running after {time.time() - t0:.0f} s', flush=True)
+    elif 'Running' not in st:                   # already starting (Pending): wait, never start it twice (2026-12-03)
+        print('Studio is', st, '-> waiting until it runs', flush=True)
+        while 'Running' not in str(studio().status):
+            if time.time() - t0 > timeout:
+                raise RuntimeError(f'Studio still {st} after {timeout} s')
+            time.sleep(10)
         print(f'Studio running after {time.time() - t0:.0f} s', flush=True)
     if wait_bridge:
         from . import bridge
