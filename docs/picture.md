@@ -46,6 +46,10 @@ goes on top, then a final finish over everything. The sound is mixed alongside. 
 | the type layer (labels, credits, the alert card) | `motion/src/plates.tsx`, rendered by Remotion, cached by a hash of its props |
 | the GPU job | `colab/render_job.py`, driven by `editor/colab_gpu.py` (warm window, watchdog) |
 
+Before a build, `editor.plates` checks that every file the spec names exists and stops with the list and the fix
+(`python -m editor kit <p>`), before any machine starts. A plate already finished elsewhere (`picture/r8_shots.py`)
+takes `"finish": {"preset": "none"}`: the spec's `final` grain and vignette then apply once, over the whole minute.
+
 ## History
 Records of what was tried. Not instructions: paths and commands here may no longer exist.
 

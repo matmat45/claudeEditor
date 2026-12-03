@@ -1,0 +1,65 @@
+{
+ "desk_title": "Ma-Indar Video Desk",
+ "round": {
+  "title": "Round 8: the minute rebuilt properly from the originals (alert, maps, Nassif in motion)",
+  "asks": [
+   "This replaces round 7, which was a re-compressed copy. Everything is built fresh from the original footage. Watch 0:05 to 0:15: the alert drawn by light, held, tipped onto Rabat, then the signal across Africa. Premium and seamless?",
+   "0:52 to 1:00 (Nassif) and 1:05 to 1:09 (the 12 platforms): is he alive rather than a stock photo, and do the lights show the places neatly?",
+   "Check the spots from the previous notes and the closing alert at 1:18. Mark anything that feels off."
+  ],
+  "locked": [
+   [
+    "Size",
+    "960x540 on purpose (a fast draft built on a Colab GPU). Full 1080p once you approve the direction."
+   ],
+   [
+    "Sound",
+    "Still the round 5 score: the new, modern score comes next. The alert beep is gone (removed at the source)."
+   ],
+   [
+    "Platforms",
+    "One light per region at its capital: only the Rabat-Salé-Kénitra site (Ameur, Salé) is published."
+   ]
+  ]
+ },
+ "tracks": [
+  {
+   "id": "minute_r8b",
+   "label": "Opening minute r8 (built from the originals)",
+   "short": "r8",
+   "video": ".cache/minute_r8_draft/minute_r8_draft.mp4",
+   "height": 540,
+   "crf": 23
+  }
+ ],
+ "shots": "rounds/video/shots_minute_r8.json",
+ "scenes": [
+  {
+   "n": 1,
+   "name": "The hook",
+   "t": 0
+  },
+  {
+   "n": 2,
+   "name": "Always too late",
+   "t": 19.8
+  },
+  {
+   "n": 3,
+   "name": "Al Haouz",
+   "t": 37.6
+  },
+  {
+   "n": 4,
+   "name": "Planning",
+   "t": 52.6
+  },
+  {
+   "n": 5,
+   "name": "The missing link",
+   "t": 69.4
+  }
+ ],
+ "words": "rounds/video/words_minute_r5.json",
+ "tests": []
+}

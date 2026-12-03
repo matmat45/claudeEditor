@@ -39,9 +39,10 @@ def build_round(P, n, meta):
     for tsp in meta['tracks']:
         tid = tsp['id']; src = P.p(tsp['video'])
         hgt = tsp.get('height', 480)   # 1080 when the round judges texture and grain (picture r4)
-        prev = os.path.join(prev_dir, f'{tid}_{hgt}p.mp4')
+        crf = tsp.get('crf', 23)                       # in the name: a new quality is a new preview, never a stale one
+        prev = os.path.join(prev_dir, f'{tid}_{hgt}p_crf{crf}.mp4')
         if not os.path.exists(prev) or os.path.getmtime(prev) < os.path.getmtime(src):
-            media.preview(src, prev, height=hgt, crf=tsp.get('crf', 23))
+            media.preview(src, prev, height=hgt, crf=crf)
         info = media.probe(prev); src_info = media.probe(src)
         parts, size = media.split(prev, os.path.join(desk, 'video'), tid)
         th = media.thumbs(prev, os.path.join(desk, 'thumbs', f'{tid}.jpg'), info)

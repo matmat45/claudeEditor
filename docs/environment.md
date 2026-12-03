@@ -174,6 +174,8 @@ certain gpu might not be available, but you need to keep trying if waiting for i
 - **Sign-in** (once per machine): run `colab usage`; it prints a Google link and waits for a code. Give the user the
   link, they paste the code in chat, feed it to the waiting process (a fifo works). Scopes: Colab, Drive (files it
   creates), Cloud. The token stays in `~/.local/share/python_keyring/` on that machine only.
+- **A job that never starts** (seen 2026-12-03: `colab exec` hung 20 min with the job uploaded but not unpacked):
+  `run_job` asks the machine after 2 min whether the job began and sends it again if not (`_exec_started`).
 - **Driver**: `editor/colab_gpu.py`. `with gpu('draft') as (name, kind)` asks for GPUs in a policy order and **always
   stops the machine** when the block ends, also on failure; at most 3 machines at once; `run_job` packs a folder,
   uploads it, runs a script on the GPU and fetches `out/`. `python -m editor.colab_gpu usage | sessions | sweep` —

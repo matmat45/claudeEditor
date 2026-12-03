@@ -2,37 +2,33 @@
  "project": "ما-إنذار",
  "projectLatin": "Ma-Indar",
  "round": {
-  "id": "r7",
-  "n": 7,
-  "title": "Round 7: the alert, the maps and Nassif in motion (atlas look)",
+  "id": "r8",
+  "n": 8,
+  "title": "Round 8: the minute rebuilt properly from the originals (alert, maps, Nassif in motion)",
   "asks": [
-   "Watch 0:05 to 0:15 on your phone: the alert is drawn by light, held, then tips onto Rabat and becomes the signal as we pull back to Africa. Does the move feel premium and seamless?",
-   "0:52 to 1:00 (Nassif) and 1:05 to 1:09 (the 12 platforms): does he feel alive rather than a stock photo, and do the lights show the places neatly?",
-   "Check the spots from the previous notes, and the closing alert at 1:18. Mark anything that feels off."
+   "This replaces round 7, which was a re-compressed copy. Everything is built fresh from the original footage. Watch 0:05 to 0:15: the alert drawn by light, held, tipped onto Rabat, then the signal across Africa. Premium and seamless?",
+   "0:52 to 1:00 (Nassif) and 1:05 to 1:09 (the 12 platforms): is he alive rather than a stock photo, and do the lights show the places neatly?",
+   "Check the spots from the previous notes and the closing alert at 1:18. Mark anything that feels off."
   ],
   "locked": [
    [
-    "Picture",
-    "Only four shots changed: 0:05.5-0:14.2, 0:52.6-1:00.3, 1:04.9-1:09.4, 1:18.3-end. The rest is r7."
+    "Size",
+    "960x540 on purpose (a fast draft built on a Colab GPU). Full 1080p once you approve the direction."
    ],
    [
     "Sound",
-    "The r7 mix for now, with its alert beep filtered out. The new score (modern palette) comes once the picture holds."
-   ],
-   [
-    "Draft",
-    "960x540 on purpose."
+    "Still the round 5 score: the new, modern score comes next. The alert beep is gone (removed at the source)."
    ],
    [
     "Platforms",
-    "One light per region, at the regional capital: only the Rabat-Salé-Kénitra site (Ameur, Salé) is published."
+    "One light per region at its capital: only the Rabat-Salé-Kénitra site (Ameur, Salé) is published."
    ]
   ]
  },
  "tracks": [
   {
-   "id": "minute_r8",
-   "label": "Opening minute r8 (alert, maps, Nassif in motion)",
+   "id": "minute_r8b",
+   "label": "Opening minute r8 (built from the originals)",
    "short": "r8",
    "fps": 25.0,
    "fps_str": "25/1",
@@ -42,14 +38,18 @@
    "frames": 2043,
    "video": {
     "parts": [
-     "video/minute_r8.p0.mp4",
-     "video/minute_r8.p1.mp4"
+     "video/minute_r8b.p0.mp4",
+     "video/minute_r8b.p1.mp4",
+     "video/minute_r8b.p2.mp4",
+     "video/minute_r8b.p3.mp4",
+     "video/minute_r8b.p4.mp4",
+     "video/minute_r8b.p5.mp4"
     ],
-    "bytes": 17879593,
+    "bytes": 72740391,
     "type": "video/mp4"
    },
    "thumbs": {
-    "src": "thumbs/minute_r8.jpg",
+    "src": "thumbs/minute_r8b.jpg",
     "everyFrames": 25,
     "every": 1.0,
     "tw": 160,
@@ -57,11 +57,11 @@
     "cols": 20,
     "count": 82
    },
-   "peaks": "peaks/minute_r8.json",
-   "hi": "peaks/minute_r8_hi.json",
+   "peaks": "peaks/minute_r8b.json",
+   "hi": "peaks/minute_r8b_hi.json",
    "hiRate": 1000,
    "master": {
-    "path": ".cache/r8/minute_r8_draft.mp4",
+    "path": ".cache/minute_r8_draft/minute_r8_draft.mp4",
     "w": 960,
     "h": 540,
     "frames": 2043

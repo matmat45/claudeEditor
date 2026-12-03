@@ -27,6 +27,9 @@ import stills_r8 as S  # noqa: E402  (fonts, the card, light strokes, the map pa
 from editor import reliefmap, finish, parallax  # noqa: E402
 
 FPS = 25; OUT = S.C / 'r8'; OUT.mkdir(parents=True, exist_ok=True)
+# the spec's `final` finish adds grain, vignette and halation over the whole minute: a shot keeps its own tone and glow
+# only, so the film's texture is applied once and evenly (minute_r8.json)
+PLATE = {'grain': {'amount': 0}, 'vignette': {'amount': 0}}
 W1, H1 = 1920, 1080                         # composition size; written at --w (draft 960)
 ATLAS = str(S.RASTER['atlas']); GEO = str(S.GEO)
 WARM = np.array([1.0, 0.88, 0.66], np.float32)
@@ -215,7 +218,7 @@ def nassif_frame(T, Wd, Hd):
     focus = lerp(0.92, N['face'], ease((T - 52.7) / 1.1))   # from the armchair in front onto him
     fr = parallax.frame(N['im'], N['d'], N['x0'], N['y0'], Wd, Hd, zoom, sh, focus, 9.0, N['blurs'], (0.58, 0.42))
     img = Image.fromarray((np.clip(fr, 0, 1) * 255 + 0.5).astype(np.uint8))
-    img = Image.fromarray(finish.finish(np.asarray(img), finish.params_from('photo', []), t=T, frame=int(T * FPS), seed=11))
+    img = Image.fromarray(finish.finish(np.asarray(img), finish.params_from('photo', [], PLATE), t=T, frame=int(T * FPS), seed=11))
     # type: the role on "والي مديرية ...", the name on "عبد الله نصيف"; each focuses in and rises a little, then leaves the
     # same way as the quote ends
     lay = Image.new('RGBA', img.size, (0, 0, 0, 0))
@@ -246,7 +249,7 @@ def render_frame(args):
     else:
         a = end_shot(T)
     a = cv2.resize(np.clip(a, 0, 1).astype(np.float32), (Wd, Hd), interpolation=cv2.INTER_AREA)
-    img = finish.finish((a * 255 + 0.5).astype(np.uint8), finish.params_from('photo', [], {'vignette': {'amount': 0.28, 'inner': 0.55, 'outer': 1.25}}),
+    img = finish.finish((a * 255 + 0.5).astype(np.uint8), finish.params_from('photo', [], PLATE),
                         t=T, frame=int(T * FPS), seed=8)
     img = Image.fromarray(img)
     if pts:
@@ -258,7 +261,7 @@ def render_frame(args):
 
 def frames_of(shot):
     t0, t1 = SHOTS[shot]
-    return [k for k in range(int(math.ceil(t0 * FPS - 1e-6)), int(math.ceil(t1 * FPS - 1e-6)))]
+    return list(range(int(round(t0 * FPS)), int(round(t1 * FPS))))    # the same rounding as editor/plates.py
 
 
 def render(shot, Wd=960, procs=4):

@@ -6,6 +6,7 @@ Into projects/<p>/.cache/ (the motion engine's public dir), idempotent:
   relief/  Natural Earth 10m relief rasters (public domain) for editor/reliefmap.py, ~1 GB unpacked, ~1 min
   tex/     desk, paper and film-grain textures (generated, seeded)
   assets/  every file listed in picture/assets.json, from Drive (or its public `fetch_url` when it has no Drive copy yet)
+  depth    every `depth` map a picture spec names, made on the CPU from its photo when missing (editor/depth.py)
   voice/   the signed-off voice from the session (project.json -> previews 'session_vN/voice_vN.wav')
 plus `npm install` in motion/ when node_modules is missing.
 """
@@ -80,6 +81,21 @@ def fetched(pdir):
             dest.parent.mkdir(parents=True, exist_ok=True); _get(a['fetch_url'], dest)
 
 
+def depths(pdir):
+    """the depth maps the picture specs name (`photo` + `depth`), remade from their photos when missing"""
+    from .depth import depth
+    seen = set()
+    for spec in sorted((Path(pdir) / 'picture').glob('*.json')):
+        try:
+            plates = json.load(open(spec)).get('plates', [])
+        except Exception:
+            continue
+        for pl in plates if isinstance(plates, list) else []:
+            ph, dp = pl.get('photo'), pl.get('depth')
+            if ph and dp and dp not in seen and not (Path(pdir) / dp).exists() and (Path(pdir) / ph).exists():
+                seen.add(dp); print('  depth', dp); depth(str(Path(pdir) / ph), str(Path(pdir) / dp))
+
+
 def assets(pdir):
     """every asset of the project that has a Drive copy (picture/assets.json: drive_id for its file, drive_ids for extra
     files such as a photo pair or a derived stem), downloaded where the build looks for it. Paths starting with .cache/
@@ -121,6 +137,7 @@ def ensure(p):
     fetched(pdir)
     from pacer import drive
     assets(pdir)
+    depths(pdir)
     v = cache / 'voice'
     v.mkdir(exist_ok=True)
     for k, x in meta.get('previews', {}).items():
