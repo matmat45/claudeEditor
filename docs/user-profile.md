@@ -347,6 +347,13 @@ voice session is the picture stage's own input.
   checks, one by re-checking after a summary, one by the user's memory of `/learn`), each fixed and turned into a
   check or rule. Taste stays theirs; the brain learns while they work, nothing runs between chats; deep reviews start
   when they say so (status says when). GUIDE §7, §8, §9.
+- **Will the growing texts confuse it?** (asked 2026-12-03): "about how big texts, lists of rules  and lessons...etc
+  that the AI/brain uses, they will get larger and larger naturally as the brain evolves, right? it wont be a problem
+  right? ai will always find what it needs and learns without confusing itself?" → the record grows, what must be
+  read does not: a short part with a ceiling, history below it looked up when needed, one-line descriptions until a
+  task opens the rest. 516 lines read at session start on 2026-12-02, 534 a day later with new abilities. The risk is
+  stale or clashing rules, not size: checks catch the structure, the deep review the meaning; `AGENTS.md` and the
+  guide are at their ceilings, so new rules now replace or merge old ones. GUIDE §9.
 
 ### Picture side: goals
 - A brain that persists across sessions and agents: "since the env is temporary, I connected a repo so I can continue
