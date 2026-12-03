@@ -210,7 +210,12 @@ def build_gpu(spec, pdir, out, W, H, fps, dur, T, draft=True):
         T['segments'] = round(time.time() - t1, 1); t1 = time.time()
         print('segments done;', ask.line(), flush=True)
         props = json.dumps(overlay_props(spec, fps, dur, True), ensure_ascii=False, sort_keys=True)
-        pj = out / 'overlay_props.json'; ov = out / 'overlay'                # kept between builds while the type is unchanged
+        # the type layer is kept by its content, shared by every spec of the project: three versions of a minute that
+        # differ in one plate render their text once, not three times (round 9: 3 x ~200 s for identical type)
+        import hashlib
+        tl = pdir / '.cache' / 'type_layers' / f"{hashlib.sha1(props.encode()).hexdigest()[:16]}_{W}x{H}"
+        tl.mkdir(parents=True, exist_ok=True)
+        pj = tl / 'overlay_props.json'; ov = tl / 'overlay'
         same = pj.exists() and pj.read_text() == props and (ov / 'done').exists()
         if not same:
             render_overlay(pj, props, ov, pdir, out, W, T)

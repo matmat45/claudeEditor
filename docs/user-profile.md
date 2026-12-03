@@ -75,6 +75,7 @@ staying on top. Channel taste belongs in the channel bible (`channels/`), not he
 | workflow | looks: used and updated only on request; deep reviews at the highest reasoning level, on a rhythm | 2026-12-02 |
 | tools | the best tool for the result; a tool's licence is noted, never a veto ("allow using it in content creation even on youtube, everyone does it") | 2026-12-03 |
 | picture | a still is not 2.5D by default; strong models on Colab for any job, not only depth ("you have access to google colab, so you should be able to utilize better models for any job") | video r8 desk note |
+| picture | a person in a still: SHARP's real camera move with a soft background (picked blind over layered and over an editor's cut-in) | video r9 blind test |
 
 Channel style (type, palette, music family, rejected directions): the channel bible.
 
@@ -418,6 +419,10 @@ voice session is the picture stage's own input.
 "double hands and double head. you see the problem with using the wrong or bad tools for the job. you have access to google colab, so you should be able to utilize better models for any job, like depth flow, apple's sharp...etc not just for 2.5D effects, but for anything when it helps. 
 also when I say dont make a still picture look boring, I dont mean default to 2.5D. 2.5D has its ideal uses, you can use any good method you can think off. I dont mean scrap 2.5D tho"
 → round 9: three ways blind (SHARP, layered, no depth); library cards `technique.photo-3d-sharp`, `technique.photo-layered-2p5d`.
+
+### Video desk, round 9 (2026-12-03, Nassif three ways, blind: picked 1 = SHARP)
+"I chose my pick. not much difference between option 1 and 2 but option 1 have a little background blur which added depth and made the subject stand out. option 3 didnt feel right, that cut was not that expected or contextual, such type of cuts are more useful when emphasizing something, especially on video with motion to show the viewer the action or emotion or subject at question where there is too much distraction. in a still scene like this where the subject is clear, its not useful and there is no emotional beat or joke or anything that requires such cut to happen on a still. anyways that what I  think, i am not a derictor and just improving myself."
+Then, asked in chat: "a side question, the elephant in the room, why just 7 seconds too so long? it was just an image to work with, not making some crazy animation. even with that 20 min aside, that means it took about or over 40 min, thats very steep. so why?" (asked: GUIDE §8, "A new tool's first time")
 
 ### Picture side: goals
 - A brain that persists across sessions and agents: "since the env is temporary, I connected a repo so I can continue

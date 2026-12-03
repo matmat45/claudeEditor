@@ -28,6 +28,10 @@ Sources: Hydrogen research r3 (`projects/ma-indar/research/r3/attention_mobile.m
 ## Transitions
 - Every transition is motivated: a match on text/object position, shape or colour; a push through space; a whip
   (4–8 frames at 24/25 fps, peak speed on the cut); a light-wipe only at a chapter turn.
+- **A cut-in needs a reason** (Ma-Indar video r9, provisional): a cut to a closer frame emphasises (an action, an emotion,
+  the subject among distractions, a beat or a joke). On a still whose subject is already clear, with no beat, it reads as
+  unexpected: let one move carry it (Nassif r9 option c, rejected: "there is no emotional beat or joke or anything that
+  requires such cut to happen on a still").
 - **Camera moves**: slow drift/push on stills (a frame width in ≥ 7 s); anything between 1 and 5 s per frame width
   judders — go slower or whip. Gentle float, not shake.
 - **Luminance**: no dark→white hard cuts over large areas; 2–3 frame dissolves for big jumps; never > 3 flashes/s
