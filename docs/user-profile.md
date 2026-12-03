@@ -540,3 +540,7 @@ Then, asked in chat: "So, the new estimation is for one job right, but if there 
   compose in one pass, objective checks only, publish (lesson 61; backlog `qa.hydrogen-listening` dropped).
 - Video round 10, after listening (2026-12-03), verbatim: "ok, I listened to both, its bad, even the previous one was better. its not contextual at all, it didnt match the story, the visuals vibe. its truly a bad one. i think the method was at fault, trusting a model to hear for you? that was a big mistake" → both scores rejected, r7's better; a cue starts
   from a story spotting sheet (lesson 62); no model listening (lesson 61).
+- After round 10, on a sound reference (2026-12-03), verbatim: "well, I dont want to spend time looking for right video
+  with right sound ... I will get serious not just with sound but also with visuals where I will spend time using the
+  scout to curate practices, tutorials, refrences...etc for you in next videos we make." → No reference asked for on
+  this video; the scout will bring sound and picture references, tutorials and practices for the next ones.

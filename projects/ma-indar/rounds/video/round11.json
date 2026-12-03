@@ -1,0 +1,74 @@
+{
+ "desk_title": "Ma-Indar Video Desk",
+ "round": {
+  "title": "Round 11: the score, re-spotted to the story",
+  "asks": [
+   "The new score under the minute. It starts from the earlier score you preferred, reworked scene by scene against what we see and what is said. Does it follow the story and the vibe of the pictures now?",
+   "Track 2 is the earlier score, for comparison (switch at the same playhead).",
+   "Say what feels off, even vaguely, and where: a moment that should hit harder, sit back, or feel different."
+  ],
+  "locked": [
+   [
+    "Picture",
+    "Round 9's minute with Nassif by SHARP (your pick). Unchanged."
+   ],
+   [
+    "Size",
+    "960x540 on purpose (a fast draft). Full 1080p once you approve picture and sound."
+   ],
+   [
+    "Level",
+    "The new score sits at the same loudness as the earlier one."
+   ]
+  ]
+ },
+ "tracks": [
+  {
+   "id": "minute_r11",
+   "label": "Opening minute r11, new score",
+   "short": "new",
+   "video": ".cache/minute_r11_draft/minute_r11_draft.mp4",
+   "height": 540,
+   "crf": 23,
+   "made": "Built 2026-12-03: round 9's picture reused exactly as built; voice and score mixed anew; 960x540 draft. The score: the earlier one re-spotted to the story (the room after the question, a breath before the quake, 'the slap', swells into the reveals)."
+  },
+  {
+   "id": "minute_r9_score",
+   "label": "Opening minute, earlier score (round 9)",
+   "short": "earlier",
+   "video": ".cache/minute_r9a_draft/minute_r9a_draft.mp4",
+   "height": 540,
+   "crf": 23,
+   "made": "Built 2026-12-03: round 9's picture reused exactly as built; voice and score mixed anew; 960x540 draft. The earlier score, unchanged, for comparison."
+  }
+ ],
+ "shots": "rounds/video/shots_minute_r11.json",
+ "words": "rounds/video/words_minute_r5.json",
+ "scenes": [
+  {
+   "n": 1,
+   "name": "The hook",
+   "t": 0
+  },
+  {
+   "n": 2,
+   "name": "Always too late",
+   "t": 19.8
+  },
+  {
+   "n": 3,
+   "name": "Al Haouz",
+   "t": 37.6
+  },
+  {
+   "n": 4,
+   "name": "Planning",
+   "t": 52.6
+  },
+  {
+   "n": 5,
+   "name": "The missing link",
+   "t": 69.4
+  }
+ ]
+}
