@@ -233,8 +233,8 @@ it fixes what drifted and tells you in plain words what it found. Between review
   the scout in about a minute; a sleeping Lightning Studio wakes in about 3 minutes.
 - **It cannot hear and only sees still frames.** Measurements rule out bad options; your eyes and ears decide. That is
   why the desks exist, and why blind tests are used when choices are close.
-- **First passes are not final**, especially early in a channel. Each round makes the next first pass better: lessons,
-  style guide, library, and a list of faster methods it keeps improving.
+- **First passes are not final**, especially early in a channel. Each round makes the next better: lessons, style
+  guide, library, faster methods. It learns while you work with it; nothing runs between chats.
 - **Long chats are summarised** to keep going. The brain's files are untouched; the AI re-checks facts afterwards.
 - **Occasional hiccups, and what it does about them:**
   - **Google Drive sometimes slows down** (Google shares one allowance among many apps). It waits and retries. A
