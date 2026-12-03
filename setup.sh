@@ -23,6 +23,9 @@ if ! command -v colab >/dev/null; then
   else pip3 install -q google-colab-cli keyrings.alt 2>&1 | tail -1; fi
 fi
 command -v colab >/dev/null && ok "colab CLI" || miss "colab CLI (pip install google-colab-cli keyrings.alt)"
+echo "== the Studio (lightning-sdk: Claude cloud sessions reach the user's Lightning Studio through it)"
+python3 -c "import lightning_sdk" 2>/dev/null || pip3 install -q lightning-sdk 2>&1 | tail -1
+python3 -c "import lightning_sdk" 2>/dev/null && ok "lightning-sdk" || miss "lightning-sdk (pip install lightning-sdk)"
 echo "== downloads for the inbox scout and practice drills (yt-dlp: kept current, sites change often)"
 python3 -m pip install -q -U yt-dlp 2>&1 | tail -1
 command -v yt-dlp >/dev/null || [ -x "$HOME/.local/bin/yt-dlp" ] && ok "yt-dlp" || miss "yt-dlp (pip install -U yt-dlp)"

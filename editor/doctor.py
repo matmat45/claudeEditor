@@ -7,7 +7,7 @@ Credentials come from the environment or a local `.env` file at the repo root (g
 Claude cloud session an API key can instead be stored as a network secret for its host (the proxy injects it); the
 `--online` probe sees that case too. Docs: docs/environment.md.
 """
-import glob, importlib, json, os, shutil, subprocess, urllib.request
+import glob, importlib, importlib.util, json, os, shutil, subprocess, urllib.request
 from . import REPO
 
 CREDS = [  # (env var, what it unlocks, how to get it, online probe url or None)
@@ -117,6 +117,9 @@ def doctor(online=False):
         except Exception:
             miss.append(m)
     have['py'] = not miss; line(not miss, 'voice + picture packages', 'missing: ' + ', '.join(miss) + ' → bash setup.sh' if miss else '')
+    if where == 'claude-cloud':                          # the Studio is reached through Lightning's SDK from here
+        ok = importlib.util.find_spec('lightning_sdk') is not None
+        line(ok, 'lightning-sdk (the Studio)', '' if ok else 'bash setup.sh (pip install lightning-sdk)')
     print('== models and repo')
     mms = glob.glob(os.path.expanduser('~/.cache/torch/hub/checkpoints/*'))
     line(bool(mms), 'MMS aligner model', '' if mms else 'downloads by itself on the first `pacer align` (1.2 GB)')
