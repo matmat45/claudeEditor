@@ -131,7 +131,8 @@ channel's: **input** (your take, script and transcript), **versions** (every rou
 **final** (the finished video, ready for you to upload). Please don't delete or rename anything there: ask in chat,
 and it is done cleanly. If you see something in Studio that the READ ME doesn't explain, say so: that's a slip, and it
 gets fixed for good. Outside the Studio folder, keep your **rvc_project** folder: Ma-Indar's original take, script and
-voice versions live there, and Studio only links to them. The old re-pacer repo on GitHub is no longer needed.
+voice versions live there, and Studio only links to them. The old re-pacer repo on GitHub is no longer needed. Deleting
+it is yours to do, as GitHub doesn't let the brain delete a repo: on GitHub, its **Settings** → **Delete this repository**.
 
 **Starting a new video.** Put three files in the inbox, loose or in one folder: the voice take (the WAV after RVC),
 the direction script you gave Gemini, and Gemini's word-timed transcript. Then say **new project: …** with its title

@@ -3,9 +3,10 @@
 Faceless investigative explainer in Moroccan Darija about Morocco's cell-broadcast emergency alerts. 74 directed blocks in
 10 scenes. Take: Gemini TTS → RVC v2 (40k), one continuous file, 10:31.86 mono 40 kHz.
 
-**Status (2026-12-02):** voice done (**v9** session). The opening minute (0:00–1:21.7) is in review on the video desk
+**Status (2026-12-03):** voice done (**v9** session). The opening minute (0:00–1:21.7) is in review on the video desk
 (round 5: picture r7 with an original score composed in code). The six old score sketches (r9–r14) were set aside; the
-score is now written to the picture (`score/`). Checkpoint: `project.json → status`.
+score is now written to the picture (`score/`). The user has an idea to share before we continue (2026-12-03).
+Checkpoint: `project.json → status`.
 
 Video Review Desk: https://claude.ai/artifact/GMdftcNEwT1hqabwQDzHHv · Audio Review Desk:
 https://claude.ai/artifact/4gdXJD8e6a27nzUsp7vqHm (both private to the user). Drive: see `project.json`.
@@ -26,7 +27,7 @@ https://claude.ai/artifact/4gdXJD8e6a27nzUsp7vqHm (both private to the user). Dr
 | `picture/` | plates specs per version (`minute_r5..r7.json`, `test_r4.json`), the asset list with sources and licences (`assets.json`; since 2026-12-02 every clip and photo has a Drive copy in `work/assets/`, fetched on a new machine by `python -m editor kit ma-indar`), stills r2–r3, the v1 cut (round 1, rejected; its engine was retired on 2026-12-02) |
 | `rounds/video/` | video desk rounds: round files, notes and ratings per round, shot lists, Hydrogen QA passes (`qa/`) |
 | `research/` | research jobs sent to Antigravity and their answers (footage, type, textures, QA) |
-| (archived) | score plans, palettes and sketch logs stayed in the re-pacer repo; Drive ids under `project.json → archive` |
+| (not kept) | score plans, palettes and sketch logs were left in the re-pacer repo, which the user chose to delete (2026-12-03); lessons in `docs/sound/score-attempts-2026.md`, sketch audio in Drive (`project.json → archive`) |
 
 ## History (what each round taught)
 | round | version | what changed | user feedback |

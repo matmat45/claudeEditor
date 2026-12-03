@@ -19,4 +19,4 @@ python -m editor status     # where every project stands, and its next step
 - Media (takes, renders, footage, assets) lives in Google Drive, never in git.
 
 History: the voice stage and Ma-Indar's record come from `matmat45/Tarik-re-pacer-and-audio-composer` (merged
-2026-12-01; that repo is the archive, including its retired score engine).
+2026-12-01; its retired score engine was left there, and the user chose to delete that repo on 2026-12-03).

@@ -76,11 +76,11 @@
  },
  "status": {
   "stage": "picture + score: opening minute r7 with an original score on the video desk (round 5)",
-  "next": "read the user's notes on video round 5 (skill video-review-round): on claude.ai the notes are in the artifact; another agent asks the user to paste them or re-serves the round with `editor desk serve`. Score code in score/ (renders wherever the libraries are: python -m score.libs)",
-  "updated": "2026-12-02"
+  "next": "the user will share an idea for Ma-Indar first (said 2026-12-03): hear it, then read the user's notes on video round 5 (skill video-review-round) in its light: on claude.ai the notes are in the artifact; another agent asks the user to paste them or re-serves the round with `editor desk serve`. Score code in score/ (renders wherever the libraries are: python -m score.libs)",
+  "updated": "2026-12-03"
  },
  "archive": {
-  "score_sketches": "six score sketches (r9–r14), rejected or set aside; engine and plans in the archived re-pacer repo; lessons in docs/sound/score-attempts-2026.md",
+  "score_sketches": "six score sketches (r9–r14), rejected or set aside; engine and plans were left in the re-pacer repo, which the user chose to delete (2026-12-03); lessons in docs/sound/score-attempts-2026.md, sketch audio in the Drive folders below",
   "drive_folders": {
    "score_folder": "1TokJY9RLflz5Vz3UiqdqKdm7-GoQJWv4",
    "score2_folder": "1HMEBpxMr8vMZjZDqIyuMstKB4PPl5hPd",

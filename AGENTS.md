@@ -80,7 +80,8 @@ about it".
   questions are answered in the pull request, and GitHub's `brain health` check is green: `docs/health.md` → the
   gate), so `main` always holds the latest state for the next session or agent. Never ask the user to manage files,
   the repo's structure or anything on GitHub; ask only what needs their taste, their decision or their account, and
-  explain choices in plain words.
+  explain choices in plain words. One exception: a Claude cloud session cannot delete or rename a repo (`docs/health.md`
+  → repository settings); when the user wants that, give them the clicks.
 - **The user's guide** (`GUIDE.md`, plain words: setup, everyday use, what to expect, trust) must stay true. Any change
   the user would notice (a new phrase, step, tool or habit), and any answer to a question they ask about how the
   brain works, updates it in the same pull request (lesson 48).
@@ -203,18 +204,18 @@ Review Desks are published with Claude's Artifact tools. An agent without them (
 serves the same desk from its own machine: `python -m editor desk serve <p>` (the user opens the printed link; notes,
 marks and replies are kept in a local file). Read and reply with `python -m editor desk notes|reply` (`docs/desks.md`).
 
-## Current state (2026-12-02)
+## Current state (2026-12-03)
 `python -m editor status` is the live checkpoint; this section is the overview, and `selftest` flags it when it falls
 behind the projects.
-- **One repo** since 2026-12-01: the re-pacer (`matmat45/Tarik-re-pacer-and-audio-composer`, now the archive) was
-  merged in. Its old score engine stays retired; scores are now composed in code *to the picture* (`score/`).
+- **One repo** since 2026-12-01: the re-pacer (`matmat45/Tarik-re-pacer-and-audio-composer`) was merged in; the user
+  chose to delete it (2026-12-03). Its score engine stays retired; scores are composed in code to the picture (`score/`).
 - Channel **Tarik Dante** (`channels/tarik-dante/`), the user's first.
 - `projects/ma-indar`:
   - **Voice:** done (v9 session).
   - **Picture:** the opening minute (0:00–1:21.7) is built with the plates pipeline: real footage and photos, finish in
     code, a remastered alert card, night maps, and an original score.
   - **Round 5 is on the video desk** (r7), waiting for the user's notes; the round 3–4 notes were applied.
-  - **Next:** process round 5 (`video-review-round`), then the next minute.
+  - **Next:** an idea the user will share first (2026-12-03), then round 5 (`video-review-round`), the next minute.
 - **Builds:** 960×540 drafts on a Colab T4 (`python -m editor.plates <spec> --draft --gpu`, about 3–6 min a minute of
   picture). A build machine waits 5 min for the next build, then stops. 1080p only once a direction is approved.
 - **Where things run:** Claude cloud sessions use the user's Lightning Studio through a Drive bridge. A persistent
