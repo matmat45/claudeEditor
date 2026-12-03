@@ -84,7 +84,7 @@ are 960×540 drafts until the user approves a direction; then 1080p.
      frame-by-frame passes: they cost time and quota, and a model's eye can make a good result worse (the user,
      2026-12-03; lesson 59). Frame-exact looks are for the user's drawn marks (`editor marks`) and practice drills.
    - A Hydrogen QA pass (`editor/agy_research.py`) is a screen, not a judge: verify each claim on the frame
-     (lesson 43).
+     (lesson 43). Never for listening: no model judges music or sound; the user's ears do (lesson 61).
 5. **Round** (skill `video-review-round`, video desk): notes, drawn marks, shot ratings. Then `learn-from-feedback`,
    and the retro (`docs/improve.md`).
 

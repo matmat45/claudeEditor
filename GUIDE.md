@@ -234,8 +234,8 @@ in plain words. No need to keep old chats for it. Any top model at its highest s
   minute. A new tool's first run is slow (Nassif's 7 s took an hour: one-time setups, a lost job, text re-drawn); now
   heavy setups wait in your Drive (`Studio/library/tools`), text is drawn once, and many stills share one job: the
   machine's start (3-6 min, plus Colab's queue) is paid once, then ~1 min per shot.
-- **It cannot hear and only sees still frames.** Measurements rule out bad options; your eyes and ears decide. That is
-  why the desks exist, and why blind tests are used when choices are close.
+- **It cannot hear and only sees still frames**, and no other model listens for it. It composes by craft; your ears
+  decide. That is why the desks exist, and why blind tests are used when choices are close.
 - **First passes are not final**, early in a channel especially; each round makes the next better. It learns while you
   work with it; nothing runs between chats. Long chats are summarised; the brain's files stay untouched.
 - **Occasional hiccups, and what it does about them:**

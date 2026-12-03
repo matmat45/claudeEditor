@@ -361,3 +361,13 @@ music work. 28 onwards: picture, desks and tooling.
     `timing.json`, the rest still comes back); independent parts go to separate machines in parallel; a slow one-time
     build (gsplat's kernels) comes back with the results and goes up with the next job. `setup.sh` installs
     `lightning-sdk`, `doctor` checks it on a cloud machine, and `ready` reads Lightning's link too.
+61. **A model asked to listen, and a round that took 50 minutes for it** (found 2026-12-03, the user after video round
+    10). Round 10's score was composed and rendered in about 15 minutes; then three Hydrogen listening passes, the
+    rework they drove and scripts written to check their claims (onsets, transients, spectra) took about 23 more. Its
+    ears were wrong as often as right (a marimba called a celesta, pads where none played, highs that measured
+    0.01 %). The user: "hydrogen doesn't actually hear like a human does, its not reliable ... top tier ai models ...
+    can plan and compose good stuff, and finetune with feedback. but relying on a model for hearing is a bad approach.
+    the hearing verdict is me. this took too long". → No model listening passes on music or sound, by any agent.
+    A score is composed with craft and taste in one pass, rendered, checked only for objective faults a number settles
+    (clipping, loudness against the target, the voice pocket, nothing playing past the picture), and published. The
+    user's ears tune it, round by round.

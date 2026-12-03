@@ -71,6 +71,7 @@ staying on top. Channel taste belongs in the channel bible (`channels/`), not he
 | process | judge a whole minute, not a 15 s fragment | video r2 |
 | sound | music from the first draft as a pacing aid, composed in code to the picture (no AI music for now); continuous, changing inside; drops short, rare and earned | r10, video r3–r4 |
 | workflow | Antigravity (Hydrogen) for YouTube, research and tedious labour; the Studio for what the cloud cannot do | 2026-12-01 |
+| sound | no model listens for the agent: music is composed by craft in one pass and the user's ears are the only listening verdict (lesson 61) | 2026-12-03 |
 | workflow | all GitHub by the agent; in Drive the user only uses the inbox and each video's input and final | 2026-12-01 |
 | workflow | looks: used and updated only on request; deep reviews at the highest reasoning level, on a rhythm | 2026-12-02 |
 | tools | the best tool for the result; a tool's licence is noted, never a veto ("allow using it in content creation even on youtube, everyone does it") | 2026-12-03 |
@@ -528,4 +529,11 @@ Then, asked in chat: "So, the new estimation is for one job right, but if there 
   the emotion." → No counters or slide-like text; a score composed in code to the picture (`docs/sound/scoring-in-code.md`);
   drops are short and earned. Music route: "you try composing yourself with code ... without ai generation music for
   now". The Studio: "thats why the studio is for, so use it for anything that cant be done from this machine".
-
+- After round 10 (2026-12-03), before checking the desk, verbatim: "this took too long and is brutally inefficient if
+  you didn't notice. hydrogen doesn't actually hear like a human does, its not reliable. models like yourself are top
+  tier at one shot-ing and composing good sound by their guts and code adn taste cause top tier ai models have so much
+  knowledge they tried on, stuff  like this and like visuals, its second nature. you can research what I mean, opus 5.5
+  and antigravity models are good at that. they can plan and compose good stuff, and finetune with feedback. but
+  relying on a model for hearing is a bad approach.  the hearing verdict is me. this took too long as it should don't
+  you think? I didn't check the desk yet, will do soon I just want to say this first." → No model listening passes;
+  compose in one pass, objective checks only, publish (lesson 61; backlog `qa.hydrogen-listening` dropped).

@@ -714,7 +714,7 @@
  {
   "id": "qa.hydrogen-listening",
   "kind": "quality",
-  "status": "trying",
+  "status": "dropped",
   "seen": {
    "project": "ma-indar",
    "when": "video round 10 (2026-12-03)",
@@ -727,7 +727,7 @@
   "cost": "S",
   "try_when": "the next score round",
   "test": "compare its picks with the user's round 10 pick",
-  "result": "",
+  "result": "dropped before the user's verdict (2026-12-03): the user, after round 10: \"relying on a model for hearing is a bad approach. the hearing verdict is me.\" Round 10 took about 50 min from 'continue' to the desk; about 23 of them were three listening passes, the rework they drove and onset/transient scripts to check their claims. A score round now: compose with craft in one pass, objective checks only, publish (lesson 61)",
   "created": "2026-12-03"
  }
 ]
