@@ -49,7 +49,9 @@ visuals vibe"). Each cue's brief (`AGENTS.md` rule 8) names its palette per scen
 - `score/engine.py`: `Tempo` (sections → bars, bpm per section), `Score.note/chord/sub`, `render` (buses, reverb, EQ,
   voice pocket, limiter).
 - `score/sampler.py`, `score/dsp.py`: the SFZ sample player and DSP, carried over from the retired re-pacer engine.
-- `score/ma_indar_r7.py`: the opening minute's cue (the spotting is in its docstring and comments).
+- `score/ma_indar_r7.py`: the opening minute's cue as delivered in round 5.
+- `score/ma_indar_r11.py`: r7 re-spotted to the story (round 11); its docstring holds the story spotting sheet, the
+  model for every cue.
 - `score/modern.py`, `score/ma_indar_r10.py`: processing tools (grain freeze, reversed blooms, tape wobble) and the
   rejected round 10 cue; tools for a scene that calls for them, not a palette.
 - `score/fader.py`: rides a score to a reference's section contour and loudness (fair blind tests).

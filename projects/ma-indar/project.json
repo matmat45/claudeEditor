@@ -80,8 +80,8 @@
   }
  },
  "status": {
-  "stage": "picture + sound: round 10 rejected (both modern scores: \"not contextual ... didnt match the story, the visuals vibe\"; r7's score was better). The picture is r9a",
-  "next": "First `python -m editor ready ma-indar`. Round 11, the score: a story spotting sheet for the minute (per scene: what we see, what is said, what the viewer should feel, what the music does; lesson 62), then the cue written from it, starting from r7's score; one pass, objective checks, `editor.plates --reuse-picture minute_r9a.json`, desk. Ask the user for a sound reference if they have one.",
+  "stage": "picture + sound: round 11 published (r7's score re-spotted to the story, score/ma_indar_r11.py; track 2 = the earlier score for comparison); the picture is r9a",
+  "next": "First `python -m editor ready ma-indar`. Read the round 11 desk (skill video-review-round): apply the notes to score/ma_indar_r11.py (one pass, objective checks, `editor.plates picture/minute_r11.json --draft --reuse-picture minute_r9a.json`); 1080p once picture and score are approved.",
   "updated": "2026-12-03"
  },
  "archive": {
