@@ -11,8 +11,10 @@ user already corrected.
    checks:
    - paths and commands named in the docs and skills exist;
    - JSON files parse, and backlog items are complete;
-   - skills have their headers, and `.agents/skills` really shows them (`--fix` repairs the link, or makes a copy on
-     Windows);
+   - skills follow the open Agent Skills spec, so every agent loads them, and `.agents/skills` really shows them
+     (`--fix` repairs the link, or makes a copy on Windows);
+   - every borrowed skill or tool carries its source, pinned commit, licence and catalog entry, and our changes to it
+     say so in the file (`library/README.md` → borrowed skills and tools);
    - the `AGENTS.md` current state is not older than a project's checkpoint;
    - a channel bible is not older than that channel's round notes (full run only);
    - no tokens, keys, emails or the signed-in account's email are in tracked files, and no media is in git;
@@ -146,6 +148,27 @@ A skill step that was skipped, or that misled, becomes one of three things:
 Two examples from the first audit: the bible fell behind, so `selftest` now compares dates; and agents without Claude
 had no desk, so there is now `desk serve`. Proactive ideas live in `docs/improve.md` (backlog and ledger).
 
+### Making or changing a skill
+The method is Anthropic's skill-creator (Apache-2.0), pinned in `library/skills/skill-creator/` so every agent uses the
+same version (Claude Code may also have it installed; Antigravity has no official one). Follow its SKILL.md, adapted:
+- **Intent from the conversation.** The user's words are the spec: quote them in the skill as its reason. Ask the user
+  only what needs their taste or decision, never to review test files.
+- **Description**: what it does and when, a little pushy (skills tend to under-trigger), with at least one of the
+  user's phrases in quotes, which is also in `GUIDE.md`; name the neighbouring skills it should not take over.
+- **Body**: 60 lines at most; steps with their reasons, no capitals for emphasis; detail lives in the docs it points to
+  (skill-creator's progressive disclosure, with our docs as the third level).
+- **Test before it ships**: two or three realistic prompts in `.claude/skills/<name>/evals/evals.json`
+  (skill-creator's format). Where subagents may be used, run each with the skill and with a baseline (no skill, or the
+  old version) and grade them with `library/skills/skill-creator/agents/grader.md`; otherwise walk through them
+  yourself one at a time (skill-creator → its claude.ai section). Fix every gap a walk-through shows. The `borrow`
+  skill was made this way (three gaps found and fixed).
+- **Triggering**: when a skill is seen to misfire (the user had to name it, or an agent skipped it), write 8–10
+  should-trigger and 8–10 near-miss queries and, in Claude Code, run its description loop from
+  `library/skills/skill-creator/` (`python -m scripts.run_loop`, as its SKILL.md says). It makes many `claude -p`
+  runs, so only for a skill that misfired.
+- **In the same change**: the `AGENTS.md` skills table, the phrases in `GUIDE.md`, then `python -m editor borrow
+  validate` and `python -m editor selftest`.
+
 ## Deep reviews: how the reasoning level is used
 The user (2026-12-02): "you noticed mistakes your opus 5.5 high effort brother didn't notice. but for fast work and
 efficiency, I do use high effort when working, same goes in antigravity ... is the approach to just work ... and after
@@ -170,6 +193,8 @@ one or few projects, I open fresh new session, switch to max reasoning and ask y
 
 ## For the next deep review
 (one line each: date, what was noticed, where)
+- 2026-12-03: borrowing is new (skill `borrow`, `editor/borrow.py`, `library/skills/`): put it in the cold-start test,
+  and try a second-opinion scanner on skill-creator (`improve/backlog.json` → qa.skill-scanner).
 - 2026-12-02: the cold-start test predates the looks' versions, the shape rules, the merge gate and GitHub's check:
   run it on them. Then ask the user about parts not used yet (looks, practice drills, the scout).
 

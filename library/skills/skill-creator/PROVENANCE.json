@@ -1,0 +1,17 @@
+{
+ "source": "https://github.com/anthropics/skills",
+ "path": "skills/skill-creator",
+ "ref": "6e83444ffacecd38b93d1be8381967de84a427f6",
+ "fetched": "2026-12-03",
+ "licence": [
+  "Apache-2.0"
+ ],
+ "trust": "official",
+ "screened": "2026-12-03",
+ "stop_signs": [
+  "unpacks hidden code: eval-viewer/viewer.html:832"
+ ],
+ "cleared": "eval-viewer/viewer.html:832 atob() decodes an xlsx output that generate_review.py embedded as base64, so SheetJS can show it in the viewer: not hidden code. The viewer loads SheetJS 0.20.3 from cdn.sheetjs.com with an SRI sha384 hash, and Google Fonts. The scripts start only 'claude -p' (Claude Code's own sign-in, CLAUDECODE removed from the environment so it can nest), serve the viewer on 127.0.0.1, may stop a process on the viewer's own port (lsof, SIGTERM) and open a browser tab. run_eval.py writes a temporary command into the project's .claude/commands and deletes it in a finally block. No keys read, no other hosts, no installs (quick_validate.py needs pyyaml).",
+ "left_out": [],
+ "changes": []
+}

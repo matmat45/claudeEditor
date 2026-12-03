@@ -43,6 +43,8 @@ never organises. Agreed with the user on 2026-12-01 ("I am just trying to unders
      example and practice, file the example and offer the drill in one line;
    - **asset**: raw material to use in videos (footage, texture, sound, font, LUT) → `Studio/library/<type>/` + a catalog
      entry with source and licence; without a usable licence it is filed as a reference only, and the user is told.
+   - **a skill, plugin or tool** (a link to its code, or a note like "learn from this skill") → skill `borrow`:
+     fetched and read before any use; the inbox copy is cleared once it is filed;
    - **project input** (a take, its script and transcript) → the video's `input/`, with
      `python -m editor.studio_layout project <slug> --channel <c> <items>`: it makes a new video's folders in the
      same step and moves the items (skill `voiceover-intake`).

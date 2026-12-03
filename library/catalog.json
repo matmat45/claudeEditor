@@ -859,5 +859,38 @@
   "avoid": "stopping the music before an impact with nothing carrying it (r4)",
   "knobs": "duck depth, attack/release, bed level",
   "adapt": "per mix"
+ },
+ {
+  "id": "skill.skill-creator",
+  "name": "skill-creator",
+  "kind": "skill",
+  "domain": "workflow",
+  "status": "trial",
+  "channels": [],
+  "what": "Create new skills, modify and improve existing skills, and measure skill performance",
+  "trust": "official",
+  "licence": "Apache-2.0",
+  "for": [
+   "making a skill",
+   "changing a skill",
+   "a skill's description and triggers",
+   "testing a skill against a baseline"
+  ],
+  "evidence": [
+   {
+    "project": "brain",
+    "round": "2026-12-03 (first use)",
+    "result": "its validator (scripts/quick_validate.py) found a rule ours lacked: no angle brackets in a description. voiceover-intake broke it ('Gemini TTS -> RVC', shown escaped by Claude Code); fixed, and the rule is now in editor/borrow.py → validate_skill, which selftest runs"
+   }
+  ],
+  "used_in": [
+   {
+    "project": "brain",
+    "channel": "",
+    "date": "2026-12-03",
+    "how": "made the borrow skill: intent from the user's words, a description with their phrases, three test prompts walked through one at a time without subagents (its claude.ai path), three gaps found and fixed"
+   }
+  ],
+  "where": "library/skills/skill-creator/"
  }
 ]

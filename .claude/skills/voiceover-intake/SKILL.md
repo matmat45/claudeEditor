@@ -1,6 +1,6 @@
 ---
 name: voiceover-intake
-description: Start a new voiceover project in this repo - when the user hands over a new take (Gemini TTS -> RVC) through the Drive inbox or a link, or says "new project", "new voiceover", "new episode", "start pacing this one". Sets up the project folder, fetches the take, analyses, aligns, cleans and proposes the first paceout, then opens round 1 on a Review Desk.
+description: Start a new voiceover project in this repo - when the user hands over a new take (Gemini TTS, then RVC) through the Drive inbox or a link, or says "new project", "new voiceover", "new episode", "start pacing this one". Sets up the project folder, fetches the take, analyses, aligns, cleans and proposes the first paceout, then opens round 1 on a Review Desk.
 ---
 
 # Voiceover intake

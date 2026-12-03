@@ -1,5 +1,5 @@
 {
- "what": "Where material comes from: every source we use or have vetted, with its licence terms, how to reach it (no key, an API key, manual, through Antigravity), what it is best for and what to avoid. Read it by need before searching; add a source the first time it is used or vetted (licence checked on its own terms page). library/README.md → sources.",
+ "what": "Where material comes from: every source we use or have vetted, with its licence terms, how to reach it (no key, an API key, manual, through Antigravity), what it is best for and what to avoid. Read it by need before searching; add a source the first time it is used or vetted (licence checked on its own terms page). Sources of ready-made skills, plugins, MCP servers and tools (kinds skill, plugin, mcp, tool) carry a trust level: official (the tool's own maker, Anthropic, Google, OpenAI) or community (well known, kept up). library/README.md → sources and borrowed skills; skill borrow.",
  "sources": [
   {
    "id": "wikimedia-commons",
@@ -327,6 +327,177 @@
    "status": "trial",
    "used_in": [
     "ma-indar: r3 experiments (textures rejected)"
+   ]
+  },
+  {
+   "id": "anthropic-skills",
+   "name": "Anthropic skills",
+   "url": "https://github.com/anthropics/skills",
+   "kinds": [
+    "skill"
+   ],
+   "trust": "official",
+   "licence": "per skill: the LICENSE.txt in each skill folder (skill-creator: Apache-2.0); the screen reads it",
+   "attribution": "keep the licence file and NOTICE with the copy; changed files say so (Apache-2.0)",
+   "commercial_ok": "per skill",
+   "access": "git (python -m editor borrow fetch https://github.com/anthropics/skills skills/<name>)",
+   "quality": "the reference implementation of the format; kept up (HEAD 6e83444, 2026-12-01)",
+   "best_for": "skill-creator (making and testing skills); documents, design, web testing, MCP building",
+   "avoid": "skills that duplicate a stage we already have",
+   "status": "trial",
+   "used_in": [
+    "the brain: skill-creator pinned at 6e83444 (2026-12-03), library/skills/skill-creator/"
+   ]
+  },
+  {
+   "id": "anthropic-plugins",
+   "name": "Claude plugins (official directory)",
+   "url": "https://github.com/anthropics/claude-plugins-official",
+   "kinds": [
+    "plugin",
+    "skill",
+    "mcp"
+   ],
+   "trust": "official (partner plugins: their maker)",
+   "licence": "Apache-2.0 for Anthropic's own; partner plugins (external_plugins) carry their own",
+   "attribution": "per plugin",
+   "commercial_ok": "per plugin",
+   "access": "git; or installed per machine in Claude Code (/plugin)",
+   "quality": "curated by Anthropic",
+   "best_for": "a whole workflow packaged with its skills, commands, agents and servers",
+   "avoid": "hooks that run by themselves: read them first; a plugin copied whole when one of its skills is what we need",
+   "status": "candidate",
+   "used_in": []
+  },
+  {
+   "id": "google-skills",
+   "name": "Google skills",
+   "url": "https://github.com/google/skills",
+   "kinds": [
+    "skill"
+   ],
+   "trust": "official",
+   "licence": "Apache-2.0",
+   "attribution": "keep the licence with the copy",
+   "commercial_ok": "yes",
+   "access": "git",
+   "quality": "official, kept up (HEAD 603dd17, 2026-12-02)",
+   "best_for": "Google Cloud tasks",
+   "avoid": "nothing yet",
+   "status": "candidate",
+   "used_in": []
+  },
+  {
+   "id": "gemini-skills",
+   "name": "Gemini API skills",
+   "url": "https://github.com/google-gemini/gemini-skills",
+   "kinds": [
+    "skill"
+   ],
+   "trust": "official",
+   "licence": "Apache-2.0",
+   "attribution": "keep the licence with the copy",
+   "commercial_ok": "yes",
+   "access": "git",
+   "quality": "official, kept up (HEAD 74ef0a6, 2026-12-03)",
+   "best_for": "Gemini API work: generation, TTS, the models Antigravity uses",
+   "avoid": "nothing yet",
+   "status": "candidate",
+   "used_in": []
+  },
+  {
+   "id": "openai-skills",
+   "name": "OpenAI skills",
+   "url": "https://github.com/openai/skills",
+   "kinds": [
+    "skill"
+   ],
+   "trust": "official",
+   "licence": "per skill (44 licence files, none at the root)",
+   "attribution": "per skill",
+   "commercial_ok": "per skill",
+   "access": "git",
+   "quality": "deprecated in favour of github.com/openai/plugins (last change 2026-06-23)",
+   "best_for": "ideas for Codex-side workflows",
+   "avoid": "this repo itself: look in openai/plugins instead",
+   "status": "candidate",
+   "used_in": []
+  },
+  {
+   "id": "superpowers",
+   "name": "Superpowers (obra)",
+   "url": "https://github.com/obra/superpowers",
+   "kinds": [
+    "skill",
+    "plugin"
+   ],
+   "trust": "community",
+   "licence": "MIT",
+   "attribution": "keep the licence with the copy",
+   "commercial_ok": "yes",
+   "access": "git",
+   "quality": "widely used, kept up (HEAD 22f0b46, 2026-11-03); packaged for several agents, Antigravity included",
+   "best_for": "working methods: planning, debugging, test-first, brainstorming",
+   "avoid": "its process where ours already decides (desk rounds, the user's taste calls)",
+   "status": "candidate",
+   "used_in": []
+  },
+  {
+   "id": "remotion-skills",
+   "name": "Remotion skills (official)",
+   "url": "https://github.com/remotion-dev/skills",
+   "kinds": [
+    "skill"
+   ],
+   "trust": "official",
+   "licence": "none found (2026-12-03): learn from it only, never copy",
+   "attribution": "credit the idea in our docs",
+   "commercial_ok": "learn only",
+   "access": "git",
+   "quality": "from the maker of Remotion, which motion/ uses; kept up (HEAD 10b5cd0, 2026-11-30)",
+   "best_for": "Remotion craft: animated maps (MapLibre, Mapbox, MapTiler, Cesium 3D flyovers), captions, audio-reactive motion, rendering",
+   "avoid": "copying its files; its map techniques need API keys (MapTiler, Google tiles): ask at the moment of need",
+   "status": "candidate",
+   "used_in": [
+    "screened 2026-12-03 at 10b5cd0 (borrow test): 14 skills, valid by the open spec, no licence"
+   ]
+  },
+  {
+   "id": "blender-mcp",
+   "name": "Blender MCP",
+   "url": "https://github.com/ahujasid/blender-mcp",
+   "kinds": [
+    "mcp"
+   ],
+   "trust": "community",
+   "licence": "GPL-3.0 badge and a LICENSE-MIT file: read both at the pinned version before use",
+   "attribution": "per its licence",
+   "commercial_ok": "using it to make our renders: yes; its code is not shipped",
+   "access": "a Blender add-on plus an MCP server, installed on the machine that runs Blender (the Studio or the user's computer); PyPI name now mcp-for-blender",
+   "quality": "well known, kept up (HEAD b66b871, 2026-12-03)",
+   "best_for": "driving Blender from an agent: scenes, assets, renders",
+   "avoid": "its anonymous usage telemetry (on by default: turn it off); its code-execution tool runs any Python inside Blender, so read what is sent; its terms and conditions file. 3D waits for a video that needs it (the user, 2026-12-01)",
+   "status": "candidate",
+   "used_in": []
+  },
+  {
+   "id": "agent-skills-spec",
+   "name": "Agent Skills open standard",
+   "url": "https://agentskills.io/specification",
+   "kinds": [
+    "spec"
+   ],
+   "trust": "official",
+   "licence": "Apache-2.0 (reference validator skills-ref, agentskills/agentskills)",
+   "attribution": "none",
+   "commercial_ok": "yes",
+   "access": "web",
+   "quality": "the format Claude Code, Antigravity, Gemini CLI and Codex read",
+   "best_for": "keeping our skills loadable by any agent (python -m editor borrow validate; selftest)",
+   "avoid": "fields outside the spec in our own skills",
+   "status": "trial",
+   "used_in": [
+    "the brain: editor/borrow.py → validate_skill, checked by selftest (2026-12-03)"
    ]
   }
  ]

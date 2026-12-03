@@ -5,8 +5,8 @@ Faceless investigative explainer in Moroccan Darija about Morocco's cell-broadca
 
 **Status (2026-12-03):** voice done (**v9** session). The opening minute (0:00–1:21.7) is in review on the video desk
 (round 5: picture r7 with an original score composed in code). The six old score sketches (r9–r14) were set aside; the
-score is now written to the picture (`score/`). The user has an idea to share before we continue (2026-12-03).
-Checkpoint: `project.json → status`.
+score is now written to the picture (`score/`). The user's idea (2026-12-03, borrowing ready-made skills and tools) is
+built; round 5's notes are next. Checkpoint: `project.json → status`.
 
 Video Review Desk: https://claude.ai/artifact/GMdftcNEwT1hqabwQDzHHv · Audio Review Desk:
 https://claude.ai/artifact/4gdXJD8e6a27nzUsp7vqHm (both private to the user). Drive: see `project.json`.

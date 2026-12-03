@@ -23,6 +23,9 @@ staying on top. Channel taste belongs in the channel bible (`channels/`), not he
 - **A brain, not a toolkit**: one repo for voice, picture and sound that learns from everything (notes, mistakes,
   references, reusables, drills, tutorials), gets faster and better on its own initiative ("not just search but
   obviously engineer"), and works the same from any agent, any machine, any checkpoint.
+- **Borrow before building**: before engineering, look at what reputable makers already solved (skills, plugins, MCP
+  servers, tools); take them whole or learn the part needed, only when a task needs it; experiment, since some cannot
+  be trusted, and keep, improve or drop them by their verdicts (2026-12-03; skill `borrow`, GUIDE §5).
 - **Nothing templated**: intentional choreography per topic ("youtube flags stuff that looks templated"); taste per
   channel, shared where proven; a look reused only when they ask, "'inspired' not copy paste".
 - **Trust without babysitting**: a guide they can read (`GUIDE.md`), one setup conversation, plain answers; nothing
@@ -306,6 +309,27 @@ voice session is the picture stage's own input.
   request; moved, never deleted); GUIDE §5.
 - **Tools get better through real work**: on the video desk, "no need, its fine now, the only way to improve is when its
   put to real work."
+- **Borrow before building** (2026-12-03), verbatim: "The idea is related to expanding the improvement loops
+  capabilities, I thought before engineering a solution that does not exist yet or exists but isn't that great and
+  does not achieve the goal efficiently, why not cheating by looking at reputable ready made skills from anthropic,
+  google, labs, and even popular community ones to learn from, maybe the task at hand requires some technique that is
+  already solved in a specific skill or plugin, the brain can look at specific parts, learn and update its brain, and
+  even improving and evolving what it learned, can even take entire skills or plugins to add to the arsenal and
+  evolve. even internal workings like plugin and skill creation flow by using anthropic skill creator skill or
+  antigravity own skill creation skills to make sure the brain is truly resilient in any environment. I am talking
+  about anything like blender mcp skills when needed, animation skills, creativity....etc so the brain can
+  autonomously grow resilient and better and faster and evolve and improve on what it learned from any skill or
+  plugin...etc can have sources to look for these like https://github.com/anthropics/skills and any other libraries,
+  and also can search if something reputable exist in web to learn from, and can decide what to improve for the given
+  task at hand, and learn and evolve and engineer new solutions. not adding all skills or learning right  now, but
+  just when its required like for complex animations, or tool usage. of course because there are skills and plugins
+  that are not trust worthy, it needs to experiment, if it didnt work or i dont like a result produced with help of a
+  skill/plugin the brain used, then the brain decides to discard or improve it or engineer new solution. I hope you
+  understand what I mean, basically borrowing ready made solutions and superpowers and learn from them to close any
+  weaknesses and strengthen any strengths the  brain have continuously and autonomously. to make it better, faster and
+  resilient" → skill `borrow`, `python -m editor borrow`, `library/skills/` (Anthropic's skill-creator pinned for
+  making our own skills; Antigravity has no official one), `library/sources.json` (skill sources),
+  `docs/improve.md` → triage; GUIDE §5, §9, §11.
 
 ### Picture side: goals
 - A brain that persists across sessions and agents: "since the env is temporary, I connected a repo so I can continue

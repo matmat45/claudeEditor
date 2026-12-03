@@ -41,8 +41,8 @@ start straight away. The user's own guide is `GUIDE.md`.
 7. **Get faster and better with every job** (`docs/improve.md`). At the start of a task, check the backlog of better
    methods (`python -m editor improve --for <task>`) and pick what lies on the path. At the end of a job, answer
    the retro questions and add what you noticed: a slow step, a rework, a hand check a tool could do, a better
-   method. Research how the best do it, and engineer what the web does not have. Every idea is measured, then
-   adopted or dropped; the ledger shows whether we are getting faster.
+   method. Research how the best do it, borrow what others already solved (skill `borrow`), and engineer what nobody
+   has. Every idea is measured, then adopted or dropped; the ledger shows whether we are getting faster.
 8. **Brief before building, check before showing.** Before any section, cue, effect or drill, write a short brief:
    - the feeling;
    - the one idea;
@@ -125,10 +125,10 @@ Delegated work is checked before the user sees it: a fast model's claims are ver
 ## Extending the toolbox
 Production will need tools that are not here yet: open-source models on a Colab GPU (image to 3D, depth, relighting,
 upscaling, interpolation, stem separation, voice and sound models), new APIs, new techniques. The user does not plan for
-these; propose one when a moment in the video calls for it. Path: research → **licence check** (commercial use on
-YouTube; many research releases forbid it) → trial on one shot or moment → the user judges it on a desk → a library
-entry (`trial` → `proven` or `retired`) with its setup (`colab/<tool>.ipynb` or code in `editor/`) so the next video
-reuses it in minutes.
+these; propose one when a moment in the video calls for it. Path: a ready-made skill, plugin or tool from a maker we
+trust first (skill `borrow`), research → **licence check** (commercial use on YouTube; many research releases forbid
+it) → trial on one shot or moment → the user judges it on a desk → a library entry (`trial` → `proven` or `retired`)
+with its setup (`colab/<tool>.ipynb` or code in `editor/`) so the next video reuses it in minutes.
 
 **The setup contract** (so a fresh session on any agent finds everything ready, as the setup evolves). A tool is
 finished only when:
@@ -169,7 +169,7 @@ it is out of date.
 | `projects/<p>/` | one folder per video: `project.json` (channel, sources, Drive, desks, **status**), README (history), data, edits, rounds, session |
 | `channels/` | one style bible per YouTube channel; `_default/` until the user starts one |
 | `references/` | what the user admires (pacing transcripts, edits, sound), measured, with their words |
-| `library/` | curated reusables (`catalog.json`: methods, recipes, techniques, tools and pipelines, with status proven / trial / retired) and the registry of material sources (`sources.json`: licence, access, best for) |
+| `library/` | curated reusables (`catalog.json`: methods, recipes, techniques, tools, pipelines and borrowed skills, with status proven / trial / retired), the borrowed skills themselves (`skills/`, pinned, with provenance) and the registry of sources (`sources.json`: material, skills and tools; licence, access, best for) |
 | `studio.json` | the Google Drive layout (`Studio/`: inbox, channels/<channel>/<project>, library, references): folder ids |
 | `GUIDE.md` | the user's own guide: setup conversation, everyday use, what to expect, their journey, phrases that work |
 | `docs/workflow.md` | the stages, commands, checkpoints, what to show the user |
@@ -199,6 +199,9 @@ it is out of date.
 | `add-reference` | the user shares a video, transcript or sound they like |
 | `practice` | the user wants a technique learned: "learn this", "can you do this?", "replicate it", a tutorial to learn from, or practice mode |
 | `deep-review` | the user asks for a deep review, or `status` says one is due (after a project, or every few weeks): at the highest reasoning level |
+| `borrow` | before engineering a method or tool: a ready-made one from a maker we trust; "is there a ready-made skill for this?"; making or changing our skills |
+
+Skills follow the open Agent Skills spec, so any agent loads them; making or changing one: `docs/health.md`.
 
 Review Desks are published with Claude's Artifact tools. An agent without them (Antigravity, Gemini CLI, Codex)
 serves the same desk from its own machine: `python -m editor desk serve <p>` (the user opens the printed link; notes,
@@ -215,13 +218,12 @@ behind the projects.
   - **Picture:** the opening minute (0:00–1:21.7) is built with the plates pipeline: real footage and photos, finish in
     code, a remastered alert card, night maps, and an original score.
   - **Round 5 is on the video desk** (r7), waiting for the user's notes; the round 3–4 notes were applied.
-  - **Next:** an idea the user will share first (2026-12-03), then round 5 (`video-review-round`), the next minute.
+  - **Next:** round 5's notes (`video-review-round`), then the next minute.
 - **Builds:** 960×540 drafts on a Colab T4 (`python -m editor.plates <spec> --draft --gpu`, about 3–6 min a minute of
   picture). A build machine waits 5 min for the next build, then stops. 1080p only once a direction is approved.
 - **Where things run:** Claude cloud sessions use the user's Lightning Studio through a Drive bridge. A persistent
   machine (Antigravity on the user's computer, the Studio itself) runs everything locally (`docs/environment.md` →
   which machine am I on).
-- **New loops:** the improvement loop (`docs/improve.md`: backlog and ledger), practice drills (`practice/`), repo
-  health (`python -m editor selftest`, `docs/health.md`), the shape rules and the merge gate
-  (`python -m editor checkpoint`), and the looks catalogue (`looks/`, with versions).
+- **New loops:** improvement (`docs/improve.md`), practice drills (`practice/`), repo health, shape rules and the merge
+  gate (`docs/health.md`), looks with versions (`looks/`), borrowing before building (skill `borrow`, 2026-12-03).
 - `projects/desk-test`: the video desk test (rounds 0–1), done.

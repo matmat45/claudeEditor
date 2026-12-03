@@ -33,6 +33,9 @@ miss.
 7. **Curate**:
    - `library/catalog.json`: promote or retire by evidence; duplicates merged; `where` paths alive.
    - `library/sources.json`: licences still right; new sources vetted.
+   - Borrowed skills and tools (`python -m editor borrow list`): `python -m editor borrow check` shows what moved
+     upstream since our version (read it before taking any); retire what verdicts judged or no video used; look in the
+     skill sources for a ready-made answer to the backlog's open weaknesses (skill `borrow`).
    - `references/`: rules confirmed by a second reference become non-provisional.
    - `looks/`: looks nobody used for a long time are offered to the user for deletion, never deleted silently.
    - **Simplify** (`docs/health.md` → growing without spaghetti): retire what nothing uses; merge what says the same

@@ -6,8 +6,11 @@ Finds what a fresh agent (Claude, Antigravity, anyone) would trip on:
 - **Paths**: a path named in the docs or skills that does not exist.
 - **Commands**: an `editor`, `score` or `pacer` command named in the docs that the code does not have.
 - **Data**: a JSON file that does not parse; a backlog item missing its fields.
-- **Skills**: a skill without its name or description; the `.agents/skills` link broken (a Windows checkout turns it
-  into a text file) or drifted from `.claude/skills`.
+- **Skills**: a skill that breaks the open Agent Skills spec (agentskills.io: name, description, fields), so some agent
+  would not load it; the `.agents/skills` link broken (a Windows checkout turns it into a text file) or drifted from
+  `.claude/skills`.
+- **Borrowed**: a skill or tool in `library/skills/` without its source, pinned version, free licence file or catalog
+  entry; a change of ours to it without the notice its licence asks for (library/README.md → borrowed skills).
 - **Staleness**: the `AGENTS.md` current state older than a project's checkpoint; a channel bible not touched since
   that channel's round notes were saved (this is how the bible fell two rounds behind in December 2026).
 - **Privacy**: tokens, keys, emails or the signed-in account's email in tracked files; media in git.
@@ -157,16 +160,13 @@ def check_json(problems, files):
 def check_skills(problems, fix=False):
     src = os.path.join(REPO, '.claude', 'skills'); link = os.path.join(REPO, '.agents', 'skills')
     names = sorted(os.listdir(src)) if os.path.isdir(src) else []
+    sys.path.insert(0, REPO)
+    from editor.borrow import validate_skill
     for n in names:
-        f = os.path.join(src, n, 'SKILL.md')
-        if not os.path.exists(f):
+        if not os.path.exists(os.path.join(src, n, 'SKILL.md')):
             problems.append(f'skill: {n} has no SKILL.md'); continue
-        head = open(f, encoding='utf-8').read().split('---')
-        if len(head) < 3 or 'name:' not in head[1] or 'description:' not in head[1]:
-            problems.append(f'skill: {n}/SKILL.md lacks its name/description header'); continue
-        m = re.search(r'^name:\s*(\S+)', head[1], re.M)
-        if m and m.group(1) != n:                     # agents call a skill by its name: it must match the folder
-            problems.append(f'skill: {n}/SKILL.md is named {m.group(1)!r} (must be {n!r})')
+        for err in validate_skill(os.path.join(src, n)):  # the open spec: Claude, Antigravity, Gemini CLI, Codex load it alike
+            problems.append(f'skill: {n}/SKILL.md: {err}')
     broken = not os.path.isdir(link)
     if not broken and not os.path.islink(link):          # a copy (Windows): must match the source
         for n in names:
@@ -272,6 +272,49 @@ def check_library(problems):
                     problems.append(f"sources: {x['id']} needs {k}, which the doctor does not list (editor/doctor.py → CREDS)")
 
 
+def check_borrowed(problems):
+    """what we borrowed (library/skills/) says where it came from, which version, under which licence, and is in the
+    catalog; our changes to it say so in the file (library/README.md → borrowed skills)"""
+    sys.path.insert(0, REPO)
+    from editor.borrow import BORROWED, FREE, licence_of, skill_folders, validate_skill
+    cat = json.load(open(os.path.join(REPO, 'library', 'catalog.json'), encoding='utf-8'))
+    where = {e.get('where'): e for e in cat}
+    for d in sorted(os.listdir(BORROWED)) if os.path.isdir(BORROWED) else []:
+        folder, tag = os.path.join(BORROWED, d), f'borrowed: library/skills/{d}'
+        if not os.path.isdir(folder):
+            continue
+        if not os.path.isfile(os.path.join(folder, 'PROVENANCE.json')):
+            problems.append(f'{tag} has no PROVENANCE.json (source, version, licence): borrow it through '
+                            '`python -m editor borrow fetch` and `adopt`'); continue
+        prov = json.load(open(os.path.join(folder, 'PROVENANCE.json'), encoding='utf-8'))
+        if not prov.get('source') or not re.fullmatch(r'[0-9a-f]{40}', prov.get('ref') or ''):
+            problems.append(f'{tag}: PROVENANCE.json must name its source and pin one commit (ref)')
+        ids, lic = licence_of(folder)
+        if not lic:
+            problems.append(f'{tag}: no licence file travels with the copy')
+        elif not all(i in FREE for i in ids):
+            problems.append(f"{tag}: licence {', '.join(ids)} does not allow a copy here: learn from it, remove the copy")
+        e = where.get(f'library/skills/{d}/')
+        if e is None:
+            problems.append(f'{tag} has no entry in library/catalog.json (where: library/skills/{d}/)')
+        elif e.get('status') == 'retired':
+            problems.append(f'{tag} is retired in the catalog but its files are still here (python -m editor borrow retire)')
+        for c in prov.get('changes', []):
+            fp = os.path.join(folder, c.get('file') or '')
+            if not c.get('file') or not os.path.isfile(fp):
+                problems.append(f"{tag}: PROVENANCE.json → changes names {c.get('file')!r}, which is not in the copy")
+            elif 'changed by the studio brain' not in open(fp, encoding='utf-8', errors='replace').read().lower():
+                problems.append(f"{tag}: we changed {c['file']} and it does not say so (the line 'Changed by the studio "
+                                "brain, <date>: <what>' in the file; Apache-2.0 asks for it)")
+        for sk in skill_folders(folder):
+            for err in validate_skill(sk, strict=False):
+                problems.append(f'{tag}: {os.path.relpath(sk, folder)}/SKILL.md: {err} (some agents would not load it)')
+    for e in cat:
+        w = e.get('where') or ''
+        if w.startswith('library/skills/') and e.get('status') != 'retired' and not os.path.isdir(os.path.join(REPO, w)):
+            problems.append(f"borrowed: {e['id']} points at {w}, which is not there")
+
+
 def check_coupled(problems):
     """files that must change together (docs/health.md → the ratchet): each pair that slipped once gets a check here"""
     agents = open(os.path.join(REPO, 'AGENTS.md'), encoding='utf-8').read()
@@ -325,7 +368,8 @@ def _budget_of(f):
 
 
 def _all_docs(files):
-    return [f for f in files if f.endswith('.md') and not f.startswith(('projects/', 'references/', 'looks/', 'practice/'))
+    return [f for f in files if f.endswith('.md')                    # borrowed skills keep their maker's shape
+            and not f.startswith(('projects/', 'references/', 'looks/', 'practice/', 'library/skills/'))
             or re.match(r'projects/[^/]+/README\.md$', f) or f in ('references/README.md', 'looks/README.md', 'practice/README.md')]
 
 
@@ -472,6 +516,7 @@ def shape(files=None):
     mods = [f for f in files if f.split('/')[0] in CODE_DIRS and f.endswith('.py') and not f.endswith(('__init__.py', '__main__.py'))]
     return dict(session_start_reading=start, docs=len(_all_docs(files)), history_docs=len(HISTORY), modules=len(mods),
                 skills=len(glob.glob(os.path.join(REPO, '.claude', 'skills', '*', 'SKILL.md'))), library=st,
+                borrowed=len(glob.glob(os.path.join(REPO, 'library', 'skills', '*', 'PROVENANCE.json'))),
                 code_lines=sum(_read(f).count('\n') for f in mods))
 
 
@@ -479,7 +524,7 @@ def run(quick=False, fix=False):
     problems = []; files = tracked()
     check_paths(problems); check_commands(problems); check_json(problems, files); check_skills(problems, fix)
     check_stale(problems, quick); check_privacy(problems, files); check_code(problems, files); check_library(problems)
-    check_coupled(problems)
+    check_borrowed(problems); check_coupled(problems)
     check_budget(problems, files); check_orphans(problems, files); check_duplicates(problems, files); check_guide(problems)
     return problems
 
