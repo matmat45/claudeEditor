@@ -44,7 +44,7 @@ goes on top, then a final finish over everything. The sound is mixed alongside. 
 | depth parallax moves | `editor/parallax.py`, `gpu_finish.parallax_frames` |
 | relief maps on a globe (Natural Earth rasters, public domain; one country lifted, signal rings; the night maps it replaced were "too dark and not clear", round 5) | `editor/reliefmap.py` (`python -m editor kit <p>` fetches the rasters) |
 | the type layer (labels, credits, the alert card) | `motion/src/plates.tsx`, rendered by Remotion, cached by a hash of its props |
-| the GPU job | `colab/render_job.py`, driven by `editor/colab_gpu.py` (warm window, watchdog) |
+| the GPU job | `colab/render_job.py`, driven by `editor/colab_gpu.py` (asked for at once, T4 or L4; raced by this machine's CPU: `plates.race`; warm window, watchdog); the build stamp beside the video (`<video>.build.json`) |
 
 Before a build, `editor.plates` checks that every file the spec names exists and stops with the list and the fix
 (`python -m editor kit <p>`), before any machine starts. A plate already finished elsewhere (`picture/r8_shots.py`)

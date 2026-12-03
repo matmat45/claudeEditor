@@ -10,7 +10,7 @@ Into projects/<p>/.cache/ (the motion engine's public dir), idempotent:
   voice/   the signed-off voice from the session (project.json -> previews 'session_vN/voice_vN.wav')
 plus `npm install` in motion/ when node_modules is missing.
 """
-import json, os, subprocess, urllib.request
+import json, os, subprocess, sys, urllib.request
 from pathlib import Path
 
 from . import REPO as _REPO
@@ -78,7 +78,12 @@ def fetched(pdir):
     for a in (json.load(open(al))['assets'] if al.exists() else []):
         if a.get('fetch_url') and not a.get('drive_id'):
             dest = Path(pdir) / a['file'] if a['file'].startswith('.cache/') else Path(pdir) / '.cache' / a['file']
-            dest.parent.mkdir(parents=True, exist_ok=True); _get(a['fetch_url'], dest)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                _get(a['fetch_url'], dest)
+            except Exception as e:                       # one refused site must not stop the rest of the kit
+                print(f"  COULD NOT FETCH {a['id']} ({str(e)[:60]}): keep a copy in Drive once it is here "
+                      f"(python -m editor kit {Path(pdir).name} --keep)")
 
 
 def depths(pdir):
@@ -115,6 +120,37 @@ def assets(pdir):
                 print('  drive', f); drive.download(fid, str(dest))
 
 
+def made(pdir):
+    """files we make ourselves (picture/assets.json: `made_by`, a script of the project) that have no Drive copy yet:
+    made here by running that script. Once made, `python -m editor kit <p> --keep` puts them in the project's Drive work
+    folder, so the next fresh machine downloads them in seconds (round 8's shots took minutes to make on a CPU)."""
+    al = Path(pdir) / 'picture' / 'assets.json'
+    todo = {}
+    for a in (json.load(open(al))['assets'] if al.exists() else []):
+        f = a['file']; dest = Path(pdir) / f if f.startswith('.cache/') else Path(pdir) / '.cache' / f
+        if a.get('made_by') and not a.get('drive_id') and not dest.exists():
+            todo.setdefault(a['made_by'], []).append(a.get('made_arg') or '')
+    for script, args in todo.items():
+        print('  make', script, *[x for x in args if x])
+        subprocess.run([sys.executable, str(Path(pdir) / script), *[x for x in args if x]], check=True, cwd=str(REPO))
+
+
+def keep(pdir):
+    """upload the files we made (assets with `made_by`) or fetched from a public page (`fetch_url`) that have no Drive
+    copy yet, into the project's Drive work folder, and record their ids: the kit then restores them on a fresh machine
+    in seconds (a news site that refused the kit's download stopped it on 2026-12-03)"""
+    from pacer import drive
+    pdir = Path(pdir); al = pdir / 'picture' / 'assets.json'; raw = al.read_text(); d = json.loads(raw)
+    folder = json.load(open(pdir / 'project.json'))['drive']['work']; n = 0
+    for a in d['assets']:
+        f = a.get('file', ''); src = pdir / f if f.startswith('.cache/') else pdir / '.cache' / f
+        if f and (a.get('made_by') or a.get('fetch_url')) and not a.get('drive_id') and src.is_file():
+            a['drive_id'] = drive.upload(str(src), folder, name=f.replace('.cache/', '').replace('/', '_'))['id']; n += 1
+            print('  kept in Drive', f)
+    al.write_text(json.dumps(d, ensure_ascii=False, indent=1 if raw.startswith('{\n "') else 2) + '\n')
+    print(f'{n} file(s) kept in the project\'s Drive work folder')
+
+
 def ensure(p):
     from . import geo
     pdir = REPO / 'projects' / p
@@ -138,6 +174,7 @@ def ensure(p):
     from pacer import drive
     assets(pdir)
     depths(pdir)
+    made(pdir)
     v = cache / 'voice'
     v.mkdir(exist_ok=True)
     for k, x in meta.get('previews', {}).items():

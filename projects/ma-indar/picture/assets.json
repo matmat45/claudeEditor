@@ -344,7 +344,8 @@
    "author": "MAP interview photo (photographer not named)",
    "credit": "MAP",
    "identity_check": "lead photo of an article about him on the day of the interview; no second independent photo found to compare (2026-12-03)",
-   "use": "round 8: the speaker of the quote, name and role beside him (picture/stills_r8.py)"
+   "use": "round 8: the speaker of the quote, name and role beside him (picture/stills_r8.py)",
+   "drive_id": "1yYmT28xRS5xWw6tWn7vz6B5ssFur6YO7"
   },
   {
    "file": ".cache/score/minute_r7_score.wav",
@@ -355,6 +356,50 @@
    "licence": "ours (VSCO 2 CE, CC0; Salamander, CC BY 3.0: credit in the description)",
    "author": "ours",
    "use": "the minute's score until the modern-palette score replaces it"
+  },
+  {
+   "file": ".cache/r8/alert.mp4",
+   "id": "r8_alert",
+   "made_by": "picture/r8_shots.py",
+   "made_arg": "alert",
+   "what": "the alert drawn by light over Morocco, tipped onto Rabat, the signal across Africa (atlas relief globe)",
+   "source": "ours (picture/r8_shots.py, 960 wide)",
+   "licence": "ours; made from Natural Earth relief (public domain), our type (SIL OFL)",
+   "use": "minute_r8 plate (round 8)",
+   "drive_id": "13PF4KxF3v8y0n-66nevxzVJukoLJZUHL"
+  },
+  {
+   "file": ".cache/r8/nassif.mp4",
+   "id": "r8_nassif",
+   "made_by": "picture/r8_shots.py",
+   "made_arg": "nassif",
+   "what": "Abdellah Nassif's photo in depth, a slide past the armchair with a rack focus; role and name (A_nassif)",
+   "source": "ours (picture/r8_shots.py, 960 wide)",
+   "licence": "ours; made from Natural Earth relief (public domain), our type (SIL OFL); the photo is A_nassif's (its licence and credit apply)",
+   "use": "minute_r8 plate (round 8)",
+   "drive_id": "14RlkKrAU0GDdHs4-kaR5Mo_F0eWwO4Eb"
+  },
+  {
+   "file": ".cache/r8/platforms.mp4",
+   "id": "r8_platforms",
+   "made_by": "picture/r8_shots.py",
+   "made_arg": "platforms",
+   "what": "Morocco in the atlas look; one light per region at its capital on '12 منصة إغاثة جهوية'",
+   "source": "ours (picture/r8_shots.py, 960 wide)",
+   "licence": "ours; made from Natural Earth relief (public domain), our type (SIL OFL)",
+   "use": "minute_r8 plate (round 8)",
+   "drive_id": "1TLci_3yiXduT9OtanQ4ekcG7miFp5nxI"
+  },
+  {
+   "file": ".cache/r8/end.mp4",
+   "id": "r8_end",
+   "made_by": "picture/r8_shots.py",
+   "made_arg": "end",
+   "what": "the closing alert drawn again over Morocco, held to the minute's last frame",
+   "source": "ours (picture/r8_shots.py, 960 wide)",
+   "licence": "ours; made from Natural Earth relief (public domain), our type (SIL OFL)",
+   "use": "minute_r8 plate (round 8)",
+   "drive_id": "10H9kBaPEmZAPIjNSKVaIjQIYloKzenYh"
   }
  ],
  "publish_checklist": "Before the public upload: every CC BY / CC BY-SA credit and each library credit in the description; the news excerpts reviewed with the user (fair use is a judgement, not a licence: keep each excerpt short, transformed and credited)."

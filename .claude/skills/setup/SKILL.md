@@ -25,8 +25,8 @@ one step at a time, never a wall of instructions.
    - **GitHub** (Antigravity on a persistent machine): the user runs `gh auth login` once; walk them through its
      questions.
    - **Google Colab**:
-     - Claude cloud: `python -m editor.colab_gpu load-token` restores it from the Studio. If that fails, start
-       `colab usage` and the same link-and-code flow, then `save-token`.
+     - Claude cloud: `python -m editor ready` restores it from the Studio when the Studio is running; otherwise it
+       prints the link (with Drive's, at once), and `ready --code colab=<code>` finishes and saves it on the Studio.
      - Elsewhere: the link-and-code flow once.
    - **Lightning** (Claude cloud only, to wake the Studio): `lightning login --no-browser`, the link-and-code flow.
      It lasts 7 days on that machine.

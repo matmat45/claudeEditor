@@ -74,8 +74,8 @@ What happens:
 
 It takes about 10 to 15 minutes the first time. Then open another chat and start working.
 
-**How long sign-ins last.** On your own computer or the Lightning Studio, they stay. In a new Claude cloud session,
-Colab and the Lightning Studio come back by themselves; Google Drive may ask again (about a minute), only when needed.
+**How long sign-ins last.** On your own computer or the Lightning Studio, they stay. A new Claude chat starts fresh: its
+**first reply** asks for every sign-in the work needs at once (about a minute), and nothing is built before they're in.
 
 You can always ask **"is everything ready?"** to see the checklist.
 
@@ -115,7 +115,8 @@ Then say **"check the desk"**. It replies under every note with what it was, wha
 the next version, and writes down what it learned, so the same note never has to be given twice.
 
 **What to expect**:
-- Previews are **960×540 drafts**, for speed (3 to 6 minutes a minute of picture); 1080p once you like the direction.
+- Previews are **960×540 drafts** built from your originals: about 2½ minutes a minute of picture (6 to 7 when the
+  text changed); 1080p once you like the direction. Each round says how it was made: where it ran, from what.
 - The first rounds of a new video or a new channel need several notes. The trend is **fewer notes per round**, because
   your taste is written into the channel's style guide.
 
@@ -225,28 +226,27 @@ it fixes what drifted and tells you in plain words what it found. Between review
 
 ## 8. What to expect, honestly
 
-- **Is it ready? Yes.** Proven so far: the voice stage on a whole video, and the picture and score through five rounds
+- **Is it ready? Yes.** Proven so far: the voice stage on a whole video, and the picture and score through eight rounds
   on Ma-Indar's first minute. Still to run for the first time: the rest of a video, 1080p, the final mix and the
-  publishing checklist, so expect a few first-time fixes there. The slowest part today is the agent's own work between
-  your notes and the next version (hours, while a build takes minutes); the improvement list aims at exactly that.
-- **Speed**: a minute of picture builds in 3 to 6 minutes, a score in about 16 seconds; a YouTube link is ready in
-  the scout in about a minute; a sleeping Lightning Studio wakes in about 3 minutes.
+  publishing checklist, so expect a few first-time fixes there. When a chat cuts a corner anyway (one built a round
+  from a compressed copy, 2026-12-03), say so: it is fixed, recorded and turned into a check.
+- **Speed**: a minute of picture in about 2½ minutes (6 to 7 when its text changed), a score in 16 seconds, a YouTube
+  link in the scout in about a minute; a sleeping Lightning Studio wakes in about 3 minutes.
 - **It cannot hear and only sees still frames.** Measurements rule out bad options; your eyes and ears decide. That is
   why the desks exist, and why blind tests are used when choices are close.
-- **First passes are not final**, especially early in a channel. Each round makes the next better: lessons, style
-  guide, library, faster methods. It learns while you work with it; nothing runs between chats.
-- **Long chats are summarised** to keep going. The brain's files are untouched; the AI re-checks facts afterwards.
+- **First passes are not final**, early in a channel especially; each round makes the next better. It learns while you
+  work with it; nothing runs between chats. Long chats are summarised; the brain's files stay untouched.
 - **Occasional hiccups, and what it does about them:**
   - **Google Drive sometimes slows down** (Google shares one allowance among many apps). It waits and retries. A
     5-minute setup gives the brain an allowance of its own (ask for your **own Google client** whenever you like).
   - **Lightning's plugin menu may be unavailable.** The scout's link command works around it.
-  - **A GPU type may be busy.** It takes another, or waits when the wait is worth it.
+  - **Colab's GPUs are often busy for a few minutes.** It asks for a T4 and an L4 side by side, again and again,
+    while this machine starts the same build; whichever finishes first is used, so it never sits waiting on Colab.
 - **Costs**:
   - **Colab:** a build machine stops 5 minutes after the last build.
   - **Your Lightning Studio:** it sleeps after 10 idle minutes; close its tab when done. The scout stops by itself.
-  - **Drive space:** moving and linking files takes no extra space. What grows is each video's versions, footage and
-    final file. Ma-Indar so far (the voice finished, the first minute of picture) takes about 2.7 GB of your 5 TB;
-    a whole video should take roughly 5 to 15 GB. Old drafts can be re-made from the brain's records if space matters.
+  - **Drive space:** moving and linking files costs nothing; each video's versions, footage and final file grow. Ma-Indar
+    so far takes about 2.7 GB of your 5 TB; a whole video roughly 5 to 15 GB. Old drafts can be re-made if needed.
 
 ---
 

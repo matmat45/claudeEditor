@@ -9,7 +9,8 @@ happen with the Artifact / ArtifactData tools: docs/desks.md.
 meta (projects/<p>/rounds/video/roundK.json):
   {"desk_title": "...",                          # page title (a name, e.g. "Ma-Indar Video Desk")
    "round": {"title": ..., "asks": [...], "locked": [[topic, state], ...]},
-   "tracks": [{"id", "label", "short", "video": "renders/x.mp4"}],   # versions; first one opens
+   "tracks": [{"id", "label", "short", "video": "renders/x.mp4", "made": "..."}],   # versions; first one opens.
+                                                 # "made": how it was made, only for a video without a build stamp
    "shots": "renders/x.shots.json" | [...],      # [{id, n, t, t2, label, kind, source, why}] on the output timeline
    "scenes": [{n, name, t}], "words": "path to words.json" (optional, [{w, t, t2}]),
    "tests": [{"id", "question", "hint", "options": [{"label", "video"}]}]}
@@ -25,6 +26,26 @@ def _load(P, v):
     return v or []
 
 
+def how_made(src, tsp):
+    """one plain line for the desk on how a track's video was made: from its build stamp (editor.plates writes it), or
+    from the round's own `made` text. Neither: refused, so a round can never quietly show a lesser copy (lesson 56)."""
+    st = src + '.build.json'
+    if os.path.exists(st):
+        b = json.load(open(st))
+        if b.get('bytes') in (None, os.path.getsize(src)):
+            w, h = b.get('size', 'x').split('x'); ran = str(b.get('ran_on', '?'))
+            where = (f'a Colab {ran} GPU' if ran in ('T4', 'L4', 'A100', 'G4', 'H100')
+                     else "this session's own CPU" + (ran.split("CPU", 1)[1] if ran.startswith('none:') else ''))
+            return (f"Built {b.get('built', '')} from the original footage, photos and voice, at {w}×{h}"
+                    + (' (a draft: full HD once the direction is approved)' if b.get('draft') else '')
+                    + f", on {where}.")
+    if tsp.get('made'):
+        return tsp['made']
+    raise SystemExit(f"{tsp['id']}: {tsp['video']} has no build stamp (or changed after it was built). Build it from "
+                     "the sources (python -m editor.plates), or say in the track's \"made\" how it was made: the desk "
+                     "shows it to the user. A desk copy or another compressed render is never a source (lesson 56).")
+
+
 def build_round(P, n, meta):
     desk = P.cache('video_desk')
     for sub in ('video', 'thumbs', 'peaks', 'tests'):
@@ -35,9 +56,11 @@ def build_round(P, n, meta):
     open(os.path.join(desk, 'index.html'), 'w', encoding='utf-8').write(html)
     prev_dir = P.cache('previews')
 
-    tracks = []
+    tracks = []; made = []
     for tsp in meta['tracks']:
         tid = tsp['id']; src = P.p(tsp['video'])
+        made.append([f"How it was made ({tsp.get('short', tid)})" if len(meta['tracks']) > 1 else 'How it was made',
+                     how_made(src, tsp)])
         hgt = tsp.get('height', 480)   # 1080 when the round judges texture and grain (picture r4)
         crf = tsp.get('crf', 23)                       # in the name: a new quality is a new preview, never a stale one
         prev = os.path.join(prev_dir, f'{tid}_{hgt}p_crf{crf}.mp4')
@@ -73,6 +96,7 @@ def build_round(P, n, meta):
     rv = json.load(open(state_path, encoding='utf-8')) if os.path.exists(state_path) else {}
     rv.update(project=P.meta.get('title', P.name), projectLatin=P.meta.get('title_latin', ''))
     rv['round'] = dict(id=f'r{n}', n=n, **meta['round'])
+    rv['round']['locked'] = [l for l in rv['round'].get('locked', []) if not str(l[0]).startswith('How it was made')] + made
     rv['tracks'] = tracks
     rv['shots'] = _load(P, meta.get('shots'))
     rv['scenes'] = _load(P, meta.get('scenes'))

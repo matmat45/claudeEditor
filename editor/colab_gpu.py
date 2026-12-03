@@ -12,28 +12,37 @@ Rules built in:
   them: a detached reaper here (`reap`), and a watchdog on the machine itself that releases it (runtime.unassign) when
   its lease is older than WARM_S + 60 s, so a vanished container can never leave a machine burning units.
 - At most 3 machines at once (Colab's limit); a new request waits for a free slot.
-- GPU choice per job: a preference list and how long the first choice is worth waiting for (POLICIES), then the next.
+- Asking for a machine (`Ask`, 2026-12-03): the kinds a job can use are asked **side by side, again and again**, each
+  request a single try, until one comes or the job no longer needs it. A build meanwhile starts the same work on this
+  machine's CPU (editor/plates.py), so waiting never costs time: a GPU that comes in time wins, otherwise the CPU does.
+  A request is never killed half-way (a killed request can still bring a machine that nobody knows about); a machine
+  that arrives after the race is decided is stopped at once. `strays()` counts machines with no name here.
 - Sign-in: on a server or container `colab` keeps its token in a file keyring (file_keyring()); Claude cloud sessions
   keep a copy on the user's Studio (`save-token` once, `load-token` at session start: the doctor does it). A persistent
   machine (the Studio, the user's computer with Antigravity) signs in once and keeps it.
 - Drive on a Colab machine: `run_job(..., drive=True)` (colab/drive_io.py), no sign-in link.
 
-    python -m editor.colab_gpu usage | sessions | sweep | warm | probe [--gpu L4] | save-token | load-token
+    python -m editor.colab_gpu usage | sessions | sweep | warm | strays | probe [--gpu L4] | save-token | load-token
 """
-import argparse, contextlib, fcntl, json, os, shutil, subprocess, sys, tarfile, time, uuid
+import argparse, contextlib, fcntl, json, os, shutil, subprocess, sys, tarfile, threading, time, uuid
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 MAX_SESSIONS = 3
-# (gpu, minutes worth waiting for it before trying the next). Measured 2026-12-01 on the 15 s Ma-Indar test at 540p:
-# L4 ready in 44 s, GPU work 8.9 s, 2.33 units/h; T4 ready in 4 s, GPU work 11.5 s; one L4 request hung 3 min and
-# came back "Service Unavailable". The finish is light work: a T4 is as good, so drafts and finishes don't wait for an L4.
-# Open-source models (depth, relighting, video models) need memory and speed: there an L4 is worth waiting for.
+# policy: (the kinds asked side by side, first come is used; minutes to keep asking). Measured 2026-12-01 on the 15 s
+# Ma-Indar test at 540p: a T4 did the finish in 11.5 s, an L4 in 8.9 s (2.33 units/h), so for builds either is right and
+# the first that comes wins; an A100 adds nothing to a build and costs several times an L4, so builds never ask for one.
+# Open-source models (depth, relighting, video models) want memory and speed: an L4 (24 GB) first; 'big-model' adds an
+# A100. When Colab cannot fill a request it answers 503 after about 30 s (CLI log, 2026-12-02); T4 and L4 usually come
+# back within minutes (the user, 2026-12-03: "usually its just temporary unavailable, especially for T4 and L4").
 POLICIES = {
-    'draft': [('T4', 3), ('L4', 2), ('A100', 1)],
-    'render': [('T4', 3), ('L4', 3), ('A100', 2)],
-    'model': [('L4', 10), ('A100', 5), ('T4', 5)],
+    'draft': (('T4', 'L4'), 20),
+    'render': (('T4', 'L4'), 30),
+    'model': (('L4', 'T4'), 20),
+    'big-model': (('L4', 'A100'), 20),
 }
+PAUSE_S = 5                     # after a refused request, before the next one for the same kind
+ACQ_DIR = Path.home() / '.cache' / 'claude-colab' / 'asking'
 
 
 WARM_S = int(os.environ.get('CLAUDE_COLAB_WARM_S', 300))   # idle seconds a build machine waits for the next build
@@ -193,9 +202,15 @@ def lease(name):
         f.unlink(missing_ok=True)
 
 
+def _plan(policy):
+    """(kinds, minutes) for a policy name or an explicit ((kinds...), minutes); 'CPU' is a plain runtime (I/O jobs)"""
+    kinds, minutes = POLICIES[policy] if isinstance(policy, str) else policy
+    return ((kinds,) if isinstance(kinds, str) else tuple(kinds)), minutes
+
+
 def claim(policy):
     """a warm machine that fits the policy, taken off the warm list; None if there is none alive"""
-    kinds = [g for g, _ in (POLICIES[policy] if isinstance(policy, str) else policy)]
+    kinds = list(_plan(policy)[0])
     with _warm() as w:
         live = set(sessions()) if w else set()
         for n in [n for n in w if n not in live]:
@@ -240,85 +255,258 @@ def stop_warm():
         print('stopping warm', n); stop(n)
 
 
-def acquire(name, policy='draft'):
-    """take the first GPU in the policy, waiting up to its minutes, then the next; returns the GPU name"""
-    plan = POLICIES[policy] if isinstance(policy, str) else policy
-    for gpu, minutes in plan:
-        deadline = time.time() + minutes * 60; tries = 0
+# ---- asking for a machine: the kinds side by side, again and again, and no stray machines ----
+class Cancelled(Exception):
+    """the job no longer needs this machine (the CPU finished first)"""
+
+
+def _asking(tag):
+    return ACQ_DIR / f'{tag}.json', ACQ_DIR / f'{tag}.cancel', ACQ_DIR / f'{tag}.taken'
+
+
+def _try_new(name, kind):
+    """one assignment request, the CLI's own retries off: a refusal comes back in about 30 s. True when assigned."""
+    e = env(); e['COLAB_CLI_ASSIGN_RETRIES'] = '0'
+    acc = [] if kind == 'CPU' else ['--gpu', kind]      # 'CPU': a plain runtime (I/O jobs)
+    try:
+        r = subprocess.run(['colab', 'new', '-s', name, *acc], capture_output=True, text=True, env=e, timeout=900,
+                           stdin=subprocess.DEVNULL)
+        return r.returncode == 0, (r.stdout or '') + (r.stderr or '')
+    except subprocess.TimeoutExpired:                  # never seen; strays() and the doctor would show its machine
+        return False, 'request still open after 15 min'
+
+
+def acquirer(tag, kinds, minutes):
+    """the detached asker behind Ask (`python -m editor.colab_gpu acquire`): one request per kind at a time, side by
+    side, until a machine comes, the job cancels, or `minutes` pass. State in ACQ_DIR/<tag>.json. A machine that comes
+    after the race is decided is stopped at once; the winner waits for the job to take it (or is stopped if the job
+    cancels first). Requests are never killed half-way, so no machine can come that nobody knows about."""
+    ACQ_DIR.mkdir(parents=True, exist_ok=True)
+    state, cancel, taken = _asking(tag)
+    S = {'state': 'asking', 'kinds': list(kinds), 'tries': {k: 0 for k in kinds}, 'since': time.time(), 'pid': os.getpid()}
+    lock = threading.Lock()
+
+    def save():
+        tmp = state.with_suffix('.tmp'); tmp.write_text(json.dumps(S)); tmp.replace(state)
+
+    def over():                                        # under the lock
+        if S['state'] == 'asking' and cancel.exists():
+            S['state'] = 'cancelled'; save()
+        elif S['state'] == 'asking' and time.time() - S['since'] > minutes * 60:
+            S['state'] = 'gave_up'; save()
+        return S['state'] != 'asking'
+
+    def worker(kind):
+        n = 0
         while True:
-            while len(sessions()) >= MAX_SESSIONS:
+            with lock:
+                if over():
+                    return
+            if len(sessions()) >= MAX_SESSIONS:
                 if WARM_FILE.exists() and json.loads(WARM_FILE.read_text() or '{}'):
-                    stop_warm(); continue                  # idle warm machines give their slot to real work
-                print('3 Colab machines busy; waiting for a slot'); time.sleep(30)
-            tries += 1
-            try:
-                t0 = time.time(); acc = [] if gpu == 'CPU' else ['--gpu', gpu]    # 'CPU': a plain runtime (I/O jobs)
-                colab('new', '-s', name, *acc, timeout=max(90, deadline - time.time()))
-                print(f'{gpu} ready in {time.time() - t0:.0f} s (try {tries})')
-                return gpu
-            except Exception as e:
-                if name in sessions():           # created despite the error
-                    return gpu
-                print(f'{gpu} not available (try {tries}): {str(e)[-200:]}')
-                if time.time() > deadline:
-                    break
-                time.sleep(30)
-    raise RuntimeError('no GPU available under policy ' + str(plan))
+                    stop_warm()                         # idle warm machines give their slot to real work
+                time.sleep(15); continue
+            n += 1; name = f'{tag}-{kind.lower()}{n}'
+            with lock:
+                S['tries'][kind] += 1; save()
+            t0 = time.time(); ok, out = _try_new(name, kind)
+            ok = ok or name in sessions()               # assigned despite an error
+            print(time.strftime('%H:%M:%S'), kind, 'try', n, 'assigned' if ok else 'refused', f'({time.time() - t0:.0f} s)',
+                  '' if ok else out.strip().splitlines()[-1][:160] if out.strip() else '', flush=True)
+            if ok:
+                with lock:
+                    won = not over()
+                    if won:
+                        S['state'] = 'leasing'; save()
+                if won and lease(name):                 # its watchdog runs before anyone may use it
+                    with lock:
+                        S.update(state='ready', name=name, kind=kind, ready_after=round(time.time() - S['since'], 1)); save()
+                    return
+                stop(name)                              # the race was decided meanwhile, or the machine went away
+                if not won:
+                    return
+                with lock:
+                    S['state'] = 'asking'; save()       # lease failed: keep asking
+                continue
+            if 'rejected accelerator' in out:           # not entitled to this kind: stop asking for it
+                return
+            time.sleep(30 if 'precondition' in out.lower() else PAUSE_S)
+
+    threads = [threading.Thread(target=worker, args=(k,)) for k in kinds]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    with lock:
+        if S['state'] == 'asking':
+            S['state'] = 'gave_up'; save()
+    if S['state'] == 'ready':                           # wait for the job to take it, or stop it if the job cancelled
+        t_end = time.time() + 1800                      # after that the machine's own watchdog guards it
+        while time.time() < t_end and not taken.exists():
+            if cancel.exists():
+                print('cancelled before use: stopping', S['name'], flush=True); stop(S['name'])
+                S['state'] = 'cancelled'; save(); break
+            time.sleep(2)
+    print(time.strftime('%H:%M:%S'), 'done:', S['state'], S.get('name', ''), flush=True)
+
+
+class Ask:
+    """Ask Colab for a machine for one job without blocking it.
+
+        ask = Ask('draft'); ... ask.got() -> (name, kind) or None; ask.over() -> True when none will come;
+        ask.take() once the job uses it; ask.cancel() when the job no longer needs one; ask.line() for progress.
+
+    A warm machine from the last build is used at once (claim). Otherwise a detached asker (acquirer) runs, so a
+    build that ends or fails never leaves a request or a machine behind."""
+
+    def __init__(self, policy='draft'):
+        self.policy = policy; self.kinds, self.minutes = _plan(policy)
+        self.tag = 'job-' + uuid.uuid4().hex[:6]; self.t0 = time.time(); self.proc = None
+        self.mine = claim(policy) if (isinstance(policy, str) and policy in WARM_POLICIES) else None
+        if not self.mine:
+            ACQ_DIR.mkdir(parents=True, exist_ok=True)
+            for f in ACQ_DIR.iterdir():                       # the askers' notes of earlier days
+                if time.time() - f.stat().st_mtime > 2 * 86400:
+                    f.unlink(missing_ok=True)
+            self.proc = subprocess.Popen(
+                [sys.executable, '-m', 'editor.colab_gpu', 'acquire', '--tag', self.tag, '--kinds', ','.join(self.kinds),
+                 '--minutes', str(self.minutes)], cwd=str(REPO), stdin=subprocess.DEVNULL,
+                stdout=open(ACQ_DIR / f'{self.tag}.log', 'a'), stderr=subprocess.STDOUT, start_new_session=True)
+
+    def _state(self):
+        try:
+            return json.loads(_asking(self.tag)[0].read_text())
+        except Exception:
+            return {'state': 'asking'}
+
+    def got(self):
+        if not self.mine:
+            s = self._state()
+            if s.get('state') == 'ready':
+                self.mine = (s['name'], s['kind'])
+        return self.mine
+
+    def over(self):
+        if self.got():
+            return False
+        if self._state().get('state') in ('gave_up', 'cancelled'):
+            return True
+        return self.proc is not None and self.proc.poll() is not None and not self.got()   # the asker died
+
+    def take(self):
+        self.taken = True
+        if self.proc:
+            _asking(self.tag)[2].touch()
+
+    def cancel(self):
+        if self.proc:
+            _asking(self.tag)[1].touch()
+        elif self.mine and not getattr(self, 'taken', False):   # a warm machine the job never used: back to warm
+            release(self.mine[0], self.mine[1], self.policy); self.taken = True
+
+    def line(self):
+        if self.mine:
+            return f'{self.mine[1]} machine {self.mine[0]}'
+        s = self._state(); el = int(time.time() - self.t0)
+        tries = ', '.join(f"{k} {s.get('tries', {}).get(k, 0)}" for k in self.kinds)
+        if s.get('state') in ('gave_up', 'cancelled'):
+            return f"Colab gave no machine ({s['state'].replace('_', ' ')}; requests: {tries})"
+        return f"asking Colab for {' or '.join(self.kinds)} for {el // 60} min {el % 60:02d} s (requests: {tries})"
+
+    def wait(self):
+        """block until a machine comes (returns it) or none will (raises)"""
+        last = 0
+        while not self.got():
+            if self.over():
+                raise RuntimeError(f'no Colab machine ({self.line()}; {self._state().get("state")})')
+            if time.time() - last > 60:
+                print(self.line(), flush=True); last = time.time()
+            time.sleep(2)
+        self.take()
+        return self.mine
+
+
+def strays():
+    """machines on the account that `colab sessions` does not name: the user's own notebook in a browser, or one this
+    driver lost. Shown by the doctor; never stopped blindly (it may be the user's)."""
+    import re
+    try:
+        m = re.search(r'Active assignments:\s*(\d+)', colab('usage', check=False, quiet=True, timeout=60))
+        return max(0, int(m.group(1)) - len(sessions())) if m else 0
+    except Exception:
+        return 0
 
 
 @contextlib.contextmanager
 def gpu(policy='draft', name=None, warm=None):
-    """with gpu('draft') as (name, kind): ...  — afterwards the machine is stopped, or (build policies) kept warm for
-    WARM_S and then stopped; a warm machine is reused by the next build"""
-    warm = (policy in WARM_POLICIES) if warm is None else warm
-    got = claim(policy) if warm else None
-    name, kind = got if got else (name or 'job-' + uuid.uuid4().hex[:6], None)
+    """with gpu('draft') as (name, kind): ...  — blocks until a machine comes (see Ask); afterwards the machine is
+    stopped, or (build policies) kept warm for WARM_S and then stopped; a warm machine is reused by the next build"""
+    warm = (isinstance(policy, str) and policy in WARM_POLICIES) if warm is None else warm
+    ask = Ask(policy)
+    name, kind = None, None
     try:
-        if not got:
-            kind = acquire(name, policy)
-            if not lease(name):
-                print('watchdog not started on', name, '(the machine is still stopped after the job)')
-                warm = False
+        name, kind = ask.wait()
+        print(f'{kind} {name} ready after {time.time() - ask.t0:.0f} s', flush=True)
         yield name, kind
     finally:
-        if kind is not None and warm and name in sessions():
+        ask.cancel()
+        if name and warm and name in sessions():
             release(name, kind, policy)
-        elif kind is not None or name in sessions():
+        elif name:
             print('stopping', name, '(stopped)' if stop(name) else '(STOP FAILED: run python -m editor.colab_gpu sweep)')
 
 
 BIG_MB = 30   # larger packages go through the user's Drive: Colab's upload refused 81 MB (HTTP 500, 2026-12-02)
 
 
-def _exec_started(name, cf, timeout_s, check_after=120, tries=2):
-    """`colab exec` of a job script, restarted when the job never began: on 2026-12-03 an exec hung 20 min with the
-    tar uploaded and nothing unpacked (the machine idle, no output). After `check_after` s a second exec asks the
-    machine whether the job wrote /content/.busy; if not, the stalled exec is stopped and sent again."""
-    probe = cf.parent / (cf.stem + '_probe.py')
-    probe.write_text("import os\nprint('STARTED' if os.path.exists('/content/.busy') or os.path.exists('/content/.lease') else 'IDLE')\n")
+def _exec_started(name, cf, timeout_s, mark, check_after=60, tries=2, cancel=None):
+    """`colab exec` of a job script, sent again when the job never began (2026-12-03: an exec hung 20 min with the
+    package uploaded and nothing unpacked). The script's first line writes /content/claude/started_<mark>; after
+    `check_after` s the machine's file list (`colab ls`, which does not wait for the kernel) is read for that file.
+    Two earlier versions were wrong, found by testing: the first took /content/.lease as a sign of life, but the
+    watchdog writes that file as soon as a machine is taken, so it never fired; the second asked with another exec, which
+    waits behind a running job, so a long job would have looked unstarted and been sent twice. `cancel` (an Event)
+    stops waiting when the job is no longer needed."""
+    def begun():
+        try:
+            return f'started_{mark}' in colab('ls', '-s', name, 'content/claude', check=False, quiet=True, timeout=60)
+        except Exception:
+            return False
     for attempt in range(tries):
-        p = subprocess.Popen(['colab', 'exec', '-s', name, '-f', str(cf), '--timeout', '900'], stdout=subprocess.PIPE,
-                             stderr=subprocess.STDOUT, text=True, env=env(), stdin=subprocess.DEVNULL)
+        p = subprocess.Popen(['colab', 'exec', '-s', name, '-f', str(cf), '--timeout', str(int(timeout_s))],
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env(), stdin=subprocess.DEVNULL)
         t0 = time.time(); started = False
         while p.poll() is None:
-            time.sleep(5)
+            time.sleep(2)
+            if cancel is not None and cancel.is_set():
+                p.kill(); raise Cancelled(name)
             if not started and time.time() - t0 > check_after:
-                started = 'STARTED' in colab('exec', '-s', name, '-f', str(probe), '--timeout', '60', timeout=120, check=False, quiet=True)
-                if not started:
-                    print(f'job did not start on {name} after {check_after} s (try {attempt + 1}): sending it again'); p.kill(); break
+                started = begun()
+                if started:
+                    print(f'job running on {name}', flush=True)
+                else:
+                    if p.poll() is not None:            # it ended meanwhile: its own output says how
+                        break
+                    print(f'job did not start on {name} after {check_after} s (try {attempt + 1}): sending it again', flush=True)
+                    p.kill(); p.wait(); break
             if time.time() - t0 > timeout_s:
                 p.kill(); raise RuntimeError(f'remote job still running after {timeout_s} s')
-        if p.returncode is not None and p.returncode >= 0 or started:
+        if p.returncode is not None and p.returncode >= 0:
             out = p.communicate()[0] or ''
             sys.stdout.write(''.join(l + '\n' for l in out.splitlines() if l.strip()))
             return out
     raise RuntimeError(f'the job never started on {name} ({tries} tries)')
 
 
-def run_job(name, jobdir, script, remote='/content/job', timeout_s=1800, drive=False):
+def run_job(name, jobdir, script, remote='/content/job', timeout_s=1800, drive=False, cancel=None):
     """pack jobdir, upload, run `script` (a path inside the pack) on the GPU, fetch jobdir/out back; returns seconds per phase.
-    drive=True: the job can read and write the user's Drive (colab/drive_io.py) with a short-lived token from here."""
-    jobdir = Path(jobdir); T = {}
+    drive=True: the job can read and write the user's Drive (colab/drive_io.py) with a short-lived token from here.
+    cancel (a threading.Event): raises Cancelled at the next step once set (a build whose CPU run finished first)."""
+    jobdir = Path(jobdir); T = {}; mark = uuid.uuid4().hex[:8]
+
+    def check():
+        if cancel is not None and cancel.is_set():
+            raise Cancelled(name)
     if drive:
         shutil.copy(REPO / 'colab' / 'drive_io.py', jobdir / 'drive_io.py')
         from pacer import drive as D
@@ -365,7 +553,10 @@ def run_job(name, jobdir, script, remote='/content/job', timeout_s=1800, drive=F
     else:
         colab('upload', '-s', name, str(tar), '/content/job.tar', timeout=timeout_s)
     T['upload_mb'] = round(mb, 1); T['upload'] = time.time() - t0; T['via_drive'] = bool(via_drive); t0 = time.time()
-    code = (f"import os, shutil, subprocess, tarfile\nopen('/content/.busy', 'w').write('job')\n"
+    check()
+    code = (f"import os, shutil, subprocess, tarfile\nos.makedirs('/content/claude', exist_ok=True)\n"
+            f"open('/content/claude/started_{mark}', 'w').write('job')\n"
+            f"open('/content/.busy', 'w').write('job')\n"
             f"shutil.rmtree('{remote}', ignore_errors=True)\nos.makedirs('{remote}', exist_ok=True)\n"   # a warm machine keeps the last job's files
             f"tarfile.open('/content/job.tar').extractall('{remote}', filter='data')\n"
             f"p = subprocess.Popen(['python', '-u', '{remote}/{script}', '{remote}'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)\n"
@@ -374,11 +565,11 @@ def run_job(name, jobdir, script, remote='/content/job', timeout_s=1800, drive=F
             f"subprocess.run(['tar', '-cf', '/content/out.tar', '-C', '{remote}', 'out'])\n"
             f"os.remove('/content/.busy'); open('/content/.lease', 'w').write('job done')\n")
     cf = jobdir.parent / (jobdir.name + '_exec.py'); cf.write_text(code)
-    out = _exec_started(name, cf, timeout_s)
+    out = _exec_started(name, cf, timeout_s, mark, cancel=cancel)
     T['remote'] = time.time() - t0
     if 'EXIT 0' not in out:
         raise RuntimeError('remote job failed:\n' + out[-3000:])
-    t0 = time.time()
+    check(); t0 = time.time()
     colab('download', '-s', name, '/content/out.tar', str(jobdir / 'out.tar'), timeout=timeout_s)
     with tarfile.open(jobdir / 'out.tar') as tf:
         tf.extractall(jobdir)
@@ -388,11 +579,17 @@ def run_job(name, jobdir, script, remote='/content/job', timeout_s=1800, drive=F
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('cmd', choices=['usage', 'sessions', 'sweep', 'probe', 'save-token', 'load-token', 'reap', 'warm'])
+    ap.add_argument('cmd', choices=['usage', 'sessions', 'sweep', 'probe', 'save-token', 'load-token', 'reap', 'warm',
+                                    'acquire', 'strays'])
     ap.add_argument('--gpu', default='L4'); ap.add_argument('--name'); ap.add_argument('--released', type=float)
+    ap.add_argument('--tag'); ap.add_argument('--kinds', default='T4,L4'); ap.add_argument('--minutes', type=float, default=20)
     a = ap.parse_args()
     if a.cmd == 'usage':
         colab('usage')
+    elif a.cmd == 'acquire':                 # the detached asker behind Ask (started by a build, not by hand)
+        acquirer(a.tag, a.kinds.split(','), a.minutes)
+    elif a.cmd == 'strays':
+        print(strays())
     elif a.cmd == 'sessions':
         print(sessions())
     elif a.cmd == 'sweep':
@@ -406,7 +603,7 @@ def main():
     elif a.cmd == 'load-token':
         load_token()
     elif a.cmd == 'probe':
-        with gpu([(a.gpu, 1)]) as (n, k):
+        with gpu(((a.gpu,), 5)) as (n, k):
             p = REPO / '.cache_probe.py'; p.write_text("import subprocess;print(subprocess.run(['nvidia-smi','-L'],capture_output=True,text=True).stdout)")
             colab('exec', '-s', n, '-f', str(p)); p.unlink()
 

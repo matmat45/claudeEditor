@@ -3,12 +3,18 @@ spec in one pass: each plate finished on the GPU (video segments already cut and
 with depth parallax), placed on the timeline, the type layer (Remotion PNG sequence with alpha) laid over, the final
 finish over everything, encoded with NVENC.
 
-    python render_job.py JOBDIR      # JOBDIR/job.json, inputs beside it; writes JOBDIR/out/finished.mp4 + timing.json
+    python render_job.py JOBDIR [--cpu] [--out DIR]
+        # JOBDIR/job.json, inputs beside it; writes DIR (default JOBDIR/out)/finished.mp4 + timing.json.
+        # --cpu: the same job on a machine without a GPU (libx264), as editor/plates.py races it against the GPU.
+Prints PLATES k/n and FINAL i/N as it goes, so the driver can show progress and see a stall.
 """
-import glob, json, os, subprocess, sys, time
+import argparse, glob, json, os, subprocess, sys, time
 import numpy as np
 
-JOB = os.path.abspath(sys.argv[1])
+ap = argparse.ArgumentParser(); ap.add_argument('job'); ap.add_argument('--cpu', action='store_true'); ap.add_argument('--out')
+A = ap.parse_args()
+JOB = os.path.abspath(A.job)
+OUT = os.path.abspath(A.out) if A.out else os.path.join(JOB, 'out')
 sys.path.insert(0, JOB)                       # the packed `editor` package (finish, parallax, gpu_finish)
 import torch
 from editor import gpu_finish as G
@@ -16,7 +22,9 @@ import cv2
 
 job = json.load(open(os.path.join(JOB, 'job.json')))
 W, H, fps, N = job['width'], job['height'], job['fps'], job['frames']
-os.makedirs(os.path.join(JOB, 'out'), exist_ok=True)
+os.makedirs(OUT, exist_ok=True)
+if A.cpu:                                     # no NVENC here: x264, the quality the draft path has always had on a CPU
+    job['encoder'] = ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18']
 T = {}; t_all = time.time()
 timeline = np.zeros((N, H, W, 3), np.uint8)
 
@@ -66,13 +74,14 @@ with torch.no_grad():
                 if fo: a = min(a, (n - j) / (fo * fps))
                 timeline[f0 + j] = G.to_uint8(x * max(0.0, min(1.0, a)))
         (torch.cuda.synchronize() if torch.cuda.is_available() else None); T['plate_' + pl['id']] = round(time.time() - t0, 2)
+        print(f"PLATES {len([k for k in T if k.startswith('plate_')])}/{len(job['plates'])}", flush=True)
 
     # type layer (RGBA PNGs, one per frame) + final finish, streamed to NVENC
     t0 = time.time()
     import re                                   # only frames that carry type are sent; the index is in the name
     over = {int(re.findall(r'(\d+)\.(?:png|webp)$', f)[0]): f for f in glob.glob(os.path.join(JOB, 'overlay', '*.*'))}
     enc = job.get('encoder', ['-c:v', 'h264_nvenc', '-preset', 'p5', '-tune', 'hq', '-rc', 'vbr', '-cq', '18', '-b:v', '0'])
-    out = os.path.join(JOB, 'out', 'finished.mp4')
+    out = os.path.join(OUT, 'finished.mp4')
     wr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(fps), '-i', '-']
                           + enc + ['-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
     FP = job['final']
@@ -86,8 +95,10 @@ with torch.no_grad():
                     o = torch.nn.functional.interpolate(o.permute(2, 0, 1)[None], size=(H, W), mode='bilinear', align_corners=False)[0].permute(1, 2, 0)
                 a = o[..., 3:]; x = o[..., :3] * a + x * (1 - a)
         wr.stdin.write(G.to_uint8(G.finish(x, FP, t=i / fps, frame=i, seed=job.get('final_seed', 3))).tobytes())
+        if i % 100 == 99:
+            print(f'FINAL {i + 1}/{N}', flush=True)
     wr.stdin.close(); wr.wait()
     T['type_and_final'] = round(time.time() - t0, 2)
 T['total'] = round(time.time() - t_all, 2); T['gpu'] = torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'cpu'
-json.dump(T, open(os.path.join(JOB, 'out', 'timing.json'), 'w'))
+json.dump(T, open(os.path.join(OUT, 'timing.json'), 'w'))
 print('JOB_DONE', json.dumps(T))

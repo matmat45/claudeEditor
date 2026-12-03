@@ -5,8 +5,12 @@ description: Orient at the start of a working session, on any machine or agent -
 
 # Session start
 
-If `python -m editor checklist` shows items **needed now**, and the user wants to work rather than to set up,
-handle only those (or suggest a setup conversation: skill `setup`), then continue.
+**First** (after `bash setup.sh` on a fresh machine): **`python -m editor ready`** (latest project, or `ready <p>`). If it prints sign-in
+links, give the user every one of them in your first reply, with one line on why ("so this round is built from your
+Drive originals on Colab"), then do the reading below while they sign in; finish each with
+`python -m editor ready <p> --code drive=<code>` (or `colab=`). Never build or publish without it, never work around
+it with a lesser copy (lessons 56, 57). If `python -m editor checklist` shows other items **needed now**, handle only
+those (or suggest a setup conversation: skill `setup`), then continue.
 
 1. **Environment**: `bash setup.sh` (idempotent; ends with `python -m editor doctor`). Read the doctor's last section:
    what this machine can do now.
@@ -16,10 +20,8 @@ handle only those (or suggest a setup conversation: skill `setup`), then continu
    newest state. Mention it to the user in one line, no GitHub details.
 3. **Where we are**: `python -m editor status` (projects, newest first: channel, stage, next step, desks). Read
    `AGENTS.md`, `docs/user-profile.md`, the channel bible and the project's `README.md` history.
-4. **Access, only as needed** for the next step (`docs/environment.md`):
-   - Drive (fetching a take, delivering, assets, the inbox): start the gcloud sign-in, give the user the URL, wait for
-     the code. Same for the Colab CLI and the Antigravity CLI when the step uses them. In a Claude cloud container these
-     logins end with the container (`docs/environment.md` → sign-ins).
+4. **Access** (`docs/environment.md`): Drive and Colab come from `ready` (above), all links at once, at the start. The
+   Antigravity CLI when a step uses it. In a Claude cloud container these logins end with the container.
    - An API key (stock, sound): in a Claude cloud session use `request_credential` for the API host; elsewhere ask the
      user to put `KEY=value` in `.env` at the repo root. Never ask them to paste a key into chat.
    - Colab (GPU): through the Colab CLI, driven by you; the user only signs in.

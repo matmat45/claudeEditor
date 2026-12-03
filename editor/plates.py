@@ -131,12 +131,14 @@ def build(spec_path, only_plates=False, skip_plates=False, draft=False, gpu=Fals
     pdir = sp.parent.parent                       # projects/<p>
     missing = sorted(set(m for m in _files(spec) if not (pdir / m).exists()))
     if missing:                                   # say what is missing before any machine starts (lesson 56)
-        raise SystemExit(f'missing for this build: {missing}\n→ python -m editor kit {pdir.name} (Drive sign-in needed for assets)')
+        raise SystemExit(f'missing for this build: {missing}\n→ python -m editor kit {pdir.name} (it downloads the assets '
+                         'from Drive, remakes depth maps, and runs the scripts that make our own shots: assets.json '
+                         '`made_by`); a file nobody lists there: add it to picture/assets.json first')
     W, H = (960, 540) if draft else (1920, 1080)
     name = sp.stem + ('_draft' if draft else ''); out = pdir / '.cache' / name; out.mkdir(parents=True, exist_ok=True)
     fps = spec.get('fps', 25); dur = spec['duration']; T = {}; t_start = time.time()
     if gpu:
-        finished = build_gpu(spec, pdir, out, W, H, fps, dur, T)
+        finished = build_gpu(spec, pdir, out, W, H, fps, dur, T, draft=draft)
     else:
         finished = build_cpu(spec, pdir, out, name, W, H, fps, dur, only_plates, skip_plates)
         if finished is None:
@@ -145,11 +147,22 @@ def build(spec_path, only_plates=False, skip_plates=False, draft=False, gpu=Fals
     final = mix_and_mux(spec, pdir, out, name, dur, finished)
     T['sound_and_mux'] = round(time.time() - t0, 1); T['total'] = round(time.time() - t_start, 1)
     json.dump(T, open(out / 'timing.json', 'w'), indent=1); print('timing', T)
+    stamp(final, sp, W, H, draft, T)
     from .improve import log                      # the ledger: are we getting faster? (docs/improve.md)
     log('picture.build', pdir.name, f"{name}, {dur:g} s ({T.get('gpu', 'cpu')})", T['total'],
         {k: v for k, v in T.items() if k != 'remote' and isinstance(v, (int, float, str))})
     print(final)
     return final
+
+
+def stamp(final, sp, W, H, draft, T):
+    """the build stamp beside the video (<video>.build.json): what the desk shows the user about how a round was made.
+    `editor round` refuses a video without one (or with one that no longer matches the file) unless the round says how
+    it was made: a desk copy or another compressed render is never a source (lesson 56)."""
+    json.dump({'builder': 'editor.plates', 'spec': os.path.relpath(sp, REPO), 'built': time.strftime('%Y-%m-%d %H:%M'),
+               'size': f'{W}x{H}', 'draft': bool(draft), 'ran_on': str(T.get('gpu', 'this machine (CPU path)')),
+               'from': 'the original footage, photos and voice named in the spec', 'seconds': T.get('total'),
+               'bytes': os.path.getsize(final)}, open(str(final) + '.build.json', 'w'), indent=1)
 
 
 def overlay_props(spec, fps, dur, overlay):
@@ -158,16 +171,15 @@ def overlay_props(spec, fps, dur, overlay):
             'fonts': spec.get('fonts', [['Alexandria', 'fonts/Alexandria[wght].ttf', '100 900']])}
 
 
-def build_gpu(spec, pdir, out, W, H, fps, dur, T):
+def build_gpu(spec, pdir, out, W, H, fps, dur, T, draft=True):
+    """the job (plates finished, type laid over, final finish, encode) on a Colab GPU, raced by this machine's CPU.
+    A machine is asked for from the first second (colab_gpu.Ask: T4 and L4 side by side, again and again); once the
+    package is ready the same job starts here on the CPU (drafts at once, full size after CPU_AFTER_S); a GPU that comes
+    in time runs it too, and the first finished result is used (race). Round 8 (2026-12-03) asked each GPU kind once,
+    gave up after 6.6 min and only then started the CPU; the user: "usually its just temporary unavailable"."""
     from . import colab_gpu as CG
     N = int(round(dur * fps))
-    got = {}
-    def take():
-        try:
-            ctx = CG.gpu(spec.get('gpu_policy', 'draft')); got['name'], got['kind'] = ctx.__enter__(); got['ctx'] = ctx
-        except Exception as e:
-            got['err'] = e
-    th = threading.Thread(target=take); t0 = time.time()   # started once the slow local step (the type layer) is done
+    ask = CG.Ask(spec.get('gpu_policy', 'draft'))          # asking starts now, while the package is made
     try:
         job = out / 'job'
         if job.exists():
@@ -196,6 +208,7 @@ def build_gpu(spec, pdir, out, W, H, fps, dur, T):
                 e.update(kind='video', file=f"{pl['id']}.mp4")
             plates.append(e)
         T['segments'] = round(time.time() - t1, 1); t1 = time.time()
+        print('segments done;', ask.line(), flush=True)
         props = json.dumps(overlay_props(spec, fps, dur, True), ensure_ascii=False, sort_keys=True)
         pj = out / 'overlay_props.json'; ov = out / 'overlay'                # kept between builds while the type is unchanged
         same = pj.exists() and pj.read_text() == props and (ov / 'done').exists()
@@ -203,7 +216,6 @@ def build_gpu(spec, pdir, out, W, H, fps, dur, T):
             render_overlay(pj, props, ov, pdir, out, W, T)
         else:
             T['type_layer'] = 'reused'
-        th.start()                              # a T4 is ready in seconds: no idle machine while the type renders
         (job / 'overlay').mkdir()
         for f in ov.glob('*.webp'):
             os.link(f, job / 'overlay' / f.name)
@@ -212,24 +224,107 @@ def build_gpu(spec, pdir, out, W, H, fps, dur, T):
         enc = ['-c:v', 'h264_nvenc', '-preset', 'p5', '-tune', 'hq', '-rc', 'vbr', '-cq', '17' if W >= 1920 else '23', '-b:v', '0']
         json.dump({'width': W, 'height': H, 'fps': fps, 'frames': N, 'plates': plates, 'final_seed': 3, 'encoder': enc,
                    'final': F.params_from(fin.get('preset', 'graphic'), None, fin.get('set'))}, open(job / 'job.json', 'w'))
-        t1 = time.time(); th.join()
-        T['waited_for_gpu'] = round(time.time() - t1, 1); T['gpu_ready_after'] = round(time.time() - t0, 1)
-        if 'err' in got:                       # Colab gave no machine (an outage was seen 2026-12-02): same job, here, on the CPU
-            print('no Colab GPU (' + str(got['err'])[:120] + '): running the job on this machine')
-            jj = json.load(open(job / 'job.json')); jj['encoder'] = ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18']
-            json.dump(jj, open(job / 'job.json', 'w')); t1 = time.time()
-            sh([sys.executable, str(job / 'render_job.py'), str(job)])
-            T['gpu'] = 'none (local CPU)'; T['job_local'] = round(time.time() - t1, 1)
-        else:
-            T['gpu'] = got['kind']
-            T.update({'job_' + k: v for k, v in CG.run_job(got['name'], job, 'render_job.py').items()})
-        T['remote'] = json.load(open(job / 'out' / 'timing.json'))
+        return race(job, ask, T, spec.get('gpu_policy', 'draft'), cpu_after=0 if draft else CPU_AFTER_S)
     finally:
-        if th.is_alive() or th.ident:
-            th.join()
-        if 'ctx' in got:
-            got['ctx'].__exit__(None, None, None)
-    return job / 'out' / 'finished.mp4'
+        ask.cancel()                                       # no-op once a machine was taken
+
+
+CPU_AFTER_S = 600    # full-size builds: the CPU joins the race after 10 min without a GPU (it takes about 25 min there)
+
+
+def _progress(log):
+    """the last progress line of a render_job run (PLATES k/n or FINAL i/N), for the heartbeat"""
+    try:
+        lines = [l for l in Path(log).read_text().splitlines() if l.startswith(('PLATES', 'FINAL'))]
+        return lines[-1] if lines else 'starting'
+    except OSError:
+        return 'starting'
+
+
+def race(job, ask, T, policy, cpu_after=0):
+    """run the packed job here on the CPU and on a Colab GPU once one comes; the first finished.mp4 wins, the other
+    run is stopped. Prints a heartbeat every 30 s, so a stall shows in a minute, not after twenty (lesson 56)."""
+    from . import colab_gpu as CG
+    t0 = time.time(); cpu = None; th = None; machine = None; res = {}; cancel = threading.Event()
+    cpu_out = job.parent / 'cpu_out'; cpu_log = job.parent / 'cpu_run.log'; beat = 0; winner = None
+
+    def start_cpu(why):
+        nonlocal cpu
+        if cpu_out.exists():
+            shutil.rmtree(cpu_out)
+        print(f'[{time.time() - t0:5.0f} s] this machine starts the job on its CPU ({why})', flush=True)
+        cpu = subprocess.Popen([sys.executable, '-u', str(job / 'render_job.py'), str(job), '--cpu', '--out', str(cpu_out)],
+                               stdout=open(cpu_log, 'w'), stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+        T['cpu_started_at'] = round(time.time() - t0, 1)
+
+    def run_gpu(name):
+        try:
+            res['T'] = CG.run_job(name, job, 'render_job.py', cancel=cancel); res['gpu'] = 'ok'
+        except CG.Cancelled:
+            res['gpu'] = 'cancelled'
+        except Exception as e:                  # noqa: BLE001
+            res['gpu'] = 'failed'; res['err'] = str(e)[-600:]
+
+    try:
+        while winner is None:
+            now = time.time() - t0
+            if cpu is None and now >= cpu_after and (cpu_after == 0 or th is None):   # full size: only without a GPU run
+                start_cpu('racing the GPU' if ask.got() else 'no GPU yet; Colab is still being asked')
+            if th is None and ask.got():
+                prog = _progress(cpu_log) if cpu else ''
+                late = prog.startswith('FINAL') and int(prog.split()[1].split('/')[0]) > 0.75 * int(prog.split()[1].split('/')[1])
+                machine = ask.got(); ask.take()
+                if late:                        # the CPU is nearly done: the GPU would not beat it
+                    print(f'[{now:5.0f} s] {machine[1]} came, but the CPU is nearly done ({prog}): not used', flush=True)
+                    res['gpu'] = 'not needed'; th = False
+                else:
+                    print(f'[{now:5.0f} s] {machine[1]} {machine[0]} ready: the job goes up to it', flush=True)
+                    T['gpu_ready_after'] = round(now, 1)
+                    th = threading.Thread(target=run_gpu, args=(machine[0],), daemon=True); th.start()
+            if th and not th.is_alive() and res.get('gpu') == 'ok':
+                winner = 'gpu'; break
+            if th and not th.is_alive() and res.get('gpu') == 'failed' and 'reported' not in res:
+                res['reported'] = 1; print(f'[{now:5.0f} s] the GPU run failed: {res["err"][-300:]}', flush=True)
+                if cpu is None:
+                    start_cpu('the GPU run failed')
+            if cpu is not None and cpu.poll() is not None:
+                if cpu.returncode == 0:
+                    winner = 'cpu'; break
+                if 'cpu_failed' not in res:
+                    res['cpu_failed'] = 1; print('the CPU run failed:\n' + cpu_log.read_text()[-1500:], flush=True)
+                if (th is None and ask.over()) or (th is not None and th is not False and not th.is_alive()) or th is False:
+                    raise RuntimeError('both runs failed (see above)')
+            if cpu is None and th is None and ask.over():
+                start_cpu('Colab gave no machine')
+            if time.time() - beat >= 30:
+                beat = time.time()
+                g = (f'{machine[1]} running the job' if th else ask.line()) if th is not False else 'GPU not used'
+                print(f'[{now:5.0f} s] CPU: {_progress(cpu_log) if cpu else "waiting"} | GPU: {g}', flush=True)
+            time.sleep(2)
+    finally:
+        if winner != 'gpu':
+            cancel.set()
+        if winner == 'gpu' and cpu is not None and cpu.poll() is None:
+            cpu.kill(); cpu.wait()
+        ask.cancel()
+        if machine:
+            busy = th and th.is_alive()
+            idle = winner == 'gpu' or th is False       # it won, or came too late to be used: either way it is free
+            if idle and isinstance(policy, str) and policy in CG.WARM_POLICIES and machine[0] in CG.sessions():
+                CG.release(machine[0], machine[1], policy)          # the next build in a few minutes reuses it
+            else:
+                print('stopping', machine[0], '(its run was still going)' if busy else '', flush=True); CG.stop(machine[0])
+    T['race'] = winner; T['raced_for'] = round(time.time() - t0, 1)
+    if winner == 'gpu':
+        T['gpu'] = machine[1]; T.update({'job_' + k: v for k, v in res['T'].items()})
+        T['remote'] = json.load(open(job / 'out' / 'timing.json'))
+        return job / 'out' / 'finished.mp4'
+    tried = ask._state().get('tries', {})
+    T['gpu'] = 'none: this machine\'s CPU (' + ('finished first' if machine else 'Colab gave no machine; asked ' +
+                                                   ', '.join(f'{k} {v} time' + ('s' if v != 1 else '') for k, v in tried.items())) + ')'
+    T['job_local'] = round(time.time() - t0 - T.get('cpu_started_at', 0), 1)
+    T['remote'] = json.load(open(cpu_out / 'timing.json'))
+    return cpu_out / 'finished.mp4'
 
 
 def render_overlay(pj, props, ov, pdir, out, W, T):

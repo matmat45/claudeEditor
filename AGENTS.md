@@ -11,14 +11,14 @@ This file is the entry point for any agent (Claude Code reads it through `CLAUDE
 others read `AGENTS.md`). Skills live in `.claude/skills/`, linked as `.agents/skills/`.
 
 ## Start of every session (any agent, any machine)
-1. `bash setup.sh` — installs what is missing (`requirements.txt`, Node packages, tools) and ends with `python -m editor doctor` (what this machine can do, what
-   is missing, how to provide it).
-2. `python -m editor status` — every project with its channel, stage and **next step**. Continue from there unless the
+1. `bash setup.sh` — installs what is missing (`requirements.txt`, Node packages, tools) and ends with `python -m editor
+   doctor` (what this machine can do, what is missing, how to provide it).
+2. `python -m editor ready`: every sign-in the next step needs (Drive, Colab), all links at once in your **first
+   reply**, and the project's files fetched (lesson 57). Never build around a missing one; never put secrets in chat.
+3. `python -m editor status` — every project with its channel, stage and **next step**. Continue from there unless the
    user says otherwise. The checkpoint lives in `projects/<p>/project.json → status` and the project's `README.md`.
-3. Read `docs/user-profile.md`, the channel bible (`channels/<channel>/bible.md`, or `channels/_default/`), the project's
+4. Read `docs/user-profile.md`, the channel bible (`channels/<channel>/bible.md`, or `channels/_default/`), the project's
    `README.md`, then the docs for the stage you are in (`docs/workflow.md` points to them).
-4. Ask the user only for the access the next step needs (`docs/environment.md`): Drive sign-in, an API key, a Colab
-   runtime. Never put secrets in chat, files or commits.
 The `session-start` skill does all of this. On a new machine or agent, the user can first open a dedicated setup
 conversation (skill `setup`; `python -m editor checklist`): every sign-in and key is guided there, so working sessions
 start straight away. The user's own guide is `GUIDE.md`.
@@ -220,8 +220,8 @@ behind the projects.
   - **Picture:** the opening minute (0:00–1:21.7) is built with the plates pipeline: real footage and photos, finish in
     code, a remastered alert card, relief maps (atlas look), and an original score.
   - **Round 8 (the minute rebuilt from the originals) is on the video desk** (2026-12-03). **Next:** its notes.
-- **Builds:** 960×540 drafts on a Colab T4 (`python -m editor.plates <spec> --draft --gpu`, 3–6 min a minute of
-  picture); the machine stops 5 min after the last build; 1080p once a direction is approved.
+- **Builds:** 960×540 drafts (`python -m editor.plates <spec> --draft --gpu`): Colab asked for a T4 or L4 from the first
+  second while this machine's CPU races it, about 2½ min a minute of picture; 1080p once a direction is approved.
 - **Where things run:** Claude cloud sessions use the user's Lightning Studio through a Drive bridge; a persistent
   machine (Antigravity on the user's computer, the Studio) runs everything locally (`docs/environment.md`).
 - **New loops:** improvement (`docs/improve.md`), practice drills (`practice/`), repo health, shape rules and the merge

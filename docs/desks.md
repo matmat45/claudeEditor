@@ -78,7 +78,10 @@ gestures, words and data shapes where they apply.
    move: "i cant judge with stills" (round 6, about the alert's choreography). A move goes on the desk in motion.
 2. `python -m editor round <p> --n K --meta rounds/video/roundK.json` → `projects/<p>/.cache/video_desk/`: index.html, review.json,
    `video/<track>.p<k>.mp4` (480p H.264, 1 s keyframes, ≤ 14 MB parts joined in the browser), `thumbs/<track>.jpg`,
-   `peaks/<track>.json` + `_hi.json`, `tests/*.mp4`. It prints the file list to publish. A track's `crf` (default 23)
+   `peaks/<track>.json` + `_hi.json`, `tests/*.mp4`. It prints the file list to publish. Each track's video needs its
+   build stamp (`<video>.build.json`, written by `editor.plates`) or a `made` line saying how it was made; either
+   becomes the round's "How it was made" line on the desk (where it ran, from what, at what size), and a video with
+   neither is refused (lesson 56: a desk copy is never a source). A track's `crf` (default 23)
    sets the preview's quality and is part of its cache name; one publish carries at most 64 MB, so a bigger round goes
    up in two publishes (the later video parts first, then the page's `review.json` with the rest).
 3. Publish with the Artifact tool: `file_path` = `projects/<p>/.cache/video_desk/index.html`, `files` = every printed path
