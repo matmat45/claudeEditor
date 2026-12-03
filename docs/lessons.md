@@ -254,3 +254,14 @@ music work. 28 onwards: picture, desks and tooling.
     promise to the user names what keeps it; the deep review traces the guide's promises (skill `deep-review`, step 6).
     The same reading found one word with two meanings in the guide, "Studio" (the Lightning machine and the Drive
     folder): it now says "Lightning Studio" for the machine.
+53. **A conversation summary blurred facts that then went into the brain** (found 2026-12-03, when the user asked
+    whether the automatic summary of a long session had harmed the work). Mid-task, the session's context was
+    summarised, and work continued from the summary. The repo, the user's words (identical, character for character)
+    and every commit and date checked out. Two facts did not. (1) Blender MCP: the summary's "GPL-3.0 badge" and
+    "telemetry on by default" went into `library/sources.json`; its files say a GPL-3.0 LICENSE plus a LICENSE-MIT,
+    and by default only an anonymous usage record (your content only on opt-in), all of it off with
+    `DISABLE_TELEMETRY=true`. (2) A search had found no official skill creator for Antigravity and called that
+    unverified; after the summary it was written, in two docs and to the user, as "Antigravity has no official one".
+    → Facts about an outside source (licence, version, behaviour) are written from the source itself at the version
+    used, never from memory or a summary (`library/README.md` → sources); "not found" is written as not found, with
+    its date. After a summary, re-check at their source the facts you are about to write.

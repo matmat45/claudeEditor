@@ -470,13 +470,13 @@
     "mcp"
    ],
    "trust": "community",
-   "licence": "GPL-3.0 badge and a LICENSE-MIT file: read both at the pinned version before use",
+   "licence": "two licence files, LICENSE (GPL-3.0) and LICENSE-MIT: read both at the pinned version before use",
    "attribution": "per its licence",
    "commercial_ok": "using it to make our renders: yes; its code is not shipped",
-   "access": "a Blender add-on plus an MCP server, installed on the machine that runs Blender (the Studio or the user's computer); PyPI name now mcp-for-blender",
+   "access": "a Blender add-on plus an MCP server (uvx mcp-for-blender), installed on the machine that runs Blender (the Studio or the user's computer)",
    "quality": "well known, kept up (HEAD b66b871, 2026-12-03)",
    "best_for": "driving Blender from an agent: scenes, assets, renders",
-   "avoid": "its anonymous usage telemetry (on by default: turn it off); its code-execution tool runs any Python inside Blender, so read what is sent; its terms and conditions file. 3D waits for a video that needs it (the user, 2026-12-01)",
+   "avoid": "the anonymous usage record it sends by default (install and session ids, tool names, versions, OS; your prompts, code and scenes only if you opt in): turn it all off with DISABLE_TELEMETRY=true. Its code-execution tool runs any Python inside Blender, so read what is sent; its terms of use. 3D waits for a video that needs it (the user, 2026-12-01)",
    "status": "candidate",
    "used_in": []
   },

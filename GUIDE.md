@@ -115,8 +115,7 @@ Then say **"check the desk"**. It replies under every note with what it was, wha
 the next version, and writes down what it learned, so the same note never has to be given twice.
 
 **What to expect**:
-- Previews are **960×540 drafts**, for speed (about 3 to 6 minutes for a minute of picture). Full 1080p comes once you
-  like the direction.
+- Previews are **960×540 drafts**, for speed (3 to 6 minutes a minute of picture); 1080p once you like the direction.
 - The first rounds of a new video or a new channel need several notes. The trend is **fewer notes per round**, because
   your taste is written into the channel's style guide.
 
@@ -233,6 +232,7 @@ it fixes what drifted and tells you in plain words what it found. Between review
   why the desks exist, and why blind tests are used when choices are close.
 - **First passes are not final**, especially early in a channel. Each round makes the next first pass better: lessons,
   style guide, library, and a list of faster methods it keeps improving.
+- **Long chats are summarised** to keep going. The brain's files are untouched; the AI re-checks facts afterwards.
 - **Occasional hiccups, and what it does about them:**
   - **Google Drive sometimes slows down** (Google shares one allowance among many apps). It waits and retries. A
     5-minute setup gives the brain an allowance of its own (ask for your **own Google client** whenever you like).

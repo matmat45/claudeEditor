@@ -59,7 +59,8 @@ still exists.
 
 ## Sources (`sources.json`): where material comes from
 Every source we have used or vetted:
-- licence terms (read on the source's own terms page, never assumed);
+- licence terms (read on the source's own terms page at the version used, never assumed, and never carried over from
+  memory or a conversation summary: lesson 53);
 - attribution;
 - whether commercial use is allowed;
 - access: none, an API key (`api_key:<ENV>`), manual, through Antigravity, or `python -m score.libs`;

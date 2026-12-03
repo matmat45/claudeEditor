@@ -328,8 +328,12 @@ voice session is the picture stage's own input.
   understand what I mean, basically borrowing ready made solutions and superpowers and learn from them to close any
   weaknesses and strengthen any strengths the  brain have continuously and autonomously. to make it better, faster and
   resilient" → skill `borrow`, `python -m editor borrow`, `library/skills/` (Anthropic's skill-creator pinned for
-  making our own skills; Antigravity has no official one), `library/sources.json` (skill sources),
+  making our own skills; no official one was found for Antigravity), `library/sources.json` (skill sources),
   `docs/improve.md` → triage; GUIDE §5, §9, §11.
+- **Long sessions and their summaries** (asked 2026-12-03): "forgot that autocompact was set at 400k, I switched it back
+  to 1m now. but it did trigger while you were working, it didnt mess up your work right?" → checked against the full
+  transcript and the live sources: the repo, their words and every commit and date intact; two facts blurred and were
+  corrected (lesson 53). GUIDE §8.
 
 ### Picture side: goals
 - A brain that persists across sessions and agents: "since the env is temporary, I connected a repo so I can continue
