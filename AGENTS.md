@@ -128,10 +128,10 @@ Delegated work is checked before the user sees it: a fast model's claims are ver
 ## Extending the toolbox
 Production will need tools that are not here yet: open-source models on a Colab GPU (image to 3D, depth, relighting,
 upscaling, interpolation, stem separation, voice and sound models), new APIs, new techniques; propose one when a moment
-calls for it. **Choose by the result**: the best tool whose licence allows YouTube use, on a Colab GPU when it needs
-one, never a small or CPU variant to save minutes on what the user sees (lesson 59). Path: a ready-made one from a maker
-we trust first (skill `borrow`), research → **licence check** → trial on one moment → the user judges it on a desk →
-a library card (`trial` → `proven` or `retired`, with where it fails: `avoid`) and its setup, reused by every video.
+calls for it. **Choose by the result**: the best tool for the moment, on a Colab GPU when it needs one, never a small
+or CPU variant to save minutes on what the user sees (lesson 59). A tool's licence is noted in one line, never a veto:
+most "non-commercial" ones limit the model, not making content with it (the user, 2026-12-03). Path: a ready-made one
+first (skill `borrow`) → trial on one moment → the user's verdict → a library card (`avoid`: where it fails), reused.
 
 **The setup contract** (so a fresh session on any agent finds everything ready, as the setup evolves). A tool is
 finished only when:

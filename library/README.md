@@ -49,7 +49,7 @@ inpainting on Colab, then layers and a camera move. Once one has worked on a rea
 - `where`: the code, with **one command** to run it (`python -m editor.<tool> …`, `colab/<tool>_job.py`).
 - `inputs` / `outputs`: what goes in and what comes out (formats, sizes).
 - `cost`: time and GPU or compute units per run, measured (the ledger).
-- `models`: each model with its licence (commercial use on YouTube checked).
+- `models`: each model with its licence, noted in one line (what it limits: usually hosting or selling the model).
 - `fails_when`: the known failure modes and what to do then.
 - `knobs`, `function`, `when`, `avoid`, `adapt`: the same card as a technique.
 
@@ -93,7 +93,7 @@ anything of it runs, and taken only from makers with a reputation. Scanners give
 | way | when | what is kept |
 |---|---|---|
 | a copy | a free licence (MIT, Apache-2.0, BSD, ISC, MPL-2.0, CC0, CC BY) and we want the whole skill | `skills/<name>/`: the maker's files, licence and NOTICE, and `PROVENANCE.json` |
-| from its source | an MCP server, plugin or tool that runs on a machine (copyleft is fine: we run it, we do not ship it) | the catalog entry: source, pinned commit, `setup` (how, on which machine) |
+| from its source | an MCP server, plugin or tool that runs on a machine (any licence: we run it, we do not ship it; its licence noted) | the catalog entry: source, pinned commit, `setup` (how, on which machine) |
 | learned from | no licence, one we cannot copy, or one good idea in a big package | the catalog entry: source, pinned commit, `learned` (what we took, where it went) |
 
 **`PROVENANCE.json`** (a copy): `source`, `path`, `ref` (the pinned commit), `fetched`, `licence`, `trust`, `screened`,
