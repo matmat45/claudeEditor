@@ -265,3 +265,10 @@ music work. 28 onwards: picture, desks and tooling.
     → Facts about an outside source (licence, version, behaviour) are written from the source itself at the version
     used, never from memory or a summary (`library/README.md` → sources); "not found" is written as not found, with
     its date. After a summary, re-check at their source the facts you are about to write.
+    Addendum, the same day: the user remembered better. Antigravity does ship skill creation, inside the product rather
+    than as a published library: the built-in skill `agy-customizations` (on the Studio:
+    `~/.gemini/antigravity-cli/builtin/skills/`) and the `/learn` command (antigravity.google/docs). Both searches had
+    looked for a skill named "skill-creator", not for the capability, and neither opened the maker's own docs or the
+    installed tool, which sat on the Studio all along. → Before saying a tool lacks something, read the maker's own docs
+    for the capability and, when we have it installed, look in the tool itself. Reading that guide also gave a check:
+    Antigravity cuts a rule file at 24,000 bytes, so `selftest` now keeps `AGENTS.md` under it (20,498 bytes today).

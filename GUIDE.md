@@ -201,6 +201,9 @@ video moved far from the look's feel, the brain asks first: update the look, or 
   - Antigravity (for example the Neon orchestrator) does those directly and hands bulk work to its own helpers.
 - **Review Desks:** in Claude, pages in your Claude account; in Antigravity, the same desk, with a link it gives you.
 - **One catch:** notes you left on a Claude desk that Claude hasn't read yet: paste them into Antigravity.
+- **Skills and /learn:** Antigravity makes skills with its built-in guide and **/learn**, Claude with Anthropic's
+  skill-creator; either way they are tested and saved in the brain, for both. You never need /learn (lessons are
+  saved after every round), but if you use it, approve its proposal and the lesson lands in the brain.
 
 ---
 
@@ -240,8 +243,7 @@ it fixes what drifted and tells you in plain words what it found. Between review
   - **A GPU type may be busy.** It takes another, or waits when the wait is worth it.
 - **Costs**:
   - **Colab:** a build machine stops 5 minutes after the last build.
-  - **Your Lightning Studio:** it sleeps after 10 idle minutes. Close its tab when you're done; the scout switches off
-    by itself.
+  - **Your Lightning Studio:** it sleeps after 10 idle minutes; close its tab when done. The scout stops by itself.
   - **Drive space:** moving and linking files takes no extra space. What grows is each video's versions, footage and
     final file. Ma-Indar so far (the voice finished, the first minute of picture) takes about 2.7 GB of your 5 TB;
     a whole video should take roughly 5 to 15 GB. Old drafts can be re-made from the brain's records if space matters.
@@ -266,8 +268,7 @@ it fixes what drifted and tells you in plain words what it found. Between review
 - **Honesty:** it reports what was verified and how, says plainly when something failed, and writes each mistake down
   as a lesson with the rule that prevents it. For example, after a tool kept your Lightning Studio awake for an hour,
   it found why, fixed it, and added the check.
-- **You stay in control:** nothing changes what you see or hear without a desk round. Taste calls are yours.
-  Publishing is yours.
+- **You stay in control:** nothing you see or hear changes without a desk round. Taste calls and publishing are yours.
 
 ### How slips are caught
 A slip is something left out of date or untrue: a folder added to Drive without its line in the READ ME, a guide that
@@ -307,8 +308,7 @@ Every change passes these checks, and each deep review measures the brain: it gr
 2. **A new video**:
    1. Put the voice take, its script and transcript in the inbox; say **new project: …** (section 5).
    2. **Voice rounds** on the audio desk (pacing, cleaning) until you sign off.
-   3. **Picture** in stretches of about a minute, a desk round each. Sound and a draft score come from the first full
-      draft.
+   3. **Picture** in stretches of about a minute, a desk round each; sound and a draft score from the first draft.
    4. **1080p** once you like the direction.
    5. **The final mix and a publishing checklist** (credits, licences).
 3. **Along the way**: drop references; ask for practice drills when a technique catches your eye.

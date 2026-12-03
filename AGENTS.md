@@ -121,6 +121,8 @@ Delegated work is checked before the user sees it: a fast model's claims are ver
    - the Studio's libraries.
 
    `docs/desks.md` covers a round left open across agents.
+5. Antigravity's own `/learn` and its built-in skill guide are welcome, but what they save goes where every agent reads
+   it, never only to `GEMINI.md`, `.agents/rules/<name>.md` or `~/.gemini/config/` (`docs/health.md` → making a skill).
 
 ## Extending the toolbox
 Production will need tools that are not here yet: open-source models on a Colab GPU (image to 3D, depth, relighting,
@@ -219,11 +221,10 @@ behind the projects.
     code, a remastered alert card, night maps, and an original score.
   - **Round 5 is on the video desk** (r7), waiting for the user's notes; the round 3–4 notes were applied.
   - **Next:** round 5's notes (`video-review-round`), then the next minute.
-- **Builds:** 960×540 drafts on a Colab T4 (`python -m editor.plates <spec> --draft --gpu`, about 3–6 min a minute of
-  picture). A build machine waits 5 min for the next build, then stops. 1080p only once a direction is approved.
-- **Where things run:** Claude cloud sessions use the user's Lightning Studio through a Drive bridge. A persistent
-  machine (Antigravity on the user's computer, the Studio itself) runs everything locally (`docs/environment.md` →
-  which machine am I on).
+- **Builds:** 960×540 drafts on a Colab T4 (`python -m editor.plates <spec> --draft --gpu`, 3–6 min a minute of
+  picture); the machine stops 5 min after the last build; 1080p once a direction is approved.
+- **Where things run:** Claude cloud sessions use the user's Lightning Studio through a Drive bridge; a persistent
+  machine (Antigravity on the user's computer, the Studio) runs everything locally (`docs/environment.md`).
 - **New loops:** improvement (`docs/improve.md`), practice drills (`practice/`), repo health, shape rules and the merge
   gate (`docs/health.md`), looks with versions (`looks/`), borrowing before building (skill `borrow`, 2026-12-03).
 - `projects/desk-test`: the video desk test (rounds 0–1), done.

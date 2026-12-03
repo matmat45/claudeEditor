@@ -499,6 +499,27 @@
    "used_in": [
     "the brain: editor/borrow.py → validate_skill, checked by selftest (2026-12-03)"
    ]
+  },
+  {
+   "id": "antigravity-builtin",
+   "name": "Antigravity's built-in skills and /learn",
+   "url": "https://antigravity.google/docs/skills/",
+   "kinds": [
+    "skill",
+    "plugin"
+   ],
+   "trust": "official",
+   "licence": "part of Antigravity (Google's terms): used where Antigravity runs; never copied here",
+   "attribution": "none",
+   "commercial_ok": "as part of the product",
+   "access": "in Antigravity itself: 16 built-in skills in ~/.gemini/antigravity-cli/builtin/skills/ (CLI 1.5.22 on the Studio, read 2026-12-03), among them agy-customizations (writing skills, rules, plugins, hooks, MCP servers), plus the /learn command (antigravity.google/docs/commands/learn)",
+   "quality": "official; its guide matches the open skills format (name, description, progressive disclosure, scripts)",
+   "best_for": "writing or fixing a skill while working in Antigravity; turning a session's lesson into a rule or skill",
+   "avoid": "its default save places that only Antigravity reads (GEMINI.md, .agents/rules/, ~/.gemini/config/); it has no testing step (skill-creator's applies); rule files over 24,000 bytes are cut (selftest checks AGENTS.md)",
+   "status": "candidate",
+   "used_in": [
+    "read 2026-12-03: the guide (agy-customizations, docs/skills.md, docs/rules.md) on the Studio"
+   ]
   }
  ]
 }
