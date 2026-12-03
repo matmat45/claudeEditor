@@ -266,6 +266,10 @@ def frames_of(shot):
 
 def render(shot, Wd=960, procs=4):
     Hd = Wd * 9 // 16; ks = frames_of(shot); out = OUT / f'{shot}.mp4'
+    dp = S.C / 'assets/nassif_map_2026-11-23_depth.png'
+    if shot == 'nassif' and not dp.exists():      # a fresh machine has the photo (kit) but not its depth: make it here
+        from editor.depth import depth
+        depth(str(S.C / 'assets/nassif_map_2026-11-23.jpg'), str(dp))
     wr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{Wd}x{Hd}', '-r', str(FPS),
                            '-i', '-', '-c:v', 'libx264', '-crf', '14', '-preset', 'medium', '-pix_fmt', 'yuv420p', str(out)],
                           stdin=subprocess.PIPE)
