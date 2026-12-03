@@ -80,8 +80,8 @@
   }
  },
  "status": {
-  "stage": "picture: round 9 decided (Nassif: SHARP, picked blind); the minute is picture/minute_r9a.json",
-  "next": "First `python -m editor ready ma-indar`. Then the modern-palette score for the opening (the user, rounds 5 and 7: the r5 score 'too classic'; Studio, docs/sound/scoring-in-code.md), as the next desk round; 1080p once the picture and score are approved.",
+  "stage": "picture + sound: round 10 published (the modern score, two palettes blind: 1 = pulse, 2 = felt; key rounds/video/round10_key.json); the picture is r9a",
+  "next": "First `python -m editor ready ma-indar`. Then read the round 10 desk (skill video-review-round): the pick between the two scores and any notes; apply them (score/ma_indar_r10.py, then score/fader.py and `editor.plates --reuse-picture minute_r9a.json`); 1080p once picture and score are approved.",
   "updated": "2026-12-03"
  },
  "archive": {

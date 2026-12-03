@@ -1,0 +1,91 @@
+{
+ "desk_title": "Ma-Indar Video Desk",
+ "round": {
+  "title": "Round 10: the modern score (blind)",
+  "asks": [
+   "Two scores under the same minute (1 and 2; switch at the same playhead). Which one feels modern and premium under the narration, and helps the pacing? The Blind test tab has 0:52 to 1:18 alone.",
+   "Same notes and shape as before in both; only the sound world changed (nothing orchestral). Say what you feel about each, even vaguely: what is cheap, distracting or 'off', and where.",
+   "Check the spots from the previous notes (Nassif at 0:52-1:00, now your pick). Mark anything that feels off anywhere in the minute."
+  ],
+  "locked": [
+   [
+    "Picture",
+    "Round 9's minute with Nassif by SHARP (your pick). Unchanged."
+   ],
+   [
+    "Size",
+    "960x540 on purpose (a fast draft). Full 1080p once you approve picture and sound."
+   ],
+   [
+    "Level",
+    "Both scores sit at the same loudness as round 9's, section by section, so neither wins by being louder."
+   ]
+  ]
+ },
+ "tracks": [
+  {
+   "id": "minute_r10_1",
+   "label": "Opening minute r10, score 1",
+   "short": "s1",
+   "video": ".cache/minute_r10b_draft/minute_r10b_draft.mp4",
+   "height": 540,
+   "crf": 23,
+   "made": "Built 2026-12-03: round 9's picture (Nassif by SHARP, your pick) reused exactly as built; voice and this score mixed anew. The score is composed in code and played from recorded instruments on your Studio, processed (felt and frozen piano, marimba, metal, percussion; no strings, nothing synthesised); 960x540 draft."
+  },
+  {
+   "id": "minute_r10_2",
+   "label": "Opening minute r10, score 2",
+   "short": "s2",
+   "video": ".cache/minute_r10a_draft/minute_r10a_draft.mp4",
+   "height": 540,
+   "crf": 23,
+   "made": "Built 2026-12-03: round 9's picture (Nassif by SHARP, your pick) reused exactly as built; voice and this score mixed anew. The score is composed in code and played from recorded instruments on your Studio, processed (felt and frozen piano, marimba, metal, percussion; no strings, nothing synthesised); 960x540 draft."
+  }
+ ],
+ "shots": "rounds/video/shots_minute_r10.json",
+ "words": "rounds/video/words_minute_r5.json",
+ "scenes": [
+  {
+   "n": 1,
+   "name": "The hook",
+   "t": 0
+  },
+  {
+   "n": 2,
+   "name": "Always too late",
+   "t": 19.8
+  },
+  {
+   "n": 3,
+   "name": "Al Haouz",
+   "t": 37.6
+  },
+  {
+   "n": 4,
+   "name": "Planning",
+   "t": 52.6
+  },
+  {
+   "n": 5,
+   "name": "The missing link",
+   "t": 69.4
+  }
+ ],
+ "tests": [
+  {
+   "id": "score_world",
+   "question": "Which score feels modern and premium under the voice?",
+   "hint": "The same 25 seconds (Nassif, the planning, the floods), two sound worlds. Listen to how the music sits under the narrator and how it moves with the cuts.",
+   "options": [
+    {
+     "label": "1",
+     "video": ".cache/r10/test_score_1.mp4"
+    },
+    {
+     "label": "2",
+     "video": ".cache/r10/test_score_2.mp4"
+    }
+   ]
+  }
+ ]
+}

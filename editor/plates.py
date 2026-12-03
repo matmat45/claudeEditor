@@ -126,7 +126,24 @@ def _files(x):
     return [x] if isinstance(x, str) and x.startswith('.cache/') and '.' in x.rsplit('/', 1)[-1] else []
 
 
-def build(spec_path, only_plates=False, skip_plates=False, draft=False, gpu=False):
+SOUND_KEYS = {'about', 'voice', 'score', 'music', 'room', 'sfx', 'lufs', 'end_fade', 'duck', 'music_duck'}
+
+
+def reused_picture(spec, pdir, other, draft):
+    """the finished picture of an earlier build whose spec differs only in sound (a new score, a remix): nothing to
+    rebuild on a GPU (round 10: two scores under the r9a picture). Refuses when any picture key differs."""
+    op = Path(other); op = op if op.is_absolute() else pdir / 'picture' / op
+    o = json.load(open(op)); diff = sorted(k for k in set(spec) | set(o) if k not in SOUND_KEYS and spec.get(k) != o.get(k))
+    if diff:
+        raise SystemExit(f'--reuse-picture {op.name}: the picture differs ({diff}); build it')
+    d = pdir / '.cache' / (op.stem + ('_draft' if draft else ''))
+    for f in (d / 'job' / 'out' / 'finished.mp4', d / 'finished.mp4'):
+        if f.exists():
+            return f, op.stem
+    raise SystemExit(f'--reuse-picture: no finished picture in {d}; build {op.name} first')
+
+
+def build(spec_path, only_plates=False, skip_plates=False, draft=False, gpu=False, reuse=None):
     sp = Path(spec_path).resolve(); spec = json.load(open(sp))
     pdir = sp.parent.parent                       # projects/<p>
     missing = sorted(set(m for m in _files(spec) if not (pdir / m).exists()))
@@ -137,7 +154,9 @@ def build(spec_path, only_plates=False, skip_plates=False, draft=False, gpu=Fals
     W, H = (960, 540) if draft else (1920, 1080)
     name = sp.stem + ('_draft' if draft else ''); out = pdir / '.cache' / name; out.mkdir(parents=True, exist_ok=True)
     fps = spec.get('fps', 25); dur = spec['duration']; T = {}; t_start = time.time()
-    if gpu:
+    if reuse:
+        finished, src = reused_picture(spec, pdir, reuse, draft); T['gpu'] = f'picture reused from {src} (same picture spec); sound mixed on this machine'
+    elif gpu:
         finished = build_gpu(spec, pdir, out, W, H, fps, dur, T, draft=draft)
     else:
         finished = build_cpu(spec, pdir, out, name, W, H, fps, dur, only_plates, skip_plates)
@@ -462,5 +481,6 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('spec'); ap.add_argument('--only-plates', action='store_true'); ap.add_argument('--skip-plates', action='store_true')
     ap.add_argument('--draft', action='store_true', help='960x540 (iteration)'); ap.add_argument('--gpu', action='store_true', help='on a Colab GPU')
+    ap.add_argument('--reuse-picture', metavar='SPEC', help='a spec that differs only in sound: its finished picture is reused, the sound mixed anew')
     a = ap.parse_args()
-    build(a.spec, a.only_plates, a.skip_plates, a.draft, a.gpu)
+    build(a.spec, a.only_plates, a.skip_plates, a.draft, a.gpu, a.reuse_picture)

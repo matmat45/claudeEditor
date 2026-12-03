@@ -691,5 +691,43 @@
   "test": "sharp_load with and without",
   "result": "",
   "created": "2026-12-03"
+ },
+ {
+  "id": "picture.reuse-picture-for-sound",
+  "kind": "speed",
+  "status": "adopted",
+  "seen": {
+   "project": "ma-indar",
+   "when": "video round 10 (2026-12-03)",
+   "what": "a score-only round would have rebuilt the whole picture on a GPU (about 2.5 min a version, plus Colab's queue)"
+  },
+  "idea": "`editor.plates --reuse-picture <spec>`: reuse the finished picture of a spec that differs only in sound keys; refuse otherwise",
+  "gain": "15 s instead of ~2.5 min (plus queue) per version",
+  "impact": 2,
+  "freq": 3,
+  "cost": "S",
+  "try_when": "done",
+  "test": "round 10: two versions mixed in 15 and 12 s",
+  "result": "adopted: round 10, 15.3 s and 12.5 s per version",
+  "created": "2026-12-03"
+ },
+ {
+  "id": "qa.hydrogen-listening",
+  "kind": "quality",
+  "status": "trying",
+  "seen": {
+   "project": "ma-indar",
+   "when": "video round 10 (2026-12-03)",
+   "what": "three blind Hydrogen listening passes on the score: consistent on the overall pick and on pad/string problems, but it named instruments wrongly (a marimba as a celesta), heard pads where none played, and claimed bright 2-4 kHz energy that measured 0.01-0.6 %"
+  },
+  "idea": "use Hydrogen as a screen for audio only on what repeats across passes and survives a check against the code or a measurement; never on its timestamps alone. Headless agy needs the job's allow list and 'do not run shell commands' in the prompt (two passes came back empty on a permission prompt)",
+  "gain": "catches the worst tells before the user hears them",
+  "impact": 2,
+  "freq": 3,
+  "cost": "S",
+  "try_when": "the next score round",
+  "test": "compare its picks with the user's round 10 pick",
+  "result": "",
+  "created": "2026-12-03"
  }
 ]

@@ -32,22 +32,33 @@ Mark each scene as thinking or feeling music (the channel bible's sound rules), 
 rooms (`markers.json → music_room`: scene breaks left 2.5–4 s long for the score). Ma-Indar's map, made before the
 picture existed: `projects/ma-indar/session/music/BRIEF.md`.
 
+## The modern palette (round 10, `score/modern.py`, cue `score/ma_indar_r10.py`)
+Made from the same recordings, processed, never synthesised:
+- **felt piano**: the softest Salamander layers, a slow hammer (12 ms), dark (ladder low-pass ~2 kHz), a little
+  saturation and tape wobble (5 cents);
+- **frozen piano**: a note's decay held as a pad by long even grains (`cloud(..., norm=True)`);
+- **muted pulses** (piano or marimba) with echoes on the section's own tempo, and processed percussion (log drums, a
+  bass drum pitched down);
+- **metal**: a bowed cymbal, a gong and a gong scrape pitched down, for air and for an impact's ring;
+- **reversed blooms** of a chord into the turns.
+What failed on the way (Hydrogen QA r10, checked against the code before acting): string sustains as grain clouds
+read as synth strings, and three streams 6 cents apart beat at ~1.5 Hz (chorus phasing); pads under every section
+made a 43 s wall. Now: harmony on the felt piano left to ring; held sound only where feeling is earned.
+Before a blind test both palettes are levelled to one contour (`python -m score.fader IN SECTIONS REF OUT --trim`).
+
 ## Palette and the channel bible (read before writing a cue)
-The Tarik Dante bible keeps the r12 verdict on a cinematic orchestra: "too classic for me". The r7 cue uses strings and
-a grand piano as a small, close palette, not a big romantic orchestra. That is still an open question for the user
-(round 5). Each new cue's brief (`AGENTS.md` rule 8) names its palette and says why it is not "classic". Alternatives
-ready to try:
-- felt or processed piano;
-- granular and textured strings from the same recordings;
-- pulses;
-- sound design from recorded sources;
-- hybrid low end.
+The Tarik Dante bible keeps the verdicts on strings and piano: "too classic for me" (r12, a cinematic orchestra) and
+"too classic ... a bit off" (video r7, a small close palette). The default is the modern palette above; a classical
+colour only where a scene calls for it. Each new cue's brief (`AGENTS.md` rule 8) names its palette and says why it is
+not "classic". Round 10 asks the user to pick between felt (A) and pulse (B) blind.
 
 ## Files
 - `score/engine.py`: `Tempo` (sections → bars, bpm per section), `Score.note/chord/sub`, `render` (buses, reverb, EQ,
   voice pocket, limiter).
 - `score/sampler.py`, `score/dsp.py`: the SFZ sample player and DSP, carried over from the retired re-pacer engine.
 - `score/ma_indar_r7.py`: the opening minute's cue (the spotting is in its docstring and comments).
+- `score/modern.py`, `score/ma_indar_r10.py`: the modern palette and the round 10 cue (palettes A felt, B pulse).
+- `score/fader.py`: rides a score to a reference's section contour and loudness (fair blind tests).
 
 ## Credits (video description)
 VSCO 2 Community Edition by Versilian Studios (Sam Gossner) and Ivy Audio (Simon Dalzell), CC0 (credit requested).
