@@ -27,6 +27,11 @@ The sample libraries are large: VSCO 2 CE is a partial checkout of about 4.5 GB,
   (`bridge.get`). It renders in about 16 s.
 - **Output**: `score.wav` (the picture's length), `stem_*.wav`, `notes.json` (every note played).
 
+## A score round (lesson 61)
+Compose with craft in one pass: brief, cue, render (seconds), objective checks only (no clipping, loudness on target,
+the voice pocket, nothing past the picture), publish. No model listening passes and no analysis scripts chasing what
+something sounds like: the user's ears are the verdict, and their notes tune the next round.
+
 ## Spotting (before the cue's brief)
 Mark each scene as thinking or feeling music (the channel bible's sound rules), and lift in the voice session's music
 rooms (`markers.json → music_room`: scene breaks left 2.5–4 s long for the score). Ma-Indar's map, made before the
@@ -41,9 +46,8 @@ Made from the same recordings, processed, never synthesised:
   bass drum pitched down);
 - **metal**: a bowed cymbal, a gong and a gong scrape pitched down, for air and for an impact's ring;
 - **reversed blooms** of a chord into the turns.
-What failed on the way (Hydrogen QA r10, checked against the code before acting): string sustains as grain clouds
-read as synth strings, and three streams 6 cents apart beat at ~1.5 Hz (chorus phasing); pads under every section
-made a 43 s wall. Now: harmony on the felt piano left to ring; held sound only where feeling is earned.
+What failed on the way: string sustains as grain clouds read as synth strings, and three streams 6 cents apart beat
+at ~1.5 Hz (chorus phasing); pads under every section made a 43 s wall. Now: harmony on the felt piano left to ring; held sound only where feeling is earned.
 Before a blind test both palettes are levelled to one contour (`python -m score.fader IN SECTIONS REF OUT --trim`).
 
 ## Palette and the channel bible (read before writing a cue)

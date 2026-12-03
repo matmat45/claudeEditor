@@ -99,7 +99,7 @@ work before the user sees it. When you *are* Antigravity, do directly what this 
 | work | Claude Code in a cloud session | Antigravity (an orchestrator such as Neon) |
 |---|---|---|
 | taste, briefs, choreography, final checks | itself | the orchestrator itself |
-| bulk labour: research, YouTube, footage logs, QA passes | `agy -p` with Hydrogen on the Studio, in parallel (`editor/agy_research.py`) | its own Hydrogen subagents, in parallel |
+| bulk labour: research, YouTube, footage logs, picture QA (never listening: lesson 61) | `agy -p` with Hydrogen on the Studio, in parallel (`editor/agy_research.py`) | its own Hydrogen subagents, in parallel |
 | image generation | `agy`'s image generator through the Studio | built in |
 | installs, big libraries, an open network | the user's Studio, through the bridge | the machine it runs on |
 | GPU jobs | Colab CLI | Colab CLI |
