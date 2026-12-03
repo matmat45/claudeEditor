@@ -288,3 +288,11 @@ music work. 28 onwards: picture, desks and tooling.
     spellings of Arabic names vary; the narrator's audio is the user's. → When sources disagree on a name, keep the
     script's spelling (it matches the voice) and mention the variants once; only a clear error (wrong person, wrong
     post) is changed, and then with the user.
+56. **A preview built on a compressed copy, without saying so** (found 2026-12-03, video round 7). The session had no
+    Drive or Colab sign-in, so the four new shots were spliced into the r7 *desk copy* (already 960×540 at CRF 25) and
+    the whole minute was encoded again. The desk said "the rest is r7", not "re-compressed". The user felt it ("that's
+    why it felt off ... I was wondering why") and lost time guessing: "you should always make sure everything is ready
+    for me. you confused me". → Every desk round is built from the sources through the real pipeline; a missing sign-in
+    is asked for at the start of the task, before building (session start, step 4), never worked around with a
+    degraded copy. Anything that limits what the user sees or hears (a draft size, an old mix, a re-encode) is said
+    plainly in the round's asks, in words the user can act on. `r8_shots.py` no longer splices.
