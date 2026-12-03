@@ -11,6 +11,9 @@ built; round 5's notes are next. Checkpoint: `project.json → status`.
 Video Review Desk: https://claude.ai/artifact/GMdftcNEwT1hqabwQDzHHv · Audio Review Desk:
 https://claude.ai/artifact/4gdXJD8e6a27nzUsp7vqHm (both private to the user). Drive: see `project.json`.
 
+
+**Next:** the whole video, by `plan_full_video.md` (written 2026-12-03): footage, shot list, made shots, per-scene
+builds, one full draft on the desk; the score after the picture.
 ## Files
 | path | what |
 |---|---|
@@ -45,7 +48,7 @@ https://claude.ai/artifact/4gdXJD8e6a27nzUsp7vqHm (both private to the user). Dr
 | r10 | v9 + score sketch 2 | 5 cues with drop-outs and transitions, 66 % music; A electronic vs B hybrid organic (blind) | rejected, no pick: "full of awkward frantic cuts ... top creators never completely cut the music so much" |
 | r11 | v9 + score sketch 3 | one continuous composed score (7 overlapping sections, theme, plan-set dynamics, thinning under key lines); A vs B blind | rejected, both: "that drone becomes annoying ... does not feel premium at all ... maybe you approaching this incorrectly" → research, change of approach proposed |
 | r12 | a new score, the investigative pulse (desk round 12) | the genre the user picked: a plucked clock (VCSL kalimba, mbira), VSCO pizzicato bass, a muted frame drum heartbeat, shaker, toms, concert bass drum hits, reversed piano swells, piano for the grief (`score/ma_indar_r12.py`, story sheet in its docstring). The clock stops only at the quake and restarts on "no longer enough". Rendered 4.5 dB under r7, mixed at −14.5 dB (r7: −19) | rejected (chat): "try something else, this clock one is annoying, and does not feel premium" (lesson 64) |
-| r13 | a new score, atmospheric (desk round 13) | the user's pick after r12: bowed vibraphone, bowed psaltery, wine glasses (VCSL), low strings very soft, close quiet piano, hits (bass drum, gong −5, low piano, sub), reversed swells, an ocean-drum wash under the quake; a beat only in the build and the planning; new motif A-D-E (`score/ma_indar_r13.py`). −17.8 LUFS rendered, mixed at −17.6 dB | (waiting for the user) |
+| r13 | a new score, atmospheric (desk round 13) | the user's pick after r12: bowed vibraphone, bowed psaltery, wine glasses (VCSL), low strings very soft, close quiet piano, hits (bass drum, gong −5, low piano, sub), reversed swells, an ocean-drum wash under the quake; a beat only in the build and the planning; new motif A-D-E (`score/ma_indar_r13.py`). −17.8 LUFS rendered, mixed at −17.6 dB | parked by the user before listening: "we will comeback to score later" |
 | r12 | v9 + score sketch 4 | real tracks (Scott Buckley, CC BY) retargeted to the story: thinking/feeling map, beat splice, fader rider, 20 dB under voice | "other than this orchestra stuff, it feels too classic for me" |
 | r13 | v9 + score sketch 5 | modern beats and electronic ambient (Broke For Free, Zabriskie, Kai Engel; CC BY) retargeted | one note: hook "too distracting" |
 | r14 | v9 + score sketch 6 | calmer hook, blind A/B (Tumult vs Zabriskie) | no pick: score moved to the editing phase; voice-only session v9 delivered |

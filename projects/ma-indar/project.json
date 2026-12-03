@@ -80,8 +80,8 @@
   }
  },
  "status": {
-  "stage": "picture + sound: round 13 published (a new score, atmospheric: score/ma_indar_r13.py); the picture is r9a",
-  "next": "First `python -m editor ready ma-indar`. Read the round 13 desk (skill video-review-round): apply the notes to score/ma_indar_r13.py (one pass, objective checks, `editor.plates picture/minute_r13.json --draft --reuse-picture minute_r9a.json`); 1080p once picture and score are approved.",
+  "stage": "picture: the opening minute built (r9a); the score parked after round 13 (atmospheric, no verdict yet); the plan for the whole video is written (plan_full_video.md)",
+  "next": "First `python -m editor ready ma-indar`. Follow projects/ma-indar/plan_full_video.md from step 1 (footage and sources), through the shot list, made shots and per-scene builds, to desk round 14: the whole 11:21 video as one draft, no score.",
   "updated": "2026-12-03"
  },
  "archive": {

@@ -549,3 +549,5 @@ Then, asked in chat: "So, the new estimation is for one job right, but if there 
   (over a modern Moroccan palette and both blind) → round 12, `score/ma_indar_r12.py`.
 - Round 12 (2026-12-03), verbatim: "try something else, this clock one is annoying, and does not feel premium" → lesson 64; asked which way: "Atmospheric" (over a modern Moroccan palette
   and lifting the library limits) → round 13, `score/ma_indar_r13.py`.
+- After round 13 (2026-12-03), verbatim: "we will comeback to score later. create a plan for finishing the rest of entire video, I will switch you reasoning effort after you made the plan from high to medium so I can get full preview of entire one faster." → `projects/ma-indar/plan_full_video.md`; the score parked; one
+  full draft of the video first.
