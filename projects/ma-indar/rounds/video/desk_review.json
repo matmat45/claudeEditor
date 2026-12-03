@@ -2,38 +2,46 @@
  "project": "ما-إنذار",
  "projectLatin": "Ma-Indar",
  "round": {
-  "id": "r8",
-  "n": 8,
-  "title": "Round 8: the minute rebuilt properly from the originals (alert, maps, Nassif in motion)",
+  "id": "r9",
+  "n": 9,
+  "title": "Round 9: Nassif three ways (blind)",
   "asks": [
-   "This replaces round 7, which was a re-compressed copy. Everything is built fresh from the original footage. Watch 0:05 to 0:15: the alert drawn by light, held, tipped onto Rabat, then the signal across Africa. Premium and seamless?",
-   "0:52 to 1:00 (Nassif) and 1:05 to 1:09 (the 12 platforms): is he alive rather than a stock photo, and do the lights show the places neatly?",
-   "Check the spots from the previous notes and the closing alert at 1:18. Mark anything that feels off."
+   "0:52 to 1:00, Nassif: the same minute in three versions (1, 2, 3; switch at the same playhead). Which one introduces him best: premium, effortless, nothing odd on his hands or head? The Blind test tab has the shot alone.",
+   "Each version uses a different method, and not all of them are 2.5D. Say what you feel about each, even vaguely.",
+   "Check the spots from the previous notes (0:59 hands and head). Mark anything that feels off anywhere in the minute."
   ],
   "locked": [
    [
     "Size",
-    "960x540 on purpose (a fast draft built on a Colab GPU). Full 1080p once you approve the direction."
+    "960x540 on purpose (a fast draft). Full 1080p once you approve the direction."
    ],
    [
     "Sound",
-    "Still the round 5 score: the new, modern score comes next. The alert beep is gone (removed at the source)."
+    "Still the round 5 score: the new, modern score comes after this picture fix."
    ],
    [
-    "Platforms",
-    "One light per region at its capital: only the Rabat-Salé-Kénitra site (Ameur, Salé) is published."
+    "Everything else",
+    "As in round 8: only Nassif's shot changed."
    ],
    [
-    "How it was made",
-    "Built 2026-12-03 from the original footage, photos and voice, at 960×540 (a draft: full HD once the direction is approved), on the session's own CPU: Colab had no GPU free then."
+    "How it was made (v1)",
+    "Built 2026-12-03 18:54 from the original footage, photos and voice, at 960×540 (a draft: full HD once the direction is approved), on a Colab L4 GPU."
+   ],
+   [
+    "How it was made (v2)",
+    "Built 2026-12-03 18:43 from the original footage, photos and voice, at 960×540 (a draft: full HD once the direction is approved), on a Colab L4 GPU."
+   ],
+   [
+    "How it was made (v3)",
+    "Built 2026-12-03 18:49 from the original footage, photos and voice, at 960×540 (a draft: full HD once the direction is approved), on a Colab L4 GPU."
    ]
   ]
  },
  "tracks": [
   {
-   "id": "minute_r8b",
-   "label": "Opening minute r8 (built from the originals)",
-   "short": "r8",
+   "id": "minute_r9_1",
+   "label": "Opening minute r9, version 1",
+   "short": "v1",
    "fps": 25.0,
    "fps_str": "25/1",
    "w": 960,
@@ -42,137 +50,137 @@
    "frames": 2043,
    "video": {
     "parts": [
-     "video/minute_r8b_init.mp4",
-     "video/minute_r8b_000.mp4",
-     "video/minute_r8b_001.mp4",
-     "video/minute_r8b_002.mp4",
-     "video/minute_r8b_003.mp4",
-     "video/minute_r8b_004.mp4",
-     "video/minute_r8b_005.mp4",
-     "video/minute_r8b_006.mp4",
-     "video/minute_r8b_007.mp4",
-     "video/minute_r8b_008.mp4",
-     "video/minute_r8b_009.mp4",
-     "video/minute_r8b_010.mp4",
-     "video/minute_r8b_011.mp4",
-     "video/minute_r8b_012.mp4",
-     "video/minute_r8b_013.mp4",
-     "video/minute_r8b_014.mp4",
-     "video/minute_r8b_015.mp4",
-     "video/minute_r8b_016.mp4",
-     "video/minute_r8b_017.mp4",
-     "video/minute_r8b_018.mp4",
-     "video/minute_r8b_019.mp4",
-     "video/minute_r8b_020.mp4"
+     "video/minute_r9_1_init.mp4",
+     "video/minute_r9_1_000.mp4",
+     "video/minute_r9_1_001.mp4",
+     "video/minute_r9_1_002.mp4",
+     "video/minute_r9_1_003.mp4",
+     "video/minute_r9_1_004.mp4",
+     "video/minute_r9_1_005.mp4",
+     "video/minute_r9_1_006.mp4",
+     "video/minute_r9_1_007.mp4",
+     "video/minute_r9_1_008.mp4",
+     "video/minute_r9_1_009.mp4",
+     "video/minute_r9_1_010.mp4",
+     "video/minute_r9_1_011.mp4",
+     "video/minute_r9_1_012.mp4",
+     "video/minute_r9_1_013.mp4",
+     "video/minute_r9_1_014.mp4",
+     "video/minute_r9_1_015.mp4",
+     "video/minute_r9_1_016.mp4",
+     "video/minute_r9_1_017.mp4",
+     "video/minute_r9_1_018.mp4",
+     "video/minute_r9_1_019.mp4",
+     "video/minute_r9_1_020.mp4"
     ],
-    "bytes": 81084027,
+    "bytes": 34795531,
     "type": "video/mp4",
     "mse": {
-     "mime": "video/mp4; codecs=\"avc1.640029, mp4a.40.2\"",
-     "init": "video/minute_r8b_init.mp4",
+     "mime": "video/mp4; codecs=\"avc1.64001f, mp4a.40.2\"",
+     "init": "video/minute_r9_1_init.mp4",
      "segs": [
       [
-       "video/minute_r8b_000.mp4",
+       "video/minute_r9_1_000.mp4",
        0.0,
        4.0
       ],
       [
-       "video/minute_r8b_001.mp4",
+       "video/minute_r9_1_001.mp4",
        4.0,
        4.0
       ],
       [
-       "video/minute_r8b_002.mp4",
+       "video/minute_r9_1_002.mp4",
        8.0,
        4.0
       ],
       [
-       "video/minute_r8b_003.mp4",
+       "video/minute_r9_1_003.mp4",
        12.0,
        4.0
       ],
       [
-       "video/minute_r8b_004.mp4",
+       "video/minute_r9_1_004.mp4",
        16.0,
        4.0
       ],
       [
-       "video/minute_r8b_005.mp4",
+       "video/minute_r9_1_005.mp4",
        20.0,
        4.0
       ],
       [
-       "video/minute_r8b_006.mp4",
+       "video/minute_r9_1_006.mp4",
        24.0,
        4.0
       ],
       [
-       "video/minute_r8b_007.mp4",
+       "video/minute_r9_1_007.mp4",
        28.0,
        4.0
       ],
       [
-       "video/minute_r8b_008.mp4",
+       "video/minute_r9_1_008.mp4",
        32.0,
        4.0
       ],
       [
-       "video/minute_r8b_009.mp4",
+       "video/minute_r9_1_009.mp4",
        36.0,
        4.0
       ],
       [
-       "video/minute_r8b_010.mp4",
+       "video/minute_r9_1_010.mp4",
        40.0,
        4.0
       ],
       [
-       "video/minute_r8b_011.mp4",
+       "video/minute_r9_1_011.mp4",
        44.0,
        4.0
       ],
       [
-       "video/minute_r8b_012.mp4",
+       "video/minute_r9_1_012.mp4",
        48.0,
        4.0
       ],
       [
-       "video/minute_r8b_013.mp4",
+       "video/minute_r9_1_013.mp4",
        52.0,
        4.0
       ],
       [
-       "video/minute_r8b_014.mp4",
+       "video/minute_r9_1_014.mp4",
        56.0,
        4.0
       ],
       [
-       "video/minute_r8b_015.mp4",
+       "video/minute_r9_1_015.mp4",
        60.0,
        4.0
       ],
       [
-       "video/minute_r8b_016.mp4",
+       "video/minute_r9_1_016.mp4",
        64.0,
        4.0
       ],
       [
-       "video/minute_r8b_017.mp4",
+       "video/minute_r9_1_017.mp4",
        68.0,
        4.0
       ],
       [
-       "video/minute_r8b_018.mp4",
+       "video/minute_r9_1_018.mp4",
        72.0,
        4.0
       ],
       [
-       "video/minute_r8b_019.mp4",
+       "video/minute_r9_1_019.mp4",
        76.0,
        4.0
       ],
       [
-       "video/minute_r8b_020.mp4",
+       "video/minute_r9_1_020.mp4",
        80.0,
        1.72
       ]
@@ -180,7 +188,7 @@
     }
    },
    "thumbs": {
-    "src": "thumbs/minute_r8b.jpg",
+    "src": "thumbs/minute_r9_1.jpg",
     "everyFrames": 25,
     "every": 1.0,
     "tw": 160,
@@ -188,11 +196,347 @@
     "cols": 20,
     "count": 82
    },
-   "peaks": "peaks/minute_r8b.json",
-   "hi": "peaks/minute_r8b_hi.json",
+   "peaks": "peaks/minute_r9_1.json",
+   "hi": "peaks/minute_r9_1_hi.json",
    "hiRate": 1000,
    "master": {
-    "path": ".cache/minute_r8_draft/minute_r8_draft.mp4",
+    "path": ".cache/minute_r9a_draft/minute_r9a_draft.mp4",
+    "w": 960,
+    "h": 540,
+    "frames": 2043
+   }
+  },
+  {
+   "id": "minute_r9_2",
+   "label": "Opening minute r9, version 2",
+   "short": "v2",
+   "fps": 25.0,
+   "fps_str": "25/1",
+   "w": 960,
+   "h": 540,
+   "duration": 81.72,
+   "frames": 2043,
+   "video": {
+    "parts": [
+     "video/minute_r9_2_init.mp4",
+     "video/minute_r9_2_000.mp4",
+     "video/minute_r9_2_001.mp4",
+     "video/minute_r9_2_002.mp4",
+     "video/minute_r9_2_003.mp4",
+     "video/minute_r9_2_004.mp4",
+     "video/minute_r9_2_005.mp4",
+     "video/minute_r9_2_006.mp4",
+     "video/minute_r9_2_007.mp4",
+     "video/minute_r9_2_008.mp4",
+     "video/minute_r9_2_009.mp4",
+     "video/minute_r9_2_010.mp4",
+     "video/minute_r9_2_011.mp4",
+     "video/minute_r9_2_012.mp4",
+     "video/minute_r9_2_013.mp4",
+     "video/minute_r9_2_014.mp4",
+     "video/minute_r9_2_015.mp4",
+     "video/minute_r9_2_016.mp4",
+     "video/minute_r9_2_017.mp4",
+     "video/minute_r9_2_018.mp4",
+     "video/minute_r9_2_019.mp4",
+     "video/minute_r9_2_020.mp4"
+    ],
+    "bytes": 34864456,
+    "type": "video/mp4",
+    "mse": {
+     "mime": "video/mp4; codecs=\"avc1.64001f, mp4a.40.2\"",
+     "init": "video/minute_r9_2_init.mp4",
+     "segs": [
+      [
+       "video/minute_r9_2_000.mp4",
+       0.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_2_001.mp4",
+       4.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_2_002.mp4",
+       8.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_2_003.mp4",
+       12.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_2_004.mp4",
+       16.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_2_005.mp4",
+       20.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_2_006.mp4",
+       24.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_2_007.mp4",
+       28.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_2_008.mp4",
+       32.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_2_009.mp4",
+       36.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_2_010.mp4",
+       40.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_2_011.mp4",
+       44.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_2_012.mp4",
+       48.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_2_013.mp4",
+       52.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_2_014.mp4",
+       56.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_2_015.mp4",
+       60.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_2_016.mp4",
+       64.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_2_017.mp4",
+       68.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_2_018.mp4",
+       72.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_2_019.mp4",
+       76.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_2_020.mp4",
+       80.0,
+       1.72
+      ]
+     ]
+    }
+   },
+   "thumbs": {
+    "src": "thumbs/minute_r9_2.jpg",
+    "everyFrames": 25,
+    "every": 1.0,
+    "tw": 160,
+    "th": 90,
+    "cols": 20,
+    "count": 82
+   },
+   "peaks": "peaks/minute_r9_2.json",
+   "hi": "peaks/minute_r9_2_hi.json",
+   "hiRate": 1000,
+   "master": {
+    "path": ".cache/minute_r9b_draft/minute_r9b_draft.mp4",
+    "w": 960,
+    "h": 540,
+    "frames": 2043
+   }
+  },
+  {
+   "id": "minute_r9_3",
+   "label": "Opening minute r9, version 3",
+   "short": "v3",
+   "fps": 25.0,
+   "fps_str": "25/1",
+   "w": 960,
+   "h": 540,
+   "duration": 81.72,
+   "frames": 2043,
+   "video": {
+    "parts": [
+     "video/minute_r9_3_init.mp4",
+     "video/minute_r9_3_000.mp4",
+     "video/minute_r9_3_001.mp4",
+     "video/minute_r9_3_002.mp4",
+     "video/minute_r9_3_003.mp4",
+     "video/minute_r9_3_004.mp4",
+     "video/minute_r9_3_005.mp4",
+     "video/minute_r9_3_006.mp4",
+     "video/minute_r9_3_007.mp4",
+     "video/minute_r9_3_008.mp4",
+     "video/minute_r9_3_009.mp4",
+     "video/minute_r9_3_010.mp4",
+     "video/minute_r9_3_011.mp4",
+     "video/minute_r9_3_012.mp4",
+     "video/minute_r9_3_013.mp4",
+     "video/minute_r9_3_014.mp4",
+     "video/minute_r9_3_015.mp4",
+     "video/minute_r9_3_016.mp4",
+     "video/minute_r9_3_017.mp4",
+     "video/minute_r9_3_018.mp4",
+     "video/minute_r9_3_019.mp4",
+     "video/minute_r9_3_020.mp4"
+    ],
+    "bytes": 34816699,
+    "type": "video/mp4",
+    "mse": {
+     "mime": "video/mp4; codecs=\"avc1.64001f, mp4a.40.2\"",
+     "init": "video/minute_r9_3_init.mp4",
+     "segs": [
+      [
+       "video/minute_r9_3_000.mp4",
+       0.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_3_001.mp4",
+       4.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_3_002.mp4",
+       8.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_3_003.mp4",
+       12.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_3_004.mp4",
+       16.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_3_005.mp4",
+       20.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_3_006.mp4",
+       24.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_3_007.mp4",
+       28.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_3_008.mp4",
+       32.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_3_009.mp4",
+       36.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_3_010.mp4",
+       40.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_3_011.mp4",
+       44.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_3_012.mp4",
+       48.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_3_013.mp4",
+       52.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_3_014.mp4",
+       56.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_3_015.mp4",
+       60.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_3_016.mp4",
+       64.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_3_017.mp4",
+       68.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_3_018.mp4",
+       72.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_3_019.mp4",
+       76.0,
+       4.0
+      ],
+      [
+       "video/minute_r9_3_020.mp4",
+       80.0,
+       1.72
+      ]
+     ]
+    }
+   },
+   "thumbs": {
+    "src": "thumbs/minute_r9_3.jpg",
+    "everyFrames": 25,
+    "every": 1.0,
+    "tw": 160,
+    "th": 90,
+    "cols": 20,
+    "count": 82
+   },
+   "peaks": "peaks/minute_r9_3.json",
+   "hi": "peaks/minute_r9_3_hi.json",
+   "hiRate": 1000,
+   "master": {
+    "path": ".cache/minute_r9c_draft/minute_r9c_draft.mp4",
     "w": 960,
     "h": 540,
     "frames": 2043
@@ -345,10 +689,10 @@
    "n": 15,
    "t": 52.6,
    "t2": 60.3,
-   "label": "Abdellah Nassif in depth: a slide past the armchair, focus onto him; role, then name",
+   "label": "Abdellah Nassif: role, then name (three versions, blind)",
    "kind": "plate",
    "source": "",
-   "why": "round 5: 'a viewer would likely want to see [who] said the quote'; round 6: not a 'boring stock pic'"
+   "why": "round 5: 'a viewer would likely want to see [who] said the quote'; round 6: not a 'boring stock pic'; round 8: 'double hands and double head ... utilize better models ... dont default to 2.5D' -> three treatments, blind"
   },
   {
    "id": "s16",
@@ -1250,5 +1594,25 @@
    "t2": 80.78
   }
  ],
- "tests": []
+ "tests": [
+  {
+   "id": "nassif_way",
+   "question": "Which Nassif feels premium and effortless?",
+   "hint": "The same 7.7 seconds, three methods. Watch his hands, his head and how the room moves.",
+   "options": [
+    {
+     "label": "1",
+     "src": "tests/nassif_way_1.mp4"
+    },
+    {
+     "label": "2",
+     "src": "tests/nassif_way_2.mp4"
+    },
+    {
+     "label": "3",
+     "src": "tests/nassif_way_3.mp4"
+    }
+   ]
+  }
+ ]
 }

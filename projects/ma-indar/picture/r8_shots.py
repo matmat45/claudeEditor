@@ -219,6 +219,11 @@ def nassif_frame(T, Wd, Hd):
     fr = parallax.frame(N['im'], N['d'], N['x0'], N['y0'], Wd, Hd, zoom, sh, focus, 9.0, N['blurs'], (0.58, 0.42))
     img = Image.fromarray((np.clip(fr, 0, 1) * 255 + 0.5).astype(np.uint8))
     img = Image.fromarray(finish.finish(np.asarray(img), finish.params_from('photo', [], PLATE), t=T, frame=int(T * FPS), seed=11))
+    return nassif_type(img, T, s)
+
+
+def nassif_type(img, T, s):
+    """the role on "والي مديرية ...", the name on "عبد الله نصيف", and the MAP credit (shared by round 9's treatments)"""
     # type: the role on "والي مديرية ...", the name on "عبد الله نصيف"; each focuses in and rises a little, then leaves the
     # same way as the quote ends
     lay = Image.new('RGBA', img.size, (0, 0, 0, 0))

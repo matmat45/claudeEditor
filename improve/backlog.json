@@ -628,13 +628,14 @@
  {
   "id": "picture.layered-2p5d",
   "kind": "engineer",
-  "status": "idea",
+  "status": "trying",
   "seen": {
    "project": "ma-indar",
    "when": "video round 8 (2026-12-03)",
-   "what": "Nassif's portrait moved as one image warped by a Depth Anything V2 Small depth map made on the CPU: 'gave bad result'. The brain's own library README already named the right pipeline (segmentation, depth and inpainting on Colab, then layers and a camera move); the shot took the shortcut."
+   "what": "Nassif's portrait moved as one image warped by a Depth Anything V2 Small depth map made on the CPU: 'gave bad result'. The brain's own library README already named the right pipeline (segmentation, depth and inpainting on Colab, then layers and a camera move); the shot took the shortcut.",
+   "desk": "Video desk note on round 8, 0:59.32 (frame 1483), two circles: 'double hands and double head. you see the problem with using the wrong or bad tools for the job. you have access to google colab, so you should be able to utilize better models for any job, like depth flow, apple's sharp...etc not just for 2.5D effects, but for anything when it helps. also when I say dont make a still picture look boring, I dont mean default to 2.5D. 2.5D has its ideal uses, you can use any good method you can think off. I dont mean scrap 2.5D tho'. On the frame: a ghost copy of the raised hand's fingers with a dark seam, and the head's outline smeared onto the armchair behind it: one image warped with no fill behind the subject."
   },
-  "idea": "Layered 2.5D on a Colab GPU: cut the subject out (BiRefNet; SAM 2), fill the background behind it (LaMa), depth per layer from the strongest model for the job (Depth Pro, Depth Anything 3 Large or Giant, V2 Small as the quick option), then move the layers apart with a focus pull. Look first for a ready-made pipeline (skill borrow): 3D Photo Inpainting (Shih et al., CVPR 2020). Choose by the result; each model's licence noted in one line, not a veto (the user, 2026-12-03).",
+  "idea": "Layered 2.5D on a Colab GPU: cut the subject out (BiRefNet; SAM 2), fill the background behind it (LaMa), depth per layer from the strongest model for the job (Depth Pro, Depth Anything 3 Large or Giant, V2 Small as the quick option), then move the layers apart with a focus pull. Look first for a ready-made pipeline (skill borrow): 3D Photo Inpainting (Shih et al., CVPR 2020). Choose by the result; each model's licence noted in one line, not a veto (the user, 2026-12-03). Candidates named by the user: DepthFlow (layered depth with a proper fill) and Apple's SHARP (one photo to a 3D Gaussian scene in about a second, a real camera move). And the brief comes first: a still is not 2.5D by default; choose the treatment the moment needs.",
   "gain": "Portraits and people that move like a 2.5D shot an editor makes in After Effects, instead of a stretched warp.",
   "impact": 3,
   "freq": 2,
@@ -649,6 +650,26 @@
    "nassif"
   ],
   "test": "The Nassif shot rebuilt this way next to the round 8 version, blind on the desk.",
+  "result": "",
+  "created": "2026-12-03",
+  "trial": "round 9 (2026-12-03): three ways blind on the desk: a SHARP (technique.photo-3d-sharp), b layered (technique.photo-layered-2p5d), c no depth, an editor's two frames cut on his name. Layers job: 69 s on a T4; SHARP: gsplat's kernel build 782 s on first use."
+ },
+ {
+  "id": "colab.gsplat-build-cache",
+  "kind": "speed",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "video round 9 (2026-12-03)",
+   "what": "Every fresh Colab machine compiles gsplat's CUDA kernels before SHARP can render: 782 s on a T4, 829 s the second time (the render of the first move includes it). SHARP itself predicts in 13 s and renders a 193-frame move in 63 s."
+  },
+  "idea": "Keep the compiled build (out/torch_extensions.tar, 43 MB, comes back with every SHARP job) in the project's Drive work folder, keyed by Python, torch and CUDA versions; still_motion_job.py restores it from JOBDIR/cache/ when the versions match. Or a prebuilt gsplat wheel for Colab's torch, if one exists.",
+  "gain": "About 13 minutes off every SHARP job on a fresh machine (a 17 min job becomes about 3 min).",
+  "impact": 3,
+  "freq": 2,
+  "cost": "S",
+  "try_when": "the next SHARP job",
+  "test": "time of the sharp part with and without the cache on a T4",
   "result": "",
   "created": "2026-12-03"
  }

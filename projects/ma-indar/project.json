@@ -76,12 +76,12 @@
   },
   "video": {
    "url": "https://claude.ai/artifact/GMdftcNEwT1hqabwQDzHHv",
-   "rounds": 8
+   "rounds": 9
   }
  },
  "status": {
-  "stage": "picture: round 8 on the video desk (the minute rebuilt from the originals with the alert, the atlas maps and Nassif in motion), waiting for the user's notes",
-  "next": "First `python -m editor ready ma-indar` (sign-in links in the first reply). Then read round 8 (skill video-review-round; the desk now streams). Already said in chat: Nassif's 2.5D 'gave bad result' -> round 9 rebuilds that shot as a layered 2.5D (backlog picture.layered-2p5d). Then the modern-palette score for the opening (Studio), 1080p once the picture is approved. Spec: picture/minute_r8.json. The voice says 'والي'; the user keeps نصيف.",
+  "stage": "picture: round 9 on the video desk (Nassif three ways, blind: SHARP / layered / no depth; everything else as r8), waiting for the user's notes and pick",
+  "next": "First `python -m editor ready ma-indar` (sign-in links in the first reply). Then read round 9 (skill video-review-round): the blind pick `votes/r9__nassif_way` (key rounds/video/round9_key.json: 1=a SHARP, 2=b layered, 3=c no depth) and notes. Keep the picked version's spec (picture/minute_r9<x>.json) as the minute; update the library cards technique.photo-3d-sharp / technique.photo-layered-2p5d and backlog picture.layered-2p5d with the verdict. Then the modern-palette score for the opening (Studio), 1080p once the picture is approved.",
   "updated": "2026-12-03"
  },
  "archive": {

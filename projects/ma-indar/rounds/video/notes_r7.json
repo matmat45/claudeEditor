@@ -1,0 +1,73 @@
+[
+ {
+  "id": "57ka766ljm0bxx2dfm83",
+  "version": 1,
+  "data": {
+   "created": 1796300114888,
+   "draw": {
+    "frame": 1483,
+    "h": 540,
+    "shapes": [
+     {
+      "c": "red",
+      "h": 0.1652,
+      "k": "ellipse",
+      "w": 0.0967,
+      "x": 0.2132,
+      "y": 0.7383
+     },
+     {
+      "c": "red",
+      "h": 0.3047,
+      "k": "ellipse",
+      "w": 0.1365,
+      "x": 0.3637,
+      "y": 0.3599
+     }
+    ],
+    "t": 59.32,
+    "w": 960
+   },
+   "draws": [
+    {
+     "frame": 1483,
+     "h": 540,
+     "shapes": [
+      {
+       "c": "red",
+       "h": 0.1652,
+       "k": "ellipse",
+       "w": 0.0967,
+       "x": 0.2132,
+       "y": 0.7383
+      },
+      {
+       "c": "red",
+       "h": 0.3047,
+       "k": "ellipse",
+       "w": 0.1365,
+       "x": 0.3637,
+       "y": 0.3599
+      }
+     ],
+     "t": 59.32,
+     "w": 960
+    }
+   ],
+   "fps": 25,
+   "frame": 1483,
+   "frame2": null,
+   "reply": "",
+   "round": "r7",
+   "scene": 4,
+   "shot": "s15",
+   "shotLabel": "Shot 15 · Abdellah Nassif in depth: a slide past the armchair, focus onto him; role, then name",
+   "status": "open",
+   "t": 59.32,
+   "t2": null,
+   "tags": [],
+   "text": "double hands and double head. you see the problem with using the wrong or bad tools for the job. you have access to google colab, so you should be able to utilize better models for any job, like depth flow, apple's sharp...etc not just for 2.5D effects, but for anything when it helps. \nalso when I say dont make a still picture look boring, I dont mean default to 2.5D. 2.5D has its ideal uses, you can use any good method you can think off. I dont mean scrap 2.5D tho",
+   "track": "minute_r8"
+  }
+ }
+]

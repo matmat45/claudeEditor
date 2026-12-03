@@ -24,7 +24,8 @@ provisional until a Tarik Dante video confirms it.
    **Where the look stands after video rounds 2–5** (Ma-Indar, 2026-12-01/02; provisional until the user approves a
    minute):
    - real footage and photos carry the film, each plate finished in code;
-   - photos move with depth parallax;
+   - photos move, but not by default in 2.5D: the method suits the moment and the tool is the strongest (History, r8);
+     a person is never one warped image;
    - institutional material is remastered in our type: the alert card keeps the official words, without device chrome
      or badges;
    - maps: REJECTED in r7 (desk round 5), the graded night maps: "too dark and not clear. and does not communicate the
@@ -84,3 +85,6 @@ Records, not instructions.
    the type, the remastered alert's words, the pacing of the minute.
    2026-12-02 audit: this bible had fallen two rounds behind the project; `python -m editor selftest` now flags that.
    2026-12-03 r8 stills (desk round 6): two relief-map looks (blind), the alert drawn by light, Nassif shown.
+   2026-12-03 r8 desk note (Nassif at 0:59, one image warped by a small depth model): "double hands and double head ...
+   when I say dont make a still picture look boring, I dont mean default to 2.5D. 2.5D has its ideal uses, you can use any
+   good method you can think off. I dont mean scrap 2.5D tho". Round 9: three ways blind (SHARP 3D, layered, no depth).

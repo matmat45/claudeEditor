@@ -127,12 +127,17 @@ def made(pdir):
     al = Path(pdir) / 'picture' / 'assets.json'
     todo = {}
     for a in (json.load(open(al))['assets'] if al.exists() else []):
-        f = a['file']; dest = Path(pdir) / f if f.startswith('.cache/') else Path(pdir) / '.cache' / f
+        f = a.get('file')                               # sample libraries (the score) have no single file
+        if not f:
+            continue
+        dest = Path(pdir) / f if f.startswith('.cache/') else Path(pdir) / '.cache' / f
         if a.get('made_by') and not a.get('drive_id') and not dest.exists():
             todo.setdefault(a['made_by'], []).append(a.get('made_arg') or '')
     for script, args in todo.items():
         print('  make', script, *[x for x in args if x])
-        subprocess.run([sys.executable, str(Path(pdir) / script), *[x for x in args if x]], check=True, cwd=str(REPO))
+        r = subprocess.run([sys.executable, str(Path(pdir) / script), *[x for x in args if x]], cwd=str(REPO))
+        if r.returncode:                                # the rest of the kit (the voice, the footage) still comes down
+            print(f'  MISS {script} {" ".join(args)} failed (exit {r.returncode}): the build names what is missing')
 
 
 def keep(pdir):

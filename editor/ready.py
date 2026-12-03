@@ -118,7 +118,7 @@ def start(svc):
                               stderr=subprocess.DEVNULL, start_new_session=True)
         pid.write_text(str(pr.pid))
     for _ in range(40):                                  # the link appears within a few seconds
-        m = re.search(r'https://accounts\.google\.com/\S+', log.read_text() if log.exists() else '')
+        m = re.search(r'https://(?:accounts\.google\.com|platform\.lightning\.ai)/\S+', log.read_text() if log.exists() else '')
         if m:
             return m.group(0)
         time.sleep(0.5)

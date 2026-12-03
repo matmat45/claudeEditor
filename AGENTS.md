@@ -220,7 +220,7 @@ behind the projects.
   - **Voice:** done (v9 session).
   - **Picture:** the opening minute (0:00–1:21.7) is built with the plates pipeline: real footage and photos, finish in
     code, a remastered alert card, relief maps (atlas look), and an original score.
-  - **Round 8 (the minute rebuilt from the originals) is on the video desk** (2026-12-03). **Next:** its notes.
+  - **Round 9 (Nassif three ways, blind) is on the video desk** (2026-12-03). **Next:** its pick and notes.
 - **Builds:** 960×540 drafts (`python -m editor.plates <spec> --draft --gpu`): Colab asked for a T4 or L4 from the first
   second while this machine's CPU races it, about 2½ min a minute of picture; 1080p once a direction is approved.
 - **Where things run:** Claude cloud sessions use the user's Lightning Studio through a Drive bridge; a persistent
