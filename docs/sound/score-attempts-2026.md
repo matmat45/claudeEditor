@@ -2,8 +2,9 @@
 
 > **Archive (2026-12-01).** This is the record of the score step as it ran in the re-pacer repo (rounds 9–14 on
 > Ma-Indar), kept for what it taught. The engine it names (`pacer/score/`, `pacer libs`, plans, palettes) was not carried
-> into this repo; it stays in the archived repo. Current approach: sound is designed with the picture
-> (`docs/workflow.md` stage 3); the music brief of each voice session carries the essentials.
+> into this repo; it was left in the re-pacer repo, which the user chose to delete (2026-12-03), so this record is
+> what remains. Current approach: sound is designed with the picture (`docs/sound/scoring-in-code.md`,
+> `docs/workflow.md` stage 3).
 
 
 Designed with the user step by step, like the voice: propose, render, they listen on the Review Desk, learn.

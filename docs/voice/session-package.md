@@ -37,9 +37,9 @@ in one repo the sound stage reads `docs/sound/` and the channel bible, and its b
 scenes (lesson 51). Package zip + voice preview in Drive `session_vN/`.
 
 ## Score data (sketches 1–6, Ma-Indar)
-The score engine and its plans stayed in the archived re-pacer repo; what they taught is in
-`docs/sound/score-attempts-2026.md`. Sound is now designed with the picture (`docs/workflow.md` stage 3), and its data
-will join the picture's edit timeline rather than this package.
+The score engine and its plans were left in the re-pacer repo, which the user chose to delete (2026-12-03); what they
+taught is in `docs/sound/score-attempts-2026.md`. Sound is now designed with the picture (`docs/workflow.md` stage 3),
+and its data will join the picture's edit timeline rather than this package.
 
 ## Planned for the score
 - `music/cues.json`: cue list on the output timeline (start, end, role: underscore / swell / sting / tail, intensity,

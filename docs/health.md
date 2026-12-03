@@ -120,6 +120,11 @@ direct push to `main`, look at the run on `main`. A red check is reproduced by r
 that commit: the output is the same. GitHub emails the user "Run failed" when it fails; they agreed (2026-12-02,
 `docs/user-profile.md` → GitHub checks), so fix it and do not mention each email.
 
+**Repository settings.** A Claude cloud session reaches GitHub through a proxy that refuses repository settings writes:
+deleting or renaming a repo, its visibility (HTTP 403, "Repository settings writes are not permitted through this
+proxy", 2026-12-03). Pull requests and merges work. When the user wants a settings change, say so and give them the
+clicks on github.com (the repo's **Settings**).
+
 This is where "changed A, forgot B" is caught for code, pipelines and creative rules, not only for a READ ME.
 
 **What stays human.** A check proves that a pointer exists, not that the text it points to is right: that the guide's

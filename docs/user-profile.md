@@ -245,8 +245,9 @@ voice session is the picture stage's own input.
 - **Deleting the old repo** (asked 2026-12-02): "i can delete Tarik-re-pacer-and-audio-composer?" → yes: nothing in use
   depends on it. Only it holds the retired score engine, the plans and logs of the six rejected score sketches, and the
   voice tool's first 18 commits; their lessons are in `docs/sound/score-attempts-2026.md`. Drive is untouched, but
-  `rvc_project` must stay (Ma-Indar's originals; Studio links to them). Once the repo is gone, reword the brain's
-  mentions of it (`README.md`, `AGENTS.md` current state, the Ma-Indar notes); GUIDE §5.
+  `rvc_project` must stay (Ma-Indar's originals; Studio links to them); GUIDE §5. Their decision (2026-12-03): "Yes,
+  delete the old repacer repo". GitHub refuses repository deletion from a Claude cloud session (HTTP 403), so they
+  delete it on github.com; the brain's mentions of it were reworded that day to hold before and after.
 - **Where do my files go?** (asked 2026-12-02): "where I put my audio, and word level transcript and direction script
   i used with gemini. at first I thought I would use an input folder inside the project folder ... what happens to
   other stuff I drop in inbox for whatever reason, does the inbox get cleared, or piled up, will they be moved

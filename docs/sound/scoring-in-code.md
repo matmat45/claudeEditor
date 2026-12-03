@@ -46,7 +46,7 @@ ready to try:
 ## Files
 - `score/engine.py`: `Tempo` (sections → bars, bpm per section), `Score.note/chord/sub`, `render` (buses, reverb, EQ,
   voice pocket, limiter).
-- `score/sampler.py`, `score/dsp.py`: the SFZ sample player and DSP from the archived re-pacer engine.
+- `score/sampler.py`, `score/dsp.py`: the SFZ sample player and DSP, carried over from the retired re-pacer engine.
 - `score/ma_indar_r7.py`: the opening minute's cue (the spotting is in its docstring and comments).
 
 ## Credits (video description)

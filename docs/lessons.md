@@ -236,7 +236,8 @@ music work. 28 onwards: picture, desks and tooling.
     `docs/sound/scoring-in-code.md` (now with its spotting step) and the channel bible; Ma-Indar's map stays in its own
     session. Rule: a file that a command copies into every project holds nothing from one project; project data lives in
     the project. No mechanical check can tell a project's data from a general rule, so this one is for the deep review's
-    reading.
+    reading. One sentence escaped the fix: `docs/sound/score-attempts-2026.md` still said each voice session carries a
+    music brief (found and fixed 2026-12-03, while rewording the old repo's mentions).
 52. **The READ ME promised what nothing did** (found 2026-12-02, answering the user's "where I put my audio, and word
     level transcript and direction script"). Two promises had nothing behind them. (1) A new video's folder filled from
     the inbox: the READ ME and the guide called `input/` the user's, `docs/inbox.md` sent project input there, but no
