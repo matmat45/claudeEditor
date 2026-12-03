@@ -43,15 +43,19 @@ picture existed: `projects/ma-indar/session/music/BRIEF.md`.
 The Tarik Dante bible keeps the verdicts on strings and piano: "too classic for me" (r12, a cinematic orchestra) and
 "too classic ... a bit off" (video r7, a small close palette). Both are about overall quality, not a
 genre: round 10 re-voiced r7 in processed timbres and was worse ("not contextual at all, it didnt match the story, the
-visuals vibe"). Each cue's brief (`AGENTS.md` rule 8) names its palette per scene and why it serves that scene.
+visuals vibe"), and round 11's rework of r7 was "recycled". Tarik Dante's genre is now the user's pick, the
+**investigative pulse** (round 12, `score/ma_indar_r12.py`): a plucked clock (kalimba, mbira), pizzicato bass, hand
+drums, hits and reversed swells, piano for feeling; loops whose density and colour follow the story sheet. Each cue's
+brief (`AGENTS.md` rule 8) names its palette per scene and why it serves that scene.
 
 ## Files
 - `score/engine.py`: `Tempo` (sections → bars, bpm per section), `Score.note/chord/sub`, `render` (buses, reverb, EQ,
   voice pocket, limiter).
 - `score/sampler.py`, `score/dsp.py`: the SFZ sample player and DSP, carried over from the retired re-pacer engine.
 - `score/ma_indar_r7.py`: the opening minute's cue as delivered in round 5.
-- `score/ma_indar_r11.py`: r7 re-spotted to the story (round 11); its docstring holds the story spotting sheet, the
-  model for every cue.
+- `score/ma_indar_r11.py`: r7 re-spotted to the story (round 11, rejected as recycled).
+- `score/ma_indar_r12.py`: the investigative pulse (round 12); its docstring holds the idea and the story sheet, the
+  model for every cue. `sampler.folder`: VCSL's folders of named one-shots (pitched by note name, round robins).
 - `score/modern.py`, `score/ma_indar_r10.py`: processing tools (grain freeze, reversed blooms, tape wobble) and the
   rejected round 10 cue; tools for a scene that calls for them, not a palette.
 - `score/fader.py`: rides a score to a reference's section contour and loudness (fair blind tests).
@@ -59,6 +63,7 @@ visuals vibe"). Each cue's brief (`AGENTS.md` rule 8) names its palette per scen
 ## Credits (video description)
 VSCO 2 Community Edition by Versilian Studios (Sam Gossner) and Ivy Audio (Simon Dalzell), CC0 (credit requested).
 Salamander Grand Piano by Alexander Holm, CC BY 3.0 (when used).
+Versilian Community Sample Library (VCSL) by Versilian Studios (Sam Gossner), CC0 (when used).
 
 ## History
 Records of what was tried. Not instructions.

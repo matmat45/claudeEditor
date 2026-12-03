@@ -11,6 +11,9 @@ where they are already installed (docs/sound/scoring-in-code.md → where it run
   partial git checkout of github.com/sgossner/VSCO-2-CE, branch SFZ, with only the folders the scores use (~4.5 GB).
 - **Salamander Grand Piano V3** (Alexander Holm). CC BY 3.0: credit in the video description. The SFZ edition from
   freepats.zenvoid.org (~1.9 GB unpacked).
+- **VCSL** (Versilian Community Sample Library, Sam Gossner). CC0. A sparse git checkout of github.com/sgossner/VCSL
+  with only the folders the scores use (~190 MB): kalimba, mbira, frame drum, bass drum, shaker, toms, a cymbal. Its
+  instruments are folders of named one-shots, played by `sampler.folder` (added for round 12, 2026-12-03).
 These are the commands that installed them on the Studio on 2026-12-02, made repeatable.
 """
 import argparse, glob, os, re, shutil, subprocess, sys, tarfile, urllib.request
@@ -20,12 +23,19 @@ VSCO_URL = 'https://github.com/sgossner/VSCO-2-CE'
 VSCO_PATHS = ['*.sfz', 'LICENSE', 'Readme.txt', 'Strings/Cello Section', 'Strings/Viola Section', 'Strings/Violin Section',
               'Strings/Solo Contrabass', 'Strings/Harp', 'Keys/Upright Piano', 'Percussion', 'Miscellania Raw',
               'VSCO 1 Percussion', 'Brass', 'Woodwinds']
+VCSL_URL = 'https://github.com/sgossner/VCSL'
+VCSL_PATHS = ['Idiophones/Plucked Idiophones/Kalimba, Kenya',
+              'Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B',
+              'Membranophones/Struck Membranophones/Frame Drum', 'Membranophones/Struck Membranophones/Bass Drum 1',
+              'Idiophones/Struck Idiophones/Shaker, Small', 'Idiophones/Struck Idiophones/Suspended Cymbal 1',
+              'Membranophones/Struck Membranophones/Tom 1']
 SALAMANDER_PAGE = 'https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html'
 # files the current cues need: a check fails loudly instead of a cue failing halfway through a render
 NEEDED = {'vsco2ce': ['CelloEnsSusVib-Quiet.sfz', 'ViolinEnsSusVib-Quiet.sfz', 'ViolaEnsSusVib-Quiet.sfz',
                       'ContrabassSusVB-Quiet.sfz', 'CelloEnsSpic.sfz', 'ViolinEnsSpic.sfz', 'ContrabassSpic.sfz',
                       'ViolinEnsTrem.sfz', 'CelloEnsTrem.sfz', 'UprightPiano.sfz'],
-          'salamander': ['**/SalamanderGrandPianoV3.sfz']}
+          'salamander': ['**/SalamanderGrandPianoV3.sfz'],
+          'vcsl': [p + '/*.wav' for p in VCSL_PATHS[:6]] + [VCSL_PATHS[6] + '/Mallet/*.wav']}
 
 
 def _size_gb(d):
@@ -63,6 +73,15 @@ def vsco(libs):
     subprocess.run(['git', '-C', d, 'checkout', '-q', 'HEAD', '--', *VSCO_PATHS], check=True)
 
 
+def vcsl(libs):
+    d = os.path.join(libs, 'vcsl')
+    if not os.path.isdir(os.path.join(d, '.git')):
+        if not shutil.which('git'):
+            raise SystemExit('git is needed for VCSL')
+        subprocess.run(['git', 'clone', '-q', '--depth', '1', '--filter=blob:none', '--sparse', VCSL_URL, d], check=True)
+    subprocess.run(['git', '-C', d, 'sparse-checkout', 'set', *VCSL_PATHS], check=True)
+
+
 def salamander_url():
     html = urllib.request.urlopen(SALAMANDER_PAGE, timeout=60).read().decode('utf-8', 'replace')
     m = (re.findall(r'https?://[^"\']*SalamanderGrandPiano[^"\']*SFZ[^"\']*\.tar\.xz', html)
@@ -92,9 +111,9 @@ def main():
     ap.add_argument('--url-only', action='store_true', help='resolve the download links and stop (a dry run)')
     a = ap.parse_args()
     if a.url_only:
-        print('vsco2ce:', VSCO_URL, '(branch SFZ)'); print('salamander:', salamander_url()); return
+        print('vsco2ce:', VSCO_URL, '(branch SFZ)'); print('vcsl:', VCSL_URL); print('salamander:', salamander_url()); return
     if not a.check:
-        os.makedirs(a.dir, exist_ok=True); vsco(a.dir); salamander(a.dir)
+        os.makedirs(a.dir, exist_ok=True); vsco(a.dir); salamander(a.dir); vcsl(a.dir)
     print('score libraries in', a.dir)
     sys.exit(0 if check(a.dir) else 1)
 

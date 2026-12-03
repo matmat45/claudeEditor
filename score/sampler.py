@@ -166,3 +166,41 @@ def instrument(sfz, lib='vsco2ce'):
 def one_shot(relpath, lib='vsco2ce'):
     x, sr = load(lib_path(lib, relpath))
     return pitch(x, sr, 0)
+
+
+class Folder:
+    """a folder of recorded one-shots (VCSL-style names: '..._C#4_...'), played without an SFZ map:
+    a pitched note picks the nearest recorded note and a random round robin, transposed by varispeed;
+    an unpitched hit picks a random file whose name contains every given word."""
+    NAME = re.compile(r'_([A-G]#?)(\d)_')
+
+    def __init__(self, lib, rel):
+        self.dir = lib_path(lib, rel)
+        self.files = sorted(f for f in os.listdir(self.dir) if f.lower().endswith('.wav'))
+        self.pitched = []
+        for f in self.files:
+            mm = self.NAME.search(f)
+            if mm:
+                self.pitched.append((_key(mm.group(1).lower() + mm.group(2)), f))
+
+    @functools.lru_cache(maxsize=256)
+    def _load(self, f):
+        x, sr = load(os.path.join(self.dir, f))
+        return x, sr
+
+    def note(self, midi, rng):
+        best = min(abs(k - midi) for k, _ in self.pitched)
+        cands = [(k, f) for k, f in self.pitched if abs(k - midi) == best]
+        k, f = cands[int(rng.integers(len(cands)))]
+        x, sr = self._load(f)
+        return pitch(x, sr, midi - k)
+
+    def hit(self, rng, *words, semis=0.0):
+        cands = [f for f in self.files if all(w.lower() in f.lower() for w in words)] or self.files
+        x, sr = self._load(cands[int(rng.integers(len(cands)))])
+        return pitch(x, sr, semis)
+
+
+@functools.lru_cache(maxsize=32)
+def folder(lib, rel):
+    return Folder(lib, rel)

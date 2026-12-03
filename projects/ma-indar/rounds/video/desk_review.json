@@ -2,13 +2,12 @@
  "project": "ما-إنذار",
  "projectLatin": "Ma-Indar",
  "round": {
-  "id": "r11",
-  "n": 11,
-  "title": "Round 11: the score, re-spotted to the story",
+  "id": "r12",
+  "n": 12,
+  "title": "Round 12: a new score, the investigative pulse",
   "asks": [
-   "The new score under the minute. It starts from the earlier score you preferred, reworked scene by scene against what we see and what is said. Does it follow the story and the vibe of the pictures now?",
-   "Track 2 is the earlier score, for comparison (switch at the same playhead).",
-   "Say what feels off, even vaguely, and where: a moment that should hit harder, sit back, or feel different."
+   "A new score in the genre you picked: a steady plucked 'clock' (kalimba, mbira) over bass and hand drums, built and thinned with the story. It stops only at the quake and starts ticking again on 'no longer enough'. Does it fit the story and the vibe of the pictures?",
+   "Say what feels off, even vaguely, and where: too busy under the voice, too light, a moment that should hit harder or sit back."
   ],
   "locked": [
    [
@@ -21,23 +20,19 @@
    ],
    [
     "Level",
-    "The new score sits at the same loudness as the earlier one."
+    "The score sits at the same overall loudness as the earlier ones."
    ],
    [
-    "How it was made (new)",
-    "Built 2026-12-03 21:37 from the original footage, photos and voice, at 960×540 (a draft: full HD once the direction is approved), on this session's own CPU."
-   ],
-   [
-    "How it was made (earlier)",
-    "Built 2026-12-03 21:37 from the original footage, photos and voice, at 960×540 (a draft: full HD once the direction is approved), on this session's own CPU."
+    "How it was made",
+    "Built 2026-12-03 22:42 from the original footage, photos and voice, at 960×540 (a draft: full HD once the direction is approved), on this session's own CPU."
    ]
   ]
  },
  "tracks": [
   {
-   "id": "minute_r11",
-   "label": "Opening minute r11, new score",
-   "short": "new",
+   "id": "minute_r12",
+   "label": "Opening minute r12, new score",
+   "short": "r12",
    "fps": 25.0,
    "fps_str": "25/1",
    "w": 960,
@@ -46,137 +41,137 @@
    "frames": 2043,
    "video": {
     "parts": [
-     "video/minute_r11_init.mp4",
-     "video/minute_r11_000.mp4",
-     "video/minute_r11_001.mp4",
-     "video/minute_r11_002.mp4",
-     "video/minute_r11_003.mp4",
-     "video/minute_r11_004.mp4",
-     "video/minute_r11_005.mp4",
-     "video/minute_r11_006.mp4",
-     "video/minute_r11_007.mp4",
-     "video/minute_r11_008.mp4",
-     "video/minute_r11_009.mp4",
-     "video/minute_r11_010.mp4",
-     "video/minute_r11_011.mp4",
-     "video/minute_r11_012.mp4",
-     "video/minute_r11_013.mp4",
-     "video/minute_r11_014.mp4",
-     "video/minute_r11_015.mp4",
-     "video/minute_r11_016.mp4",
-     "video/minute_r11_017.mp4",
-     "video/minute_r11_018.mp4",
-     "video/minute_r11_019.mp4",
-     "video/minute_r11_020.mp4"
+     "video/minute_r12_init.mp4",
+     "video/minute_r12_000.mp4",
+     "video/minute_r12_001.mp4",
+     "video/minute_r12_002.mp4",
+     "video/minute_r12_003.mp4",
+     "video/minute_r12_004.mp4",
+     "video/minute_r12_005.mp4",
+     "video/minute_r12_006.mp4",
+     "video/minute_r12_007.mp4",
+     "video/minute_r12_008.mp4",
+     "video/minute_r12_009.mp4",
+     "video/minute_r12_010.mp4",
+     "video/minute_r12_011.mp4",
+     "video/minute_r12_012.mp4",
+     "video/minute_r12_013.mp4",
+     "video/minute_r12_014.mp4",
+     "video/minute_r12_015.mp4",
+     "video/minute_r12_016.mp4",
+     "video/minute_r12_017.mp4",
+     "video/minute_r12_018.mp4",
+     "video/minute_r12_019.mp4",
+     "video/minute_r12_020.mp4"
     ],
-    "bytes": 38058993,
+    "bytes": 38042129,
     "type": "video/mp4",
     "mse": {
-     "mime": "video/mp4; codecs=\"avc1.640020, mp4a.40.2\"",
-     "init": "video/minute_r11_init.mp4",
+     "mime": "video/mp4; codecs=\"avc1.640029, mp4a.40.2\"",
+     "init": "video/minute_r12_init.mp4",
      "segs": [
       [
-       "video/minute_r11_000.mp4",
+       "video/minute_r12_000.mp4",
        0.0,
        4.0
       ],
       [
-       "video/minute_r11_001.mp4",
+       "video/minute_r12_001.mp4",
        4.0,
        4.0
       ],
       [
-       "video/minute_r11_002.mp4",
+       "video/minute_r12_002.mp4",
        8.0,
        4.0
       ],
       [
-       "video/minute_r11_003.mp4",
+       "video/minute_r12_003.mp4",
        12.0,
        4.0
       ],
       [
-       "video/minute_r11_004.mp4",
+       "video/minute_r12_004.mp4",
        16.0,
        4.0
       ],
       [
-       "video/minute_r11_005.mp4",
+       "video/minute_r12_005.mp4",
        20.0,
        4.0
       ],
       [
-       "video/minute_r11_006.mp4",
+       "video/minute_r12_006.mp4",
        24.0,
        4.0
       ],
       [
-       "video/minute_r11_007.mp4",
+       "video/minute_r12_007.mp4",
        28.0,
        4.0
       ],
       [
-       "video/minute_r11_008.mp4",
+       "video/minute_r12_008.mp4",
        32.0,
        4.0
       ],
       [
-       "video/minute_r11_009.mp4",
+       "video/minute_r12_009.mp4",
        36.0,
        4.0
       ],
       [
-       "video/minute_r11_010.mp4",
+       "video/minute_r12_010.mp4",
        40.0,
        4.0
       ],
       [
-       "video/minute_r11_011.mp4",
+       "video/minute_r12_011.mp4",
        44.0,
        4.0
       ],
       [
-       "video/minute_r11_012.mp4",
+       "video/minute_r12_012.mp4",
        48.0,
        4.0
       ],
       [
-       "video/minute_r11_013.mp4",
+       "video/minute_r12_013.mp4",
        52.0,
        4.0
       ],
       [
-       "video/minute_r11_014.mp4",
+       "video/minute_r12_014.mp4",
        56.0,
        4.0
       ],
       [
-       "video/minute_r11_015.mp4",
+       "video/minute_r12_015.mp4",
        60.0,
        4.0
       ],
       [
-       "video/minute_r11_016.mp4",
+       "video/minute_r12_016.mp4",
        64.0,
        4.0
       ],
       [
-       "video/minute_r11_017.mp4",
+       "video/minute_r12_017.mp4",
        68.0,
        4.0
       ],
       [
-       "video/minute_r11_018.mp4",
+       "video/minute_r12_018.mp4",
        72.0,
        4.0
       ],
       [
-       "video/minute_r11_019.mp4",
+       "video/minute_r12_019.mp4",
        76.0,
        4.0
       ],
       [
-       "video/minute_r11_020.mp4",
+       "video/minute_r12_020.mp4",
        80.0,
        1.72
       ]
@@ -184,7 +179,7 @@
     }
    },
    "thumbs": {
-    "src": "thumbs/minute_r11.jpg",
+    "src": "thumbs/minute_r12.jpg",
     "everyFrames": 25,
     "every": 1.0,
     "tw": 160,
@@ -192,179 +187,11 @@
     "cols": 20,
     "count": 82
    },
-   "peaks": "peaks/minute_r11.json",
-   "hi": "peaks/minute_r11_hi.json",
+   "peaks": "peaks/minute_r12.json",
+   "hi": "peaks/minute_r12_hi.json",
    "hiRate": 1000,
    "master": {
-    "path": ".cache/minute_r11_draft/minute_r11_draft.mp4",
-    "w": 960,
-    "h": 540,
-    "frames": 2043
-   }
-  },
-  {
-   "id": "minute_r9_score",
-   "label": "Opening minute, earlier score (round 9)",
-   "short": "earlier",
-   "fps": 25.0,
-   "fps_str": "25/1",
-   "w": 960,
-   "h": 540,
-   "duration": 81.72,
-   "frames": 2043,
-   "video": {
-    "parts": [
-     "video/minute_r9_score_init.mp4",
-     "video/minute_r9_score_000.mp4",
-     "video/minute_r9_score_001.mp4",
-     "video/minute_r9_score_002.mp4",
-     "video/minute_r9_score_003.mp4",
-     "video/minute_r9_score_004.mp4",
-     "video/minute_r9_score_005.mp4",
-     "video/minute_r9_score_006.mp4",
-     "video/minute_r9_score_007.mp4",
-     "video/minute_r9_score_008.mp4",
-     "video/minute_r9_score_009.mp4",
-     "video/minute_r9_score_010.mp4",
-     "video/minute_r9_score_011.mp4",
-     "video/minute_r9_score_012.mp4",
-     "video/minute_r9_score_013.mp4",
-     "video/minute_r9_score_014.mp4",
-     "video/minute_r9_score_015.mp4",
-     "video/minute_r9_score_016.mp4",
-     "video/minute_r9_score_017.mp4",
-     "video/minute_r9_score_018.mp4",
-     "video/minute_r9_score_019.mp4",
-     "video/minute_r9_score_020.mp4"
-    ],
-    "bytes": 38060953,
-    "type": "video/mp4",
-    "mse": {
-     "mime": "video/mp4; codecs=\"avc1.640020, mp4a.40.2\"",
-     "init": "video/minute_r9_score_init.mp4",
-     "segs": [
-      [
-       "video/minute_r9_score_000.mp4",
-       0.0,
-       4.0
-      ],
-      [
-       "video/minute_r9_score_001.mp4",
-       4.0,
-       4.0
-      ],
-      [
-       "video/minute_r9_score_002.mp4",
-       8.0,
-       4.0
-      ],
-      [
-       "video/minute_r9_score_003.mp4",
-       12.0,
-       4.0
-      ],
-      [
-       "video/minute_r9_score_004.mp4",
-       16.0,
-       4.0
-      ],
-      [
-       "video/minute_r9_score_005.mp4",
-       20.0,
-       4.0
-      ],
-      [
-       "video/minute_r9_score_006.mp4",
-       24.0,
-       4.0
-      ],
-      [
-       "video/minute_r9_score_007.mp4",
-       28.0,
-       4.0
-      ],
-      [
-       "video/minute_r9_score_008.mp4",
-       32.0,
-       4.0
-      ],
-      [
-       "video/minute_r9_score_009.mp4",
-       36.0,
-       4.0
-      ],
-      [
-       "video/minute_r9_score_010.mp4",
-       40.0,
-       4.0
-      ],
-      [
-       "video/minute_r9_score_011.mp4",
-       44.0,
-       4.0
-      ],
-      [
-       "video/minute_r9_score_012.mp4",
-       48.0,
-       4.0
-      ],
-      [
-       "video/minute_r9_score_013.mp4",
-       52.0,
-       4.0
-      ],
-      [
-       "video/minute_r9_score_014.mp4",
-       56.0,
-       4.0
-      ],
-      [
-       "video/minute_r9_score_015.mp4",
-       60.0,
-       4.0
-      ],
-      [
-       "video/minute_r9_score_016.mp4",
-       64.0,
-       4.0
-      ],
-      [
-       "video/minute_r9_score_017.mp4",
-       68.0,
-       4.0
-      ],
-      [
-       "video/minute_r9_score_018.mp4",
-       72.0,
-       4.0
-      ],
-      [
-       "video/minute_r9_score_019.mp4",
-       76.0,
-       4.0
-      ],
-      [
-       "video/minute_r9_score_020.mp4",
-       80.0,
-       1.72
-      ]
-     ]
-    }
-   },
-   "thumbs": {
-    "src": "thumbs/minute_r9_score.jpg",
-    "everyFrames": 25,
-    "every": 1.0,
-    "tw": 160,
-    "th": 90,
-    "cols": 20,
-    "count": 82
-   },
-   "peaks": "peaks/minute_r9_score.json",
-   "hi": "peaks/minute_r9_score_hi.json",
-   "hiRate": 1000,
-   "master": {
-    "path": ".cache/minute_r9a_draft/minute_r9a_draft.mp4",
+    "path": ".cache/minute_r12_draft/minute_r12_draft.mp4",
     "w": 960,
     "h": 540,
     "frames": 2043
