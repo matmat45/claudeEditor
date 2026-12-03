@@ -71,12 +71,12 @@
   },
   "video": {
    "url": "https://claude.ai/artifact/GMdftcNEwT1hqabwQDzHHv",
-   "rounds": 5
+   "rounds": 6
   }
  },
  "status": {
-  "stage": "picture + score: round 5 notes read and answered with a plan (2026-12-03); next: stills for the new map look, then r8",
-  "next": "Build r8 from the round 5 notes (rounds/video/notes_r5.json, replies on the desk give the plan): 1) two brighter relief-map looks of Africa as stills, blind A/B on the desk; 2) the alert as a phone notification (no fades) that hands off to the map pull-back; 3) a real picture of Abdellah Nassif with name and role (licence first; ask the user if only press/TV frames exist); 4) the 12 regional relief platforms placed on the Morocco map (research their locations); 5) a re-scored cue in a modern palette (felt/processed piano, textured strings, pulse, sound design). Before building: python -m editor improve --for <task>, skill borrow for the map animation.",
+  "stage": "picture: round 6 stills on the video desk (map look A/B, the alert drawn by light, Nassif), waiting for the user's picks and notes",
+  "next": "Read round 6 (skill video-review-round): the blind map pick (key rounds/video/round6_key.json), notes on the alert idea and Nassif. Then r8 in motion: the alert move into the Africa pull-back in the picked look; the Morocco map in the same look for the 12 platforms (their sites are unpublished except Ameur, Salé: one light per region, not invented points); Nassif with depth and a type build; a new score with a modern palette. Tell the user the voice says 'والي' while he is a governor (عامل). Builds need Drive and Colab sign-ins in a fresh cloud session.",
   "updated": "2026-12-03"
  },
  "archive": {

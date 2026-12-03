@@ -735,7 +735,7 @@
   "name": "Night map graded to the film",
   "kind": "recipe",
   "domain": "picture",
-  "status": "trial",
+  "status": "retired",
   "channels": [],
   "what": "NASA Black Marble night lights graded to the film: graphite, slightly cool land; warm sodium lights; a thin warm country outline drawn in code; one slow pull-back (push_track: the frame centre travels) carrying several text beats, instead of cuts or a fast zoom",
   "where": "editor/nightmap.py; spec plate with push + push_track (projects/ma-indar/picture/minute_r7.json → night, night_end)",
@@ -746,6 +746,11 @@
     "project": "ma-indar",
     "round": "video round 3 (2026-12-02)",
     "result": "the first version was 'frantic, not seamless, the aesthetics of the map does not feel right'; regraded and slowed in r6; no complaint in round 4; verdict pending"
+   },
+   {
+    "project": "ma-indar",
+    "round": "video round 5 (2026-12-03)",
+    "result": "retired: 'the map feels wrong, its too dark and not clear. and does not communicate the idea'; replaced by recipe.relief-globe"
    }
   ],
   "used_in": [
@@ -892,5 +897,36 @@
    }
   ],
   "where": "library/skills/skill-creator/"
+ },
+ {
+  "id": "recipe.relief-globe",
+  "name": "Relief map on a globe, one country lifted",
+  "kind": "recipe",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "what": "Real terrain (Natural Earth 10m cross-blended hypsometric tints or natural colours, with shaded relief) on an orthographic globe, so the camera's pull-back is a true change of radius; a three-level hierarchy (the country lit and lifted with a soft cast shadow and a warm edge, its continent a step back, the rest of the world further back); hairline borders; our own deep ocean; signal rings as true small circles on the sphere from a point",
+  "where": "editor/reliefmap.py (styles 'atlas' and 'natural'); stills: projects/ma-indar/picture/stills_r8.py",
+  "licence": "Natural Earth rasters and borders: public domain",
+  "credit": "Natural Earth",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "video round 6 (2026-12-03)",
+    "result": "stills on the desk, blind A/B of the two styles; verdict pending"
+   }
+  ],
+  "used_in": [
+   {
+    "project": "ma-indar",
+    "channel": "tarik-dante",
+    "date": "2026-12-03",
+    "how": "Africa with Morocco lit and the signal mid-way; the alert drawn by light over the Morocco map"
+   }
+  ],
+  "function": "place and scale made readable: which country, against what",
+  "when": "a country- or continent-scale point the narration makes (first in Africa; where the platforms are)",
+  "avoid": "a second map language in the same video (bible: one map language per video); fast zooms; dark grades that hide the land",
+  "knobs": "style, centre, radius (the camera), focus country, continent, ring progress, step-back levels"
  }
 ]

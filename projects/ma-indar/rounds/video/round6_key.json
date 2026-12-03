@@ -1,0 +1,7 @@
+{
+ "map_look": {
+  "1": "natural (NE1_HR_LC_SR_W_DR, reliefmap style 'natural')",
+  "2": "atlas (HYP_HR_SR_OB_DR, reliefmap style 'atlas')",
+  "note": "the alert frames (a1-a3) use the atlas look; shown after the blind test"
+ }
+}

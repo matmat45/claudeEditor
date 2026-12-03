@@ -384,9 +384,10 @@ Drive (≈5 TB) is the store; the machine holds only what the current step needs
 - **Measured (Ma-Indar picture v1, 4 cores here)**: 81.7 s at 0.5 scale (960×540) in 158–185 s; at 2/3 scale
   (1280×720) in 234 s; a single still in ~15 s (each still re-bundles). Remotion-only cuts stay
   here; anything with a per-frame finish or footage goes to Colab (above).
-- **Picture kit** (`python -m editor kit <p>`): Arabic fonts (Noto Kufi/Naskh Arabic, IBM Plex Sans Arabic, Aref Ruqaa;
-  SIL OFL) from github.com/google/fonts, Natural Earth borders (public domain; point-of-view edition per channel), seeded
-  textures, the cut's assets from Drive. Wikimedia downloads fail from cloud sessions (lesson 35).
+- **Picture kit** (`python -m editor kit <p>`): Arabic fonts (Alexandria, Noto Kufi/Naskh Arabic, IBM Plex Sans
+  Arabic, Aref Ruqaa; SIL OFL) from github.com/google/fonts, Natural Earth borders (public domain; point-of-view edition
+  per channel) and 10m relief rasters (naciscdn.org, ~1 GB unpacked), seeded textures, the cut's assets from Drive (or
+  their public `fetch_url`). NASA's eoimages host reset every download from a cloud session (2026-12-03). Wikimedia downloads fail from cloud sessions (lesson 35).
 
 ## Costs measured
 Voice (4 cores, 10.5 min take): analyze 2 s · align 2.5 min · prepare 10 s · render ~20 s · chain ~15 s · audio round

@@ -1,0 +1,70 @@
+{
+ "desk_title": "Ma-Indar Video Desk",
+ "round": {
+  "title": "Round 6: stills for the new direction (maps, the alert, Nassif)",
+  "asks": [
+   "Blind test first (Blind test tab): which map look is the film's map? It will be the look of every map in the video, the 12 platforms included.",
+   "The alert, in three still moments of one move: its outline is drawn by light over Morocco, it holds, then it tips back onto Rabat and turns into the signal that spreads over Africa. No phone, no alert beep. Does the idea feel right before I animate it?",
+   "Nassif: does this introduction feel premium and effortless? And check the spots from the previous notes."
+  ],
+  "locked": [
+   [
+    "Stills",
+    "A slow push on purpose: the motion comes once you choose a direction."
+   ],
+   [
+    "Name",
+    "On screen: عبد الله ناصف, director of natural risk management at the Interior Ministry, as the news reports write it (the r7 card said نصيف and والي)."
+   ],
+   [
+    "Not yet",
+    "The 12 platforms map (it follows the look you pick) and the new score."
+   ]
+  ]
+ },
+ "tracks": [
+  {
+   "id": "stills_r8",
+   "label": "Round 6 stills (maps A/B, the alert, Nassif)",
+   "short": "st8",
+   "video": ".cache/stills_r8/stills_r8.mp4",
+   "height": 1080,
+   "crf": 20
+  }
+ ],
+ "shots": "rounds/video/shots_stills_r8.json",
+ "scenes": [
+  {
+   "n": 1,
+   "name": "Map look",
+   "t": 0
+  },
+  {
+   "n": 2,
+   "name": "The alert",
+   "t": 12
+  },
+  {
+   "n": 3,
+   "name": "Who said it",
+   "t": 24
+  }
+ ],
+ "tests": [
+  {
+   "id": "map_look",
+   "question": "Which map is the film's map?",
+   "hint": "Same frame, two looks. Pick the one that feels premium and clear on your phone.",
+   "options": [
+    {
+     "label": "1",
+     "video": ".cache/stills_r8/clip_map1.mp4"
+    },
+    {
+     "label": "2",
+     "video": ".cache/stills_r8/clip_map2.mp4"
+    }
+   ]
+  }
+ ]
+}

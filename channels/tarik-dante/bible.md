@@ -30,8 +30,12 @@ provisional until a Tarik Dante video confirms it.
    - maps: REJECTED in r7 (desk round 5), the graded night maps: "too dark and not clear. and does not communicate the
      idea". A map must make its sentence's point visible (Africa: Morocco first; the 12 platforms: where they are).
      Next try: a brighter relief map, shown as stills in a blind A/B first;
+   - **one map language per video** (2026-12-03: "we dont want a Frankenstein map, it should respect same aesthetic as
+     the one showed in beginning"): every map in a video shares the first map's look (terrain, palette, lines, type,
+     markers); a map that has to show more (places, routes) adds to that look, never switches it;
    - an element that only fades in and out reads as lazy (r7: "it just have this fading transitions"): give it an
-     entrance that belongs to it (the alert arrives like a phone notification);
+     entrance that belongs to it. Not a phone notification sliding in: "on an horizontal video [it] does not feel
+     right" (2026-12-03). The frame is 16:9, so device metaphors do not fit;
    - when the narrator quotes someone, show who (r7: "a viewer would likely want to see [who] said the quote"): a real
      picture with name and role, never the name alone over b-roll;
    - big camera moves get time: one 8.6 s pull-back instead of a 2.9 s zoom;
@@ -50,11 +54,12 @@ provisional until a Tarik Dante video confirms it.
    - **Scores are composed in code to the picture** (round 4, the user: "you try composing yourself with code ...
      without ai generation music for now ... a premium way must exist"). Stock tracks are retired: "it does not offer
      freedom for a true contextual premium experience. it feels off and abrubt".
-   - **Not classic** (confirmed twice: audio r12 "other than this orchestra stuff, it feels too classic for me"; video
-     r7 "the score does feel a bit too classic for this ... in this case it feels just a bit off"). Strings and grand
-     piano, even small and close, read as classic here. Use a modern palette: felt or processed piano, textured and
-     granular strings, pulses, sound design from recorded sources. Not a ban on classical colours forever ("I dont
-     mean i will never use classic scores"), but the default for this channel's tense, contemporary topics.
+   - **The palette serves the overall quality, chosen per topic and scene, not by genre** (2026-12-03: "i dont mean i
+     will never use classic stuff ... the idea is the overall quality"). Strings and grand piano felt "too classic ... a
+     bit off" twice here (audio r12, video r7) → a modern palette for Ma-Indar: felt or processed piano, textured
+     strings, pulses, sound design from recordings. A classical colour where a scene calls for it, the brief says why.
+   - **No sound that announces itself unless the script does** (2026-12-03): no alert tone the narration never
+     introduces ("distracting", "annoy the viewer"); designed sound under the moment, ducked, carries it.
 5. **Structure**: from the script (the user writes it with a listener map).
 6. **References**: set 1 (7 videos, 2026-12-01): Long Haul, Johnny Harris ×3, Moon, Sam Ellis, Hoog (`references/picture/`).
 7. **Don'ts**: counting numbers, title slides and typed quotes ("PowerPoint", video r4); animating a number the narrator
@@ -62,7 +67,10 @@ provisional until a Tarik Dante video confirms it.
    fast zooms over a tinted satellite map (r3: "frantic, not seamless"); a kicker or date touching a title (r3); stock
    music tracks (r4); a silence before an impact with nothing carrying it (r4: "the sudden silence feels weird and
    frantic"); anything that looks templated; a UI sans as the Arabic display face (r2: "the font of arabic feels cheap, its just default"); generated images for textures or light effects, and stock overlay packs for effects code can do (r3); the brown wooden desk and other stock-doc clichés (photo-print-on-desk, polaroids, generic dust-and-scratches, cork boards with string) (r3); flat layers on a flat matte with no surface or light (r2); the v1 look (code-drawn screenshots on a desk, flat vector maps, big plain numbers, a TV drawn in CSS) — amateurish; music synthesised from scratch; music that stops abruptly.
-8. **Evidence log**: 2026-12-01 channel named by the user; bible started from the studio defaults; Ma-Indar is its first video.
+## History
+Records, not instructions.
+
+**Evidence log**: 2026-12-01 channel named by the user; bible started from the studio defaults; Ma-Indar is its first video.
    2026-12-01 picture r2 stills: "feel cheap" (type, texture, flat images); 3D parked (lesson 40).
    2026-12-01 picture r3 stills: "close, but not quite": Alexandria, effects in code, no generated textures (lesson 41).
    2026-12-01 r4 test (15 s, desk round 2): too short to judge the flow → build the whole minute.
@@ -71,7 +79,8 @@ provisional until a Tarik Dante video confirms it.
    2026-12-02 r6 (desk round 4): counters, slide text and typed quotes are "PowerPoint"; stock music "off and abrupt";
    the dead air before the quake (lesson 44). The music route: composed in code.
    2026-12-02 r7 (desk round 5): no PowerPoint; an original score in code (strings and piano).
-   2026-12-03 r7 notes: score "too classic" (second time → rule); night maps "too dark and not clear"; the alert's
+   2026-12-03 r7 notes: score "too classic" (second time; the user: overall quality, not a genre ban); night maps "too dark and not clear"; the alert's
    fades lazy; show who is quoted; place the 12 platforms on the map. Kept (not criticised): the footage, the finish,
    the type, the remastered alert's words, the pacing of the minute.
    2026-12-02 audit: this bible had fallen two rounds behind the project; `python -m editor selftest` now flags that.
+   2026-12-03 r8 stills (desk round 6): two relief-map looks (blind), the alert drawn by light, Nassif shown.

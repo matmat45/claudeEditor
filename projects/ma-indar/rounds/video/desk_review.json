@@ -2,1122 +2,163 @@
  "project": "ما-إنذار",
  "projectLatin": "Ma-Indar",
  "round": {
-  "id": "r5",
-  "n": 5,
-  "title": "Round 5: an original score composed in code, and no PowerPoint",
+  "id": "r6",
+  "n": 6,
+  "title": "Round 6: stills for the new direction (maps, the alert, Nassif)",
   "asks": [
-   "Listen with headphones, then on your phone: does the score feel composed for this picture, premium, and does it carry the pacing?",
-   "Mark any moment where the music sounds fake, too much, too little, or wrong for the feeling (and say what you'd want instead).",
-   "Check the spots from the previous notes: no counting numbers or slide text left, the moment before the earthquake (a build into an impact, no dead silence), the alert and the map."
+   "Blind test first (Blind test tab): which map look is the film's map? It will be the look of every map in the video, the 12 platforms included.",
+   "The alert, in three still moments of one move: its outline is drawn by light over Morocco, it holds, then it tips back onto Rabat and turns into the signal that spreads over Africa. No phone, no alert beep. Does the idea feel right before I animate it?",
+   "Nassif: does this introduction feel premium and effortless? And check the spots from the previous notes."
   ],
   "locked": [
    [
-    "Voice",
-    "v9, unchanged."
+    "Stills",
+    "A slow push on purpose: the motion comes once you choose a direction."
    ],
    [
-    "Range",
-    "0:00 to 1:21.7."
+    "Name",
+    "On screen: عبد الله ناصف, director of natural risk management at the Interior Ministry, as the news reports write it (the r7 card said نصيف and والي)."
    ],
    [
-    "Draft",
-    "960x540 picture on purpose."
-   ],
-   [
-    "Score",
-    "Composed in code, no AI: recorded strings (VSCO 2 CE) and a concert grand (Salamander), one motif, tempo map on the cuts."
+    "Not yet",
+    "The 12 platforms map (it follows the look you pick) and the new score."
    ]
   ]
  },
  "tracks": [
   {
-   "id": "minute_r7",
-   "label": "Opening minute r7 (original score)",
-   "short": "r7",
+   "id": "stills_r8",
+   "label": "Round 6 stills (maps A/B, the alert, Nassif)",
+   "short": "st8",
    "fps": 25.0,
    "fps_str": "25/1",
-   "w": 960,
-   "h": 540,
-   "duration": 81.72,
-   "frames": 2043,
+   "w": 1920,
+   "h": 1080,
+   "duration": 30.0,
+   "frames": 750,
    "video": {
     "parts": [
-     "video/minute_r7.p0.mp4",
-     "video/minute_r7.p1.mp4"
+     "video/stills_r8.p0.mp4",
+     "video/stills_r8.p1.mp4"
     ],
-    "bytes": 18813912,
+    "bytes": 22067402,
     "type": "video/mp4"
    },
    "thumbs": {
-    "src": "thumbs/minute_r7.jpg",
+    "src": "thumbs/stills_r8.jpg",
     "everyFrames": 25,
     "every": 1.0,
     "tw": 160,
     "th": 90,
     "cols": 20,
-    "count": 82
+    "count": 30
    },
-   "peaks": "peaks/minute_r7.json",
-   "hi": "peaks/minute_r7_hi.json",
+   "peaks": "peaks/stills_r8.json",
+   "hi": "peaks/stills_r8_hi.json",
    "hiRate": 1000,
    "master": {
-    "path": ".cache/minute_r7_draft/minute_r7_draft.mp4",
-    "w": 960,
-    "h": 540,
-    "frames": 2043
+    "path": ".cache/stills_r8/stills_r8.mp4",
+    "w": 1920,
+    "h": 1080,
+    "frames": 750
    }
   }
  ],
  "shots": [
   {
-   "id": "s01",
+   "id": "m1",
    "n": 1,
    "t": 0,
-   "t2": 2.9,
-   "label": "Polisario mobilisation",
-   "kind": "plate",
-   "source": "",
-   "why": ""
+   "t2": 6,
+   "label": "Map look 1: Africa, Morocco lit, the signal mid-way",
+   "kind": "still",
+   "source": "Natural Earth (public domain)",
+   "why": "round 5: the night map 'too dark and not clear'"
   },
   {
-   "id": "s02",
+   "id": "m2",
    "n": 2,
-   "t": 2.9,
-   "t2": 5.55,
-   "label": "Anti-aircraft technical",
-   "kind": "plate",
-   "source": "",
-   "why": ""
+   "t": 6,
+   "t2": 12,
+   "label": "Map look 2: the same frame in the other look",
+   "kind": "still",
+   "source": "Natural Earth (public domain)",
+   "why": "round 5: blind A/B of the map language"
   },
   {
-   "id": "s03",
+   "id": "a1",
    "n": 3,
-   "t": 5.55,
-   "t2": 14.2,
-   "label": "The alert (remastered), then one slow pull-back from Morocco to Africa",
-   "kind": "plate",
-   "source": "",
-   "why": "round 3: \"frantic, not seamless, the aesthetics of the map does not feel right\" -> one 8.6 s pull-back under the alert and the title; cinematic night grade"
+   "t": 12,
+   "t2": 16,
+   "label": "Alert, moment 1: its outline traced by light over Morocco",
+   "kind": "still",
+   "source": "the official alert's words, remastered",
+   "why": "round 5: 'just fading transitions'; the user: no notification, no annoying tone"
   },
   {
-   "id": "s04",
+   "id": "a2",
    "n": 4,
-   "t": 14.2,
-   "t2": 19.5,
-   "label": "Tanks in the dust; a short breath",
-   "kind": "plate",
+   "t": 16,
+   "t2": 20,
+   "label": "Alert, moment 2: held, the words in place, the map breathing behind",
+   "kind": "still",
    "source": "",
    "why": ""
   },
   {
-   "id": "s05",
+   "id": "a3",
    "n": 5,
-   "t": 19.8,
-   "t2": 23.0,
-   "label": "Guelmim floods, 2014",
-   "kind": "plate",
+   "t": 20,
+   "t2": 24,
+   "label": "Alert, moment 3: tipping back onto Rabat, the first ring leaving it",
+   "kind": "still",
    "source": "",
-   "why": ""
+   "why": "the alert becomes the map's signal: one move into the Africa pull-back"
   },
   {
-   "id": "s06",
+   "id": "n1",
    "n": 6,
-   "t": 23.0,
-   "t2": 26.0,
-   "label": "Tata flood bus, 2024",
-   "kind": "plate",
-   "source": "",
-   "why": ""
-  },
-  {
-   "id": "s07",
-   "n": 7,
-   "t": 26.0,
-   "t2": 28.55,
-   "label": "Disaster strikes: witness phone footage",
-   "kind": "plate",
-   "source": "",
-   "why": ""
-  },
-  {
-   "id": "s08",
-   "n": 8,
-   "t": 28.55,
-   "t2": 30.5,
-   "label": "Relief comes after: Red Crescent at night",
-   "kind": "plate",
-   "source": "",
-   "why": ""
-  },
-  {
-   "id": "s09",
-   "n": 9,
-   "t": 30.5,
-   "t2": 34.5,
-   "label": "The warning stays on the TV bulletin",
-   "kind": "plate",
-   "source": "",
-   "why": ""
-  },
-  {
-   "id": "s10",
-   "n": 10,
-   "t": 34.5,
-   "t2": 37.6,
-   "label": "...never reaches the douars",
-   "kind": "plate",
-   "source": "",
-   "why": ""
-  },
-  {
-   "id": "s11",
-   "n": 11,
-   "t": 37.6,
-   "t2": 41.73,
-   "label": "Al Haouz: street CCTV",
-   "kind": "plate",
-   "source": "",
-   "why": ""
-  },
-  {
-   "id": "s12",
-   "n": 12,
-   "t": 41.73,
-   "t2": 45.57,
-   "label": "Talat N'Yaaqoub",
-   "kind": "plate",
-   "source": "",
-   "why": ""
-  },
-  {
-   "id": "s13",
-   "n": 13,
-   "t": 45.57,
-   "t2": 48.82,
-   "label": "Rescue in the rubble",
-   "kind": "plate",
-   "source": "",
-   "why": ""
-  },
-  {
-   "id": "s14",
-   "n": 14,
-   "t": 48.82,
-   "t2": 52.6,
-   "label": "The flattened village",
-   "kind": "plate",
-   "source": "",
-   "why": ""
-  },
-  {
-   "id": "s15",
-   "n": 15,
-   "t": 52.6,
-   "t2": 60.3,
-   "label": "Nassif (name only) over the dam's slowed water",
-   "kind": "plate",
-   "source": "",
-   "why": ""
-  },
-  {
-   "id": "s16",
-   "n": 16,
-   "t": 60.3,
-   "t2": 64.85,
-   "label": "Real planning begins: relief tents",
-   "kind": "plate",
-   "source": "",
-   "why": ""
-  },
-  {
-   "id": "s17",
-   "n": 17,
-   "t": 64.85,
-   "t2": 69.4,
-   "label": "Morocco at night (no counters)",
-   "kind": "plate",
-   "source": "",
-   "why": ""
-  },
-  {
-   "id": "s18",
-   "n": 18,
-   "t": 69.4,
-   "t2": 73.75,
-   "label": "Safi, December 2025: the wrecked souk",
-   "kind": "plate",
-   "source": "",
-   "why": ""
-  },
-  {
-   "id": "s19",
-   "n": 19,
-   "t": 73.75,
-   "t2": 78.3,
-   "label": "Ksar El Kebir, January 2026, from the air",
-   "kind": "plate",
-   "source": "",
-   "why": ""
-  },
-  {
-   "id": "s20",
-   "n": 20,
-   "t": 78.3,
-   "t2": 81.72,
-   "label": "The alert over Morocco: in every citizen's hand, in seconds?",
-   "kind": "plate",
-   "source": "",
-   "why": "round 3: no Ministry clips; the remastered alert over Morocco at night"
+   "t": 24,
+   "t2": 30.02,
+   "label": "Abdellah Nassif: who said it",
+   "kind": "still",
+   "source": "photo with his MAP interview, 2026-11-23",
+   "why": "round 5: 'a viewer would likely want to see [who] said the quote'"
   }
  ],
  "scenes": [
   {
    "n": 1,
-   "name": "The hook",
+   "name": "Map look",
    "t": 0
   },
   {
    "n": 2,
-   "name": "Always too late",
-   "t": 19.8
+   "name": "The alert",
+   "t": 12
   },
   {
    "n": 3,
-   "name": "Al Haouz",
-   "t": 37.6
-  },
-  {
-   "n": 4,
-   "name": "Planning",
-   "t": 52.6
-  },
-  {
-   "n": 5,
-   "name": "The missing link",
-   "t": 69.4
+   "name": "Who said it",
+   "t": 24
   }
  ],
- "words": [
-  {
-   "w": "13",
-   "t": 0.0,
-   "t2": 0.66
-  },
-  {
-   "w": "يوم",
-   "t": 0.66,
-   "t2": 0.84
-  },
-  {
-   "w": "بالضبط",
-   "t": 0.9,
-   "t2": 1.36
-  },
-  {
-   "w": "من",
-   "t": 1.62,
-   "t2": 1.74
-  },
-  {
-   "w": "مورا",
-   "t": 1.8,
-   "t2": 2.02
-  },
-  {
-   "w": "الإعلان",
-   "t": 2.04,
-   "t2": 2.42
-  },
-  {
-   "w": "ديال",
-   "t": 2.46,
-   "t2": 2.6
-  },
-  {
-   "w": "البوليساريو",
-   "t": 2.6,
-   "t2": 3.28
-  },
-  {
-   "w": "باستعدادها",
-   "t": 3.34,
-   "t2": 3.925
-  },
-  {
-   "w": "التام",
-   "t": 3.985,
-   "t2": 4.38
-  },
-  {
-   "w": "للحرب،",
-   "t": 4.465,
-   "t2": 4.865
-  },
-  {
-   "w": "المغرب",
-   "t": 5.59,
-   "t2": 6.03
-  },
-  {
-   "w": "كيعلن",
-   "t": 6.13,
-   "t2": 6.53
-  },
-  {
-   "w": "على",
-   "t": 6.57,
-   "t2": 6.71
-  },
-  {
-   "w": "إطلاق",
-   "t": 6.79,
-   "t2": 7.17
-  },
-  {
-   "w": "نظام",
-   "t": 7.25,
-   "t2": 7.59
-  },
-  {
-   "w": "طوارئ",
-   "t": 7.71,
-   "t2": 8.235
-  },
-  {
-   "w": "سميتو",
-   "t": 8.455,
-   "t2": 8.795
-  },
-  {
-   "w": "\"ما",
-   "t": 8.995,
-   "t2": 9.095
-  },
-  {
-   "w": "إنذار\".",
-   "t": 9.295,
-   "t2": 9.675
-  },
-  {
-   "w": "نظام",
-   "t": 10.64,
-   "t2": 10.98
-  },
-  {
-   "w": "من",
-   "t": 11.06,
-   "t2": 11.18
-  },
-  {
-   "w": "الأوائل",
-   "t": 11.2,
-   "t2": 11.82
-  },
-  {
-   "w": "من",
-   "t": 11.86,
-   "t2": 11.96
-  },
-  {
-   "w": "نوعه",
-   "t": 11.98,
-   "t2": 12.2
-  },
-  {
-   "w": "في",
-   "t": 12.24,
-   "t2": 12.3
-  },
-  {
-   "w": "إفريقيا",
-   "t": 12.34,
-   "t2": 12.705
-  },
-  {
-   "w": "كاملة.",
-   "t": 12.765,
-   "t2": 13.065
-  },
-  {
-   "w": "واش",
-   "t": 14.225,
-   "t2": 14.365
-  },
-  {
-   "w": "صدفة،",
-   "t": 14.405,
-   "t2": 14.665
-  },
-  {
-   "w": "ولا",
-   "t": 15.355,
-   "t2": 15.475
-  },
-  {
-   "w": "شي",
-   "t": 15.535,
-   "t2": 15.615
-  },
-  {
-   "w": "حاجة",
-   "t": 15.695,
-   "t2": 15.855
-  },
-  {
-   "w": "مخبيينها",
-   "t": 15.915,
-   "t2": 16.495
-  },
-  {
-   "w": "علينا؟",
-   "t": 16.515,
-   "t2": 16.815
-  },
-  {
-   "w": "المغرب",
-   "t": 20.32,
-   "t2": 20.72
-  },
-  {
-   "w": "كان",
-   "t": 20.76,
-   "t2": 20.92
-  },
-  {
-   "w": "ديما",
-   "t": 20.96,
-   "t2": 21.16
-  },
-  {
-   "w": "بطيء",
-   "t": 21.2,
-   "t2": 21.54
-  },
-  {
-   "w": "فالاستجابة",
-   "t": 21.56,
-   "t2": 22.12
-  },
-  {
-   "w": "للكوارث.",
-   "t": 22.12,
-   "t2": 22.7
-  },
-  {
-   "w": "لعقود،",
-   "t": 22.98,
-   "t2": 23.5
-  },
-  {
-   "w": "التعامل",
-   "t": 23.705,
-   "t2": 24.185
-  },
-  {
-   "w": "عندنا",
-   "t": 24.225,
-   "t2": 24.425
-  },
-  {
-   "w": "كان",
-   "t": 24.525,
-   "t2": 24.645
-  },
-  {
-   "w": "مبني",
-   "t": 24.685,
-   "t2": 24.905
-  },
-  {
-   "w": "غير",
-   "t": 24.985,
-   "t2": 25.125
-  },
-  {
-   "w": "على",
-   "t": 25.165,
-   "t2": 25.325
-  },
-  {
-   "w": "رد",
-   "t": 25.385,
-   "t2": 25.505
-  },
-  {
-   "w": "الفعل.",
-   "t": 25.625,
-   "t2": 25.945
-  },
-  {
-   "w": "الكارثة",
-   "t": 26.305,
-   "t2": 26.685
-  },
-  {
-   "w": "كتوقع،",
-   "t": 26.725,
-   "t2": 27.145
-  },
-  {
-   "w": "الناس",
-   "t": 27.485,
-   "t2": 27.705
-  },
-  {
-   "w": "كيتفاجؤو،",
-   "t": 27.745,
-   "t2": 28.23
-  },
-  {
-   "w": "وعاد",
-   "t": 28.57,
-   "t2": 28.85
-  },
-  {
-   "w": "كتجي",
-   "t": 28.91,
-   "t2": 29.13
-  },
-  {
-   "w": "الإغاثة",
-   "t": 29.15,
-   "t2": 29.55
-  },
-  {
-   "w": "من",
-   "t": 29.59,
-   "t2": 29.67
-  },
-  {
-   "w": "موراها.",
-   "t": 29.73,
-   "t2": 30.05
-  },
-  {
-   "w": "وحتى",
-   "t": 30.59,
-   "t2": 30.79
-  },
-  {
-   "w": "ملي",
-   "t": 30.83,
-   "t2": 30.95
-  },
-  {
-   "w": "كانت",
-   "t": 30.99,
-   "t2": 31.15
-  },
-  {
-   "w": "الأرصاد",
-   "t": 31.19,
-   "t2": 31.59
-  },
-  {
-   "w": "كتحذر،",
-   "t": 31.65,
-   "t2": 32.135
-  },
-  {
-   "w": "المعلومة",
-   "t": 32.435,
-   "t2": 32.835
-  },
-  {
-   "w": "كتبقى",
-   "t": 32.895,
-   "t2": 33.195
-  },
-  {
-   "w": "فالنشرة",
-   "t": 33.235,
-   "t2": 33.675
-  },
-  {
-   "w": "التلفزية",
-   "t": 33.695,
-   "t2": 34.255
-  },
-  {
-   "w": "ما",
-   "t": 34.555,
-   "t2": 34.635
-  },
-  {
-   "w": "كتوصلش",
-   "t": 34.675,
-   "t2": 35.175
-  },
-  {
-   "w": "للي",
-   "t": 35.215,
-   "t2": 35.315
-  },
-  {
-   "w": "فالطريق",
-   "t": 35.335,
-   "t2": 35.755
-  },
-  {
-   "w": "ولا",
-   "t": 35.795,
-   "t2": 35.935
-  },
-  {
-   "w": "فالدواوير.",
-   "t": 35.955,
-   "t2": 36.435
-  },
-  {
-   "w": "حتى",
-   "t": 38.02,
-   "t2": 38.085
-  },
-  {
-   "w": "جا",
-   "t": 38.085,
-   "t2": 38.125
-  },
-  {
-   "w": "زلزال",
-   "t": 38.16,
-   "t2": 38.545
-  },
-  {
-   "w": "الحوز",
-   "t": 38.565,
-   "t2": 38.965
-  },
-  {
-   "w": "فشتنبر",
-   "t": 39.025,
-   "t2": 39.565
-  },
-  {
-   "w": "2023.",
-   "t": 39.565,
-   "t2": 41.725
-  },
-  {
-   "w": "ديك",
-   "t": 41.725,
-   "t2": 41.885
-  },
-  {
-   "w": "الفاجعة",
-   "t": 41.945,
-   "t2": 42.485
-  },
-  {
-   "w": "اللي",
-   "t": 42.505,
-   "t2": 42.645
-  },
-  {
-   "w": "دّات",
-   "t": 42.765,
-   "t2": 42.945
-  },
-  {
-   "w": "2960",
-   "t": 42.945,
-   "t2": 44.445
-  },
-  {
-   "w": "شهيد",
-   "t": 44.445,
-   "t2": 44.83
-  },
-  {
-   "w": "كانت",
-   "t": 45.57,
-   "t2": 45.75
-  },
-  {
-   "w": "هي",
-   "t": 45.81,
-   "t2": 45.91
-  },
-  {
-   "w": "الصفعة",
-   "t": 45.93,
-   "t2": 46.29
-  },
-  {
-   "w": "اللي",
-   "t": 46.31,
-   "t2": 46.41
-  },
-  {
-   "w": "فيّقات",
-   "t": 46.45,
-   "t2": 46.79
-  },
-  {
-   "w": "الدولة",
-   "t": 46.85,
-   "t2": 47.13
-  },
-  {
-   "w": "على",
-   "t": 47.17,
-   "t2": 47.29
-  },
-  {
-   "w": "واقع",
-   "t": 47.35,
-   "t2": 47.63
-  },
-  {
-   "w": "مر:",
-   "t": 47.69,
-   "t2": 47.87
-  },
-  {
-   "w": "تدبير",
-   "t": 48.82,
-   "t2": 49.16
-  },
-  {
-   "w": "الأزمة",
-   "t": 49.18,
-   "t2": 49.52
-  },
-  {
-   "w": "من",
-   "t": 49.56,
-   "t2": 49.66
-  },
-  {
-   "w": "مورا",
-   "t": 49.7,
-   "t2": 49.88
-  },
-  {
-   "w": "ما",
-   "t": 49.9,
-   "t2": 49.96
-  },
-  {
-   "w": "توقع",
-   "t": 50.0,
-   "t2": 50.26
-  },
-  {
-   "w": "ما",
-   "t": 50.8,
-   "t2": 50.86
-  },
-  {
-   "w": "بقاش",
-   "t": 50.9,
-   "t2": 51.16
-  },
-  {
-   "w": "كافي.",
-   "t": 51.2,
-   "t2": 51.46
-  },
-  {
-   "w": "وكيف",
-   "t": 52.83,
-   "t2": 53.05
-  },
-  {
-   "w": "قال",
-   "t": 53.11,
-   "t2": 53.29
-  },
-  {
-   "w": "والي",
-   "t": 53.35,
-   "t2": 53.55
-  },
-  {
-   "w": "مديرية",
-   "t": 53.61,
-   "t2": 53.95
-  },
-  {
-   "w": "تدبير",
-   "t": 54.05,
-   "t2": 54.315
-  },
-  {
-   "w": "المخاطر",
-   "t": 54.335,
-   "t2": 54.775
-  },
-  {
-   "w": "الطبيعية",
-   "t": 54.795,
-   "t2": 55.235
-  },
-  {
-   "w": "عبد",
-   "t": 55.295,
-   "t2": 55.415
-  },
-  {
-   "w": "الله",
-   "t": 55.455,
-   "t2": 55.575
-  },
-  {
-   "w": "نصيف،",
-   "t": 55.615,
-   "t2": 55.955
-  },
-  {
-   "w": "المغرب",
-   "t": 56.48,
-   "t2": 56.88
-  },
-  {
-   "w": "خاصو",
-   "t": 56.92,
-   "t2": 57.18
-  },
-  {
-   "w": "ينتاقل",
-   "t": 57.22,
-   "t2": 57.56
-  },
-  {
-   "w": "لتدبير",
-   "t": 57.62,
-   "t2": 57.985
-  },
-  {
-   "w": "المخاطر",
-   "t": 58.025,
-   "t2": 58.505
-  },
-  {
-   "w": "قبل",
-   "t": 58.665,
-   "t2": 58.865
-  },
-  {
-   "w": "ما",
-   "t": 58.925,
-   "t2": 58.985
-  },
-  {
-   "w": "توقع.",
-   "t": 59.025,
-   "t2": 59.365
-  },
-  {
-   "w": "من",
-   "t": 60.34,
-   "t2": 60.44
-  },
-  {
-   "w": "ديك",
-   "t": 60.46,
-   "t2": 60.56
-  },
-  {
-   "w": "اللحظة",
-   "t": 60.6,
-   "t2": 60.92
-  },
-  {
-   "w": "بدا",
-   "t": 61.2,
-   "t2": 61.34
-  },
-  {
-   "w": "التخطيط",
-   "t": 61.36,
-   "t2": 61.7
-  },
-  {
-   "w": "الحقيقي.",
-   "t": 61.72,
-   "t2": 62.185
-  },
-  {
-   "w": "فماي",
-   "t": 62.705,
-   "t2": 62.965
-  },
-  {
-   "w": "2025،",
-   "t": 62.965,
-   "t2": 63.985
-  },
-  {
-   "w": "تطلق",
-   "t": 63.985,
-   "t2": 64.185
-  },
-  {
-   "w": "البرنامج",
-   "t": 64.225,
-   "t2": 64.685
-  },
-  {
-   "w": "الملكي",
-   "t": 64.73,
-   "t2": 65.11
-  },
-  {
-   "w": "ديال",
-   "t": 65.15,
-   "t2": 65.33
-  },
-  {
-   "w": "7.6",
-   "t": 65.33,
-   "t2": 66.17
-  },
-  {
-   "w": "مليار",
-   "t": 66.17,
-   "t2": 66.47
-  },
-  {
-   "w": "درهم",
-   "t": 66.51,
-   "t2": 66.75
-  },
-  {
-   "w": "ل",
-   "t": 67.175,
-   "t2": 67.195
-  },
-  {
-   "w": "12",
-   "t": 67.195,
-   "t2": 67.755
-  },
-  {
-   "w": "منصة",
-   "t": 67.755,
-   "t2": 68.015
-  },
-  {
-   "w": "إغاثة",
-   "t": 68.175,
-   "t2": 68.475
-  },
-  {
-   "w": "جهوية.",
-   "t": 68.535,
-   "t2": 68.975
-  },
-  {
-   "w": "ومن",
-   "t": 69.58,
-   "t2": 69.82
-  },
-  {
-   "w": "موراها",
-   "t": 69.84,
-   "t2": 70.18
-  },
-  {
-   "w": "مباشرة،",
-   "t": 70.22,
-   "t2": 70.76
-  },
-  {
-   "w": "فيضانات",
-   "t": 70.98,
-   "t2": 71.5
-  },
-  {
-   "w": "آسفي",
-   "t": 71.66,
-   "t2": 71.965
-  },
-  {
-   "w": "فدجنبر",
-   "t": 72.06,
-   "t2": 72.545
-  },
-  {
-   "w": "2025",
-   "t": 72.545,
-   "t2": 73.585
-  },
-  {
-   "w": "والقصر",
-   "t": 73.685,
-   "t2": 74.065
-  },
-  {
-   "w": "الكبير",
-   "t": 74.105,
-   "t2": 74.445
-  },
-  {
-   "w": "فبداية",
-   "t": 74.465,
-   "t2": 74.905
-  },
-  {
-   "w": "2026",
-   "t": 74.905,
-   "t2": 76.03
-  },
-  {
-   "w": "عرّات",
-   "t": 76.03,
-   "t2": 76.43
-  },
-  {
-   "w": "آخر",
-   "t": 76.57,
-   "t2": 76.87
-  },
-  {
-   "w": "حلقة",
-   "t": 76.93,
-   "t2": 77.17
-  },
-  {
-   "w": "ناقصة:",
-   "t": 77.23,
-   "t2": 77.49
-  },
-  {
-   "w": "كيفاش",
-   "t": 78.32,
-   "t2": 78.6
-  },
-  {
-   "w": "توصل",
-   "t": 78.62,
-   "t2": 78.88
-  },
-  {
-   "w": "الإنذار",
-   "t": 78.88,
-   "t2": 79.26
-  },
-  {
-   "w": "ليد",
-   "t": 79.32,
-   "t2": 79.54
-  },
-  {
-   "w": "كل",
-   "t": 79.64,
-   "t2": 79.78
-  },
-  {
-   "w": "مواطن",
-   "t": 79.9,
-   "t2": 80.24
-  },
-  {
-   "w": "فثواني؟",
-   "t": 80.3,
-   "t2": 80.78
+ "words": [],
+ "tests": [
+  {
+   "id": "map_look",
+   "question": "Which map is the film's map?",
+   "hint": "Same frame, two looks. Pick the one that feels premium and clear on your phone.",
+   "options": [
+    {
+     "label": "1",
+     "src": "tests/map_look_1.mp4"
+    },
+    {
+     "label": "2",
+     "src": "tests/map_look_2.mp4"
+    }
+   ]
   }
- ],
- "tests": []
+ ]
 }

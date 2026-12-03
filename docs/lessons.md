@@ -279,3 +279,6 @@ music work. 28 onwards: picture, desks and tooling.
     stays a "no" until the user reverses it; a re-interpretation that keeps the rejected colour (here: a smaller
     orchestra) needs the user's yes before it is built, as a blind A/B or a question. Before scoring, the brief lists
     the profile's score rules verbatim (rule 8, the brief).
+    Addendum, the same day: the fix over-corrected. The desk reply called "not classic" "a rule for this channel";
+    the user: "i dont mean i will never use classic stuff ... the idea is the overall quality". → The rule is about
+    fit and quality, recorded as such (bible → sound); a note about one piece is not a genre ban (lesson 25).

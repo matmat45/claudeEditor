@@ -329,6 +329,19 @@
    "licence": "CC BY 3.0",
    "credit": "Salamander Grand Piano by Alexander Holm, CC BY 3.0",
    "used": "score r7"
+  },
+  {
+   "file": "assets/nassif_map_2026-11-23.jpg",
+   "id": "A_nassif",
+   "what": "Abdellah Nassif (عبد الله ناصف), governor, director of natural risk management, Ministry of Interior, in his office during his MAP interview on MA-INDAR",
+   "source": "cawalisse.com, the article reporting his MAP interview (2026-11-23); the photo is that interview's",
+   "source_url": "https://www.cawalisse.com/243128/",
+   "fetch_url": "https://www.cawalisse.com/static/uploads/2026/11/WhatsApp-Image-2026-11-23-at-165948.jpg",
+   "licence": "fair-use candidate (press photo of a public official, news commentary); the user chose to use the best picture (2026-12-03: \"use the best\")",
+   "author": "MAP interview photo (photographer not named)",
+   "credit": "MAP",
+   "identity_check": "lead photo of an article about him on the day of the interview; no second independent photo found to compare (2026-12-03)",
+   "use": "round 8: the speaker of the quote, name and role beside him (picture/stills_r8.py)"
   }
  ],
  "publish_checklist": "Before the public upload: every CC BY / CC BY-SA credit and each library credit in the description; the news excerpts reviewed with the user (fair use is a judgement, not a licence: keep each excerpt short, transformed and credited)."

@@ -170,7 +170,8 @@ voice session is the picture stage's own input.
   with code ... without ai generation music for now"; `docs/sound/scoring-in-code.md`).
 - **Confirmed (video r7, 2026-12-03):** strings and grand piano, even small and close, still read as "too classic ...
   in this case it feels just a bit off" (lesson 54). Not a lifelong ban ("I dont mean i will never use classic
-  scores"); the default for these topics is a modern palette.
+  scores"); the default for these topics is a modern palette. Clarified the same day: "maybe in future a topic or
+  specific scene or segment in a project will call for it. the idea is the overall quality."
 
 ### The vision (2026-12-01, when the two repos became one)
 - **One repo**: "now it makes more sense to have one repo that adapts and evolve, than having it separated. its best to do
