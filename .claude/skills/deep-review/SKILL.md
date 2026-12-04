@@ -35,7 +35,9 @@ Why and when: `docs/health.md` → deep reviews. Take your time: this is the ses
 6. **The user's guide and handbook**: read `GUIDE.md` and every page of `handbook/` as the user would. Is every phrase,
    step, timing and promise still true? Trace each promise to the code or skill step that does it: a promise with nothing
    behind it is a slip (lesson 52). Is every change since the last review told in `handbook/whats-new.md`? One name for
-   one thing. Fix it, in plain words.
+   one thing. Every fact a page states about a system outside the repo (who can see the repo, a price, a limit, a menu
+   name) is read from that system now, not from memory: the handbook said "private" about a public repo (lesson 80).
+   Fix it, in plain words.
 7. **Curate**:
    - `library/catalog.json`: promote or retire by evidence; duplicates merged; `where` paths and commands alive.
    - `library/sources.json`: licences still right; new sources vetted.

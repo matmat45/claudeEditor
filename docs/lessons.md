@@ -502,3 +502,10 @@ music work. 28 onwards: picture, desks and tooling.
     antigravity to continue?"). Notes on a claude.ai desk live in that page's database, readable only by Claude; the
     documented ways were "paste them" or "enter them again". → "Notes to go" on both desks, and `python -m editor desk
     import` (`docs/desks.md`); the other direction was already git.
+80. **The handbook said the repo is private; it is public** (found 2026-12-04, minutes after the merge, by reading the
+    fact from GitHub while answering the user's sign-in question). The sentence came from an assumption, in the one page
+    the user was going to believe without checking. A public repo also means the user's unpublished script and notes are
+    readable by anyone (no keys or emails: scanned, files and history). → A fact about an outside system (visibility, a
+    price, a limit, a menu name) is read from that system before it is written, or the page says it was not checked.
+    `python -m editor doctor` now prints the repo's visibility live, `selftest` refuses a setup page that states it (canary
+    `outside-fact`), and the page is true either way. Whether it stays public is the user's call (F-0033).

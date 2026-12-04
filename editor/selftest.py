@@ -14,6 +14,7 @@ Finds what a fresh agent (Claude, Antigravity, anyone) would trip on:
 - **Staleness**: the `AGENTS.md` current state older than a project's checkpoint; a channel bible not touched since
   that channel's round notes were saved (this is how the bible fell two rounds behind in December 2026).
 - **Privacy**: tokens, keys, emails or the signed-in account's email in tracked files; media in git.
+- **Outside facts**: a setup page that says the GitHub repo is public or private (GitHub decides; the doctor prints it).
 - **Code**: every tracked Python file compiles.
 - **Coupled pairs**: things that must change together (the ratchet: each pair that slipped once).
 - **Shape** (growing without spaghetti): no orphan folder, doc or module (each is on the map or used); reading
@@ -338,6 +339,30 @@ def check_handbook(problems):
         problems.append('handbook: GUIDE.md does not point to handbook/ (the guide is the one page the user reads first)')
 
 
+VISIBILITY = re.compile(r'(?:\b(?:the|this|your|our)\s+repo(?:sitory)?|\bclaudeEditor)\b[^.\n;]{0,60}?\b(?:is|are|stays|remains)\s+'
+                        r'(?:still\s+)?(?:private|public)\b', re.I)
+CONDITIONAL = re.compile(r'\b(?:if|when|whether|unless|once|while)\b', re.I)
+
+
+def check_outside_facts(problems):
+    """a setup page never states whether the GitHub repo is public or private (F-0032, lesson 80): GitHub decides, the user
+    can change it any day, and the handbook once said "private" about a public repo. `python -m editor doctor` prints the live
+    value; a sentence that depends on it says "if the repo is private" (a condition is not a claim)"""
+    files = ['GUIDE.md', 'README.md', 'AGENTS.md', 'docs/environment.md'] + sorted(
+        rel(f) for f in glob.glob(os.path.join(REPO, '.claude', 'skills', '*', 'SKILL.md'))
+        + glob.glob(os.path.join(REPO, 'handbook', '*.md')) if not f.endswith('whats-new.md'))
+    for f in files:
+        if not os.path.exists(os.path.join(REPO, f)):
+            continue
+        text = required(_read(f))
+        for m in VISIBILITY.finditer(text):
+            clause = re.split(r'[.\n;:]', text[max(0, m.start() - 80):m.start()])[-1] + m.group(0)
+            if not CONDITIONAL.search(clause):
+                problems.append(f'outside fact: {f} says the repo is {m.group(0).split()[-1].lower()}: GitHub decides that and the user can '
+                                f'change it any day (lesson 80); write what to do in either case and let `python -m editor doctor` print it')
+                break
+
+
 def check_loop_data(problems):
     """the learning loop's own data: findings have their fields; `ready` asks Colab for any project in picture work"""
     f = os.path.join(REPO, 'improve', 'findings.jsonl')
@@ -648,7 +673,7 @@ def run(quick=False, fix=False):
     problems = []; files = tracked()
     check_paths(problems); check_commands(problems); check_docstrings(problems, files); check_json(problems, files); check_skills(problems, fix)
     check_stale(problems, quick); check_privacy(problems, files); check_code(problems, files); check_one_asker(problems, files)
-    check_render_loops(problems, files); check_brain(problems, quick); check_lessons(problems); check_handbook(problems); check_loop_data(problems); check_library(problems)
+    check_render_loops(problems, files); check_brain(problems, quick); check_lessons(problems); check_handbook(problems); check_outside_facts(problems); check_loop_data(problems); check_library(problems)
     check_borrowed(problems); check_coupled(problems)
     check_budget(problems, files); check_orphans(problems, files); check_duplicates(problems, files); check_guide(problems)
     return problems

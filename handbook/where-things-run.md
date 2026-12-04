@@ -40,4 +40,6 @@ The only thing you ever paste into a chat is a one-time code.
 - **Google Drive** is yours. A whole video takes 5 to 15 GB; Ma-Indar's own folders hold under 1 GB so far.
 - **Your plans' usage limits** (Claude, Antigravity): long chats use far more than short ones, so one chat per round is
   also cheaper. A deep review is the biggest single use: do it when you will not need the assistant right after.
-- **GitHub** costs nothing here.
+- **GitHub** costs nothing here. Who can read your repo is your choice (on github.com, the repo's **Settings**, *public*
+  or *private*; `python -m editor doctor` shows which it is now). It holds text only (scripts, notes, decisions, code),
+  never media, and a check keeps keys and email addresses out of it.

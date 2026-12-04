@@ -99,6 +99,8 @@ CANARIES = [   # (name, the lesson or finding it guards, expected words in selft
      lambda d: _w(d, 'handbook/zz-page.md', '# a page nobody can find\n')),
     ('stale-state', 'lesson 76: a dated Current state in AGENTS.md', 'dated "Current state"',
      lambda d: _w(d, 'AGENTS.md', '\n## Current state (2026-12-04)\nround 99\n', 'a')),
+    ('outside-fact', 'F-0032, lesson 80 (the handbook said the repo is private; it was public)', 'outside fact',
+     lambda d: _w(d, 'handbook/set-up-antigravity.md', '\nThe repo is private, so GitHub asks you to log in when you copy it.\n', 'a')),
     ('media-in-git', 'AGENTS hard rule', 'media in git', lambda d: (_w(d, 'projects/ma-indar/zz_big.mp4', 'x'),
                                                                     _git(d, 'add', '-f', 'projects/ma-indar/zz_big.mp4'))),
 ]
