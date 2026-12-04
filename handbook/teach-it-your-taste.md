@@ -3,6 +3,15 @@
 It learns from, in order of power: your notes on rounds (strongest), references you like, practice drills, tutorials,
 and the material you hand over. None of it is copied: it keeps what you said, what was measured, and when *not* to use it.
 
+## How it reads what you say (you do not need the words)
+You are the client; it is the editor who translates. Say what you *felt* ("boring", "goofy", "like a PowerPoint", "not
+immersive", "there must be a pro way") and it turns your word into craft: a dictionary it keeps, grown from your own
+notes (`docs/direction.md`), says what each word means and what to try. For every note it also **sweeps the whole cut** for
+the same problem and fixes the other places in the same round, tells you which, and chooses a treatment instead of the
+default (a plain fade is never the answer without a reason). Before you see a round, a quick screen flags plain dissolves,
+dead holds, constant-speed moves, soft zooms and flicker. It starts from its own craft, so a reference sharpens it; you
+never have to send one first.
+
 ## What to send, and the one word that helps
 | you send | add the word | what happens |
 |---|---|---|
@@ -17,7 +26,7 @@ No word? It asks in one line. It never guesses what an item is for.
 ## Scouting well (the scout, or a link in chat)
 - **Mark what you like, not the whole video.** Two to five moments with a few words ("the way the map folds into the
   street") teach more than twenty marks.
-- **Say why, in your own words.** Those words are kept and become the rule.
+- **Say why, in your own words.** Those words are kept and become the rule. "I can't say why" is a fine reason: it offers two fixes.
 - **Draw on the frame** when words are hard: a box on the exact frame is read exactly.
 - **Mark what you do not like too** ("Not for us"): a rejection is the most reliably kept kind of rule.
 - **Send three to seven references for a new channel or look**: one is a single data point.

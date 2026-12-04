@@ -5,7 +5,7 @@ description: Publish a video version to the project's Video Review Desk and proc
 
 # Video review round
 
-Reference: `docs/desks.md` → Video Review Desk. The desk URL is in `projects/<p>/project.json → desks.video.url`.
+Reference: `docs/desks.md` → Video Review Desk (and which project's desk). The URL: `projects/<p>/project.json → desks.video.url`.
 
 **Before anything**, even before reading notes: `python -m editor ready <p>`; any sign-in links it prints go to the
 user in your first reply, all at once (lesson 57). Read and plan while they sign in.
@@ -44,10 +44,14 @@ paste the text (or drop the saved file in the Drive inbox), then `python -m edit
    `[{id, data, version}]` (with `out_dir`, rebuild the id from each file name). Ratings and votes → `rounds/video/ratings_rK.json`.
 2. `python -m editor marks <p> --notes rounds/video/notes_rK.json`; open every `_zoom.png` and full-frame PNG it lists. Say
    what you see under each mark before deciding what the note asks for.
-3. For each note and rating decide: timing (cut, hold, pace), picture (replace, reframe, grade), text, motion, sound, or
-   taste. Too long ≈ cut 15–25 % of the shot; too short ≈ +0.5–1 s; wrong visual → propose a replacement.
-4. Build the next version from data (edit timeline JSON with `why: "round K: ..."`), render, then `python -m editor qc`
-   and one look at its contact sheet (no frame-by-frame passes: lesson 59).
+3. For each note, hear the feeling and name its class (`docs/direction.md` → dictionary), then sweep the whole cut for
+   that class and fix every instance this round, saying which ("solve this kind of problems in any other shots").
+   Then decide: timing (cut, hold, pace), picture (replace, reframe, grade), text, motion, sound. Too long ≈ cut 15–25 %
+   of the shot; too short ≈ +0.5–1 s; wrong visual → propose a replacement.
+4. Treat, do not default: for each move or transition write three treatments in the brief (the default, a good one, the
+   best for this story: `craft.*` cards; sketch a new move first). Build the chosen one from data (timeline JSON with
+   `why: "round K: ..."`), render, then `python -m editor qc`: fix each stock tell or say why it stays; one look at its
+   contact sheet; at most two polish passes (no frame-by-frame: lesson 59).
 5. Reply to every note (`ArtifactData batch`, `update` with `if_version`: `reply` = what it was + what you did + where it is
    now, `status: "done"`).
 6. Publish round K+1. Record what was learned (`docs/user-profile.md`, `docs/lessons.md`, style rules with evidence).

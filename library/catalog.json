@@ -1105,5 +1105,396 @@
     "result": "waiting for the desk"
    }
   ]
+ },
+ {
+  "id": "craft.push-through",
+  "name": "Push through: the cut hides inside a camera move",
+  "kind": "technique",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "for": "immersive transition between real clips and a map or animation; camera move; zoom through; smooth; pro transition; not a dissolve; replaces a basic fade",
+  "what": "The camera pushes into a point of shot A (a window, a shape, a pupil, a place on the map) until it fills the frame, and shot B emerges from the same point: the cut is hidden inside one continuous move, so the viewer travels instead of watching a fade.",
+  "when": "a change of place, scale or time; a map into the footage of that place; a chapter turn; any transition that would otherwise be a dissolve",
+  "avoid": "more than once or twice a minute; a point with no meaning (the push goes to something); a linear zoom; scaling a small raster past its resolution (it goes soft)",
+  "knobs": "0.6 to 1.4 s; exponential or quint ease-in with a soft landing; 180 degree motion blur at peak speed; B starts slightly enlarged and settles to 1.0 over 0.3 s; the sound swell leads the cut and a hit lands on the swap; draw both ends from a high-resolution or vector master",
+  "adapt": "the point comes from the story (the place, the face, the number); vary direction, length and ease at every use",
+  "pairs_with": [
+   "craft.eased-motion",
+   "craft.motion-blur",
+   "craft.sound-with-the-move",
+   "craft.map-dive"
+  ],
+  "where": "docs/direction.md",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "r16",
+    "words": "some ideal camera movements and ideal in and out transitions to make the cuts between real clips and some map or animation feel immersive"
+   },
+   {
+    "result": "filed 2026-12-04 from general craft knowledge; not yet tried by us (trial until the user's verdict on its first use)"
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "craft.match-cut-shape",
+  "name": "Match cut on shape or position",
+  "kind": "technique",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "for": "transition between unrelated things; immersive; smooth; pro editor; the eye does not reset; not a fade",
+  "what": "Two different frames share a shape, a position or a motion at the cut (a ring becomes a lens, a route line becomes a road, a pin becomes a face), so the eye does not reset and the cut feels like one thought.",
+  "when": "joining an abstraction (map, diagram, number) to the real thing it stands for; two ideas that rhyme; any cut that would otherwise be a dissolve",
+  "avoid": "a match that means nothing; matching every cut (it turns into a gimmick)",
+  "knobs": "anchor within 3 % of the frame in position and scale; 0 to 2 frames of overlap; keep the eye-trace (docs/picture-craft.md, Attention); continue the motion direction across the cut",
+  "adapt": "look for the shape in the footage first, then place the graphic to meet it",
+  "pairs_with": [
+   "craft.push-through",
+   "craft.mask-reveal"
+  ],
+  "where": "docs/direction.md",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "r5",
+    "words": "it just have this fading transitions, sure there must be a better way to do it."
+   },
+   {
+    "result": "filed 2026-12-04 from general craft knowledge; not yet tried by us (trial until the user's verdict on its first use)"
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "craft.whip-pan",
+  "name": "Whip",
+  "kind": "technique",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "for": "fast transition; frantic done right; energy; pro transition; smooth; motion blur; whoosh",
+  "what": "A fast directional blur carries the cut: out of A in the direction of travel and into B from the same direction, with the hit on the cut.",
+  "when": "a quick change of place, a list, rising tension; where a dissolve would sit between two moving shots",
+  "avoid": "slow or sad passages; twice in a short stretch; with a stock whoosh instead of designed sound",
+  "knobs": "4 to 8 frames at 24/25 fps; peak speed on the cut; blur along the direction only; ease in and out; a designed swell and hit (craft.sound-with-the-move)",
+  "pairs_with": [
+   "craft.motion-blur",
+   "craft.sound-with-the-move"
+  ],
+  "where": "docs/direction.md",
+  "evidence": [
+   {
+    "result": "filed 2026-12-04 from general craft knowledge; not yet tried by us (trial until the user's verdict on its first use)"
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "craft.map-dive",
+  "name": "Map dive: from the world into the place",
+  "kind": "technique",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "for": "immersive map transition; zoom into a map; the map gets blurry when zooming; smooth camera; boring map; cinematic; map to footage",
+  "what": "An exponential dive from globe or continent to country to place on real terrain: relief shading, then coast, then streets, with labels arriving as light on the ground, ending exactly where the footage begins.",
+  "when": "arriving at a place; opening a section; a map shot that would otherwise sit still",
+  "avoid": "a flat map scaled past its resolution (draw each level from tiles or vectors at its own scale); the map as a constant background (distracting); dots with no meaning",
+  "knobs": "constant rate in log-scale (an exponential zoom feels even); stage the detail so every second shows something new; 2 to 4 s; hand over to footage with craft.push-through or craft.match-cut-shape",
+  "adapt": "the terrain and labels come from the place; never the same dive twice",
+  "pairs_with": [
+   "recipe.relief-globe",
+   "recipe.styled-map-route",
+   "recipe.real-3d-place",
+   "craft.push-through"
+  ],
+  "where": "docs/direction.md",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "r16",
+    "words": "when zooming, the map gets blurry"
+   },
+   {
+    "project": "ma-indar",
+    "round": "r16",
+    "words": "using map as background all this time, its distracting"
+   },
+   {
+    "reference": "references/picture/2026-12-01_johnny-harris_olive-oil.md",
+    "result": "an exponential dive from the globe into Puglia (seen in a reference the user picked)"
+   },
+   {
+    "result": "filed 2026-12-04 from general craft knowledge; not yet tried by us (trial until the user's verdict on its first use)"
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "craft.route-camera",
+  "name": "The camera rides the route",
+  "kind": "technique",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "for": "map; boring dots; icons along the way; zoom; journey; north to south; immersive map; effectively communicated",
+  "what": "A route or sequence is drawn as a line and the camera follows its tip; each stop arrives as an icon with its name as the tip reaches it, instead of dots appearing together.",
+  "when": "journeys, supply lines, spreading events, a list of places in the story",
+  "avoid": "meaningless dots; every marker identical; the camera ahead of what it follows",
+  "knobs": "the line is drawn on an ease; the camera lags the tip by 0.3 to 0.6 s; marker = icon of the event + name + date, 0.4 s ease-out; one active vector at a time (docs/picture-craft.md)",
+  "pairs_with": [
+   "recipe.styled-map-route",
+   "craft.map-dive"
+  ],
+  "where": "docs/direction.md",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "r16",
+    "words": "zooming and showing disaster icons along the way instead of meaningless boring dots"
+   },
+   {
+    "reference": "references/picture/2026-12-01_johnny-harris_olive-oil.md",
+    "result": "a dashed red GPS line drawn north with the camera riding its tip"
+   },
+   {
+    "result": "filed 2026-12-04 from general craft knowledge; not yet tried by us (trial until the user's verdict on its first use)"
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "craft.parallax-travel",
+  "name": "Travel with depth",
+  "kind": "technique",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "for": "boring still; nothing happening; immersive; 2.5D; parallax; camera move on a photo or a map; not a slide; powerpoint",
+  "what": "A still, a map or a frame is separated into planes (foreground, middle, back) and the camera travels through them: the planes move at different rates and the depth of field follows the subject, so the picture is a place, not a slide.",
+  "when": "stills; maps; any hold over 3 s that must not feel like a slide",
+  "avoid": "defaulting to 2.5D for everything; a bad depth map (double hands and heads); stretched fill-ins at the edges",
+  "knobs": "plane rates about 1 : 0.6 : 0.3; a drift of one frame width takes at least 7 s; shallow depth of field on the subject; the layered pipeline, not one warped image",
+  "adapt": "choose per shot: 2.5D is one method among many",
+  "pairs_with": [
+   "technique.photo-layered-2p5d",
+   "technique.photo-3d-sharp",
+   "technique.photo-depth-parallax"
+  ],
+  "where": "docs/direction.md",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "r7",
+    "words": "when I say dont make a still picture look boring, I dont mean default to 2.5D. 2.5D has its ideal uses, you can use any good method you can think off"
+   },
+   {
+    "result": "filed 2026-12-04 from general craft knowledge; not yet tried by us (trial until the user's verdict on its first use)"
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "craft.mask-reveal",
+  "name": "Reveal through the story's shape",
+  "kind": "technique",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "for": "transition; reveal; immersive; not a dissolve; map to footage; pro",
+  "what": "B is revealed through a shape that belongs to the story (a country's outline, a flooded area, a spreading ring, a light cone) while it grows, instead of a dissolve.",
+  "when": "a turn from abstraction to reality; an event spreading; a place named",
+  "avoid": "decorative shapes with no meaning; a hard-edged wipe",
+  "knobs": "the shape grows on an ease over 0.8 to 1.6 s; a 2 to 6 px soft edge; the revealed picture settles from 1.08 to 1.0 scale; a sound that rises with the growth",
+  "pairs_with": [
+   "craft.match-cut-shape",
+   "craft.push-through"
+  ],
+  "where": "docs/direction.md",
+  "evidence": [
+   {
+    "result": "filed 2026-12-04 from general craft knowledge; not yet tried by us (trial until the user's verdict on its first use)"
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "craft.eased-motion",
+  "name": "Speed is part of the design: ease",
+  "kind": "technique",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "for": "smooth; frantic; mechanical; linear; ease in ease out; basic animation; polish; pro; premium",
+  "what": "No move runs at constant speed: it starts slowly, peaks and settles; the speed curve is chosen on purpose (travel: ease-in-out; a dive: exponential; an arrival: ease-out with a small settle).",
+  "when": "every camera move, every arrival and exit of an element",
+  "avoid": "linear motion; the same curve on everything; an exit as slow as its arrival (exits are quicker)",
+  "knobs": "arrival 0.4 to 0.7 s ease-out; exit 60 to 70 % of the arrival time, ease-in; drifts 3 to 10 s ease-in-out; peak speed at 40 to 60 % of a symmetric move; `python -m editor tells` finds constant speed (mechanical)",
+  "pairs_with": [
+   "craft.motion-blur"
+  ],
+  "where": "docs/direction.md",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "r16",
+    "words": "this is a bad unexpected frantic cut"
+   },
+   {
+    "result": "filed 2026-12-04 from general craft knowledge; not yet tried by us (trial until the user's verdict on its first use)"
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "craft.motion-blur",
+  "name": "Motion blur on fast moves",
+  "kind": "technique",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "for": "smooth; whip; fast zoom; frantic; judder; stutter; pro; animation",
+  "what": "A move faster than about 8 px per frame at 1080p is drawn with a 180 degree shutter (several sub-frames averaged per frame) so it reads as smooth motion, not as stutter.",
+  "when": "whips, dives, fast pushes, quick type arrivals",
+  "avoid": "slow drifts; blurring held text; averaging in sRGB (average in linear light)",
+  "knobs": "4 to 8 sub-frames per frame; shutter 0.5 of a frame; the engine budget counts the sub-frames (docs/speed.md)",
+  "pairs_with": [
+   "craft.eased-motion",
+   "craft.whip-pan"
+  ],
+  "where": "docs/direction.md",
+  "evidence": [
+   {
+    "result": "filed 2026-12-04 from general craft knowledge; not yet tried by us (trial until the user's verdict on its first use)"
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "craft.hold-with-life",
+  "name": "A hold that is alive",
+  "kind": "technique",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "for": "boring; nothing happening here; static; hold; still picture; immersive; dead frame",
+  "what": "A long hold keeps living: a slow drift or push with depth, a second layer arriving on the word that names it, light that shifts; never a frozen frame with a dot on it.",
+  "when": "any hold over 3 s; the places where the voice explains",
+  "avoid": "motion for its own sake (one active vector); animated grain or generated textures (rejected: bible Don'ts)",
+  "knobs": "a drift of at least one frame width in 7 s or more; the second element arrives on the word (docs/picture-craft.md, progressive disclosure); `python -m editor tells` finds a dead hold (static)",
+  "pairs_with": [
+   "craft.parallax-travel"
+  ],
+  "where": "docs/direction.md",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "r16",
+    "words": "nothing happening here, its boring. it does not feel right. there must be a pro way to make it better."
+   },
+   {
+    "result": "filed 2026-12-04 from general craft knowledge; not yet tried by us (trial until the user's verdict on its first use)"
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "craft.type-in-space",
+  "name": "Type that belongs to the place",
+  "kind": "technique",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "for": "powerpoint; goofy; text; label; title; flat overlay; immersive; premium; slide; time line; timeline; presentation; slides; bad way to show a time line",
+  "what": "A label or title is part of the scene: set on the ground or in the air with perspective and light, it arrives with the camera's travel, not as a flat overlay that fades up on a background.",
+  "when": "place names on maps, dates on a timeline, evidence callouts",
+  "avoid": "counters, title slides and typed quotes (PowerPoint); a UI sans as the Arabic display face; text on a busy ground without a soft light under it",
+  "knobs": "enters from the direction of travel in 0.4 to 0.7 s, ease-out; a soft light under the text; at least 0.3 s of reading time a word on a phone",
+  "pairs_with": [
+   "craft.parallax-travel"
+  ],
+  "where": "docs/direction.md",
+  "evidence": [
+   {
+    "project": "ma-indar",
+    "round": "r16",
+    "words": "this is bad way to show a time line, its like a powerpoint presentation"
+   },
+   {
+    "result": "filed 2026-12-04 from general craft knowledge; not yet tried by us (trial until the user's verdict on its first use)"
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "craft.sound-with-the-move",
+  "name": "Sound designed with the move",
+  "kind": "technique",
+  "domain": "sound",
+  "status": "trial",
+  "channels": [],
+  "for": "transition; whoosh; sound; smooth; immersive; pro; premium; J cut; L cut; sound design",
+  "what": "Every move has its sound: a swell before, a hit on the cut, a tail after; the sound crosses the cut before or after the picture (J-cut, L-cut), so the transition is heard before it is seen.",
+  "when": "every transition and travel",
+  "avoid": "stock whoosh packs; sound that starts on the cut instead of leading it; the score fighting the move (it ducks)",
+  "knobs": "swell 0.3 to 0.8 s before; the hit within one frame of the cut; tail 0.5 to 1.5 s; room tone keeps running through the cut",
+  "pairs_with": [
+   "method.sound-under-voice-buses",
+   "craft.push-through",
+   "craft.whip-pan"
+  ],
+  "where": "docs/direction.md",
+  "evidence": [
+   {
+    "result": "filed 2026-12-04 from general craft knowledge; not yet tried by us (trial until the user's verdict on its first use)"
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "craft.rack-focus",
+  "name": "Focus pull",
+  "kind": "technique",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "for": "reveal; immersive; smooth; depth of field; still photo; pro; focus",
+  "what": "Shallow depth of field and a focus pull move the eye: the foreground softens as the subject sharpens, revealing a name or a face, or handing the shot from A to B.",
+  "when": "stills or footage with real depth; a calm beat; a reveal",
+  "avoid": "a poor depth map (double hands, a head dragged onto the armchair: Ma-Indar r7); on every still",
+  "knobs": "0.8 to 1.5 s ease-in-out; blur radius up to 1.5 % of the frame height; the focus plane follows the subject, not the centre",
+  "pairs_with": [
+   "craft.parallax-travel"
+  ],
+  "where": "docs/direction.md",
+  "evidence": [
+   {
+    "result": "filed 2026-12-04 from general craft knowledge; not yet tried by us (trial until the user's verdict on its first use)"
+   }
+  ],
+  "used_in": []
+ },
+ {
+  "id": "craft.speed-ramp",
+  "name": "Speed ramp",
+  "kind": "technique",
+  "domain": "picture",
+  "status": "trial",
+  "channels": [],
+  "for": "footage; archive clip; boring clip; smooth; pro; impact; time remap",
+  "what": "A clip eases from slow to fast or back (time remapped) so the moment lands: the beat is held, the travel between beats is quick.",
+  "when": "real footage with an action or a beat; a bridge between two shots",
+  "avoid": "speech; faces in distress; decoration; abrupt jumps in speed (ease the ramp)",
+  "knobs": "ramp over 0.4 to 0.8 s on an ease; interpolate frames (optical flow) when slowed below 60 %; sound stays at normal speed or silent under the ramp",
+  "where": "docs/direction.md",
+  "evidence": [
+   {
+    "result": "filed 2026-12-04 from general craft knowledge; not yet tried by us (trial until the user's verdict on its first use)"
+   }
+  ],
+  "used_in": []
  }
 ]

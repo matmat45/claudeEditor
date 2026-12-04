@@ -5,8 +5,8 @@ consideration and optimize for small mobile screens ... reduce eye fatigue, and 
 no frantic cuts ... with good pacing so watching and understanding feels effortless."
 Sources: Hydrogen research r3 (`projects/ma-indar/research/r3/attention_mobile.md`, `texture_life.md`,
 `photo_treatment.md`, `arabic_type.md`); reference set 1 (`references/picture/2026-12-01_set-1.md`). Marked
-**measured** where a study or spec gives the number, otherwise rule of thumb. Checked on every cut before the desk
-(`python -m editor` checks as they are built); a rule broken on purpose is named in the cut's notes.
+**measured** where a study or spec gives the number, otherwise rule of thumb. Limits, checked on every cut before
+the desk (`qc`, stock tells included); how to make a cut *good*: `docs/direction.md`. A rule broken on purpose is named.
 
 ## Attention
 - **One active vector**: at any instant only one element moves fast or carries peak contrast. 3 elements per frame is

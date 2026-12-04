@@ -32,6 +32,9 @@ Nothing breaks. Work is saved at every checkpoint, so at most the last unsaved s
 ## Two projects at the same time
 - Each chat takes one project and says which. `continue` picks the newest one nobody holds. To change project inside a
   chat: `switch to <project>`.
+- **`check the desk` with several projects**: it means the project this chat holds (it named it in its first reply). If it
+  holds none, it picks the project whose desk has notes it has not answered, and asks you once if two have. You can
+  always say `check the desk for <project>`.
 - Two chats on the **same** project: the second is warned (who, since when) and asks you: another project, wait, or
   "take it over" if the other chat is closed. They would overwrite each other's rounds otherwise.
 - Two chats in one folder of the same computer: one moves to its own folder (the assistant sets it up).
@@ -44,6 +47,9 @@ Nothing breaks. Work is saved at every checkpoint, so at most the last unsaved s
 - Forgot? On the review page press **Notes to go**: it hands you your notes as text. Paste them to the other assistant
   (or save the file in the inbox) and it loads them. A page published before 2026-12-04 has no such button until the
   next round republishes it.
+- **A change made in one assistant reaches the other** when the other starts a chat: the first thing a chat does is
+  compare its copy of the brain with GitHub's and say if it is behind. Claude on the web always starts from the latest;
+  Antigravity on your computer is told and updates first.
 - Practice drills, references and the inbox need nothing: they live in the brain and in Drive.
 - Antigravity serves the review page from its own machine (a link it gives you); Claude publishes it in your Claude
   account. Notes written on one are not visible on the other until you do the step above.
@@ -51,7 +57,8 @@ Nothing breaks. Work is saved at every checkpoint, so at most the last unsaved s
 ## The thinking setting (effort level)
 - Your usual (Claude high, Neon high) is right for everything.
 - Medium or low is fine for **using** the brain: builds, rounds, the inbox. Its rules arrive by themselves and its
-  checks refuse mistakes.
+  checks refuse mistakes. Inventing a **new move** (a transition or camera move the library does not have) is design work:
+  high does it; medium follows the library and says "this needs a new move".
 - Changing the brain's own rules, skills or engines wants high; the deep review wants the highest.
 - Slowness is rarely the setting: in the round you found slow, 35 of 53 minutes were renders, not thinking.
 - **To test medium:** open a new chat, set it to medium, say `continue` and "this round at medium" (the assistant writes

@@ -937,5 +937,105 @@
   "test": "run it on the ma-indar round the user tests at medium; the flagged list matches what the recipe finds by hand",
   "result": "",
   "created": "2026-12-04"
+ },
+ {
+  "id": "craft.moves-toolkit",
+  "kind": "engineer",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "2026-12-04",
+   "what": "the user: 'its taste lazy ... transitions ... stock basic ... Windows Movie Maker' (lesson 81)"
+  },
+  "idea": "editor/moves.py: reusable eased, motion-blurred move primitives for the frame engine (push-through, whip, mask-reveal, map-dive hooks), so the engine's vocabulary is more than fade_in and fade_out",
+  "gain": "a pro move costs minutes to place instead of a new hand-built function per shot",
+  "impact": 3,
+  "freq": 2,
+  "cost": "M",
+  "try_when": [
+   "transition",
+   "push through",
+   "camera move",
+   "immersive",
+   "fade_in"
+  ],
+  "test": "a clean eased move built with it shows no tell (python -m editor tells); a round uses at least two of its moves",
+  "result": "",
+  "created": "2026-12-04"
+ },
+ {
+  "id": "craft.treatment-reel",
+  "kind": "quality",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "2026-12-04",
+   "what": "the user: 'its taste lazy ... transitions ... stock basic ... Windows Movie Maker' (lesson 81)"
+  },
+  "idea": "a first drill: the same map-to-footage moment done three ways (stock fade, push-through, match cut) as a blind A/B for the user, to calibrate their taste before it is applied to a project",
+  "gain": "the user judges real alternatives side by side: the fastest way to teach finesse",
+  "impact": 3,
+  "freq": 2,
+  "cost": "M",
+  "try_when": [
+   "immersive",
+   "transition",
+   "map",
+   "blind",
+   "taste"
+  ],
+  "test": "the user picks blind; their words and pick go to the dictionary and the craft cards",
+  "result": "",
+  "created": "2026-12-04"
+ },
+ {
+  "id": "craft.references-moves",
+  "kind": "research",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "2026-12-04",
+   "what": "the user: 'its taste lazy ... transitions ... stock basic ... Windows Movie Maker' (lesson 81)"
+  },
+  "idea": "run the picture references already filed (7) through the shot tables for how each shot arrives, the camera, the ease and the sound at the cut, and file the moves as craft cards with frames and numbers",
+  "gain": "the cards stop being general craft knowledge and become what the user admires, measured",
+  "impact": 2,
+  "freq": 2,
+  "cost": "S",
+  "try_when": [
+   "reference",
+   "moves",
+   "transition",
+   "camera",
+   "johnny harris"
+  ],
+  "test": "each reference yields at least two cards with frame evidence",
+  "result": "",
+  "created": "2026-12-04"
+ },
+ {
+  "id": "craft.tells-real-footage",
+  "kind": "measure",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "2026-12-04",
+   "what": "the user: 'its taste lazy ... transitions ... stock basic ... Windows Movie Maker' (lesson 81)"
+  },
+  "idea": "tune the stock-tells thresholds on a real Ma-Indar render (the round the user watches) and list false positives",
+  "gain": "a screen the user can trust: few false flags, none missed that they then note",
+  "impact": 2,
+  "freq": 2,
+  "cost": "S",
+  "try_when": [
+   "tells",
+   "qc",
+   "dissolve",
+   "static",
+   "zoom"
+  ],
+  "test": "the tells of a round against the user's notes on it: which they felt, which the screen missed",
+  "result": "",
+  "created": "2026-12-04"
  }
 ]

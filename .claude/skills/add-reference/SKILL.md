@@ -20,7 +20,8 @@ Format and what to measure: `references/README.md`. Learning rules: `docs/learni
 3. **Measure** by kind (pacing, picture, sound) and look at the key frames yourself. Numbers, not adjectives.
 4. **Write** `references/<kind>/<yyyy-mm-dd>_<slug>.md` in the entry format.
 5. **Extract recipes**: anything reusable becomes a `library/catalog.json` entry with `kind: "example"` or `"preset"`,
-   `status: "trial"`, evidence pointing to the reference.
+   `status: "trial"`, evidence pointing to the reference. Also the *moves*: how each shot arrives, the camera, its ease, the
+   sound at the cut, with numbers from the frames: a `craft.*` card (`docs/direction.md`), not only pacing figures.
 6. **Propose rules**: update the channel bible (or `docs/`) marked provisional, with the reference as evidence. Tell the
    user in a few lines what you measured and what you would do differently because of it.
 7. Commit and push.

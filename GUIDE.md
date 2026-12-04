@@ -111,12 +111,16 @@ quickly, and pick in blind A/B tests when there is a real choice.
 Then say **"check the desk"**. It replies under every note with what it was, what it changed and where to look, builds
 the next version, and writes down what it learned, so the same note never has to be given twice.
 
+**How it reads a note.** As a feeling, not a ticket: "boring", "goofy", "PowerPoint", "immersive", "there must be a pro
+way". It translates your words into craft (a dictionary in `docs/direction.md`, grown from your own), sweeps the whole
+cut for the same problem, and picks a treatment instead of a default. Say what you felt; the how is its job.
+
 **What to expect**:
 - Previews are **960×540 drafts** built from your originals: about 2½ minutes a minute of picture (text is drawn
   once, so changing it adds little; a change to the look alone re-runs only the finish, under a minute a scene);
   1080p once you like the direction. Each round says how it was made: where it ran, from what.
 - The desk **streams**: it plays within seconds, and a jump loads only that part. Before a round the brain runs one
-  quick check and looks at one sheet of frames, not frame by frame: your eyes point it at what feels off.
+  quick check (it flags plain dissolves, dead holds, constant-speed moves) and looks at one sheet of frames, not frame by frame.
 - The first rounds of a new video or a new channel need several notes. The trend is **fewer notes per round**, because
   your taste is written into the channel's style guide.
 
@@ -194,13 +198,14 @@ from a look often beats it: say **update the *Night alert* look with this one** 
 ## 6. Claude, Antigravity, and more than one project
 
 - **One brain.** It lives on GitHub and in your Drive, never in an assistant's memory, so you can start in one and
-  continue in the other. Each uses its strengths: Claude uses your Lightning Studio for what its cloud machine can't do
+  continue in the other; a chat tells you when your copy has fallen behind GitHub's and updates it first. Each uses its strengths: Claude uses your Lightning Studio for what its cloud machine can't do
   (downloads, the music libraries, Antigravity's fast helpers); Antigravity does those directly. Review pages: in
   Claude, pages in your Claude account; in Antigravity, the same page, served from its machine with a link.
 - **One assistant per project at a time, any number of projects, any mix** (Claude and Antigravity, two of either). A
   chat that starts on a project leaves a small note in its Drive working folder; a second chat on the same project is
   warned (who, since when) and asks you: another project, wait, or **"take it over"** (when the other chat is closed).
   The note expires after 3 idle hours. They share only your Colab account and your Studio's four processors: small waits.
+  **"Check the desk"** means this chat's project; with none held it picks the desk with unanswered notes, and asks if two have.
 - **Switching assistants in the middle of a project.** Say **"check the desk"** to the one you leave: it reads your notes
   and saves its checkpoint. If you forgot, press **Notes to go** on the review page and paste the text to the other
   assistant (or save the file in the inbox). Practice drills, references and the inbox live in the repo and your Drive.
@@ -238,28 +243,23 @@ deeper. Then it tells you in plain words. No need to keep old chats for it.
   When a chat cuts a corner anyway, say so: it is fixed, recorded and turned into a check.
 - **Speed**: every animation is measured before it renders and must fit a budget (a few preview minutes render in
   minutes, not an hour); long renders are spread over Colab machines; only what changed renders again. Times come from
-  the log. Builds went from 4.7 minutes per minute of picture to 1.7 over 75 builds, and a run slower than usual is
-  flagged (the start of a chat shows the trend). Any assistant running the brain works this way.
+  the log. Builds went from 4.7 minutes per minute of picture to 1.7 over 75 builds; a slower run is flagged. Any
+  assistant running the brain works this way.
 - **A new tool's first run** costs more than the next: a machine and a model are set up once (3 to 6 minutes); the same
   kind of job after that is cheap, so a video's stills go in one batch (about a minute each after the first).
-- **Is it truly self-improving?** In three ways that can be checked, yes. *What you tell it* becomes lessons, rules and
-  checks that fire at every start and every merge. *Its own speed* is measured, and an idea that makes you wait is built
-  before the next round. *The deep review* keeps a memory (section 7). The fourth way is a habit, not a guarantee:
-  **noticing a better method nobody asked for**. The assistant has to spot it while working; the brain makes skipping it
-  hard (every checkpoint asks for the retro when jobs ran, the improvement list, reminders in every message), and the
-  deep review catches what slips by. Nothing runs between chats.
+- **Is it truly self-improving?** In three ways that can be checked, yes: *what you tell it* becomes lessons, rules and
+  checks that fire at every start and merge; *its own speed* is measured, and an idea that makes you wait is built before
+  the next round; *the deep review* keeps a memory (section 7). The fourth is a habit, not a guarantee: **noticing a
+  better method nobody asked for**; the brain makes skipping it hard (the retro, reminders in every message). Nothing runs between chats.
 - **It cannot hear and only sees still frames**, and no other model listens for it: your ears decide, which is why the
   desks and blind tests exist. **First passes are not final**, early in a channel especially; each round makes the next better.
-- **Occasional hiccups** (Drive slows down, Colab's GPUs are busy for a few minutes, your Studio is asleep) it handles by
-  itself: it waits, retries, and asks for a T4 and an L4 side by side. Each case: `handbook/when-something-is-off.md`.
-- **Costs**:
-  - **Colab:** a build machine stops 5 minutes after the last build.
-  - **Your Lightning Studio:** it sleeps after 10 idle minutes; close its tab when done. The scout stops by itself.
-  - **Storage:** Drive is the store (Ma-Indar's own folders hold under 1 GB of your 5 TB; a whole video 5 to 15 GB). The
-    Studio is a workbench: it held 31 GB on 2026-12-04, about 17 of it rebuildable (the AI's own job history grows by
-    about 0.7 GB a day). Since you said so (2026-12-04) the brain tidies the Studio itself, at the start of chats that wake
-    it: only what it can rebuild, never a project's research before that project is finished, never Drive without your
-    yes. **"Show the storage"** lists what is there.
+- **Occasional hiccups** (Drive slows, Colab's GPUs are busy, your Studio is asleep) it handles by itself: it waits and
+  retries. Each case: `handbook/when-something-is-off.md`.
+- **Costs**: a Colab build machine stops 5 minutes after the last build; your Lightning Studio sleeps after 10 idle minutes
+  (close its tab when done; the scout stops by itself).
+  - **Storage:** Drive is the store (Ma-Indar's folders hold under 1 GB of your 5 TB; a whole video 5 to 15 GB). Your
+    Studio is a workbench: since you said so (2026-12-04) the brain tidies it itself, only what it can rebuild, never
+    Drive without your yes. **"Show the storage"** lists what is there.
 
 ---
 

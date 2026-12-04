@@ -314,7 +314,8 @@ def status():
         if not desks and m.get('review_desk', {}).get('url'):
             desks = {'desk': m['review_desk']['url']}
         rows.append((st.get('updated', ''), name, m, st, desks))
-    for upd, name, m, st, desks in sorted(rows, key=lambda r: r[0], reverse=True):
+    from editor import claims
+    for upd, name, m, st, desks in sorted(rows, key=lambda r: claims.rank(r[0], r[1]), reverse=True):
         title = m.get('title_latin') or m.get('title') or name
         print(f"■ {name}  ({title})  channel: {m.get('channel') or '—'}  updated: {upd or '—'}")
         print(f"   stage: {st.get('stage', '—')}")

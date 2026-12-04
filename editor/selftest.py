@@ -15,6 +15,8 @@ Finds what a fresh agent (Claude, Antigravity, anyone) would trip on:
   that channel's round notes were saved (this is how the bible fell two rounds behind in December 2026).
 - **Privacy**: tokens, keys, emails or the signed-in account's email in tracked files; media in git.
 - **Outside facts**: a setup page that says the GitHub repo is public or private (GitHub decides; the doctor prints it).
+- **Tells**: the stock-tells detector finds each tell planted in a synthetic clip (`editor/tells.py`).
+- **Order and freshness**: two projects touched the same day come out in one order everywhere; a checkout behind main is told so.
 - **Code**: every tracked Python file compiles.
 - **Coupled pairs**: things that must change together (the ratchet: each pair that slipped once).
 - **Shape** (growing without spaghetti): no orphan folder, doc or module (each is on the map or used); reading
@@ -363,6 +365,89 @@ def check_outside_facts(problems):
                 break
 
 
+def check_tells(problems):
+    """the stock-tells detector still finds what it is meant to find (planted in synthetic clips) and leaves a clean move
+    alone: a detector nobody has seen fire is not a check (editor/tells.py). Skipped where ffmpeg or OpenCV is missing
+    (the doctor says so) and inside the canaries' scratch copies, which test other guards."""
+    if os.environ.get('BRAIN_SKIP_SLOW') or not shutil.which('ffmpeg'):
+        return
+    try:
+        import cv2  # noqa: F401
+        from editor import tells
+    except ImportError:
+        return
+    problems.extend(tells.selfcheck())
+
+
+def check_stale_checkout(problems):
+    """a checkout that fell behind main is told so at the start of a chat (editor/brain.py → behind_note); proved on a
+    throwaway origin and clone, so a change that breaks the notice is caught at the checkpoint"""
+    import tempfile
+    if not shutil.which('git'):
+        return
+    try:
+        from editor import brain
+        with tempfile.TemporaryDirectory() as d:
+            run = lambda *a, cwd=d: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@example.org', *a], cwd=cwd,
+                                                   capture_output=True, text=True)
+            run('init', '-q', '--bare', '-b', 'main', 'origin.git')
+            for name in ('one', 'two'):
+                run('clone', '-q', 'origin.git', name)
+            open(os.path.join(d, 'one', 'a.txt'), 'w').write('a'); run('add', '-A', cwd=os.path.join(d, 'one'))
+            run('commit', '-q', '-m', 'first', cwd=os.path.join(d, 'one')); run('push', '-q', 'origin', 'HEAD:main', cwd=os.path.join(d, 'one'))
+            run('pull', '-q', 'origin', 'main', cwd=os.path.join(d, 'two'))
+            if brain.behind_note(os.path.join(d, 'two'), force=True):
+                problems.append('stale checkout: a clone that is up to date was told it is behind')
+            open(os.path.join(d, 'one', 'b.txt'), 'w').write('b'); run('add', '-A', cwd=os.path.join(d, 'one'))
+            run('commit', '-q', '-m', 'second change', cwd=os.path.join(d, 'one')); run('push', '-q', 'origin', 'HEAD:main', cwd=os.path.join(d, 'one'))
+            note = brain.behind_note(os.path.join(d, 'two'), force=True)
+            if '1 commit' not in note or 'second change' not in note:
+                problems.append(f'stale checkout: a clone one commit behind main was not told so (got: {note[:80] or "nothing"})')
+    except Exception as e:                                             # noqa: BLE001
+        problems.append(f'stale checkout: the check itself failed: {str(e)[:100]}')
+
+
+def check_project_order(problems):
+    """two projects touched the same day are ordered by their last change in git, the same for `ready`, the hooks and
+    `status` (editor/claims.py → rank); proved on a throwaway repo (lesson 82)"""
+    import tempfile
+    if not shutil.which('git'):
+        return
+    try:
+        from editor import claims, ready
+        keep = claims.REPO
+        with tempfile.TemporaryDirectory() as d:
+            run = lambda *a, env=None: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@example.org', '-C', d, *a],
+                                                      capture_output=True, text=True, env={**os.environ, **(env or {})})
+            run('init', '-q')
+            for i, name in enumerate(('alpha', 'zulu', 'mid')):        # committed in this order: mid is the newest
+                os.makedirs(os.path.join(d, 'projects', name))
+                json.dump({'status': {'stage': 'desk round 3', 'updated': '2026-12-04'}}, open(os.path.join(d, 'projects', name, 'project.json'), 'w'))
+                run('add', '-A'); stamp = f'2026-12-04T10:0{i}:00'
+                run('commit', '-q', '-m', name, env={'GIT_AUTHOR_DATE': stamp, 'GIT_COMMITTER_DATE': stamp})
+            claims.REPO = __import__('pathlib').Path(d); claims._TOUCHED.clear()
+            order, first = claims.ordered(), ready._project(None)
+            claims.REPO = keep; claims._TOUCHED.clear()
+        if order != ['mid', 'zulu', 'alpha'] or first != 'mid':
+            problems.append(f'project order: same-day projects came out {order} and `ready` took {first} (expected mid first, by the last git change)')
+    except Exception as e:                                             # noqa: BLE001
+        problems.append(f'project order: the check itself failed: {str(e)[:100]}')
+
+
+def check_direction_retrieval(problems):
+    """each phrase of the user's in the direction dictionary brings back its own row (editor/brain.py): the client's
+    words reach the translation, or the dictionary is decoration (lesson 81)"""
+    try:
+        from editor import brain
+        rows = re.findall(r'^\|\s*(".+?")\s*(?:\([^)]*\))?[^|]*\|', _read('docs/direction.md'), re.M)
+        for cell in rows:
+            phrase = re.findall(r'"([^"]+)"', cell)[0]
+            if not any(d['kind'] == 'direction' and phrase in d['show'] for _, d in brain.find(phrase, floor=0.5)):
+                problems.append(f'direction: the user\'s own words "{phrase}" do not bring back their dictionary row (docs/direction.md) from the brief')
+    except Exception as e:                                             # noqa: BLE001
+        problems.append(f'direction: the retrieval check itself failed: {str(e)[:100]}')
+
+
 def check_loop_data(problems):
     """the learning loop's own data: findings have their fields; `ready` asks Colab for any project in picture work"""
     f = os.path.join(REPO, 'improve', 'findings.jsonl')
@@ -673,7 +758,7 @@ def run(quick=False, fix=False):
     problems = []; files = tracked()
     check_paths(problems); check_commands(problems); check_docstrings(problems, files); check_json(problems, files); check_skills(problems, fix)
     check_stale(problems, quick); check_privacy(problems, files); check_code(problems, files); check_one_asker(problems, files)
-    check_render_loops(problems, files); check_brain(problems, quick); check_lessons(problems); check_handbook(problems); check_outside_facts(problems); check_loop_data(problems); check_library(problems)
+    check_render_loops(problems, files); check_brain(problems, quick); check_lessons(problems); check_handbook(problems); check_outside_facts(problems); check_tells(problems); check_stale_checkout(problems); check_project_order(problems); check_direction_retrieval(problems); check_loop_data(problems); check_library(problems)
     check_borrowed(problems); check_coupled(problems)
     check_budget(problems, files); check_orphans(problems, files); check_duplicates(problems, files); check_guide(problems)
     return problems

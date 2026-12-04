@@ -22,6 +22,7 @@
   close <p> [--trash-drive]            a finished project: retro, learning, claim, storage; Drive only on the user's yes
   keep <p> <video> --round N           the round's full-quality render into Drive versions/ (editor round does it by itself)
   qc <video> [--project p] [--spec s] [--changed a-b,..]   the check before a desk round: automatic, one contact sheet
+  tells <video> [--from s --to s]      where a default shows (plain dissolves, nothing moving, no ease, soft zooms, flicker): editor/tells.py
   borrow fetch|screen|adopt|list|check|retire|validate ...   ready-made skills and tools, pinned and read before use (skill borrow)
   selftest [--quick] [--shape]         repo health: stale docs, broken paths, skills, privacy, shape (docs/health.md)
   checkpoint [--base origin/main]      the gate before every merge: selftest, docs to confirm, the closeout questions
@@ -46,6 +47,9 @@ def main():
     if sub == 'qc':                                     # the cheap check before a desk round (editor/qc.py)
         from . import qc
         return sys.exit(qc.main(sys.argv[2:]))
+    if sub == 'tells':                                  # stock tells: where a default is probably showing (editor/tells.py)
+        from . import tells
+        return sys.exit(tells.main(sys.argv[2:]))
     if sub == 'ready':                                  # the first command of a working chat (editor/ready.py)
         from . import ready
         return sys.exit(ready.main(sys.argv[2:]))

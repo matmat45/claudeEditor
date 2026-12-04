@@ -32,7 +32,8 @@ STOP = set('''the and for with that this these those from have has had you your 
 can not but all any each every both few many much some more most other such into out over under again then than there
 here what which when where who why how about before after between through during above below also only just very too
 own same its our their them they his her she him let get got make made now going want need please ok okay yes thanks
-do does did done doing like one two see look use used using it's i'm don't dont isn't what's thats that's'''.split())
+do does did done doing like one two see look use used using it's i'm don't dont isn't what's thats that's
+way ways right better sure maybe really thing things something there's its'''.split())
 
 SYN = {   # words people and agents use for the same thing (retrieval only; no fact lives here)
     'render': 'build engine farm draft frames', 'rendering': 'render build', 'preview': 'render draft build',
@@ -51,6 +52,14 @@ SYN = {   # words people and agents use for the same thing (retrieval only; no f
     'effort': 'model level review', 'model': 'effort review', 'review': 'deep audit health',
     'mistake': 'lesson check slip', 'mistakes': 'lesson check slip', 'slip': 'lesson check',
     'github': 'merge pull checkpoint', 'merge': 'checkpoint pull', 'commit': 'checkpoint',
+    # the client's feeling words -> the editor's craft words (docs/direction.md → dictionary)
+    'immersive': 'camera depth parallax travel push craft', 'transition': 'camera cut match whip push reveal craft',
+    'transitions': 'camera cut match whip push reveal craft', 'smooth': 'ease eased blur motion craft',
+    'boring': 'craft direction motion reveal hold', 'goofy': 'craft direction space coherent', 'powerpoint': 'craft direction space depth type',
+    'polish': 'craft direction tells review', 'pro': 'craft direction', 'premium': 'craft direction', 'cinematic': 'craft camera direction',
+    'default': 'craft direction', 'generic': 'craft direction', 'basic': 'craft direction default', 'dull': 'craft direction',
+    'lazy': 'craft direction', 'zoom': 'camera push craft blur', 'camera': 'craft move ease parallax', 'animation': 'craft ease motion camera',
+    'frantic': 'craft ease hold cut', 'feel': 'direction craft', 'taste': 'direction craft', 'fading': 'dissolve craft transition',
 }
 
 
@@ -126,6 +135,10 @@ def _corpus():
                              show=f"library {e['id']} [{e.get('status')}]: {str(e.get('what', ''))[:110]}{av}{used}"))
     except Exception:
         pass
+    for row in re.finditer(r'^\|\s*(".+?)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*$', _read('docs/direction.md'), re.M):
+        says, means, moves = (re.sub(r'\s+', ' ', x).strip() for x in row.groups())
+        docs.append(dict(kind='direction', id='docs/direction.md', title='', text=f'{says} {means} {moves}',
+                         show=f'client says {says} = {means} → first moves: {moves}'))
     for f in sorted((REPO / 'channels').glob('*/bible.md')):
         for s in _items(_above_history(f.read_text(encoding='utf-8'))):
             if len(s) >= 50 and not s.startswith('inherits'):
@@ -135,9 +148,10 @@ def _corpus():
         if len(s) >= 50 and not s.startswith('---'):
             docs.append(dict(kind='profile', id='', title='', text=s, show=f'user: {s[:220]}'))
     for m in re.finditer(r'^\|\s*((?:`[^`|]+`[,\s]*)+)\|\s*(.+?)\s*\|\s*$', _read('AGENTS.md').split('## Map', 1)[-1].split('\n## ', 1)[0], re.M):
-        for path in re.findall(r'`([^`|]+)`', m.group(1)):
-            docs.append(dict(kind='doc', id=path, title=path, text=path + ' ' + m.group(2),
-                             show=f'read {path}: {m.group(2)[:150]}'))
+        paths = re.findall(r'`([^`|]+)`', m.group(1))             # one row naming several docs is one thing to read, said once
+        if paths:
+            docs.append(dict(kind='doc', id=paths[0], title=' '.join(paths), text=' '.join(paths) + ' ' + m.group(2),
+                             show=f"read {', '.join(paths)}: {m.group(2)[:150]}"))
     try:
         for b in json.loads(_read('improve/backlog.json')):
             if b.get('status') in ('idea', 'trying', 'ask-user'):
@@ -149,7 +163,7 @@ def _corpus():
     return docs
 
 
-QUOTA = {'lesson': 3, 'skill': 2, 'library': 3, 'bible': 3, 'profile': 2, 'improve': 2, 'doc': 2}
+QUOTA = {'lesson': 3, 'skill': 2, 'library': 3, 'bible': 3, 'profile': 2, 'improve': 2, 'doc': 2, 'direction': 2}
 
 
 def find(query, quota=None, floor=1.0):
@@ -163,6 +177,7 @@ def find(query, quota=None, floor=1.0):
             q[stem(s)] = max(q.get(stem(s), 0), 0.45)
     if not q:
         return []
+    direct = sum(1 for v in q.values() if v >= 1)                 # the ask's own words, not their synonyms
     docs = _corpus()
     toks = [tokens(d['text']) for d in docs]
     n = len(docs); avg = sum(map(len, toks)) / max(n, 1)
@@ -182,7 +197,7 @@ def find(query, quota=None, floor=1.0):
                 idf = math.log(1 + n / df[w])
                 s += wt * idf * (tf[w] * 2.2) / (tf[w] + 1.2 * (0.25 + 0.75 * len(t) / avg)) * (1.6 if w in title else 1)
                 hit += wt >= 1
-        if s >= floor and (hit >= 2 or len(q) <= 3 and hit >= 1):
+        if s >= floor and (hit >= 2 or direct <= 3 and hit >= 1):
             scored.append((s, d))
     scored.sort(key=lambda x: -x[0])
     out, per = [], dict(quota or QUOTA)
@@ -306,6 +321,40 @@ def checkout_note(sess):
     return ''
 
 
+def behind_note(repo=None, force=False):
+    """one line when the brain on GitHub is ahead of this checkout, else ''. A persistent clone (the user's Antigravity)
+    can fall behind main without anyone noticing, and then works with old rules; Claude's container is cloned fresh.
+    One quick fetch (8 s cap, at most every 10 minutes), nothing is pulled here: that is the agent's job (the user,
+    2026-12-04: "every change or update to the machinery, it does enforce it for both ... right when necessary")."""
+    repo = str(repo or REPO)
+
+    def g(*a, t=10):
+        try:
+            r = subprocess.run(['git', '-C', repo, *a], capture_output=True, text=True, timeout=t)
+            return r.stdout.strip() if r.returncode == 0 else ''
+        except Exception:                                              # noqa: BLE001
+            return ''
+    if not g('remote'):
+        return ''
+    stamp = STATE / 'fetched.txt'
+    try:
+        fresh = not force and time.time() - float(stamp.read_text()) < 600
+    except Exception:                                                  # noqa: BLE001
+        fresh = False
+    if not fresh:
+        g('fetch', 'origin', 'main', '--quiet', t=8)
+        try:
+            STATE.mkdir(parents=True, exist_ok=True); stamp.write_text(str(time.time()))
+        except OSError:
+            pass
+    n = g('rev-list', '--count', 'HEAD..origin/main')
+    if not n.isdigit() or int(n) == 0:
+        return ''
+    subj = '; '.join(s[:70] for s in g('log', '--format=%s', '-2', 'HEAD..origin/main').splitlines())
+    return (f'origin/main is {n} commit(s) ahead of this checkout (latest: {subj}). Bring it up to date before you work '
+            '(`git pull --ff-only`, or start a branch from origin/main): the rules, tools or skills may have changed since.')
+
+
 def rule_titles():
     """the bold lead of each 'How we work' rule in AGENTS.md: the rules are said once, there"""
     t = _read('AGENTS.md')
@@ -326,7 +375,8 @@ def project_lines():
             continue
         rows.append((st.get('updated', ''), f.parent.name, st))
     out = []
-    for upd, name, st in sorted(rows, reverse=True):
+    from editor import claims
+    for upd, name, st in sorted(rows, key=lambda r: claims.rank(r[0], r[1]), reverse=True):
         out.append(f"  ■ {name} ({upd}): {str(st.get('stage', '-'))[:150]}")
         out.append(f"      next: {str(st.get('next', '-'))[:190]}")
     if not rows:
@@ -366,6 +416,9 @@ def session_text(agent='claude', source='startup'):
     cn = claims_note()
     if cn:
         out.append('! ' + cn)
+    bn = behind_note()
+    if bn:
+        out.append('! ' + bn)
     titles = rule_titles()
     if titles:
         out.append('How we work (AGENTS.md → How we work; each rule has its reasons there): ' + ' | '.join(
@@ -424,8 +477,8 @@ def prompt_text(prompt, sess='x'):
     if ck:
         out.append('! ' + ck)
     p = (prompt or '').strip()
-    if len(tokens(p)) >= 4 and not TRIVIAL.match(p) and not p.lower().startswith(MACHINE):
-        rows = find(p, quota={'lesson': 3, 'skill': 1, 'library': 2, 'bible': 2, 'profile': 1, 'improve': 1, 'doc': 2})
+    if len(tokens(p)) >= 3 and not TRIVIAL.match(p) and not p.lower().startswith(MACHINE):      # a short note is still a note
+        rows = find(p, quota={'lesson': 3, 'skill': 1, 'library': 2, 'bible': 2, 'profile': 1, 'improve': 1, 'doc': 2, 'direction': 2})
         ch = active_channel()                                  # another channel's rules are not this video's rules
         rows = [(sc, d) for sc, d in rows if not (d['kind'] == 'bible' and ch and d['id'] != ch)]
         top = rows[0][0] if rows else 0
@@ -558,7 +611,7 @@ def main(argv=None):
         print(__doc__); return 0
     if a[0] == 'brief':
         q = ' '.join(a[1:])
-        b = brief_text(q, limit=6000, quota={'lesson': 5, 'skill': 3, 'library': 4, 'bible': 4, 'profile': 3, 'improve': 3}, floor=0.8)
+        b = brief_text(q, limit=6000, quota={'lesson': 5, 'skill': 3, 'library': 4, 'bible': 4, 'profile': 3, 'improve': 3, 'direction': 2}, floor=0.8)
         print(f'The brain, on: {q}\n' + (b or '  (nothing in the brain matches those words: say what you are doing in other words, '
                                           'or read AGENTS.md → Map)'))
         return 0
