@@ -45,7 +45,7 @@ mixes it under that spec's finished picture in seconds, and refuses when any pic
 | depth parallax moves | `editor/parallax.py`, `gpu_finish.parallax_frames` |
 | a still into motion with strong models (people, rooms) | `python -m editor.still_motion <p> <params.json>`: Apple's SHARP (3D Gaussians, a real camera path) and layers (BiRefNet, LaMa, Depth Anything V2 Large) on Colab GPUs; the shot made from them in code (`projects/ma-indar/picture/r9_shots.py`); picked over one-layer parallax for a person (round 9) |
 | relief maps on a globe (Natural Earth rasters, public domain; one country lifted, signal rings; the night maps it replaced were "too dark and not clear", round 5) | `editor/reliefmap.py` (`python -m editor kit <p>` fetches the rasters) |
-| the type layer (labels, credits, the alert card) | `motion/src/plates.tsx`, rendered by Remotion, cached by a hash of its props |
+| the type layer (labels, credits, the alert card) | `motion/src/plates.tsx`; Remotion draws only what moves, each text once at rest (`editor/typelayer.py`); cached by a hash of its props |
 | the GPU job | `colab/render_job.py`, driven by `editor/colab_gpu.py` (asked for at once, T4 or L4; raced by this machine's CPU: `plates.race`; warm window, watchdog); the build stamp beside the video (`<video>.build.json`) |
 
 Before a build, `editor.plates` checks that every file the spec names exists and stops with the list and the fix

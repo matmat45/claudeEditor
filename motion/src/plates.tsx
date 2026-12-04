@@ -16,7 +16,10 @@ export type AlertLayer = {at: number; out: number; x?: number; y?: number; width
   time: string; body: string[]; source: string; font?: string; bodyFont?: string};
 export type PlatesProps = {fps: number; width: number; height: number; duration: number; plates: Plate[]; texts?: TextLayer[];
   counters?: CounterLayer[]; alerts?: AlertLayer[]; fonts?: [string, string, string][];
-  overlay?: boolean};  // overlay: type only on a transparent frame (the plates are composited on the GPU, colab/render_job.py)
+  overlay?: boolean;   // overlay: type only on a transparent frame (the plates are composited on the GPU, colab/render_job.py)
+  // editor/typelayer.py draws only what moves (docs/speed.md): `sprite`: frame i is text i alone at rest (opacity 1, no
+  // rise), drawn once and faded in code; `frames`: the composition's frame i is the overlay's frame frames[i]
+  sprite?: boolean; frames?: number[]};
 
 const ease = Easing.bezier(0.22, 1, 0.36, 1);
 const ramp = (t: number, a: number, b: number) => interpolate(t, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
@@ -30,10 +33,10 @@ const Fonts: React.FC<{list: [string, string, string][]}> = ({list}) => {
   return null;
 };
 
-const Text: React.FC<{l: TextLayer; t: number}> = ({l, t}) => {
-  if (t < l.at - 0.01) return null;
-  const a = ramp(t, l.at, l.at + 0.45) * (l.out ? 1 - ramp(t, l.out, l.out + 0.4) : 1);
-  const rise = (l.rise ?? 14) * (1 - ramp(t, l.at, l.at + 0.6));
+const Text: React.FC<{l: TextLayer; t: number; rest?: boolean}> = ({l, t, rest}) => {
+  if (!rest && t < l.at - 0.01) return null;
+  const a = rest ? 1 : ramp(t, l.at, l.at + 0.45) * (l.out ? 1 - ramp(t, l.out, l.out + 0.4) : 1);
+  const rise = rest ? 0 : (l.rise ?? 14) * (1 - ramp(t, l.at, l.at + 0.6));
   const pos: React.CSSProperties = {position: 'absolute'};
   for (const k of ['left', 'right', 'top', 'bottom'] as const) if (l[k] !== undefined) (pos as any)[k] = l[k];
   return (
@@ -108,8 +111,18 @@ const Alert: React.FC<{a: AlertLayer; t: number}> = ({a, t}) => {
 };
 
 export const Plates: React.FC<PlatesProps> = (p) => {
-  const f = useCurrentFrame();
+  const f0 = useCurrentFrame();
   const {fps} = useVideoConfig();
+  if (p.sprite) {
+    const l = (p.texts ?? [])[f0];
+    return (
+      <AbsoluteFill style={{background: 'transparent'}}>
+        <Fonts list={p.fonts ?? [['Alexandria', 'fonts/Alexandria[wght].ttf', '100 900']]} />
+        {l ? <Text l={l} t={0} rest /> : null}
+      </AbsoluteFill>
+    );
+  }
+  const f = p.frames ? p.frames[f0] : f0;
   const t = f / fps;
   return (
     <AbsoluteFill style={{background: p.overlay ? 'transparent' : '#000'}}>

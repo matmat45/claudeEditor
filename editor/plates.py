@@ -145,6 +145,73 @@ def reused_picture(spec, pdir, other, draft):
     raise SystemExit(f'--reuse-picture: no finished picture in {d}; build {op.name} first')
 
 
+# what makes the picture before the final finish: a change here makes every kept picture-before-the-finish obsolete
+PICTURE_CODE = ['colab/render_job.py', 'editor/gpu_finish.py', 'editor/finish.py', 'editor/parallax.py', 'editor/typelayer.py',
+                'editor/plates.py', 'motion/src/plates.tsx']
+
+
+def picture_key(spec, pdir, W, H):
+    """everything the picture before the final finish depends on: the spec without its finish and sound, the size, the
+    files it reads (size and time) and the code that draws it"""
+    import hashlib
+    pic = {k: v for k, v in spec.items() if k not in SOUND_KEYS | {'final', 'gpu_policy'}}
+    stats = [(f, (pdir / f).stat().st_size, int((pdir / f).stat().st_mtime)) for f in sorted(set(_files(pic))) if (pdir / f).exists()]
+    code = hashlib.sha1(b''.join(open(REPO / f, 'rb').read() for f in PICTURE_CODE if (REPO / f).exists())).hexdigest()
+    return hashlib.sha1(json.dumps([pic, W, H, stats, code], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+
+
+def prefinal_path(spec, pdir, W, H):
+    return pdir / '.cache' / 'prefinal' / f'{picture_key(spec, pdir, W, H)}_{W}x{H}.mp4'
+
+
+def _finish_range(args):
+    src, dst, P, fps, k0, k1, seed = args
+    W, H = map(int, subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height',
+                                    '-of', 'csv=p=0:s=x', src], capture_output=True, text=True, check=True).stdout.strip().split('x'))
+    rd = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{k0 / fps:.6f}', '-i', src, '-frames:v', str(k1 - k0), '-f', 'rawvideo',
+                           '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    wr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(fps), '-i', '-',
+                           '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', dst], stdin=subprocess.PIPE)
+    k = k0
+    while k < k1:
+        b = rd.stdout.read(W * H * 3)
+        if len(b) < W * H * 3:
+            break
+        wr.stdin.write(F.finish(np.frombuffer(b, np.uint8).reshape(H, W, 3), P, t=k / fps, frame=k, seed=seed).tobytes()); k += 1
+    wr.stdin.close(); wr.wait(); rd.wait()
+    return k - k0
+
+
+def finish_only(spec, pf, out, fps, N, T):
+    """the picture is the same as an earlier build's but for its final finish: only the finish runs again, on every
+    core here (the clean finish: ~30 s a minute of picture on 4 cores, against a whole rebuild; backlog
+    picture.finish-only-pass, round 17's grain removal rebuilt seven scenes for 35 min)"""
+    from multiprocessing import get_context
+    t0 = time.time(); fin = spec.get('final', {'preset': 'graphic'}); P = F.params_from(fin.get('preset', 'graphic'), None, fin.get('set'))
+    n = max(1, min(os.cpu_count() or 1, N // 50)); cuts = [round(i * N / n) for i in range(n + 1)]
+    segs = [str(out / f'finish_{i:02d}.mp4') for i in range(n)]
+    ctx = get_context('fork') if sys.platform.startswith('linux') else get_context('spawn')
+    with ctx.Pool(n) as pool:
+        done = pool.map(_finish_range, [(str(pf), segs[i], P, fps, cuts[i], cuts[i + 1], 3) for i in range(n)])
+    if sum(done) != N:
+        raise RuntimeError(f'finish only: {sum(done)} of {N} frames')
+    lst = out / 'finish_parts.txt'; lst.write_text(''.join(f"file '{p}'\n" for p in segs))
+    finished = out / 'finished.mp4'
+    sh(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst), '-c', 'copy', str(finished)])
+    for p in segs:
+        os.unlink(p)
+    T['gpu'] = f'finish only: the picture before the finish was kept ({pf.name}); the new finish ran here on {n} cores'
+    T['finish_only_s'] = round(time.time() - t0, 1)
+    return finished
+
+
+def keep_prefinal(finished, pf):
+    """after a build: keep the picture before its finish, under the key of what made it"""
+    src = Path(finished).parent / 'prefinal.mp4'
+    if src.exists():
+        pf.parent.mkdir(parents=True, exist_ok=True); shutil.move(str(src), pf)
+
+
 def build(spec_path, only_plates=False, skip_plates=False, draft=False, gpu=False, reuse=None):
     sp = Path(spec_path).resolve(); spec = json.load(open(sp))
     pdir = sp.parent.parent                       # projects/<p>
@@ -156,10 +223,13 @@ def build(spec_path, only_plates=False, skip_plates=False, draft=False, gpu=Fals
     W, H = (960, 540) if draft else (1920, 1080)
     name = sp.stem + ('_draft' if draft else ''); out = pdir / '.cache' / name; out.mkdir(parents=True, exist_ok=True)
     fps = spec.get('fps', 25); dur = spec['duration']; T = {}; t_start = time.time()
+    pf = prefinal_path(spec, pdir, W, H)
     if reuse:
         finished, src = reused_picture(spec, pdir, reuse, draft); T['gpu'] = f'picture reused from {src} (same picture spec); sound mixed on this machine'
+    elif pf.exists() and not (only_plates or skip_plates):
+        finished = finish_only(spec, pf, out, fps, int(round(dur * fps)), T)
     elif gpu:
-        finished = build_gpu(spec, pdir, out, W, H, fps, dur, T, draft=draft)
+        finished = build_gpu(spec, pdir, out, W, H, fps, dur, T, draft=draft); keep_prefinal(finished, pf)
     else:
         finished = build_cpu(spec, pdir, out, name, W, H, fps, dur, only_plates, skip_plates)
         if finished is None:
@@ -183,7 +253,8 @@ def stamp(final, sp, W, H, draft, T):
     json.dump({'builder': 'editor.plates', 'spec': os.path.relpath(sp, REPO), 'built': time.strftime('%Y-%m-%d %H:%M'),
                'size': f'{W}x{H}', 'draft': bool(draft), 'ran_on': str(T.get('gpu', 'this machine (CPU path)')),
                'from': 'the original footage, photos and voice named in the spec', 'seconds': T.get('total'),
-               'bytes': os.path.getsize(final), 'gpu_run': T.get('gpu_run'), 'gpu_err': T.get('gpu_err')},
+               'bytes': os.path.getsize(final), 'gpu_run': T.get('gpu_run'), 'gpu_err': T.get('gpu_err'),
+               'gpu_failures': T.get('gpu_failures')},
               open(str(final) + '.build.json', 'w'), indent=1)
 
 
@@ -310,10 +381,19 @@ def race(job, ask, T, policy, cpu_after=0):
                     th = threading.Thread(target=run_gpu, args=(machine[0],), daemon=True); th.start()
             if th and not th.is_alive() and res.get('gpu') == 'ok':
                 winner = 'gpu'; break
-            if th and not th.is_alive() and res.get('gpu') == 'failed' and 'reported' not in res:
-                res['reported'] = 1; print(f'[{now:5.0f} s] the GPU run failed: {res["err"][-300:]}', flush=True)
+            if th and not th.is_alive() and res.get('gpu') == 'failed':
+                print(f'[{now:5.0f} s] the GPU run on {machine[0]} failed: {res["err"][-300:]}', flush=True)
+                T.setdefault('gpu_failures', []).append(f'{machine[1]}: {res["err"].strip().splitlines()[-1][:160] if res["err"].strip() else "?"}')
                 if cpu is None:
                     start_cpu('the GPU run failed')
+                CG.stop(machine[0]); machine = None             # a machine whose run failed or went silent is not reused
+                prog = _progress(cpu_log) if cpu else ''
+                half = prog.startswith('FINAL') and int(prog.split()[1].split('/')[0]) > 0.5 * int(prog.split()[1].split('/')[1])
+                if len(T['gpu_failures']) <= 1 and not half:   # once: another machine, while the CPU carries on
+                    print(f'[{now:5.0f} s] asking Colab for another machine', flush=True)
+                    ask.cancel(); ask = CG.Ask(policy); th = None; res.clear()
+                else:
+                    th = False; res['gpu'] = 'gave up after a failed run'
             if cpu is not None and cpu.poll() is not None:
                 if cpu.returncode == 0:
                     winner = 'cpu'; break
@@ -360,27 +440,22 @@ def race(job, ask, T, policy, cpu_after=0):
 
 
 def render_overlay(pj, props, ov, pdir, out, W, T):
-    """the type layer alone (Remotion, transparent), frames without type dropped, lossless WebP"""
+    """the type layer alone, transparent, frames without type left out, lossless WebP: Remotion draws only what moves
+    and each text once at rest, the held and fading frames are made from those (editor/typelayer.py; minute r9a:
+    ~4 min → 26 s, the same frames within 2.5/255)"""
     t1 = time.time()
     if ov.exists():
         shutil.rmtree(ov)
     ov.mkdir(parents=True); pj.write_text(props)
     from .media import chromium
+    from . import typelayer
     pub = out / 'pub'                       # the type layer needs only the fonts: a tiny public dir renders faster
     pub.mkdir(exist_ok=True)
     if not (pub / 'fonts').exists():
         os.symlink(pdir / '.cache' / 'fonts', pub / 'fonts')
-    sh(['npx', 'remotion', 'render', 'src/index.ts', 'Plates', str(ov), '--sequence', '--image-format', 'png',
-        '--scale', str(W / 1920), '--props', str(pj), '--public-dir', str(pub), '--browser-executable', chromium(),
-        '--log', 'warn'], cwd=MOTION)
-    kept = 0                                # frames with no type are not sent (the GPU job leaves them as they are)
-    for f in sorted(ov.glob('*.png')):
-        a = cv2.imread(str(f), cv2.IMREAD_UNCHANGED)
-        if a is None or a.shape[2] < 4 or not a[..., 3].any():
-            f.unlink()
-        else:                               # lossless WebP keeps alpha at about a third of the PNG's size
-            cv2.imwrite(str(f.with_suffix('.webp')), a, [cv2.IMWRITE_WEBP_QUALITY, 101]); f.unlink(); kept += 1
-    (ov / 'done').write_text(str(kept)); T['type_layer'] = round(time.time() - t1, 1)
+    R = typelayer.render(json.loads(props), ov, W, pub, chromium())
+    (ov / 'done').write_text(str(R['kept'])); T['type_layer'] = round(time.time() - t1, 1)
+    T['type_drawn_by_remotion'] = R['drawn_by_remotion']; T['type_made_once'] = R.get('made_once', 0)
 
 
 def build_cpu(spec, pdir, out, name, W, H, fps, dur, only_plates, skip_plates):
@@ -401,7 +476,8 @@ def build_cpu(spec, pdir, out, name, W, H, fps, dur, only_plates, skip_plates):
     comp = out / 'comp.mp4'
     from .media import chromium
     sh(['npx', 'remotion', 'render', 'src/index.ts', 'Plates', str(comp), '--props', str(pj), '--public-dir', str(pdir / '.cache'),
-        '--browser-executable', chromium(), '--codec', 'h264', '--crf', '12', '--scale', str(W / 1920), '--log', 'warn'], cwd=MOTION)
+        '--browser-executable', chromium(), '--codec', 'h264', '--crf', '12', '--scale', str(W / 1920),
+        '--concurrency', str(os.cpu_count()), '--log', 'warn'], cwd=MOTION)     # every core (Remotion's default: half)
     # 3. final finish over everything (type included)
     fin = spec.get('final', {'preset': 'graphic'})
     finished = out / 'finished.mp4'

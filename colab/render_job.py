@@ -85,6 +85,12 @@ with torch.no_grad():
     wr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(fps), '-i', '-']
                           + enc + ['-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
     FP = job['final']
+    pre = None                                  # the picture before the final finish, kept so that a change of finish
+    if job.get('prefinal', True):               # alone never rebuilds the plates (editor/plates.py → finish_only)
+        penc = (['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12'] if A.cpu else
+                ['-c:v', 'h264_nvenc', '-preset', 'p5', '-tune', 'hq', '-rc', 'vbr', '-cq', '14', '-b:v', '0'])
+        pre = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(fps),
+                                '-i', '-'] + penc + ['-pix_fmt', 'yuv420p', os.path.join(OUT, 'prefinal.mp4')], stdin=subprocess.PIPE)
     for i in range(N):
         x = G.to_tensor(timeline[i])
         if i in over:
@@ -94,10 +100,14 @@ with torch.no_grad():
                 if o.shape[0] != H or o.shape[1] != W:
                     o = torch.nn.functional.interpolate(o.permute(2, 0, 1)[None], size=(H, W), mode='bilinear', align_corners=False)[0].permute(1, 2, 0)
                 a = o[..., 3:]; x = o[..., :3] * a + x * (1 - a)
+        if pre:
+            pre.stdin.write(G.to_uint8(x).tobytes())
         wr.stdin.write(G.to_uint8(G.finish(x, FP, t=i / fps, frame=i, seed=job.get('final_seed', 3))).tobytes())
         if i % 100 == 99:
             print(f'FINAL {i + 1}/{N}', flush=True)
     wr.stdin.close(); wr.wait()
+    if pre:
+        pre.stdin.close(); pre.wait()
     T['type_and_final'] = round(time.time() - t0, 2)
 T['total'] = round(time.time() - t_all, 2); T['gpu'] = torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'cpu'
 json.dump(T, open(os.path.join(OUT, 'timing.json'), 'w'))

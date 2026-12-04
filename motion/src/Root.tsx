@@ -13,6 +13,8 @@ export const Root: React.FC = () => (
     fps={25}
     durationInFrames={250}
     defaultProps={{fps: 25, width: 1920, height: 1080, duration: 10, plates: []} as any}
-    calculateMetadata={({props}: any) => ({durationInFrames: Math.round(props.duration * props.fps), fps: props.fps, width: props.width, height: props.height})}
+    calculateMetadata={({props}: any) => ({
+      durationInFrames: Math.max(1, props.sprite ? (props.texts ?? []).length : props.frames ? props.frames.length : Math.round(props.duration * props.fps)),
+      fps: props.fps, width: props.width, height: props.height})}
   />
 );

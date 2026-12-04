@@ -461,6 +461,10 @@ def gpu(policy='draft', name=None, warm=None):
 BIG_MB = 30   # larger packages go through the user's Drive: Colab's upload refused 81 MB (HTTP 500, 2026-12-02)
 
 
+STALL_S = int(os.environ.get('CLAUDE_COLAB_STALL_S', 300))   # a running job prints PLATES/FINAL lines every few
+                                                               # seconds; 5 min of silence is a stuck machine
+
+
 def _exec_started(name, cf, timeout_s, mark, check_after=60, tries=2, cancel=None):
     """`colab exec` of a job script, sent again when the job never began (2026-12-03: an exec hung 20 min with the
     package uploaded and nothing unpacked). The script's first line writes /content/claude/started_<mark>; after
@@ -477,11 +481,19 @@ def _exec_started(name, cf, timeout_s, mark, check_after=60, tries=2, cancel=Non
     for attempt in range(tries):
         p = subprocess.Popen(['colab', 'exec', '-s', name, '-f', str(cf), '--timeout', str(int(timeout_s))],
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env(), stdin=subprocess.DEVNULL)
-        t0 = time.time(); started = False
+        t0 = time.time(); started = False; lines = []; last = [time.time()]
+
+        def read():                               # the job's lines arrive as they are printed (tested 2026-12-04)
+            for l in p.stdout:
+                lines.append(l); last[0] = time.time()
+        rd = threading.Thread(target=read, daemon=True); rd.start()
         while p.poll() is None:
             time.sleep(2)
             if cancel is not None and cancel.is_set():
                 p.kill(); raise Cancelled(name)
+            if started and time.time() - last[0] > STALL_S:   # a job that went silent: stopped, so the build can move on
+                p.kill(); tail = (lines[-1].strip() if lines else 'nothing')[:120]
+                raise RuntimeError(f'the job on {name} went silent for {STALL_S} s (last line: {tail})')
             if not started and time.time() - t0 > check_after:
                 started = begun()
                 if started:
@@ -494,7 +506,7 @@ def _exec_started(name, cf, timeout_s, mark, check_after=60, tries=2, cancel=Non
             if time.time() - t0 > timeout_s:
                 p.kill(); raise RuntimeError(f'remote job still running after {timeout_s} s')
         if p.returncode is not None and p.returncode >= 0:
-            out = p.communicate()[0] or ''
+            rd.join(timeout=10); out = ''.join(lines)
             sys.stdout.write(''.join(l + '\n' for l in out.splitlines() if l.strip()))
             return out
     raise RuntimeError(f'the job never started on {name} ({tries} tries)')
