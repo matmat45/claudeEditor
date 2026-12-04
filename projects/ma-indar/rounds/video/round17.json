@@ -1,0 +1,90 @@
+{
+ "desk_title": "Ma-Indar Video Desk",
+ "round": {
+  "title": "Round 17: the first three minutes rebuilt on your notes; no grain anywhere",
+  "asks": [
+   "Check the spots from your notes (0:00-2:55): the cut at 1:21, the platforms move at 1:05, Baraka and the Hespress photos, the timeline, 2:15-2:28, the disasters at 2:42, the SMS at 2:48. Do they now feel right?",
+   "The finish is new everywhere: no grain, footage cleaner and crisper. Does it look premium and easy on the eyes?",
+   "From 2:55 on the picture is round 16's (cleaned): tell me if 0:00-2:55 is the right direction before I carry it through the rest."
+  ],
+  "locked": [
+   [
+    "After 2:55",
+    "Round 16's picture with the clean finish; it gets the same treatment once you confirm the direction."
+   ],
+   [
+    "Score",
+    "Round 16's score, unchanged."
+   ],
+   [
+    "Size",
+    "960x540 draft."
+   ]
+  ]
+ },
+ "tracks": [
+  {
+   "id": "full_r17",
+   "label": "Round 17",
+   "short": "r17",
+   "video": ".cache/full_draft/ma_indar_full_r17.mp4",
+   "height": 540,
+   "crf": 26,
+   "made": "Built 2026-12-04 on the round 16 notes: 1:00-2:55 rebuilt (picture/r17_beats.py: full-frame footage entering through its place, the timeline in depth on a clean stage, disaster icons, no map backdrop), the map flicker fixed, the clean finish (no grain) on the whole film, round 16's score; 960x540."
+  }
+ ],
+ "shots": "rounds/video/shots_r15.json",
+ "words": "rounds/video/words_full.json",
+ "scenes": [
+  {
+   "n": 1,
+   "name": "The hook",
+   "t": 0.0
+  },
+  {
+   "n": 2,
+   "name": "Always too late",
+   "t": 20.31
+  },
+  {
+   "n": 3,
+   "name": "War or disasters?",
+   "t": 133.54
+  },
+  {
+   "n": 4,
+   "name": "Why not a normal SMS?",
+   "t": 174.83
+  },
+  {
+   "n": 5,
+   "name": "Myths and questions",
+   "t": 257.31
+  },
+  {
+   "n": 6,
+   "name": "The lives at stake",
+   "t": 359.44
+  },
+  {
+   "n": 7,
+   "name": "Morocco's disasters, one by one",
+   "t": 398.04
+  },
+  {
+   "n": 8,
+   "name": "Hawaii",
+   "t": 528.75
+  },
+  {
+   "n": 9,
+   "name": "Valencia, and our transparency",
+   "t": 581.09
+  },
+  {
+   "n": 10,
+   "name": "Conclusion",
+   "t": 664.57
+  }
+ ]
+}

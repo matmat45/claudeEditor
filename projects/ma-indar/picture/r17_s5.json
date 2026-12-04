@@ -1,0 +1,77 @@
+{
+ "about": "Ma-Indar round 15, scene s5: one animated world (r15_world.py, r15_beats.py); lesson 66 | r16: the first whole-video score (score/ma_indar_full.py) | r17: the clean final finish (no grain: round 16 note)",
+ "t0": 257.31,
+ "duration": 102.13,
+ "fps": 25,
+ "voice": ".cache/voice/voice_v9.wav",
+ "gpu_policy": "draft",
+ "plates": [
+  {
+   "id": "s5_world_0",
+   "src": ".cache/r15/world_s5.mp4",
+   "from": 0.0,
+   "start": 0.0,
+   "end": 81.89,
+   "finish": {
+    "preset": "none"
+   },
+   "why": "the world (r15_world.py)"
+  },
+  {
+   "id": "s5_settings",
+   "src": ".cache/full/settings.mp4",
+   "from": 0,
+   "start": 81.89,
+   "end": 93.49,
+   "finish": {
+    "preset": "none"
+   },
+   "why": "made: full_shots.py settings"
+  },
+  {
+   "id": "s5_world_2",
+   "src": ".cache/r15/world_s5.mp4",
+   "from": 93.49,
+   "start": 93.49,
+   "end": 102.13,
+   "finish": {
+    "preset": "none"
+   },
+   "why": "the world (r15_world.py)"
+  }
+ ],
+ "texts": [],
+ "counters": [],
+ "alerts": [],
+ "final": {
+  "preset": "clean"
+ },
+ "sounds": [],
+ "room": [
+  {
+   "start": 0,
+   "end": 102.13,
+   "gain_db": -42
+  }
+ ],
+ "sfx": [],
+ "lufs": -15,
+ "end_fade": 0.0,
+ "fonts": [
+  [
+   "Alexandria",
+   "fonts/Alexandria[wght].ttf",
+   "100 900"
+  ],
+  [
+   "Noto Kufi Arabic",
+   "fonts/NotoKufiArabic[wght].ttf",
+   "100 900"
+  ]
+ ],
+ "score": {
+  "file": ".cache/score/full_r15_s5.wav",
+  "gain_db": -16.5,
+  "why": "the whole video's first score (score/ma_indar_full.py), sliced to this part; level as r7/r13 (-16.4 LUFS reference)"
+ }
+}

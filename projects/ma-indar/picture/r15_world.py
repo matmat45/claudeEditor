@@ -10,7 +10,7 @@ and fold back; their sound goes into the spec as `sounds`. Made shots that alrea
 calendar, the four disaster zones, the settings screen: full_shots.py) stay plates of their own; the world is not drawn
 under them. The choreography (BEATS) is in r15_beats.py; this file is the machinery.
 """
-import hashlib, math, subprocess, sys
+import hashlib, math, os, subprocess, sys
 from multiprocessing import Pool
 from pathlib import Path
 import numpy as np
@@ -406,7 +406,7 @@ def rect_anim(T, el, s, Wd, Hd, origin_xy):
     u = o * (1 - c) if el.get('fold', True) else o
     k = lerp(0.04, 1.0, u)
     cx, cy = lerp(ox, x + w / 2, u), lerp(oy, y + h / 2, u)
-    alpha = clip01(u * 3) if el.get('fold', True) else env(T, el['t0'], el['t1'], 0.4, 0.4)
+    alpha = clip01(u * 3) if el.get('fold', True) else env(T, el['t0'], el['t1'], el.get('fin', 0.4), el.get('fout', 0.4))
     return (cx - w * k / 2, cy - h * k / 2, w * k, h * k), alpha, u
 
 
@@ -421,11 +421,16 @@ def draw_stage(a, lay_list, el, T, cam, s, credits):
         rect, al, u = rect_anim(T, el, s, Wd, Hd, origin)
         seg = [g for g in el['segs'] if g[0] <= T] or el['segs'][:1]; t_s, src, frm = seg[-1][:3]
         nxt = [g for g in el['segs'] if g[0] > t_s]; dur = (nxt[0][0] if nxt else el['t1']) - t_s
-        fr = clip_frame(src, frm, dur + 0.5, max(0, T - t_s), Wd)
         cr = seg[-1][3] if len(seg[-1]) > 3 else {}
-        content = cover(fr, max(4, int(rect[2])), max(4, int(rect[3])), cr.get('scale', 1.1), cr.get('x', 0.5), cr.get('y', 0.5))
-        full = int(rect[2]) >= Wd - 2
-        a = window(a, content, rect, s, 0 if full else 22, al, border=not full)
+        sp = cr.get('speed', 1.0)
+        fr = clip_frame(src, frm, (dur + 0.5) * sp, max(0, T - t_s) * sp, Wd)
+        push = 1 + el.get('push', 0.0) * clip01((T - el['t0']) / max(1, el['t1'] - el['t0']))
+        content = cover(fr, max(4, int(rect[2])), max(4, int(rect[3])), cr.get('scale', 1.1) * push, cr.get('x', 0.5), cr.get('y', 0.5))
+        if el.get('through'):        # full frame, entering through its place: no frame, no corners, soft edges while small
+            a = through(a, content, rect, al, u)
+        else:
+            full = int(rect[2]) >= Wd - 2
+            a = window(a, content, rect, s, 0 if full else 22, al, border=not full)
         if el.get('credit') and u > 0.9:
             credits.append(el['credit'])
         if el.get('label') and u > 0.6:
@@ -462,7 +467,45 @@ def draw_stage(a, lay_list, el, T, cam, s, credits):
         if st and st[-1][1] == 'image' and st[-1][2].get('credit'):      # a real screenshot on the screen keeps its credit
             credits.append(st[-1][2]['credit'])
         return a
-    if k in ('chain', 'menu', 'day'):
+    if k == 'parallax':          # a still in depth, full frame (places, rooms; never a person close-up)
+        al = env(T, el['t0'], el['t1'], el.get('fin', 0.35), el.get('fout', 0.35))
+        a = a * (1 - al) + parallax_photo(el, T, Wd, Hd) * al
+        if el.get('credit'):
+            credits.append(el['credit'])
+        if el.get('label'):
+            lay_list.append(('label', el['label'], (0, 0, Wd, Hd), env(T, el['t0'] + 0.5, el['t1'], 0.5, 0.4)))
+        return a
+    if k == 'photo':             # a document or photo full frame, the camera moving inside it (focus regions, marks)
+        al = env(T, el['t0'], el['t1'], el.get('fin', 0.35), el.get('fout', 0.35))
+        img = image(el['img']); vp = el.get('start', (0, 0, 1, 1))
+        for t_f, reg, dur in el.get('focus', []):
+            if T >= t_f:
+                vp = tuple(lerp(p, q, ease((T - t_f) / dur)) for p, q in zip(vp, reg))
+        ih, iw = img.shape[:2]; x0, y0, x1, y1 = int(vp[0] * iw), int(vp[1] * ih), int(vp[2] * iw), int(vp[3] * ih)
+        sub = img[y0:max(y0 + 2, y1), x0:max(x0 + 2, x1)]
+        content = cv2.resize(sub, (Wd, Hd), interpolation=cv2.INTER_CUBIC)
+        a = a * (1 - al) + content * al
+        for t_h, reg in el.get('marks', []):
+            if T >= t_h:
+                rx0 = (reg[0] - vp[0]) / (vp[2] - vp[0]) * Wd; rx1 = (reg[2] - vp[0]) / (vp[2] - vp[0]) * Wd
+                ry0 = (reg[1] - vp[1]) / (vp[3] - vp[1]) * Hd; ry1 = (reg[3] - vp[1]) / (vp[3] - vp[1]) * Hd
+                u = ease((T - t_h) / 0.5)
+                m = np.zeros((Hd, Wd), np.float32)                    # everything but the date steps back; the date lifts
+                cv2.rectangle(m, (int(rx0 - 10 * s), int(ry0 - 8 * s)), (int(rx1 + 10 * s), int(ry1 + 8 * s)), 1.0, -1)
+                m = cv2.GaussianBlur(m, (0, 0), 12 * s)[..., None]
+                a = a * (1 - 0.45 * u * al * (1 - m)) + np.clip(a * 1.08, 0, 1) * 0.0
+                pad = 14 * s; pts = S.rrect_path(rx1 - rx0 + 2 * pad, ry1 - ry0 + 2 * pad, 10 * s) + [rx0 - pad, ry0 - pad]
+                a = stroke(a, pts, ease((T - t_h) / 0.7), max(2, 2.5 * s), AMBER, 0.8 * al, head=False)
+        if el.get('credit'):
+            credits.append(el['credit'])
+        return a
+    if k == 'alertfade':         # the opening's last image (the alert over Morocco, dimmed) letting go: a continuous hand-over
+        u = 1 - ease((T - el['t0']) / (el['t1'] - el['t0']))
+        if u > 0:
+            a = cv2.GaussianBlur(a, (0, 0), 0.1 + 2.2 * u * s * 2) * (1 - 0.38 * u)
+            lay_list.append(('alertcard', u))
+        return a
+    if k in ('chain', 'menu', 'day', 'icons', 'ribbon'):
         lay_list.append((k, el, T))
         return a
     if k == 'label':
@@ -642,13 +685,201 @@ def draw_day(lay, a_ref, el, T, s, W, H):
     return lay
 
 
+# ---- round 17: full-frame transitions, depth stills, a clean stage, icons, the timeline in depth --------------------------
+def through(a, content, rect, alpha, u):
+    """footage entering through its place: it grows from the point to full frame, its edges soft while small, no frame"""
+    Hd, Wd = a.shape[:2]; x, y, w, h = [int(round(v)) for v in rect]
+    if w < 4 or h < 4 or alpha <= 0.01:
+        return a
+    if content.shape[0] != h or content.shape[1] != w:
+        content = cv2.resize(content, (w, h), interpolation=cv2.INTER_LINEAR)
+    m = np.zeros((Hd, Wd), np.float32); cv2.rectangle(m, (x, y), (x + w, y + h), 1.0, -1)
+    feather = (1 - u) * 0.18 * max(w, h) + 0.5
+    m = cv2.GaussianBlur(m, (0, 0), feather) if feather > 1 else m
+    full = np.zeros_like(a); xs0, ys0 = max(0, x), max(0, y); xs1, ys1 = min(Wd, x + w), min(Hd, y + h)
+    if xs1 > xs0 and ys1 > ys0:
+        full[ys0:ys1, xs0:xs1] = content[ys0 - y:ys1 - y, xs0 - x:xs1 - x]
+        if u < 0.999:            # fill the soft edge with the nearest footage so it does not fade to black
+            full = cv2.copyMakeBorder(full[ys0:ys1, xs0:xs1], ys0, Hd - ys1, xs0, Wd - xs1, cv2.BORDER_REPLICATE)
+    mm = (m * alpha)[..., None]
+    return a * (1 - mm) + full * mm
+
+
+_CLEAN = {}
+
+
+def clean_bg(Wd, Hd):
+    """a deep warm-black ground with a soft light from above (no texture, no grain)"""
+    if (Wd, Hd) not in _CLEAN:
+        yy, xx = np.mgrid[0:Hd, 0:Wd].astype(np.float32); cx, cy = Wd * 0.5, Hd * 0.35
+        r = np.sqrt(((xx - cx) / Wd) ** 2 + ((yy - cy) / Hd * 0.8) ** 2)
+        k = np.clip(1 - r * 1.25, 0, 1)[..., None]
+        _CLEAN[(Wd, Hd)] = np.array([0.055, 0.058, 0.066], np.float32) * (1 - k) + np.array([0.135, 0.125, 0.115], np.float32) * k
+    return _CLEAN[(Wd, Hd)].copy()
+
+
+_PAR = {}
+
+
+def parallax_photo(el, T, Wd, Hd):
+    from editor import parallax
+    key = (el['img'], Wd)
+    if key not in _PAR:
+        dp = P / el['img'].rsplit('.', 1)[0]
+        dp = Path(str(dp) + '_depth.png')
+        if not dp.exists():
+            from editor.depth import depth
+            depth(str(P / el['img']), str(dp))
+        im, d, x0, y0 = parallax.load(str(P / el['img']), str(dp), Wd, Hd, tuple(el.get('center', (0.5, 0.5))))
+        blurs = [im] + [cv2.GaussianBlur(im, (0, 0), 1.6 * j * Wd / 1920) for j in range(1, 4)]
+        _PAR[key] = (im, d, x0, y0, blurs)
+    im, d, x0, y0, blurs = _PAR[key]
+    e = ease((T - el['t0']) / max(0.1, el['t1'] - el['t0'])); s = Wd / 1920
+    z0, z1 = el.get('zoom', (1.0, 1.08)); sx, sy = el.get('shift', (12, -3))
+    fr = parallax.frame(im, d, x0, y0, Wd, Hd, lerp(z0, z1, e), (lerp(0, sx, e) * 6 * s, lerp(0, sy, e) * 6 * s),
+                        el.get('focus', 0.6), el.get('dof', 5.0), blurs, tuple(el.get('zc', (0.5, 0.5))))
+    return np.clip(fr, 0, 1).astype(np.float32)
+
+
+def glyph(d, kind, x, y, r, col, s):
+    """a disaster drawn simply: flood (waves), fire (a flame), quake (a broken line)"""
+    w = max(2, int(3 * s))
+    if kind == 'flood':
+        for j in (-0.35, 0.05, 0.45):
+            pts = [(x - r * 0.62 + i * r * 1.24 / 12, y + j * r + 0.12 * r * math.sin(i * math.pi / 3)) for i in range(13)]
+            d.line(pts, fill=col, width=w, joint='curve')
+    elif kind == 'fire':
+        pts = []
+        for i in range(41):
+            a = math.pi * 2 * i / 40; rr = r * 0.55 * (1 - 0.45 * math.sin(a) ** 2)
+            px = x + rr * math.cos(a) * (0.75 if math.sin(a) > 0 else 1.0); py = y + r * 0.15 - (r * 0.55 if math.sin(a) < 0 else 0) * abs(math.sin(a)) ** 3 - rr * math.sin(a) * 0.6
+            pts.append((px, py))
+        d.polygon(pts, outline=col, width=w)
+    elif kind == 'quake':
+        pts = [(x - r * 0.65, y), (x - r * 0.3, y), (x - r * 0.15, y - r * 0.45), (x + r * 0.05, y + r * 0.45), (x + r * 0.2, y - r * 0.2),
+               (x + r * 0.3, y), (x + r * 0.65, y)]
+        d.line(pts, fill=col, width=w, joint='curve')
+
+
+def draw_icons(lay, el, T, s, W, H, cam):
+    """disasters on the map as the camera reaches them: a badge with its glyph, the place's name under it"""
+    d = ImageDraw.Draw(lay)
+    for t_i, lon, lat, kind, name in el['items']:
+        u = ease((T - t_i) / 0.45) * env(T, el['t0'], el['t1'], 0.01, 0.5)
+        if u <= 0:
+            continue
+        x, y, vis = proj([lon], [lat], cam, W, H)
+        if not bool(np.atleast_1d(vis)[0]):
+            continue
+        x, y = x[0], y[0]; pop = 1 + 0.25 * math.exp(-max(0.0, T - t_i) * 6); r = 46 * s * u * pop
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(22, 20, 18, int(225 * u)), outline=(240, 196, 120, int(255 * u)), width=max(1, int(2.5 * s)))
+        glyph(d, kind, x, y, r * 0.95, (250, 236, 210, int(255 * u)), s)
+        if name:
+            lay = geolabels(lay, [(x, y - 20 * s + r, name, 'b', u, 30)], s); d = ImageDraw.Draw(lay)
+    return lay
+
+
+_RIB = {}
+
+
+def ribbon_card(path, frm=None):
+    key = (path, frm)
+    if key not in _RIB:
+        if frm is not None:
+            img = clip_frame(path, frm, 1.0, 0.0, 960)
+        else:
+            img = image(path)
+        _RIB[key] = img
+    return _RIB[key]
+
+
+def draw_ribbon(a, el, T, s, W, H):
+    """the timeline in depth: a line of light along the ground, each event a picture standing on its date; the camera
+    travels along time (round 16: the flat calendar was "like a powerpoint presentation ... hard to focus on")"""
+    f = env(T, el['t0'], el['t1'], 0.6, 0.6)
+    if f <= 0:
+        return a
+    cz = 0.0
+    for (t0, z0), (t1, z1) in zip(el['cam'], el['cam'][1:]):
+        if t0 <= T <= t1:
+            cz = lerp(z0, z1, ease((T - t0) / (t1 - t0)))
+    if T > el['cam'][-1][0]:
+        cz = el['cam'][-1][1]
+    cx, cy = el.get('cam_x', -0.22), el.get('cam_y', 0.5)
+    fl = 0.9 * W; hz = H * 0.30
+
+    def P3(x, y, z):
+        dz = max(0.05, z - cz)
+        return (W / 2 + fl * (x - cx) / dz, hz + fl * (cy - y) / dz, dz)
+    # the line of light on the ground (y = 0), from now to the far end
+    zs = np.linspace(cz + 0.35, el['z_end'], 160)
+    pts = np.array([P3(0.0, 0.0, z)[:2] for z in zs])
+    a = stroke(a, pts, 1.0, max(1.5, 2.2 * s), WARM, 0.75 * f, head=False)
+    for z, lab in el.get('months', []):                     # months as quiet ticks on the ground
+        if z > cz + 0.4:
+            x0, y0, dz = P3(-0.12, 0.0, z); x1, y1, _ = P3(0.12, 0.0, z)
+            m = np.zeros((H, W), np.float32); cv2.line(m, (int(x0), int(y0)), (int(x1), int(y1)), 1.0, max(1, int(2 * s)), cv2.LINE_AA)
+            a = a + m[..., None] * WARM * 0.5 * f
+    lay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    for i_c, (z, path, frm, date, what, t_on) in sorted(enumerate(el['cards']), key=lambda c: -c[1][0]):   # far to near
+        if z <= cz + 0.25:
+            continue
+        side = 1 if i_c % 2 == 0 else -1                        # alternate sides of the line: no picture hides another
+        xo = side * el.get('side_x', 0.72)
+        u = ease((T - t_on) / 0.6) * f
+        if u <= 0:
+            continue
+        img = ribbon_card(path, frm); ih, iw = img.shape[:2]
+        hh = 0.78; ww = hh * min(1.78, iw / ih)                 # the picture stands on the line, its foot on its date
+        corners = [P3(xo - ww / 2, hh * u + 0.05, z), P3(xo + ww / 2, hh * u + 0.05, z), P3(xo + ww / 2, 0.05, z), P3(xo - ww / 2, 0.05, z)]
+        q = np.float32([c[:2] for c in corners]); dz = corners[0][2]
+        if q[:, 0].max() < -50 or q[:, 0].min() > W + 50:
+            continue
+        M = cv2.getPerspectiveTransform(np.float32([[0, 0], [iw, 0], [iw, ih], [0, ih]]), q)
+        warped = cv2.warpPerspective(img, M, (W, H), flags=cv2.INTER_LINEAR)
+        mk = cv2.warpPerspective(np.ones((ih, iw), np.float32), M, (W, H), flags=cv2.INTER_LINEAR)
+        depth_fade = clip01(1.6 - dz / 6.0) * clip01((dz - 1.2) / 0.8)   # far pictures recede; passing ones let go
+        sh = cv2.GaussianBlur(mk, (0, 0), 14 * s)
+        a = a * (1 - 0.5 * np.roll(sh, int(10 * s), 0)[..., None] * depth_fade)
+        mm = (mk * u * depth_fade)[..., None]
+        a = a * (1 - mm) + warped * mm
+        lx, ly, _ = P3(0.0, 0.0, z); a = glow(a, [lx], [ly], [0.9 * u * depth_fade], 4 * s)   # the date's point on the line
+        gx, gy, _ = P3(xo, 0.0, z)
+        size = max(14, min(64, 56 / dz * 2.2))
+        lay = text(lay, (gx, gy + 42 * s * min(1.6, 2.2 / dz)), date, size, s, 700, alpha=u * depth_fade, anchor='ms')
+        if what:
+            lay = text(lay, (gx, gy + 84 * s * min(1.6, 2.2 / dz)), what, size * 0.62, s, 500, fill=(226, 220, 208), alpha=u * depth_fade, anchor='ms')
+    for (z0, z1, t_b) in el.get('spans', []):               # a span of time drawn on the ground: "three or four months"
+        if T >= t_b:
+            v = ease((T - t_b) / 1.2) * f; zz = np.linspace(max(z0, cz + 0.3), z0 + (z1 - z0) * v, 80)
+            if len(zz) > 1 and zz[-1] > zz[0]:
+                p2 = np.array([P3(0.0, 0.0, z)[:2] for z in zz])
+                a = stroke(a, p2, 1.0, max(3, 5 * s), AMBER, 0.9 * f, head=False)
+    return over_rgba(a, lay)
+
+
+_AC = {}
+
+
+def alert_over(a, u, s, W, H):
+    """the opening minute's closing card (picture/r8_shots.py end shot), fading as the camera moves on"""
+    if W not in _AC:
+        c = S.card(); w = int(1180 * 0.82 * W / 1920); h = int(c.size[1] / 2 * 0.82 * W / 1920)
+        _AC[W] = np.asarray(c.resize((w, h), Image.LANCZOS)).astype(np.float32) / 255
+    c = _AC[W]; h, w = c.shape[:2]; x0, y0 = (W - w) // 2, (H - h) // 2
+    al = c[..., 3:] * u; a = a.copy()
+    a[y0:y0 + h, x0:x0 + w] = a[y0:y0 + h, x0:x0 + w] * (1 - al) + c[..., :3] * al
+    return a
+
+
 # ---- one frame ------------------------------------------------------------------------------------------------------------
 _BEATS = {}
 
 
 def beats():
     if not _BEATS:
-        import r15_beats as B
+        import importlib, os
+        B = importlib.import_module(os.environ.get('WORLD_BEATS', 'r15_beats'))
         _BEATS.update(keys=B.CAMERA, els=B.ELEMENTS, made=B.MADE)
     return _BEATS
 
@@ -670,6 +901,9 @@ def frame(T, Wd=960):
     dim = max([env(T, e['t0'], e['t1'], 0.6, 0.6) * e.get('dim', DEFAULT_DIM.get(e['kind'], 0.0)) for e in active] + [0.0])
     if dim > 0.01:
         a = cv2.GaussianBlur(a, (0, 0), 0.1 + 5 * s * dim) * (1 - 0.6 * dim)
+    clean = max([env(T, e['t0'], e['t1'], e.get('fin', 0.6), e.get('fout', 0.6)) for e in active if e.get('bg') == 'clean'] + [0.0])
+    if clean > 0.001:            # a clean stage for diagrams and the timeline: the map is not a backdrop (round 16 notes)
+        a = a * (1 - clean) + clean_bg(Wd, Hd) * clean
     lay = Image.new('RGBA', (Wd, Hd), (0, 0, 0, 0))
     lay = geolabels(lay, [l for l in labs], s)
     a = over_rgba(a, lay)
@@ -686,6 +920,14 @@ def frame(T, Wd=960):
             lay = draw_menu(lay, item[1], item[2], s, Wd, Hd)
         elif item[0] == 'day':
             lay = draw_day(lay, a, item[1], item[2], s, Wd, Hd)
+        elif item[0] == 'icons':
+            lay = draw_icons(lay, item[1], item[2], s, Wd, Hd, cam)
+        elif item[0] == 'ribbon':
+            a = over_rgba(a, lay); lay = Image.new('RGBA', (Wd, Hd), (0, 0, 0, 0))
+            a = draw_ribbon(a, item[1], item[2], s, Wd, Hd)
+        elif item[0] == 'alertcard':
+            a = over_rgba(a, lay); lay = Image.new('RGBA', (Wd, Hd), (0, 0, 0, 0))
+            a = alert_over(a, item[1], s, Wd, Hd)
         elif item[0] == 'label':
             _, lab, rect, al = item
             lay = text(lay, (rect[0] + rect[2] - 28 * s, rect[1] + rect[3] - 34 * s), lab, 46, s, 700, alpha=al, anchor='rs')
@@ -696,6 +938,8 @@ def frame(T, Wd=960):
     if credits:
         lay = mono(lay, (64 * s, Hd - 70 * s), credits[-1], 20, s)
     a = over_rgba(a, lay)
+    if os.environ.get('WORLD_FINISH', 'photo') == 'none':     # round 17 on: the spec's final 'clean' finish is the only one
+        return (np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8)
     img = finish.finish((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8), finish.params_from('photo', [], PLATE),
                         t=T, frame=int(T * FPS), seed=8)
     return img
@@ -732,6 +976,7 @@ if __name__ == '__main__':
         for t in argv[1:]:
             Image.fromarray(frame(float(t), Wd)).save(OUT / f'still_{float(t):.1f}.png')
     else:
-        import r15_beats as B
+        import importlib, os
+        B = importlib.import_module(os.environ.get('WORLD_BEATS', 'r15_beats'))
         for n in argv[1:]:
             t0, t1 = B.SCENES[n]; render(n, t0, t1, Wd)

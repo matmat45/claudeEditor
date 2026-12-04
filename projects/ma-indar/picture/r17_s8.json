@@ -1,0 +1,63 @@
+{
+ "about": "Ma-Indar round 15, scene s8: one animated world (r15_world.py, r15_beats.py); lesson 66 | r16: the first whole-video score (score/ma_indar_full.py) | r17: the clean final finish (no grain: round 16 note)",
+ "t0": 528.75,
+ "duration": 52.34,
+ "fps": 25,
+ "voice": ".cache/voice/voice_v9.wav",
+ "gpu_policy": "draft",
+ "plates": [
+  {
+   "id": "s8_world_0",
+   "src": ".cache/r15/world_s8.mp4",
+   "from": 0.0,
+   "start": 0.0,
+   "end": 52.34,
+   "finish": {
+    "preset": "none"
+   },
+   "why": "the world (r15_world.py)"
+  }
+ ],
+ "texts": [],
+ "counters": [],
+ "alerts": [],
+ "final": {
+  "preset": "clean"
+ },
+ "sounds": [
+  {
+   "src": ".cache/research/s8_s9_hawaii_valencia/clips/01_a_hawaii_eas_kgmb_archive.mp4",
+   "from": 30.0,
+   "start": 17.45,
+   "end": 23.25,
+   "gain_db": -20
+  }
+ ],
+ "room": [
+  {
+   "start": 0,
+   "end": 52.34,
+   "gain_db": -42
+  }
+ ],
+ "sfx": [],
+ "lufs": -15,
+ "end_fade": 0.0,
+ "fonts": [
+  [
+   "Alexandria",
+   "fonts/Alexandria[wght].ttf",
+   "100 900"
+  ],
+  [
+   "Noto Kufi Arabic",
+   "fonts/NotoKufiArabic[wght].ttf",
+   "100 900"
+  ]
+ ],
+ "score": {
+  "file": ".cache/score/full_r15_s8.wav",
+  "gain_db": -16.5,
+  "why": "the whole video's first score (score/ma_indar_full.py), sliced to this part; level as r7/r13 (-16.4 LUFS reference)"
+ }
+}

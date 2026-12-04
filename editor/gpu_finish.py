@@ -131,6 +131,12 @@ def finish(x, P, t=0.0, frame=0, seed=7):
     """x: HxWx3 float32 tensor in 0..1 (on the GPU) -> same, clipped"""
     s = x.shape[1] / 1920
     if 'tone' in P: x = tone(x, P['tone'], t)
+    if 'clarity' in P:      # as editor/finish.py: local contrast, then a light sharpen
+        c = P['clarity']; r = max(1.0, val(c.get('radius', 0.012), t) * x.shape[1])
+        x = x + val(c.get('amount', 0), t) * (x - blur(x, r))
+    if 'sharpen' in P:
+        c = P['sharpen']; r = max(0.4, val(c.get('radius', 0.8), t) * s)
+        x = x + val(c.get('amount', 0), t) * (x - _gauss(x.permute(2, 0, 1)[None], r)[0].permute(1, 2, 0))
     if 'leak' in P: x = leak(x, P['leak'], t, seed)
     if 'halation' in P: x = glow(x, P['halation'], t, tint=val(P['halation'].get('tint', [1, .4, .2]), t))
     if 'bloom' in P: x = glow(x, P['bloom'], t)

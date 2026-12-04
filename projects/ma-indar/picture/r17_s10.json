@@ -1,0 +1,170 @@
+{
+ "about": "Ma-Indar whole video, scene s10 (664.57-681.506 s on the voice): picture/full_spec.py, plan_full_video.md | r16: the first whole-video score (score/ma_indar_full.py) | r17: the clean final finish (no grain: round 16 note)",
+ "t0": 664.57,
+ "duration": 16.936,
+ "fps": 25,
+ "voice": ".cache/voice/voice_v9.wav",
+ "gpu_policy": "draft",
+ "plates": [
+  {
+   "id": "s10_00_made_alert",
+   "start": 0.0,
+   "end": 8.63,
+   "why": "the opening's image returns",
+   "src": ".cache/r8/alert.mp4",
+   "from": 0,
+   "finish": {
+    "preset": "none"
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s10_01_ourika",
+   "start": 8.63,
+   "end": 12.43,
+   "why": "",
+   "photo": ".cache/photos/ourika.jpg",
+   "depth": ".cache/photos/ourika_depth.png",
+   "parallax": {
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "shift": [
+     -6,
+     2
+    ],
+    "focus": 0.6,
+    "dof": 4,
+    "center": [
+     0.5,
+     0.55
+    ],
+    "zc": [
+     0.5,
+     0.55
+    ]
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   }
+  },
+  {
+   "id": "s10_02_talat",
+   "start": 12.43,
+   "end": 16.936,
+   "why": "",
+   "photo": ".cache/photos/talat.jpg",
+   "depth": ".cache/photos/talat_depth.png",
+   "parallax": {
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "shift": [
+     6,
+     2
+    ],
+    "focus": 0.6,
+    "dof": 4,
+    "center": [
+     0.5,
+     0.55
+    ],
+    "zc": [
+     0.5,
+     0.55
+    ]
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "OURIKA · PHOTO FATHZER · CC BY-SA 2.0",
+   "mono": true,
+   "at": 8.83,
+   "out": 12.23,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "TALAT N'YAAQOUB · PHOTO LUCYIN · CC BY-SA 4.0",
+   "mono": true,
+   "at": 12.629999999999999,
+   "out": 16.736,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  }
+ ],
+ "counters": [],
+ "final": {
+  "preset": "clean"
+ },
+ "alerts": [],
+ "room": [
+  {
+   "start": 0,
+   "end": 16.936,
+   "gain_db": -42
+  }
+ ],
+ "sfx": [],
+ "lufs": -15,
+ "end_fade": 0.0,
+ "fonts": [
+  [
+   "Alexandria",
+   "fonts/Alexandria[wght].ttf",
+   "100 900"
+  ],
+  [
+   "Noto Kufi Arabic",
+   "fonts/NotoKufiArabic[wght].ttf",
+   "100 900"
+  ]
+ ],
+ "score": {
+  "file": ".cache/score/full_full_s10.wav",
+  "gain_db": -16.5,
+  "why": "the whole video's first score (score/ma_indar_full.py), sliced to this part; level as r7/r13 (-16.4 LUFS reference)"
+ }
+}

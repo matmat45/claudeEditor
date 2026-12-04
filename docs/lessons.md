@@ -407,4 +407,18 @@ music work. 28 onwards: picture, desks and tooling.
     planned as a visual spine first (one world the camera travels, one phone, the ideas drawn as they are said); a clip
     goes in only for proof or weight, held 5–8 s, entering from its place in the world. The shot table checks it:
     footage windows per minute and the share of time that explains (`projects/ma-indar/picture/r15_spec.py` → `spine_report`).
+67. **Three hours for a round, most of it waiting on this machine's CPU** (found 2026-12-04, the user after round 16:
+    "why this took so long?"). Round 15's world rendered on 4 CPU cores (~0.8 s a frame, ~40 min a pass), scene after
+    scene, while Colab and the Studio sat idle; two full passes were thrown away for faults one still per beat would have
+    shown. → Before any batch render, a still sweep: one frame per beat on one sheet (round 17 caught the timeline's
+    broken camera this way, before rendering). Render only what changed; spread scenes across machines (backlog
+    `picture.render-across-machines`).
+68. **Effects applied to everything, and one stage overused** (found 2026-12-04, video round 16 notes). Grain and glow
+    went on every frame by default ("makes the video look low res ... my eyes feel a fatigue"); footage sat in framed
+    windows over a map that never left ("goofy", "using map as background all this time, its distracting"); a timeline
+    was text on a blurred map ("like a powerpoint"); maps zoomed past their source's sharpness ("blurry"); a sliver fill
+    judged on screen size made lakes flicker. → Every effect is chosen for a shot, never global (the clean finish: no
+    grain; local contrast and a light sharpen); footage plays full frame, entering through its place only when the place
+    matters; diagrams and timelines get a clean stage; a map never zooms past its source (R ≤ 4500 for Natural Earth);
+    map masks are judged in real, not screen, size (editor/reliefmap.py).
 

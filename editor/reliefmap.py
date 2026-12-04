@@ -97,6 +97,27 @@ def draw(polys, W, H, view, fill=None, line=None, width=1.0, ss=4):
     return m_fill.astype(np.float32) / 255, m_line.astype(np.float32) / 255
 
 
+def _holes(mask, R):
+    """label the gaps in a land mask (connected non-land areas)"""
+    n, lab, stats, _ = cv2.connectedComponentsWithStats((mask < 0.5).astype(np.uint8), connectivity=4)
+    _holes.stats = stats
+    return lab
+
+
+def _lab_small(lab, R):
+    """which gaps are slivers to fill: small in real (geographic) size, never touching the frame's edge. Judged on screen
+    size, a lake or a strip of sea at the edge flipped between land and water from one frame to the next while the camera
+    moved (the flicker of video round 16)."""
+    st = _holes.stats; H, W = lab.shape
+    geo_px = 7.4e-6 * R * R              # about 300 km² on the globe, in output pixels² near the view's centre
+    out = []
+    for i in range(1, len(st)):
+        x, y, w, h, area = st[i]
+        if area < geo_px and x > 0 and y > 0 and x + w < W and y + h < H:
+            out.append(i)
+    return np.array(out, int)
+
+
 def grade(a, st):
     lum = (a @ np.array([0.2126, 0.7152, 0.0722], np.float32))[..., None]
     a = lum + (a - lum) * st['sat']
@@ -114,15 +135,11 @@ def build(src, geo, out, style='atlas', center=(8.0, 14.0), radius=1400.0, size=
     mx = ((lon + 180) % 360 / 360 * w).astype(np.float32); my = ((90 - lat) / 180 * h).astype(np.float32)
     a = cv2.remap(img, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_WRAP).astype(np.float32) / 255
     land_all, _ = draw(polygons(geo, lambda p: True), W, H, view, fill=True)
-    n, lab, stats, _ = cv2.connectedComponentsWithStats((land_all < 0.5).astype(np.uint8), connectivity=4)
-    small = np.where(stats[:, cv2.CC_STAT_AREA] < 0.002 * W * H)[0]
-    land_all[np.isin(lab, small[small > 0])] = 1.0          # holes in the land: slivers, lakes (the raster shows them)
+    land_all[np.isin(_lab := _holes(land_all, R), _lab_small(_lab, R))] = 1.0   # slivers between polygons (stable)
     land_all = cv2.GaussianBlur(land_all, (0, 0), 0.6 * ss)
     cont, _ = draw(polygons(geo, lambda p: p.get('CONTINENT') == continent), W, H, view, fill=True) if continent else (land_all, None)
     if continent:
-        n, lab, stats, _ = cv2.connectedComponentsWithStats((cont < 0.5).astype(np.uint8), connectivity=4)
-        small = np.where(stats[:, cv2.CC_STAT_AREA] < 0.002 * W * H)[0]
-        cont[np.isin(lab, small[small > 0])] = 1.0          # the same slivers inside the continent
+        lab = _holes(cont, R); cont[np.isin(lab, _lab_small(lab, R))] = 1.0   # the same slivers inside the continent
     cont = cv2.GaussianBlur(cont, (0, 0), 0.6 * ss)
     a = grade(a, st)
     # ocean: our own deep tone (the raster's flat blue reads as a textbook), lighter towards the coast

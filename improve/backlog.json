@@ -758,7 +758,7 @@
  {
   "id": "picture.world-still-sweep",
   "kind": "speed",
-  "status": "idea",
+  "status": "adopted",
   "seen": {
    "project": "ma-indar",
    "when": "round 15 (2026-12-04)",
@@ -776,6 +776,30 @@
    "choreography"
   ],
   "test": "ledger: re-renders per round",
+  "result": "round 17 (2026-12-04): the sweep caught the timeline camera (pictures off frame, hidden behind each other) before any render; no full re-render this round",
+  "created": "2026-12-04"
+ },
+ {
+  "id": "picture.render-across-machines",
+  "kind": "speed",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "rounds 15-17 (2026-12-04)",
+   "what": "world renders at ~0.8 s a frame on this machine's 4 cores, one scene after another (~40 min a pass) while Colab and the Studio were idle"
+  },
+  "idea": "split a render by scene across this machine, the Studio (4 cores) and a Colab CPU/GPU runtime; or move the relief sampling to the GPU (torch grid_sample) like the plates finish",
+  "gain": "a 10-minute world pass from ~40 to ~10-15 min",
+  "impact": 3,
+  "freq": 3,
+  "cost": "M",
+  "try_when": [
+   "world",
+   "render",
+   "map",
+   "picture"
+  ],
+  "test": "ledger: seconds per world pass",
   "result": "",
   "created": "2026-12-04"
  }
