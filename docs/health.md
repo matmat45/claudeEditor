@@ -63,7 +63,7 @@ The defence has five layers. Each one catches what the one before it misses:
 
    There is nothing to forget to copy.
 2. **Coupled-change rules.** Where generation is not practical, the pair is named: skills ↔ the skills table; tools ↔
-   setup, doctor and selftest (the setup contract); user-visible changes ↔ `GUIDE.md`; the Studio layout ↔ the Drive
+   setup, doctor and selftest (the setup contract); user-visible changes ↔ `GUIDE.md` and `handbook/whats-new.md`; the Studio layout ↔ the Drive
    layout section; each promise the READ ME makes ↔ what keeps it (`kept_by` in `editor/studio_layout.py`, lesson 52).
 3. **The hooks, and the checks at every session start.** Hooks (`.claude/settings.json`, `.agents/hooks.json`) put the
    brain in front of the agent at the start of a chat, after a compaction and at every message, and ask for `checkpoint`
@@ -238,6 +238,8 @@ Any mix: Claude and Antigravity, two of each. The rules, each with its guard:
 
 ## For the next deep review
 (one line each: date, what was noticed, where)
+- 2026-12-04: a new Studio needs Google's Antigravity installer (antigravity.google/docs/cli/install: the page may move);
+  the handbook names the page, no copy of the script is kept. Check it still matches when a Studio is next made.
 - 2026-12-04: the hooks' brief (`editor/brain.py`): too much or too little? Ask the user after a week; tune the quotas and the floor.
 - 2026-12-04: effort levels: have the user say which level a round ran at (the round's README row); compare notes per round.
 - 2026-12-04: run the Antigravity cold read again (prompt in the 2026-12-02 entry plus questions 7-14 of the 2026-12-04 one).
@@ -274,6 +276,10 @@ real Claude Code process and a real Antigravity process.
 - **Notes could not leave a claude.ai page** (lesson 79): "Notes to go", `desk import`.
 - **Guards that could not fire** (lesson 75): the orphan-doc check, commands in docstrings and the library, backlog types;
   14 canaries now prove the guards fire, GitHub runs them.
+- **The guide was too tight for what the user asks** (follow-up, same day): `handbook/` now holds ten short pages in plain
+  words (setting up Antigravity, a new Studio and the scout, a normal day, two projects, teaching it, best habits,
+  finishing, when something is off, `whats-new.md`); `selftest` checks their paths, commands, size and index, the
+  checkpoint asks for a line in `whats-new.md` when the user would notice a change, and this review step rereads them.
 - Smaller, from the cold read: a contradiction (grain on every frame vs lesson 68), stale timings and statuses in five
   places, a retired tool standing proven, a reference tool that asked Hydrogen to listen (lesson 61) and ran six jobs
   (lesson 65), a preview path, an import list, a social-link contradiction.
@@ -295,8 +301,9 @@ cold read should be run again on the new state: its answers to questions 7-14 sh
 
 Shape numbers (`python -m editor selftest --shape`): 2026-12-02: 516 lines to read at session start, 42 docs, 52 modules
 (8,461 lines), 10 skills, library 7 proven / 17 trial / 10 retired. Before this review: 559, 43, 72 (13,547), 11, 7/22/13.
-After: 560, 43, 77 modules (15,388 lines), 11 skills, 6/22/14. What an agent must read stayed flat (+1 line) while five
-modules and the loops above were added: the AGENTS "Current state" went, the guide was distilled to make room.
+After: 561, 53 docs (ten are the handbook, which the assistants do not have to read), 77 modules (15,536 lines), 11 skills,
+6/22/14. What an agent must read stayed flat (+2 lines) while five modules and the loops above were added: the AGENTS
+"Current state" went, the guide was distilled to make room.
 
 ### 2026-12-02: the first full audit (after Ma-Indar video round 5)
 Asked by the user: "is learning loops and skills improvement loops top tier ... if the repo is used in pure antigravity

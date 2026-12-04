@@ -8,9 +8,20 @@ machine (docs/environment.md → Lightning Studio); the account name is read at 
     python -m editor.studio            # status
     python -m editor.studio start      # start if stopped, wait until the bridge answers
 """
-import sys, time
+import json, os, sys, time
 
-NAME, TEAMSPACE = 'claudeArm', 'training-optimization-project'
+
+def _conf():
+    """the Studio's name and teamspace: studio.json → lightning_studio (a new Studio is one edit there, handbook/new-studio-and-scout.md)"""
+    try:
+        c = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'studio.json'),
+                           encoding='utf-8')).get('lightning_studio', {})
+    except Exception:
+        c = {}
+    return c.get('name') or 'claudeArm', c.get('teamspace') or 'training-optimization-project'
+
+
+NAME, TEAMSPACE = _conf()
 
 
 def studio():

@@ -1,7 +1,10 @@
 # Your guide to the studio brain
 
 This guide is for you: setup, everyday work, what to expect, and why you can trust it. Whenever something you see
-changes, or you ask how something works, the answer goes here; checks and the deep review keep it true.
+changes, or you ask how something works, the answer goes here; checks and the deep review keep it true. For the whole
+picture, one short page per situation (setting up, a normal day, two projects, best habits, what changed lately), open
+the **handbook** (`handbook/`: on GitHub, your repo → the handbook folder). The `docs/` folder is the assistants' manual,
+not yours to read.
 
 ---
 
@@ -48,7 +51,8 @@ Open a **new chat** with the repo and say:
 
 > **set up everything**
 
-In Claude Code you can also type `/setup`. In Antigravity, open the repo folder and say the same words.
+In Claude Code you can also type `/setup`. In Antigravity, open the repo folder and say the same words (copying the repo,
+the GitHub sign-in, a new Lightning Studio: `handbook/set-up-antigravity.md`, `handbook/new-studio-and-scout.md`).
 
 What happens:
 1. It installs everything it can by itself (a few minutes), then shows a short checklist: what is **ready**, what is
@@ -149,7 +153,8 @@ your channels it informs. A technique is practised by imitation until ours match
 note on when *not* to use it; every video re-tunes it to its own topic, and a look you approved comes back only when you
 ask, as inspiration, never pasted. What it cannot do is hear: your ears decide.
 
-**The inbox scout** is the fast way for long videos, links (YouTube, Shorts, Facebook reels …), pictures and sounds:
+**The inbox scout** is the fast way for long videos, links (YouTube, Shorts, Facebook reels …), pictures and sounds
+(how to scout well: `handbook/teach-it-your-taste.md`; a fresh install: `handbook/new-studio-and-scout.md`):
 1. In any chat, say **start the scout**. Within a few minutes your private link is in Drive → Studio → **Inbox scout
    link** (with Antigravity on your own computer, it gives you a local link instead).
 2. Paste a link or drop a file, open it, and mark what you like: moments, sections, drawings, shot ratings.
@@ -211,7 +216,7 @@ mistakes. It is not for *changing the brain's own rules, skills or engines*: tho
 Slowness is rarely the setting: in the round you found slow, 35 of its 53 minutes were renders, not thinking (lesson 69).
 Not proven on your projects yet: run a round at medium in a new chat and tell it so; the notes per round will say.
 
-**The deep review.** Every few weeks, or after each finished video, the start of a chat says **"deep review due"**. Open
+**The deep review** (and the habits that give the best videos: `handbook/best-practices.md`). Every few weeks, or after each finished video, the start of a chat says **"deep review due"**. Open
 a fresh chat at the **highest effort** and say:
 
 > **deep review**
@@ -244,12 +249,8 @@ deeper. Then it tells you in plain words. No need to keep old chats for it.
   deep review catches what slips by. Nothing runs between chats.
 - **It cannot hear and only sees still frames**, and no other model listens for it: your ears decide, which is why the
   desks and blind tests exist. **First passes are not final**, early in a channel especially; each round makes the next better.
-- **Occasional hiccups, and what it does about them:**
-  - **Google Drive sometimes slows down** (Google shares one allowance among many apps). It waits and retries. A
-    5-minute setup gives the brain an allowance of its own (ask for your **own Google client** whenever you like).
-  - **Colab's GPUs are often busy for a few minutes.** It asks for a T4 and an L4 side by side, again and again, while
-    this machine starts the same build; whichever finishes first is used.
-  - **Lightning's plugin menu may be unavailable.** The scout's link command works around it.
+- **Occasional hiccups** (Drive slows down, Colab's GPUs are busy for a few minutes, your Studio is asleep) it handles by
+  itself: it waits, retries, and asks for a T4 and an L4 side by side. Each case: `handbook/when-something-is-off.md`.
 - **Costs**:
   - **Colab:** a build machine stops 5 minutes after the last build.
   - **Your Lightning Studio:** it sleeps after 10 idle minutes; close its tab when done. The scout stops by itself.
@@ -343,8 +344,5 @@ file); **nothing lives only in a chat** (what you say, ask or decide is written 
 ## 12. If something goes wrong
 
 Say what you see in plain words; a screenshot helps. It investigates, tells you what happened, fixes the cause, and
-writes it down so it doesn't happen again. Common cases:
-- **Your Lightning Studio is asleep**: it wakes it (about 3 minutes). **Drive is slow**: it waits and retries by itself.
-- **The scout link no longer works**: it closed after 15 unused minutes. Say **start the scout** again.
-- **A review page won't load**: reload it, and say so if it persists.
-- **Something is out of date** (the READ ME, this guide, an answer you were given): say so. It is fixed, with a check.
+writes it down so it doesn't happen again. The common cases, each with what to say: `handbook/when-something-is-off.md`.
+Something out of date (the READ ME, this guide, an answer you were given)? Say so: it is fixed, with a check.

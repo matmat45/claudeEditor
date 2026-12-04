@@ -29,6 +29,7 @@ import argparse, fnmatch, glob, json, os, re, shutil, subprocess, sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = (['AGENTS.md', 'README.md', 'CLAUDE.md', 'GUIDE.md'] + sorted(glob.glob(os.path.join(REPO, 'docs', '**', '*.md'), recursive=True))
+        + sorted(glob.glob(os.path.join(REPO, 'handbook', '*.md')))
         + sorted(glob.glob(os.path.join(REPO, '.claude', 'skills', '*', 'SKILL.md'))) + sorted(glob.glob(os.path.join(REPO, '*', 'README.md')))
         + sorted(glob.glob(os.path.join(REPO, 'channels', '*', '*.md'))))
 EXT = ('.md', '.py', '.json', '.jsonl', '.tsx', '.ts', '.html', '.sh', '.js', '.txt')
@@ -320,6 +321,23 @@ def check_lessons(problems):
         problems.append('lessons: docs/lessons.md is not in numeric order')
 
 
+def check_handbook(problems):
+    """the user's handbook (handbook/): its index names every page, the guide points to it, and `whats-new.md` exists: the
+    page where every change the user would notice is told (docs/health.md → the ratchet; the user, 2026-12-04)"""
+    pages = sorted(f for f in glob.glob(os.path.join(REPO, 'handbook', '*.md')))
+    if not pages:
+        return problems.append('handbook: handbook/ has no pages (the user\'s handbook: AGENTS.md → map)')
+    index = _read('handbook/README.md')
+    for f in pages:
+        name = os.path.basename(f)
+        if name != 'README.md' and name not in index:
+            problems.append(f'handbook: handbook/{name} is not listed in handbook/README.md (the user would never find it)')
+    if not os.path.exists(os.path.join(REPO, 'handbook', 'whats-new.md')):
+        problems.append('handbook: handbook/whats-new.md is missing (every change the user would notice is told there)')
+    if 'handbook/' not in _read('GUIDE.md'):
+        problems.append('handbook: GUIDE.md does not point to handbook/ (the guide is the one page the user reads first)')
+
+
 def check_loop_data(problems):
     """the learning loop's own data: findings have their fields; `ready` asks Colab for any project in picture work"""
     f = os.path.join(REPO, 'improve', 'findings.jsonl')
@@ -444,7 +462,8 @@ def check_coupled(problems):
 # raising one is a deep review's decision with its reason in the audit log, never a way to make a check pass.
 BUDGET = [('AGENTS.md', 230), ('CLAUDE.md', 15), ('docs/user-profile.md', 90), ('channels/*/bible.md', 70),
           ('projects/*/README.md', 40), ('.claude/skills/*/SKILL.md', 60), ('docs/workflow.md', 115),
-          ('docs/picture.md', 60), ('docs/picture-craft.md', 100), ('GUIDE.md', 350), ('docs/environment.md', 400)]
+          ('docs/picture.md', 60), ('docs/picture-craft.md', 100), ('GUIDE.md', 350), ('docs/environment.md', 400),
+          ('handbook/*.md', 90)]
 ANY_DOC = 300                                               # any other doc that is not a record of the past
 RULE_BYTES = 24000                                          # Antigravity truncates AGENTS.md and GEMINI.md beyond this
 INTERNAL_SKILLS = {'learn-from-feedback', 'session-export'}  # run by the agent itself, never asked for by the user
@@ -528,8 +547,8 @@ def check_duplicates(problems, files):
     """the same passage in two docs drifts apart: keep one home, link from the other (rule 9)"""
     seen = {}
     for f in _all_docs(files):
-        if f in HISTORY or f == 'GUIDE.md' or not os.path.exists(os.path.join(REPO, f)):
-            continue                                         # the guide retells in plain words, on purpose
+        if f in HISTORY or f == 'GUIDE.md' or f.startswith('handbook/') or not os.path.exists(os.path.join(REPO, f)):
+            continue                                         # the guide and the handbook retell in plain words, on purpose
         for sen in set(_sentences(required(_read(f)))):
             seen.setdefault(sen, set()).add(f)
     for sen, where in sorted(seen.items()):
@@ -629,7 +648,7 @@ def run(quick=False, fix=False):
     problems = []; files = tracked()
     check_paths(problems); check_commands(problems); check_docstrings(problems, files); check_json(problems, files); check_skills(problems, fix)
     check_stale(problems, quick); check_privacy(problems, files); check_code(problems, files); check_one_asker(problems, files)
-    check_render_loops(problems, files); check_brain(problems, quick); check_lessons(problems); check_loop_data(problems); check_library(problems)
+    check_render_loops(problems, files); check_brain(problems, quick); check_lessons(problems); check_handbook(problems); check_loop_data(problems); check_library(problems)
     check_borrowed(problems); check_coupled(problems)
     check_budget(problems, files); check_orphans(problems, files); check_duplicates(problems, files); check_guide(problems)
     return problems

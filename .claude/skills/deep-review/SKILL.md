@@ -32,9 +32,10 @@ Why and when: `docs/health.md` → deep reviews. Take your time: this is the ses
    has a check in code where it can be one. Status is said once (`project.json`): no README or AGENTS copy.
 5. **Notes that repeat old rules** are checks we did not run: turn each into a lint, a `selftest` check, a canary
    (`editor/review.py`) or a backlog item.
-6. **The user's guide**: read `GUIDE.md` as the user would. Is every phrase, step, timing and promise still true? Trace
-   each promise to the code or skill step that does it: a promise with nothing behind it is a slip (lesson 52). One name
-   for one thing. Fix it, in plain words.
+6. **The user's guide and handbook**: read `GUIDE.md` and every page of `handbook/` as the user would. Is every phrase,
+   step, timing and promise still true? Trace each promise to the code or skill step that does it: a promise with nothing
+   behind it is a slip (lesson 52). Is every change since the last review told in `handbook/whats-new.md`? One name for
+   one thing. Fix it, in plain words.
 7. **Curate**:
    - `library/catalog.json`: promote or retire by evidence; duplicates merged; `where` paths and commands alive.
    - `library/sources.json`: licences still right; new sources vetted.

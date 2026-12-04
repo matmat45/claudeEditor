@@ -94,9 +94,9 @@ about it".
   rounds, notes, the inbox) and appends evidence (lessons, bible log lines, ledger, library status). Only high or max
   effort rewrites rules, skills, engines or checks, or settles a contradiction; a lower level leaves a breadcrumb
   (`docs/health.md` → For the next deep review). Checks catch structure, not meaning: the deep review reads what others wrote.
-- **The user's guide** (`GUIDE.md`, plain words: setup, everyday use, what to expect, trust) must stay true. Any change
-  the user would notice (a new phrase, step, tool or habit), and any answer to a question they ask about how the
-  brain works, updates it in the same pull request (lesson 48).
+- **The user's guide and handbook** (`GUIDE.md`, `handbook/`: plain words) must stay true. Any change the user would
+  notice (a phrase, step, tool, habit or cost) updates them and adds a line to `handbook/whats-new.md` in the same pull
+  request; so does any answer to a question they ask about how the brain works (lesson 48).
 
 ## The services the agent drives
 Google Drive (`gcloud`), Google Colab (the official Colab CLI: GPU runtimes), APIs with free material (Pexels, Pixabay,
@@ -182,6 +182,7 @@ it is out of date.
 | `library/` | curated reusables (`catalog.json`: methods, recipes, techniques, tools, pipelines and borrowed skills, with status proven / trial / retired), the borrowed skills themselves (`skills/`, pinned, with provenance) and the registry of sources (`sources.json`: material, skills and tools; licence, access, best for) |
 | `studio.json` | the Google Drive layout (`Studio/`: inbox, channels/<channel>/<project>, library, references): folder ids |
 | `GUIDE.md` | the user's own guide: setup conversation, everyday use, what to expect, their journey, phrases that work |
+| `handbook/` | the user's handbook, in plain words: setting up (Antigravity, a new Studio, the scout), a normal day, two projects, best habits, finishing, when something is off, `whats-new.md`; `docs/` is for you, this is for them |
 | `docs/workflow.md` | the stages, commands, checkpoints, what to show the user |
 | `docs/user-profile.md` | who you work for: decisions, words, sensitivities, vision |
 | `docs/learning-loop.md` | how feedback, references and reusables become knowledge |
