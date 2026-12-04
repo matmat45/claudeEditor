@@ -1,0 +1,94 @@
+{
+ "desk_title": "Ma-Indar Video Desk",
+ "round": {
+  "title": "Round 16: the whole video with its first score",
+  "asks": [
+   "The overall experience, start to finish: round 15's picture with a score written for all 11:21 (the atmospheric direction you chose). Does the music carry the story, the weight, the reveals, the ending?",
+   "Mark where the music is too much, too thin, wrong for the moment, or where it should hit or sit back; vague is fine.",
+   "Picture notes are welcome too: the picture is round 15's, unchanged."
+  ],
+  "locked": [
+   [
+    "Picture",
+    "Round 15, unchanged (one animated world)."
+   ],
+   [
+    "Score",
+    "Composed in code to the story and played from recordings on your Studio (bowed vibraphone, bowed psaltery, wine glasses, gong, drums: VCSL, CC0; strings: VSCO 2 CE; piano: Salamander). The opening minute is round 13's score, which you had not heard yet."
+   ],
+   [
+    "Level",
+    "The score ducks under the voice; the whole mix is at the earlier rounds' loudness."
+   ],
+   [
+    "Size",
+    "960x540 on purpose (a fast draft). 1080p once you approve."
+   ]
+  ]
+ },
+ "tracks": [
+  {
+   "id": "full_r16",
+   "label": "The whole video, with score",
+   "short": "r16",
+   "video": ".cache/full_draft/ma_indar_full_r16.mp4",
+   "height": 540,
+   "crf": 26,
+   "made": "Built 2026-12-04: round 15's picture reused; a first score for the whole video (score/ma_indar_full.py, 907 notes), sliced per scene and mixed under the voice; 960x540 draft."
+  }
+ ],
+ "shots": "rounds/video/shots_r15.json",
+ "words": "rounds/video/words_full.json",
+ "scenes": [
+  {
+   "n": 1,
+   "name": "The hook",
+   "t": 0.0
+  },
+  {
+   "n": 2,
+   "name": "Always too late",
+   "t": 20.31
+  },
+  {
+   "n": 3,
+   "name": "War or disasters?",
+   "t": 133.54
+  },
+  {
+   "n": 4,
+   "name": "Why not a normal SMS?",
+   "t": 174.83
+  },
+  {
+   "n": 5,
+   "name": "Myths and questions",
+   "t": 257.31
+  },
+  {
+   "n": 6,
+   "name": "The lives at stake",
+   "t": 359.44
+  },
+  {
+   "n": 7,
+   "name": "Morocco's disasters, one by one",
+   "t": 398.04
+  },
+  {
+   "n": 8,
+   "name": "Hawaii",
+   "t": 528.75
+  },
+  {
+   "n": 9,
+   "name": "Valencia, and our transparency",
+   "t": 581.09
+  },
+  {
+   "n": 10,
+   "name": "Conclusion",
+   "t": 664.57
+  }
+ ]
+}

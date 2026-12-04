@@ -1,0 +1,229 @@
+{
+ "about": "Ma-Indar round 15, scene s7: one animated world (r15_world.py, r15_beats.py); lesson 66 | r16: the first whole-video score (score/ma_indar_full.py)",
+ "t0": 398.04,
+ "duration": 130.71,
+ "fps": 25,
+ "voice": ".cache/voice/voice_v9.wav",
+ "gpu_policy": "draft",
+ "plates": [
+  {
+   "id": "s7_world_0",
+   "src": ".cache/r15/world_s7.mp4",
+   "from": 0.0,
+   "start": 0.0,
+   "end": 10.86,
+   "finish": {
+    "preset": "none"
+   },
+   "why": "the world (r15_world.py)"
+  },
+  {
+   "id": "s7_zone_ksar",
+   "src": ".cache/full/zone_ksar.mp4",
+   "from": 0,
+   "start": 10.86,
+   "end": 20.36,
+   "finish": {
+    "preset": "none"
+   },
+   "why": "made: full_shots.py zone_ksar"
+  },
+  {
+   "id": "s7_world_2",
+   "src": ".cache/r15/world_s7.mp4",
+   "from": 20.36,
+   "start": 20.36,
+   "end": 34.16,
+   "finish": {
+    "preset": "none"
+   },
+   "why": "the world (r15_world.py)"
+  },
+  {
+   "id": "s7_zone_larache",
+   "src": ".cache/full/zone_larache.mp4",
+   "from": 0,
+   "start": 34.16,
+   "end": 40.36,
+   "finish": {
+    "preset": "none"
+   },
+   "why": "made: full_shots.py zone_larache"
+  },
+  {
+   "id": "s7_world_4",
+   "src": ".cache/r15/world_s7.mp4",
+   "from": 40.36,
+   "start": 40.36,
+   "end": 63.76,
+   "finish": {
+    "preset": "none"
+   },
+   "why": "the world (r15_world.py)"
+  },
+  {
+   "id": "s7_zone_tata",
+   "src": ".cache/full/zone_tata.mp4",
+   "from": 0,
+   "start": 63.76,
+   "end": 68.76,
+   "finish": {
+    "preset": "none"
+   },
+   "why": "made: full_shots.py zone_tata"
+  },
+  {
+   "id": "s7_world_6",
+   "src": ".cache/r15/world_s7.mp4",
+   "from": 68.76,
+   "start": 68.76,
+   "end": 79.26,
+   "finish": {
+    "preset": "none"
+   },
+   "why": "the world (r15_world.py)"
+  },
+  {
+   "id": "s7_zone_safi",
+   "src": ".cache/full/zone_safi.mp4",
+   "from": 0,
+   "start": 79.26,
+   "end": 85.76,
+   "finish": {
+    "preset": "none"
+   },
+   "why": "made: full_shots.py zone_safi"
+  },
+  {
+   "id": "s7_world_8",
+   "src": ".cache/r15/world_s7.mp4",
+   "from": 85.76,
+   "start": 85.76,
+   "end": 130.71,
+   "finish": {
+    "preset": "none"
+   },
+   "why": "the world (r15_world.py)"
+  }
+ ],
+ "texts": [],
+ "counters": [],
+ "alerts": [],
+ "final": {
+  "preset": "graphic",
+  "set": {
+   "grain": {
+    "amount": 0.045,
+    "size": 1.3,
+    "chroma": 0.15
+   },
+   "vignette": {
+    "amount": 0.38,
+    "inner": 0.5,
+    "outer": 1.2
+   },
+   "halation": {
+    "amount": 0.12,
+    "threshold": 0.72,
+    "radius": 0.015,
+    "tint": [
+     1.0,
+     0.5,
+     0.22
+    ]
+   }
+  }
+ },
+ "sounds": [
+  {
+   "src": ".cache/clips/06_c_ksar_el_kebir_2m_2zgSFNfB_sU.mp4",
+   "from": 93.0,
+   "start": 0.16,
+   "end": 6.26,
+   "gain_db": -22
+  },
+  {
+   "src": ".cache/clips/06_c_ksar_el_kebir_2m_2zgSFNfB_sU.mp4",
+   "from": 16.0,
+   "start": 6.26,
+   "end": 10.66,
+   "gain_db": -22
+  },
+  {
+   "src": ".cache/research/s6_s7_disasters/clips/11_c_larache_fire_afp_x8cidh9.mp4",
+   "from": 3.0,
+   "start": 26.16,
+   "end": 34.16,
+   "gain_db": -20
+  },
+  {
+   "src": ".cache/research/s6_s7_disasters/clips/14_d_tata_afp_x95chem.mp4",
+   "from": 12.0,
+   "start": 55.36,
+   "end": 60.36,
+   "gain_db": -22
+  },
+  {
+   "src": ".cache/clips/02_a_2m_orange_warning_ljNLqOKqGU4.mp4",
+   "from": 7.0,
+   "start": 60.36,
+   "end": 63.76,
+   "gain_db": -22
+  },
+  {
+   "src": ".cache/clips/05_c_safi_floods_snrt_18vaUneWHbc.mp4",
+   "from": 50.0,
+   "start": 68.96,
+   "end": 73.46,
+   "gain_db": -20
+  },
+  {
+   "src": ".cache/clips/05_c_safi_floods_snrt_18vaUneWHbc.mp4",
+   "from": 64.0,
+   "start": 73.46,
+   "end": 79.26,
+   "gain_db": -20
+  },
+  {
+   "src": ".cache/clips/03_b_haouz_cctv_bbc_XpFQLS99cFQ.mp4",
+   "from": 4.0,
+   "start": 88.56,
+   "end": 93.96,
+   "gain_db": -8
+  },
+  {
+   "src": ".cache/research/s6_s7_disasters/clips/09_b_japan_eew_2021_x849hmf.mp4",
+   "from": 50.0,
+   "start": 93.96,
+   "end": 100.16,
+   "gain_db": -22
+  }
+ ],
+ "room": [
+  {
+   "start": 0,
+   "end": 130.71,
+   "gain_db": -42
+  }
+ ],
+ "sfx": [],
+ "lufs": -15,
+ "end_fade": 0.0,
+ "fonts": [
+  [
+   "Alexandria",
+   "fonts/Alexandria[wght].ttf",
+   "100 900"
+  ],
+  [
+   "Noto Kufi Arabic",
+   "fonts/NotoKufiArabic[wght].ttf",
+   "100 900"
+  ]
+ ],
+ "score": {
+  "file": ".cache/score/full_r15_s7.wav",
+  "gain_db": -16.5,
+  "why": "the whole video's first score (score/ma_indar_full.py), sliced to this part; level as r7/r13 (-16.4 LUFS reference)"
+ }
+}

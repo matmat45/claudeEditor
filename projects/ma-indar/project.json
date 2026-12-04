@@ -80,8 +80,8 @@
   }
  },
  "status": {
-  "stage": "picture: the whole video on desk round 15, rebuilt as one animated world after round 14 (\"amateur compilation\"); no score; the score parked after round 13",
-  "next": "First `python -m editor ready ma-indar`. Read the round 15 notes (skill video-review-round); edit picture/r15_beats.py, re-render only the scenes with notes (`python projects/ma-indar/picture/r15_world.py render <scene>`), `python projects/ma-indar/picture/r15_spec.py`, build those scenes, `python -m editor.join`, next round.",
+  "stage": "the whole video on desk round 16: round 15's picture (one animated world) with the first whole-video score (atmospheric)",
+  "next": "First `python -m editor ready ma-indar`. Read the round 16 notes (skill video-review-round). Picture notes: picture/r15_beats.py, re-render those scenes (r15_world.py render <scene>), rebuild. Score notes: score/ma_indar_full.py, render on the Studio, slice per part (picture/r16_*.json), re-mix with --reuse-picture, join (editor.join), next round.",
   "updated": "2026-12-04"
  },
  "archive": {
