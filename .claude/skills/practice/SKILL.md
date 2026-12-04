@@ -6,7 +6,7 @@ description: Learn a technique by imitating it until our version matches, then f
 # Practice drill
 
 Method, rights and folder layout: `practice/README.md`. One drill at a time; drills never change a project's
-timeline on their own. Many waiting in `practice/queue.json`: the order is what the active project's next step needs, then
+timeline on their own. No reference yet? Build the best version from your own craft (`docs/direction.md`): it refines, never gates. Many waiting in `practice/queue.json`: the order is what the active project's next step needs, then
 the user's own emphasis, then the cheapest (`python -m editor inbox` proposes it); more than three, ask the user once.
 
 1. **Open the drill**:

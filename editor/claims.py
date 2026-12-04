@@ -64,6 +64,29 @@ def projects(active_only=True):
     return out
 
 
+_TOUCHED = {}
+
+
+def _touched(name):
+    """when the project's folder last changed in git (seconds): the day in `status.updated` is too coarse to tell two
+    projects touched on the same day apart (lesson 82)"""
+    if name not in _TOUCHED:
+        try:
+            import subprocess
+            out = subprocess.run(['git', '-C', str(REPO), 'log', '-1', '--format=%ct', '--', f'projects/{name}'],
+                                 capture_output=True, text=True, timeout=10).stdout.strip()
+            _TOUCHED[name] = int(out) if out else 0
+        except Exception:                                          # noqa: BLE001
+            _TOUCHED[name] = 0
+    return _TOUCHED[name]
+
+
+def rank(updated, name):
+    """sort key for projects in work, newest first when reversed: the date, then the last change in git, then the name.
+    The same on every machine and in every list (`ready`, the hooks, `status`): no tie is settled by directory order."""
+    return (updated or '', _touched(name), name)
+
+
 def ordered():
     """the projects in work, the one touched last first (the test project is never one to continue)"""
     rows = []
@@ -73,7 +96,7 @@ def ordered():
         except Exception:
             continue
         if f.parent.name != 'desk-test' and not str(st.get('stage', '')).lower().startswith('done'):
-            rows.append((st.get('updated', ''), f.parent.name))
+            rows.append((rank(st.get('updated', ''), f.parent.name), f.parent.name))
     return [n for _, n in sorted(rows, reverse=True)]
 
 

@@ -101,9 +101,26 @@ CANARIES = [   # (name, the lesson or finding it guards, expected words in selft
      lambda d: _w(d, 'AGENTS.md', '\n## Current state (2026-12-04)\nround 99\n', 'a')),
     ('outside-fact', 'F-0032, lesson 80 (the handbook said the repo is private; it was public)', 'outside fact',
      lambda d: _w(d, 'handbook/set-up-antigravity.md', '\nThe repo is private, so GitHub asks you to log in when you copy it.\n', 'a')),
+    ('tells-detector', 'the stock-tells screen (2026-12-04): a detector nobody has seen fail is not a check', 'was not found',
+     lambda d: _w(d, 'editor/tells.py', _r(d, 'editor/tells.py').replace('chord >= 18)', 'chord >= 1800)'))),
+    ('project-order', 'lesson 82: two projects touched the same day', 'project order',
+     lambda d: _w(d, 'editor/claims.py', _r(d, 'editor/claims.py').replace("return (updated or '', _touched(name), name)", "return (updated or '', 0, '')"))),
+    ('stale-checkout', 'lesson 82: a clone behind main went unnoticed', 'stale checkout',
+     lambda d: _w(d, 'editor/brain.py', _r(d, 'editor/brain.py').replace("if not n.isdigit() or int(n) == 0:", "if True:"))),
+    ('direction-words', 'lesson 81: the client\'s own words must bring back their dictionary row', 'do not bring back their dictionary row',
+     lambda d: _w(d, 'editor/brain.py', _r(d, 'editor/brain.py').replace("if s >= floor and (hit >= 2 or direct <= 3 and hit >= 1):", "if s >= floor and hit >= 2:"))),
     ('media-in-git', 'AGENTS hard rule', 'media in git', lambda d: (_w(d, 'projects/ma-indar/zz_big.mp4', 'x'),
                                                                     _git(d, 'add', '-f', 'projects/ma-indar/zz_big.mp4'))),
 ]
+
+
+def _needs_tells():
+    """the tells canary needs ffmpeg and OpenCV (the agents' checkpoint has them; GitHub's bare Python does not)"""
+    try:
+        import cv2  # noqa: F401
+    except ImportError:
+        return False
+    return bool(shutil.which('ffmpeg'))
 
 
 def canaries(only=None):
@@ -112,6 +129,9 @@ def canaries(only=None):
     files = subprocess.run(['git', '-C', str(REPO), 'ls-files', '-co', '--exclude-standard', '-z'], capture_output=True, text=True).stdout.split('\0')
     for name, why, expect, plant in CANARIES:
         if only and name != only:
+            continue
+        if name == 'tells-detector' and not _needs_tells():
+            print(f'  skip canary {name}: needs ffmpeg and OpenCV (it runs in the agents\' checkpoint; GitHub\'s bare Python has neither)')
             continue
         d = tempfile.mkdtemp(prefix='canary-')
         try:
@@ -123,7 +143,8 @@ def canaries(only=None):
             if name != 'media-in-git':
                 _git(d, 'add', '-A')
             out = subprocess.run([sys.executable, '-m', 'editor', 'selftest'], cwd=d, capture_output=True, text=True,
-                                 env=dict(os.environ, CLAUDE_BRAIN_STATE=os.path.join(d, '.brainstate'))).stdout
+                                 env=dict(os.environ, CLAUDE_BRAIN_STATE=os.path.join(d, '.brainstate'),
+                                      BRAIN_SKIP_SLOW='' if name == 'tells-detector' else '1')).stdout
             ok = expect.lower() in out.lower()
             print(f"  {'ok  ' if ok else 'FAIL'} canary {name}: {'selftest objects' if ok else 'selftest did NOT object (a guard that cannot fire)'} ({why})")
             if not ok:

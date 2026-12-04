@@ -34,18 +34,9 @@ RUN = Path.home() / '.cache' / 'claude-ready'
 def _project(p):
     if p:
         return p
-    best = None                                          # the project touched last
-    for f in (REPO / 'projects').glob('*/project.json'):
-        try:
-            d = json.load(open(f))
-        except Exception:
-            continue
-        if f.parent.name == 'desk-test':
-            continue
-        u = (d.get('status') or {}).get('updated', '')
-        if best is None or u > best[0]:
-            best = (u, f.parent.name)
-    return best[1] if best else None
+    from editor import claims                            # the project touched last, in the one order every list uses
+    order = claims.ordered()
+    return order[0] if order else None
 
 
 def needs(p):

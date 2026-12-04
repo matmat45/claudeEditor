@@ -7,17 +7,17 @@ provisional until a Tarik Dante video confirms it.
    Ellis for sound). First project: Ma-Indar, Moroccan Darija, Morocco's emergency alert system.
 2. **Voice and pacing**: Gemini TTS + RVC v2; `docs/voice/pacing.md` (brisk baseline, contrast at turns, scene turns
    2.5–4 s held for the score).
-3. **Picture language**: not decided. Topic-specific choices every time (anti-template rule, `library/README.md`).
-   Provisional, test clip only: a fade-in from black opened better than a hard cut with a slide (desk-test r0, blind);
-   a long hold worked when something kept moving in it, a slow abstract drift did not.
-   REJECTED (Ma-Indar v1, video r1, "amateurish, no premium taste at all"): night desk with printed clippings, amber/red accents taken from the alert
-   tiers, moving maps from the Morocco point-of-view borders, numbers as events, cuts on the word (`docs/picture.md`).
-   The user's current lean: Johnny Harris, "but thats what the video will dictate" (2026-12-01).
-   Reference set 1 studied (`references/picture/2026-12-01_set-1.md`): look made for the subject, real material
-   carries the film, one idea followed through, fast/slow contrast, sound cut with picture.
-   r2 stills (2026-12-01) "feel cheap": default-looking Arabic type (IBM Plex Sans Arabic), flat compositions, no
-   texture, flat photos. Kept (not criticised): real headlines, the official alert, real epicentre photos, the beat ideas.
-   3D place shots parked for a later video (too slow to iterate: ~13 min/frame on the Studio CPU).
+3. **Picture language** (drafted 2026-12-04 from the user's own words, for their verdict; provisional): calm, premium,
+   effortless. The viewer travels through *space*: each scene is one coherent place filmed by a moving camera (depth,
+   light on the ground), never a flat slide; footage full frame, entering through its place; change inside the shot; type
+   belongs to the place; effects chosen per shot; sound moves with the picture. Topic-specific every time (`library/README.md`).
+   Test clip (desk-test r0, blind): a fade-in from black beat a hard cut with a slide; a long hold worked when something
+   kept moving in it, a slow abstract drift did not. REJECTED (Ma-Indar v1, r1, "amateurish, no premium taste at all"):
+   night desk with printed clippings, amber/red alert accents, point-of-view border maps, numbers as events, cuts on the
+   word (`docs/picture.md`). Lean: Johnny Harris, "but thats what the video will dictate" (2026-12-01); reference set 1
+   (`references/picture/2026-12-01_set-1.md`): look made for the subject, real material carries the film, one idea
+   followed through, fast/slow contrast, sound cut with picture. r2 stills "feel cheap": default Arabic type, flat
+   compositions, flat photos; kept: real headlines, the official alert, real epicentre photos. 3D place shots parked.
    r3 stills (2026-12-01) "close, but not quite": real footage + surface + one focus point is the right road. Display
    face: **Alexandria** (OFL, provisional, the user: "looks nice, for now at least"). Surfaces from real scanned
    textures; grain, halation, leaks, weave, vignette built in code.

@@ -14,6 +14,7 @@ when the container goes away.
      (`{source, notes:[...], verdicts:[...]}`; include ids, round, times, text, replies).
    - Chat decisions and reactions → append to `projects/<p>/rounds/blind_tests_and_chat_feedback.json` with the user's words.
 2. **Update knowledge** (each change cites project + round + quote):
+   - `docs/direction.md` → dictionary: every new word of the user's, what it means, the first moves (the class of the problem, not only a Don't).
    - `docs/user-profile.md`: decisions table, sensitivities, new preferences (newest wins, keep history).
    - `channels/<c>/bible.md`: style decisions for this channel, and **one evidence-log line for every round**, even
      when the round changed nothing channel-wide (`selftest` flags a bible older than the project's round notes).

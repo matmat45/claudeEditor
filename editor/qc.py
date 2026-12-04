@@ -8,6 +8,7 @@ anything my eyes sees feel off so it can focus on it. a pixel perfect long itera
 engineering a look or sound in practice drills" (lesson 59). So before a round:
 - the machine checks what a machine checks well: length and frame count against the spec, black or frozen stretches,
   silence gaps, loudness and peaks;
+- it also lists the stock tells (`python -m editor tells`): where a default probably shows; each is fixed or justified;
 - the agent looks ONCE at one contact sheet: a frame from the middle of each changed range (or twelve frames across
   the video), labelled with its time, and fixes only clear errors (a wrong word, a missing or black shot, a broken
   layout). Everything finer is the user's call on the desk; frame-exact looks are for their marks and for drills.
@@ -61,6 +62,13 @@ def check(video, spec=None, changed=None, sheet=None):
                 hard.append(f'loudness {lufs:.1f} LUFS (the previews sit near -15)')
     else:
         hard.append('no sound track')
+    tl = []                                                 # stock tells: where a default probably shows (editor/tells.py)
+    try:
+        from editor import tells
+        for a, b in (changed and [(max(0, a - 1), b + 1) for a, b in changed]) or [(None, None)]:
+            tl += tells.scan(video, a, b)
+    except Exception as e:                                  # noqa: BLE001  (the screen never stops a round)
+        notes.append(f'tells not run: {str(e)[:80]}')
     # the one picture to look at
     times = [(a + b) / 2 for a, b in changed] if changed else [dur * (k + 0.5) / 12 for k in range(12)]
     sheet = sheet or os.path.splitext(video)[0] + '_qc.jpg'
@@ -70,6 +78,10 @@ def check(video, spec=None, changed=None, sheet=None):
         print('  FAULT', h)
     for n in notes:
         print('  note ', n)
+    if tl:
+        print(f'  {len(tl)} stock tell(s): each is a craft decision to make or to justify (docs/direction.md), not a fault')
+        from editor import tells
+        tells.report(tl)
     print(f'  look once at {sheet} ({len(times)} frames: ' + ('the changed ranges' if changed else 'across the video') + ')')
     return 1 if hard else 0
 

@@ -4,6 +4,11 @@ The user's watching and listening pages: private claude.ai artifacts, each with 
 project and kind; URLs in `projects/<p>/project.json → desks` (`audio`, `video`). The user reviews there, says "check the
 desk" in chat, and Claude reads the notes, replies under each one and records what was learned.
 
+**Which project's desk.** "check the desk" means the project this chat holds (`ready` took it and named it in the first
+reply). With several in work and none held: read each project's desk notes (`ArtifactData list` on `notes`, those not
+`done`; `desk notes` elsewhere): the one with unanswered notes is meant; if several have some, ask once which first. The
+user can always name it: "check the desk for <project>". Never guess between two with notes.
+
 Both desks share: an overview, a zoom strip centred on the playhead, Scrub / Select, notes at a point or over a section,
 ratings of each decision (pauses or shots) with labels that describe what is perceived (lesson 15), blind tests,
 versions switched at the same playhead, replies under notes, keys for everything.

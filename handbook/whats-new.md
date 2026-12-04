@@ -4,6 +4,13 @@ Newest first, one or two lines each, with where to read more. The assistant that
 its line here in the same change, and the deep review checks that none is missing.
 
 ## 2026-12-04
+- **Your words are translated, not just obeyed.** A note like "boring" or "there must be a pro way" now goes through a
+  dictionary of your own words (what each means, what to try), the whole cut is swept for the same problem, and each
+  transition gets three treatments before one is chosen (a plain fade needs a reason). 14 craft moves are on file; a
+  quick screen before each round flags plain dissolves, dead holds and constant-speed moves. The channel's picture
+  language is drafted in its style guide for your verdict. ([teach-it-your-taste.md](teach-it-your-taste.md))
+- **`check the desk` with several projects** picks the desk with unanswered notes (and asks if two have); a chat tells
+  you when your copy of the brain is behind GitHub's. ([daily-use.md](daily-use.md))
 - **In Claude you never run the setup again.** A new chat installs what it needs by itself and asks only for the
   sign-ins (about a minute); one chat per round beats compacting. New phrase **`review the last chat`**: after a round at
   a lower effort level it reports what that chat changed. ([daily-use.md](daily-use.md))

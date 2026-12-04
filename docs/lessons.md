@@ -509,3 +509,26 @@ music work. 28 onwards: picture, desks and tooling.
     price, a limit, a menu name) is read from that system before it is written, or the page says it was not checked.
     `python -m editor doctor` now prints the repo's visibility live, `selftest` refuses a setup page that states it (canary
     `outside-fact`), and the page is true either way. Whether it stays public is the user's call (F-0033).
+81. **Notes closed as tickets while the cut kept fading: the machinery did process, not craft** (found 2026-12-04, the
+    user: "I noticed its lazy, I dont mean writing code lazy, its taste lazy"). Their notes say it round after round: r5
+    "it just have this fading transitions, sure there must be a better way to do it", r7 "you can use any good method you
+    can think off", r16 "there must be a pro way to make it better", "solve this kind of problems in any other shots".
+    Causes: each note was fixed at its timestamp and its class never swept (round 17 rebuilt 0:00-2:55 and waited for
+    their word before the rest); the engine's transition words were `fade_in` and `fade_out`, and the library held no
+    moves, so "immersive" retrieved nothing (a library card needed two of the user's literal words, and synonyms made a
+    short ask look long); lesson 59's "never frame-by-frame, the user's eyes find the rest" grew into "do not judge your
+    own work"; the skills sent "make it immersive" to `practice` and `borrow`, which need a reference; the bible's picture
+    language read "not decided", only Don'ts to aim away from. → `docs/direction.md` (hear the feeling, sweep the class,
+    treat instead of default, sketch what is new, build the move, screen the tells) with a dictionary of the user's own
+    words; 14 `craft.*` cards; `python -m editor tells` inside `qc` (plain dissolves, dead holds, constant-speed moves,
+    soft zooms, flicker, frantic bursts: measured on small frames, no frame-by-frame); the brief indexes the dictionary
+    rows and the short-ask gate counts the ask's own words; rules 2 and 8 reworded (craft is the editor's, forks the
+    user's); a positive picture language drafted in the bible for the user's verdict. Guards: `selftest` plants each
+    tell and each dictionary phrase (canaries `tells-detector`, `direction-words`).
+82. **Two projects touched on one day were ordered by directory order, and a checkout that fell behind main was never
+    noticed** (found 2026-12-04, the user's questions: "check desk, how would it know which?", "every change or update to
+    the machinery ... enforce it for both"). `ready` took the first project with the newest date, `claims` sorted by
+    name: two pickers, one coin toss; "check the desk" read no desk. The start-of-chat text said nothing of main moving
+    on, so a persistent clone (Antigravity) worked with old rules. → one order everywhere (`claims.rank`: date, last git
+    change, name); `docs/desks.md` says which desk "check the desk" means; `brain.behind_note` fetches and says how far
+    behind; `selftest` proves both on throwaway repos (canaries `project-order`, `stale-checkout`).

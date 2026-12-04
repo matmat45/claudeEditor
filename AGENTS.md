@@ -28,8 +28,8 @@ conversation is skill `setup`; the user's own guide is `GUIDE.md`.
 1. **Step by step; the user watches or listens before we move on.** Each step that changes what they see or hear ends
    with a round on a Review Desk and their notes. Never chain several unseen changes.
 2. **The user's eyes and ears decide; measurements screen.** You cannot hear and only see frames. Measure everything
-   (levels, spectra, alignment, frames, cut timing) to rule out bad options and report facts; taste calls go to the
-   user, preferably as **blind A/B tests** with a key file.
+   (levels, spectra, alignment, frames, cut timing) to rule out bad options; forks and the channel's identity go to the
+   user, preferably as **blind A/B tests**. **Craft is yours** (`docs/direction.md`): a stock default is a slip.
 3. **Learn from everything** (`docs/learning-loop.md`): rounds, chat reactions, references, reusables that worked or
    failed, mistakes. Rules carry their evidence (project, round, the user's words) and stay provisional until a second
    video or reference agrees.
@@ -57,9 +57,9 @@ conversation is skill `setup`; the user's own guide is `GUIDE.md`.
      score).
 
    Before the desk, check the draft against that brief. A shortcut a fresh pair of eyes would call generic (a default
-   font, a stock track, a counter, a template move, a generated texture) needs a reason written in the brief, or it
-   does not ship. The check is cheap: `python -m editor qc` and one look at its contact sheet; never frame-by-frame
-   passes (the user's eyes on the desk find the rest; frame-exact looks are for their marks and drills: lesson 59).
+   font, a stock track, a counter, a plain dissolve, a generated texture) needs three treatments and a reason in the
+   brief, or it does not ship (`docs/direction.md`). The check is cheap: `python -m editor qc` (stock tells included)
+   and one look at its contact sheet; no frame-by-frame passes (lesson 59): craft is decided before the build.
 9. **One source of truth; slips become checks; the brain keeps its shape.** When something you change is described
    elsewhere (a doc, a README, a table, the user's guide), update it in the same change; better still, generate one
    from the other. Every slip found is fixed and turned into a check or a sharper rule, so the same kind of slip cannot
@@ -167,7 +167,7 @@ it is out of date.
 | path | what |
 |---|---|
 | `pacer/` | voice stage (`python -m pacer <cmd> <p>`): fetch, transcript, analyze, align, prepare, inventory, render, chain, check, round (audio desk), session |
-| `editor/` | picture stage, desks, environment (`python -m editor <cmd>`). Build commands: `python -m editor.plates` (the picture build, `--draft --gpu`), `still_motion` (stills into motion on Colab: SHARP, layers; batch a video's stills), `toolcache` (heavy GPU setups kept in Drive), `round` (video desk), `join` (parts into one video), `engine` (any frames drawn in code: profile, sweep, render on the fastest route), `research_media` (research clips made ready where they land; sheets first), `desk serve` (the desks for agents without Claude's artifacts). Checks and status: `marks`, `frame`, `doctor`, `status`, `selftest`, `checkpoint` (before every merge), `improve` (`scoreboard`: are we faster). Drills: `practice`. The brain's own loop: `brain` (hooks, `brief`), `claim` (who holds a project), `inbox` (what waits, in what order), `storage` and `close` (what the Studio and Drive hold; a finished project), `review` (findings, canaries). |
+| `editor/` | picture stage, desks, environment (`python -m editor <cmd>`). Build commands: `python -m editor.plates` (the picture build, `--draft --gpu`), `still_motion` (stills into motion on Colab: SHARP, layers; batch a video's stills), `toolcache` (heavy GPU setups kept in Drive), `round` (video desk), `join` (parts into one video), `engine` (any frames drawn in code: profile, sweep, render on the fastest route), `research_media` (research clips made ready where they land; sheets first), `desk serve` (the desks for agents without Claude's artifacts). Checks and status: `marks`, `frame`, `qc` and `tells` (stock tells), `doctor`, `status`, `selftest`, `checkpoint` (before every merge), `improve` (`scoreboard`: are we faster). Drills: `practice`. The brain's own loop: `brain` (hooks, `brief`), `claim` (who holds a project), `inbox` (what waits, in what order), `storage` and `close` (what the Studio and Drive hold; a finished project), `review` (findings, canaries). |
 | `motion/` | Remotion: the type layer of plates builds (`src/plates.tsx`: labels, credits, alert card) |
 | `score/` | scores composed in code to the picture: tempo map, recorded samples (VSCO 2 CE, Salamander), performance, mix (`docs/sound/scoring-in-code.md`); libraries via `python -m score.libs` |
 | `colab/` | the jobs that run on Colab machines: `render_job.py` (plates on a GPU), `depth_job.py` (depth maps), `drive_io.py` |
@@ -193,7 +193,7 @@ it is out of date.
 | `docs/improve.md`, `docs/speed.md`, `docs/health.md` | the improvement loop; the fastest route for every job (budget, profiling, the farm); keeping the repo healthy (`selftest`, audits) |
 | `docs/inbox.md` | the user's drop point: what they do, how the agent classifies (reference / example / practice / asset / input), files and clears it |
 | `docs/picture.md` | the picture pipeline (plates: spec, finish, type layer, maps, depth) and what each round decided |
-| `docs/picture-craft.md` | rules every cut is checked against: attention, pace, transitions, text on a phone, surface, sound with the cut |
+| `docs/picture-craft.md`, `docs/direction.md` | rules every cut is checked against (attention, pace, transitions, text on a phone, surface, sound); **how the editor thinks**: hear the client's feel (boring, goofy, PowerPoint, immersive, smooth, pro), sweep the cut, treat instead of default, screen the stock tells |
 | `docs/desks.md` | both Review Desks: publishing, reading notes and marks, replying |
 | `docs/environment.md` | setup on any machine, credentials, Drive, asset sources, screenshots, rendering (local / Colab) |
 

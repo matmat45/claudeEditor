@@ -128,7 +128,8 @@ relying on anyone's memory:
 - five closeout questions;
 - the shape numbers.
 
-Then GitHub's `brain health` check (the same full `selftest`) must be green on the pull request before the merge:
+Then GitHub's `brain health` check (the same full `selftest`, standard library only: the tells check and its canary need
+ffmpeg and OpenCV, so they run in the agents' checkpoint, not there) must be green on the pull request before the merge:
 `gh api repos/matmat45/claudeEditor/commits/<sha>/check-runs` (or `gh pr checks` where `gh` has full access). After a
 direct push to `main`, look at the run on `main`. A red check is reproduced by running `python -m editor selftest` on
 that commit: the output is the same. GitHub emails the user "Run failed" when it fails; they agreed (2026-12-02,
@@ -222,7 +223,8 @@ is whether a sentence written into a rule is right. So:
 | high | the above, and fix a defect met on the way (a doc, a tool, a new check) | restructure the brain; raise a reading ceiling |
 | max (deep review) | everything: restructure, distil, retire, change ceilings, with the reason in the audit log | |
 
-A lower level that finds something it may not fix leaves a breadcrumb. The gate (`checkpoint`, GitHub's check) catches
+Designing a *new move* is design work too (`docs/direction.md`): at medium, follow the library's `craft.*` cards and say
+"this needs a new move" rather than defaulting. A lower level that finds something it may not fix leaves a breadcrumb. The gate (`checkpoint`, GitHub's check) catches
 structure at any level; the deep review reads meaning. To find out whether medium lands as well as high on a round, the
 user tells which level a chat ran at and the round's README row says it: notes per round and the scoreboard decide.
 
@@ -248,6 +250,11 @@ Any mix: Claude and Antigravity, two of each. The rules, each with its guard:
   logs under `improve/` are append-only with git's union merge (`.gitattributes`); lesson numbers must be unique and in
   order (`selftest`: two chats that both wrote "75" are caught at the merge). Each project's files belong to the project; the brain's files (`docs/`, `editor/`, `library/`)
   change in small pull requests that are merged quickly.
+- **One order for "the project touched last"**: `claims.rank` (date, last git change, name) serves `ready`, the hooks and
+  `status`; two projects touched on the same day are never settled by directory order (lesson 82; `selftest` proves it).
+- **A persistent checkout can fall behind main**: the start-of-chat hook fetches (8 s cap) and says how far behind and
+  what changed (`brain.behind_note`), in both agents; Claude's container is cloned fresh. Nothing is pulled for the user:
+  the agent does it, with a clean working tree.
 - **Shared machines**: Colab's slots are one account's (an asker waits and tries again); `colab_gpu sweep` stops only what
   this chat started; the Studio's bridge runs commands side by side but has four cores (lesson 65).
 
