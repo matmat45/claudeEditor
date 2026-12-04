@@ -80,8 +80,8 @@
   }
  },
  "status": {
-  "stage": "picture: the whole video (0:00-11:21) on desk round 14 as one draft, no score; the opening minute as r9a; the score parked after round 13",
-  "next": "First `python -m editor ready ma-indar`. Read the round 14 notes (skill video-review-round) and follow plan_full_video.md step 7: edit picture/full_table.py, `python projects/ma-indar/picture/full_spec.py`, rebuild only the scenes with notes, `python -m editor.join`, then the next round.",
+  "stage": "picture: the whole video on desk round 15, rebuilt as one animated world after round 14 (\"amateur compilation\"); no score; the score parked after round 13",
+  "next": "First `python -m editor ready ma-indar`. Read the round 15 notes (skill video-review-round); edit picture/r15_beats.py, re-render only the scenes with notes (`python projects/ma-indar/picture/r15_world.py render <scene>`), `python projects/ma-indar/picture/r15_spec.py`, build those scenes, `python -m editor.join`, next round.",
   "updated": "2026-12-04"
  },
  "archive": {

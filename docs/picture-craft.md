@@ -20,7 +20,7 @@ Sources: Hydrogen research r3 (`projects/ma-indar/research/r3/attention_mobile.m
 
 ## Pace
 - Visual change every 1.5–3 s on average (reference channels: medians 0.5–3.4 s; set 1), with 5–10+ s breathing shots
-  where the voice explains or the place matters. Hold longer on wide/cluttered frames, shorter on clean close-ups
+  where the voice explains or the place matters. **A change is mostly inside a shot**, not a new clip (lesson 66). Hold longer on wide/cluttered frames, shorter on clean close-ups
   (**measured**, Cutting).
 - No frantic stretch: fast cuts (< 1 s) come in short bursts with a reason (a montage, a list), then a long hold.
 - Fast voice (> 170 wpm) + < 1.5 s shots + busy graphics = fatigue on a phone: lower one of the three.

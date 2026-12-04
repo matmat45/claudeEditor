@@ -33,7 +33,7 @@ PLATE = {'grain': {'amount': 0}, 'vignette': {'amount': 0}}
 WARM = np.array([1.0, 0.86, 0.62], np.float32); AMBER = np.array([1.0, 0.74, 0.40], np.float32)
 LAND = np.array([0.80, 0.79, 0.72], np.float32); SEA = np.array([0.150, 0.195, 0.225], np.float32)
 COAST = np.array([0.85, 0.80, 0.70], np.float32); ROAD = np.array([0.42, 0.36, 0.29], np.float32)
-SHOTS = {'explainer': (179.5, 229.6), 'calendar': (117.8, 130.6),
+SHOTS = {'explainer': (174.83, 229.6), 'calendar': (117.8, 130.6),
          'settings': (339.2, 350.8),
          'zone_ksar': (408.9, 418.4), 'zone_larache': (432.2, 438.4), 'zone_tata': (461.8, 466.8), 'zone_safi': (477.3, 483.8)}
 # scene 7: the explainer's zone drawn again over each real place (it pays off scene 4). (lon, lat), the view's radius
@@ -196,8 +196,9 @@ def explainer(T, Wd, Hd):
     a = a * 0.66                       # the map steps back (as under the opening's alert) so the lights read; not night
     ph = xf(M, C['phones']); n = len(ph); rng = np.random.default_rng(5)
     order = rng.permutation(n); rank = np.empty(n); rank[order] = np.arange(n)
+    # 0. "ليلة العيد ولا ليلة زلزال الحوز، كلشي كيعيط لعائلتو فدقة وحدة": the city's phones, calls crossing everywhere
     # 1. the phones appear ("61 مليون خط")
-    appear = np.clip((T - 179.8 - rank / n * 3.2) / 0.5, 0, 1)
+    appear = np.clip((T - 175.0 - rank / n * 2.4) / 0.5, 0, 1)
     base_amt = 0.075 * appear
     # 2. SMS: one switch, one phone at a time; the queue slows (183.5-195.2), the waiting ones pulse
     sw = xf(M, np.array([to_canvas(-7.615, 33.585)]))[0]
@@ -234,6 +235,15 @@ def explainer(T, Wd, Hd):
         u = np.clip((T - 216.7 - d / (Wd * 0.35)) / 0.35, 0, 1)
         amt = np.where(zi, np.maximum(amt, 0.95 * u), amt)
     a = a + lights(Wd, Hd, ph, amt, 1.3 * s * 1.6, AMBER)
+    if 175.6 < T < 180.4:                                   # calls: short arcs between random phones, everywhere at once
+        cr = np.random.default_rng(11); fade = 1 - ease((T - 179.4) / 1.0)
+        for k in range(150):
+            t0 = 175.8 + cr.random() * 3.4; i, j = cr.integers(0, n, 2)
+            u = (T - t0) / 0.7
+            if 0 < u < 1 and np.hypot(*(ph[i] - ph[j])) < Wd * 0.35:
+                mid = (ph[i] + ph[j]) / 2 + np.array([0, -0.15 * np.hypot(*(ph[i] - ph[j]))])
+                seg = np.array([(1 - v) ** 2 * ph[i] + 2 * (1 - v) * v * mid + v * v * ph[j] for v in np.linspace(0, 1, 24)])
+                a = a + S.light_stroke((Wd, Hd), seg, min(1, u * 1.6), max(1.5, 2 * s), head=False)[..., None] * WARM * 1.1 * (1 - 0.6 * u) * fade
     if 183.0 < T < 196.6:
         sv = ease((T - 183.0) / 0.6) * (1 - ease((T - 195.6) / 0.8))      # the network's switch, one point
         a = a + lights(Wd, Hd, sw[None], np.array([0.9 * sv]), 4.0 * s * 1.6)
@@ -274,7 +284,7 @@ def explainer(T, Wd, Hd):
         fill = np.zeros((Hd, Wd), np.float32); cv2.fillPoly(fill, [np.round(zpath * 4).astype(np.int32)], 1.0, cv2.LINE_AA, shift=2)
         a = a + cv2.GaussianBlur(fill, (0, 0), 8 * s)[..., None] * WARM * 0.06 * ease((T - 209.5) / 1.5)
     # in and out
-    a = a * ease((T - 179.5) / 0.5)
+    a = a * ease((T - 174.83) / 0.5)
     return a
 
 

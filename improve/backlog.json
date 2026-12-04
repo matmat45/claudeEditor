@@ -754,5 +754,29 @@
   "test": "ledger: minutes from the research jobs' end to the shot table filled, next video",
   "result": "",
   "created": "2026-12-04"
+ },
+ {
+  "id": "picture.world-still-sweep",
+  "kind": "speed",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "round 15 (2026-12-04)",
+   "what": "two full world re-renders (about 35 min each) for faults one still per beat would have shown: markers invisible on pale land, muddy land at close zoom, a window over a label"
+  },
+  "idea": "before a batch render, one still at the middle of every beat (r15_world.py still for each element's t0+1 s) on one contact sheet; render only once it reads",
+  "gain": "one re-render of 35 min avoided per round",
+  "impact": 3,
+  "freq": 3,
+  "cost": "S",
+  "try_when": [
+   "world",
+   "render",
+   "beats",
+   "choreography"
+  ],
+  "test": "ledger: re-renders per round",
+  "result": "",
+  "created": "2026-12-04"
  }
 ]

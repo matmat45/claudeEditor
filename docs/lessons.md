@@ -399,3 +399,12 @@ music work. 28 onwards: picture, desks and tooling.
     survived on disk). The shots were then picked from contact sheets. → `editor/agy_research.py` caps the jobs at the
     machine's cores minus one (default 3); give a job 25 minutes, not 50, and poll the bridge sparingly (Drive's
     per-minute quota also ran out from polling).
+66. **A compilation instead of an explanation** (found 2026-12-04, video round 14, the whole video). Each sentence got
+    its own clip, a cut every 3–4 s, most of them b-roll that only illustrated a word ("Eid night" → a crowd, "Ukraine"
+    → a street). The ideas were never shown working; the viewer reoriented at every cut. The user: "too much
+    disconnect, cuts, unrelated b rolls ... looks like amateur compilation, not well thought well paced video". The
+    pace rule ("a visual change every 1.5–3 s") was met with cuts, when it means change inside a shot. → A video is
+    planned as a visual spine first (one world the camera travels, one phone, the ideas drawn as they are said); a clip
+    goes in only for proof or weight, held 5–8 s, entering from its place in the world. The shot table checks it:
+    footage windows per minute and the share of time that explains (`projects/ma-indar/picture/r15_spec.py` → `spine_report`).
+
