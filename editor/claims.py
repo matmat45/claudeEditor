@@ -167,6 +167,10 @@ def take(p, doing='', force=False, release_others=True):
         for other in projects():                                   # one project at a time per checkout
             if other != p:
                 release(other, quiet=True)
+    try:
+        status(quiet=True)                                         # the cache the hooks read between messages (no network there)
+    except Exception:                                              # noqa: BLE001
+        pass
     return True, []
 
 
