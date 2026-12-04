@@ -39,10 +39,11 @@ start straight away. The user's own guide is `GUIDE.md`.
 6. **Read feedback as a direction, not a mechanism** (lesson 25): keep what was not criticised; when a new plan departs
    sharply from the last round, describe its shape in a few lines before producing it.
 7. **Get faster and better with every job** (`docs/improve.md`). At the start of a task, check the backlog of better
-   methods (`python -m editor improve --for <task>`) and pick what lies on the path. At the end of a job, answer
-   the retro questions and add what you noticed: a slow step, a rework, a hand check a tool could do, a better
-   method. Research how the best do it, borrow what others already solved (skill `borrow`), and engineer what nobody
-   has. Every idea is measured, then adopted or dropped; the ledger shows whether we are getting faster.
+   methods (`python -m editor improve --for <task>`) and pick what lies on the path; at the end, answer the retro
+   questions and add what you noticed. Borrow what others solved (skill `borrow`), engineer what nobody has; every idea
+   is measured, then adopted or dropped. **The fast route is the default** (lesson 70): profile a frame before a long
+   render and fix waste first; long renders go to the farm (`python -m editor.farm`), never this machine's cores by
+   habit; a speed item marked due is built before the next round, not filed.
 8. **Brief before building, check before showing.** Before any section, cue, effect or drill, write a short brief:
    - the feeling;
    - the one idea;
@@ -160,7 +161,7 @@ it is out of date.
 | path | what |
 |---|---|
 | `pacer/` | voice stage (`python -m pacer <cmd> <p>`): fetch, transcript, analyze, align, prepare, inventory, render, chain, check, round (audio desk), session |
-| `editor/` | picture stage, desks, environment (`python -m editor <cmd>`). Build commands: `python -m editor.plates` (the picture build, `--draft --gpu`), `still_motion` (stills into motion on Colab: SHARP, layers; batch a video's stills), `toolcache` (heavy GPU setups kept in Drive), `round` (video desk), `join` (parts into one video), `desk serve` (the desks for agents without Claude's artifacts). Checks and status: `marks`, `frame`, `doctor`, `status`, `selftest`, `checkpoint` (before every merge), `improve`. Drills: `practice`. |
+| `editor/` | picture stage, desks, environment (`python -m editor <cmd>`). Build commands: `python -m editor.plates` (the picture build, `--draft --gpu`), `still_motion` (stills into motion on Colab: SHARP, layers; batch a video's stills), `toolcache` (heavy GPU setups kept in Drive), `round` (video desk), `join` (parts into one video), `farm` (a long frame render over Colab machines and this one), `desk serve` (the desks for agents without Claude's artifacts). Checks and status: `marks`, `frame`, `doctor`, `status`, `selftest`, `checkpoint` (before every merge), `improve`. Drills: `practice`. |
 | `motion/` | Remotion: the type layer of plates builds (`src/plates.tsx`: labels, credits, alert card) |
 | `score/` | scores composed in code to the picture: tempo map, recorded samples (VSCO 2 CE, Salamander), performance, mix (`docs/sound/scoring-in-code.md`); libraries via `python -m score.libs` |
 | `colab/` | the jobs that run on Colab machines: `render_job.py` (plates on a GPU), `depth_job.py` (depth maps), `drive_io.py` |
@@ -213,18 +214,17 @@ marks and replies are kept in a local file). Read and reply with `python -m edit
 ## Current state (2026-12-04)
 `python -m editor status` is the live checkpoint; this section is the overview, and `selftest` flags it when it falls
 behind the projects.
-- **One repo** since 2026-12-01: the re-pacer (`matmat45/Tarik-re-pacer-and-audio-composer`) was merged in; the user
-  chose to delete it (2026-12-03). Its score engine stays retired; scores are composed in code to the picture (`score/`).
+- **One repo** since 2026-12-01 (the re-pacer merged in, then deleted); scores are composed in code (`score/`).
 - Channel **Tarik Dante** (`channels/tarik-dante/`), the user's first.
 - `projects/ma-indar`:
   - **Voice:** done (v9 session).
   - **Picture:** the opening minute (0:00–1:21.7) is built with the plates pipeline: real footage and photos, finish in
     code, a remastered alert card, relief maps (atlas look), and an original score.
   - **Whole video** on desk round 17: 0:00–2:55 rebuilt on the round 16 notes (lessons 67–68), no grain. **Next:** its notes.
-- **Builds:** 960×540 drafts (`python -m editor.plates <spec> --draft --gpu`): Colab asked for a T4 or L4 from the first
-  second while this machine's CPU races it, about 2½ min a minute of picture; 1080p once a direction is approved.
+- **Builds:** 960×540 drafts (`python -m editor.plates <spec> --draft --gpu`, a Colab GPU raced by this CPU); world
+  renders on the farm (`python -m editor.farm`, lesson 70); 1080p once a direction is approved.
 - **Where things run:** Claude cloud sessions use the user's Lightning Studio through a Drive bridge; a persistent
   machine (Antigravity on the user's computer, the Studio) runs everything locally (`docs/environment.md`).
-- **New loops:** improvement (`docs/improve.md`), practice drills (`practice/`), repo health, shape rules and the merge
-  gate (`docs/health.md`), looks with versions (`looks/`), borrowing before building (skill `borrow`, 2026-12-03).
+- **Loops:** improvement (`docs/improve.md`), practice (`practice/`), health and the merge gate (`docs/health.md`),
+  looks (`looks/`), borrowing before building (skill `borrow`).
 - `projects/desk-test`: the video desk test (rounds 0–1), done.

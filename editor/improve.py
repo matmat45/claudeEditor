@@ -41,9 +41,14 @@ def ready(word):
             if e.get('status') != 'retired' and any(w in json.dumps(e.get(k, ''), ensure_ascii=False).lower() for k in keys)]
 
 
+def due():
+    """speed ideas that cost the user waiting (impact 3): built before the next round, never left filed (lesson 70)"""
+    return [b for b in items() if b.get('kind') == 'speed' and b.get('status') == 'idea' and b.get('impact', 0) >= 3]
+
+
 def show(word=None, every=False):
     rows = [b for b in items() if (every or b.get('status') in OPEN) and matches(b, word)]
-    rows.sort(key=lambda b: (b.get('status') != 'trying', -value(b)))
+    rows.sort(key=lambda b: (b not in due(), b.get('status') != 'trying', -value(b)))
     lib = sorted(ready(word), key=lambda e: e.get('status') != 'proven')
     if lib:
         print(f"In the library for '{word}' (library/catalog.json):")
@@ -56,6 +61,7 @@ def show(word=None, every=False):
         return print(f"no open items{' for ' + word if word else ''} (improve/backlog.json)")
     for b in rows:
         tag = {'trying': '▶ trying', 'ask-user': '? ask the user'}.get(b['status'], b['status'])
+        tag = '▶ DUE before the next round (lesson 70)' if b in due() else tag
         print(f"■ {b['id']}  [{b.get('kind')}, {tag}]  value {value(b):.1f}  (impact {b.get('impact')}, freq {b.get('freq')}, cost {b.get('cost')})")
         print(f"   seen: {b['seen']['what']}")
         print(f"   idea: {b['idea']}")

@@ -196,16 +196,16 @@ especially for T4 and L4" and "i cant weight an hour just to preview one minute"
   photo ~8 s. `still_motion` takes many photos and moves in one params file.
 - **Asking for a machine** (`colab_gpu.Ask`, 2026-12-03): the kinds a job can use are asked **side by side, again and
   again** (builds: T4 and L4, first come; models: L4 and T4; `big-model` adds an A100, never builds: it adds nothing
-  there). Colab answers 503 after about 30 s when it has no machine; the next try follows 5 s later. A detached asker
-  never kills a request half-way (that can bring a machine nobody knows) and stops any machine that comes after the
-  race is decided.
+  there). Colab answers 503 after ~30 s when it has no machine; the next try follows 5 s later. A detached asker never
+  kills a request half-way (that can bring a machine nobody knows) and stops a machine that comes after the race.
 - **Builds race this machine's CPU** (`editor/plates.py → race`): asking starts with the build; the packed job (draft
-  size) also starts here on the CPU; a GPU that comes in time runs it too; the first finished wins, the other stops.
-  A busy Colab never costs more than the CPU's time (about 6 min for a one-minute draft); full-size builds start the
-  CPU after 10 min without a GPU. A progress line every 30 s says what the CPU and Colab are doing.
+  size) also starts here on the CPU; a GPU that comes in time runs it too; the first finished wins, the other stops
+  (full-size builds start the CPU after 10 min without a GPU). A progress line every 30 s says what each is doing.
+- **The render farm** (`editor/farm.py`, lesson 70; how it ships and joins: its docstring): long frame renders in ~20 s
+  chunks over Colab CPU high-RAM machines (8 cores, in ~4 s when Colab has room) and this one. On 2026-12-04 Colab
+  later refused every kind (503) and H100 is not on this account: then this machine renders alone. Measure, never assume.
 - **A job that never starts** (an exec hung 20 min, unnoticed): it first writes `/content/claude/started_<mark>`; at
-  1 min `run_job` reads the file list (`colab ls`, never stuck behind a running job), resends twice, then fails and the
-  CPU run carries the build.
+  1 min `run_job` checks it (`colab ls`), resends twice, then fails and the CPU run carries the build.
 - **Driver**: `editor/colab_gpu.py`. `with gpu('model') as (name, kind)` waits for a machine (Ask) and **always
   stops it** when the block ends, also on failure; at most 3 machines at once; `run_job` packs a folder,
   uploads it, runs a script on the GPU and fetches `out/`. `python -m editor.colab_gpu usage | sessions | sweep` —

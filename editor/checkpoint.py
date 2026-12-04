@@ -97,6 +97,9 @@ def main(argv=None):
     facing = [f for f in ch if f.startswith(USER_FACING)]
     if facing and 'GUIDE.md' not in ch:
         print(f'   ! user-facing files changed ({", ".join(facing[:5])}) and GUIDE.md did not: confirm question 2 on purpose')
+    from .improve import due
+    if due():                                   # lesson 70: what made the user wait is built, not filed
+        print(f'   ! speed items due before the next round (python -m editor improve): {", ".join(b["id"] for b in due())}')
     sh = ST.shape()
     print(f"\n4. Shape: {sh['session_start_reading']} lines to read at session start · {sh['docs']} docs · {sh['modules']} "
           f"modules ({sh['code_lines']} lines) · {sh['skills']} skills · library {sh['library']}")

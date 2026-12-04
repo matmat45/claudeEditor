@@ -428,4 +428,13 @@ music work. 28 onwards: picture, desks and tooling.
     4-10, which changed nothing but the final finish yet rebuilt every plate (scene 7 fell back to this CPU for 24 min).
     → Times reported to the user come from the session log, never an estimate. A finish-only change re-runs the finish
     over the kept picture (backlog `picture.finish-only-pass`), never a full rebuild.
+70. **The slow route by default** (found 2026-12-04, the user after lesson 69: "its seems you default to chose the
+    slowest routes, you have access to more powerful machines like colab's instances ... yet you leaving me painfully
+    waiting each time"). Three rounds rendered the world on this machine's 4 cores while Colab had 645 units and
+    machines in seconds; the fix sat in the backlog as an idea since round 15. A profile then showed half of every map
+    frame was waste: all ~8,600 country outlines converted and projected one by one, four times a frame, visible or
+    not. → Before a long render, profile one frame and fix the waste (the map: 0.68 → 0.19 s a frame, the same pixels);
+    long renders go to the farm (`python -m editor.farm`; `r15_world.py render` uses it by default, `--here` for a
+    check); a speed item of impact 3 is due (`python -m editor improve`, the checkpoint lists it) and is built before
+    the next round on its path, not filed. Round 17's world: ~10 min before, 5.6 min after the profile alone.
 
