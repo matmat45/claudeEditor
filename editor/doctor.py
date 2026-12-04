@@ -7,7 +7,7 @@ Credentials come from the environment or a local `.env` file at the repo root (g
 Claude cloud session an API key can instead be stored as a network secret for its host (the proxy injects it); the
 `--online` probe sees that case too. Docs: docs/environment.md.
 """
-import glob, importlib, importlib.util, json, os, shutil, subprocess, urllib.request
+import glob, importlib, importlib.util, json, os, re, shutil, subprocess, urllib.request
 from . import REPO
 
 CREDS = [  # (env var, what it unlocks, how to get it, online probe url or None)
@@ -39,6 +39,39 @@ def _run(cmd, env=None):
         return r.returncode == 0, (r.stdout or r.stderr).strip()
     except Exception as e:  # missing binary, timeout
         return False, str(e)
+
+
+def repo_visibility():
+    """('public' | 'private' | 'internal', 'owner/name') of this repo on GitHub, read from GitHub; None where `gh` is missing,
+    signed out or offline. No page states it (F-0032: the handbook said private and the repo was public): this does."""
+    if not shutil.which('gh'):
+        return None
+    ok, url = _run(['git', '-C', REPO, 'remote', 'get-url', 'origin'])
+    m = re.search(r'[:/]([^/:]+)/([^/]+?)(?:\.git)?/?$', url.strip()) if ok else None
+    if not m:
+        return None
+    ok, out = _run(['gh', 'api', f'repos/{m[1]}/{m[2]}', '--jq', '.visibility'])
+    return (out.strip(), f'{m[1]}/{m[2]}') if ok and out.strip() in ('public', 'private', 'internal') else None
+
+
+def _public_ok():
+    """the user said the repo may stay public (studio.json → github.public_ok), with the date they said it"""
+    try:
+        return (json.load(open(os.path.join(REPO, 'studio.json'), encoding='utf-8')).get('github') or {}).get('public_ok')
+    except Exception:
+        return None
+
+
+def repo_line():
+    """(ok, name, note) for the doctor's line about who can read the repo (it holds the user's scripts and notes;
+    docs/health.md → repository settings), or None where GitHub cannot be asked"""
+    v = repo_visibility()
+    if not v:
+        return None
+    fine = v[0] != 'public' or bool(_public_ok())
+    return (fine, f'GitHub repo {v[1]} is {v[0]}' + (' (your choice)' if v[0] == 'public' and fine else ''),
+            '' if fine else 'anyone can read your scripts and notes: github.com → the repo → Settings → Change visibility → private, '
+                            'or tell the assistant it may stay public (studio.json → github.public_ok: the date you said so)')
 
 
 def _probe(url, key):
@@ -236,6 +269,12 @@ def doctor(online=False):
         line(not bp, 'the brain loads itself (hooks: Claude Code, Antigravity)', '' if not bp else bp[0][:110])
     except Exception as e:                  # noqa: BLE001
         line(False, 'the brain loads itself', str(e)[:100])
+    try:                                    # who can read the repo (F-0032, F-0033)
+        rl = repo_line()
+        if rl:
+            line(*rl)
+    except Exception:                       # noqa: BLE001  (a look at GitHub never breaks the doctor)
+        pass
     try:                                    # repo health: stale docs, broken paths, skills link, privacy (docs/health.md)
         from . import selftest
         probs = selftest.run(quick=True)

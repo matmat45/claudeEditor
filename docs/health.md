@@ -68,7 +68,8 @@ The defence has five layers. Each one catches what the one before it misses:
 3. **The hooks, and the checks at every session start.** Hooks (`.claude/settings.json`, `.agents/hooks.json`) put the
    brain in front of the agent at the start of a chat, after a compaction and at every message, and ask for `checkpoint`
    before a turn that changed files ends (`editor/brain.py`; lesson 73). Then the checks:
-   - `selftest` (offline): paths, commands, JSON, skills, staleness, privacy, code (one way to ask Colab for a machine,
+   - `selftest` (offline): paths, commands, JSON, skills, staleness, privacy, outside facts (no setup page says whether
+     the repo is public or private: the doctor prints it, lesson 80), code (one way to ask Colab for a machine,
      lesson 71; no render loop outside `editor/engine.py`, lesson 72), library paths, and coupled pairs.
    - The doctor (online): the Studio folder against its READ ME, deployed tools against the repo, sign-ins.
 
@@ -136,7 +137,9 @@ that commit: the output is the same. GitHub emails the user "Run failed" when it
 **Repository settings.** A Claude cloud session reaches GitHub through a proxy that refuses repository settings writes:
 deleting or renaming a repo, its visibility (HTTP 403, "Repository settings writes are not permitted through this
 proxy", 2026-12-03). Pull requests and merges work. When the user wants a settings change, say so and give them the
-clicks on github.com (the repo's **Settings**).
+clicks on github.com (the repo's **Settings**). Whether the repo is public or private is the user's call: the doctor
+prints it live (`repo_visibility`) and warns while it is public unless `studio.json → github.public_ok` records that they
+chose it; no page states it (lesson 80, F-0032, F-0033).
 
 This is where "changed A, forgot B" is caught for code, pipelines and creative rules, not only for a READ ME.
 

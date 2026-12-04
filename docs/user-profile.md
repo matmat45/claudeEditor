@@ -464,7 +464,11 @@ Then, asked in chat: "So, the new estimation is for one job right, but if there 
 → First hint: a long hold works when something keeps moving in it; a slow abstract drift wears out sooner.
 
 ### Open (asked, not answered yet)
-- Nothing open as of 2026-12-02. *Answered:* first video Ma-Indar, channel Tarik Dante, references set 1 (7 videos),
+- **The GitHub repo is public** (found 2026-12-04, not yet answered by the user): it holds their unpublished Ma-Indar script,
+  round notes and this profile (no keys or emails: scanned, files and history); 0 stars, 0 forks. Recommended: private
+  (nothing in the machinery needs it public). On their answer, record their words here; for "keep it open" set
+  `studio.json → github.public_ok` (the doctor then stops warning). Finding F-0033.
+- Nothing else open as of 2026-12-02. *Answered:* first video Ma-Indar, channel Tarik Dante, references set 1 (7 videos),
   render path plates on Colab (see below). Open questions now live in the channel bible (for example the round 5
   "too classic?" question about the score).
 

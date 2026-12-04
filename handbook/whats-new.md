@@ -4,6 +4,9 @@ Newest first, one or two lines each, with where to read more. The assistant that
 its line here in the same change, and the deep review checks that none is missing.
 
 ## 2026-12-04
+- **Correction: your GitHub repo is public, not private** (the handbook said private). It holds your unpublished
+  Ma-Indar script and your notes (no keys, no email addresses), so you decide: private, or tell the assistant it may
+  stay open. `python -m editor doctor` shows which it is. ([where-things-run.md](where-things-run.md), [set-up-antigravity.md](set-up-antigravity.md))
 - **You never have to tell an assistant to look at the brain.** It is switched on in every chat, in Claude and in
   Antigravity, and every message is matched against it. Say `check the brain` to see what applies. ([daily-use.md](daily-use.md))
 - **Two projects at once, in any mix of assistants.** Each chat holds its project; a second chat on the same one is
