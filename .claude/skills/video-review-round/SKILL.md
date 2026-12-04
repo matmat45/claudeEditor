@@ -14,7 +14,8 @@ Before building: `python -m editor improve --for <build|type|score|qa>`. Take at
 (`docs/improve.md` → triage); one experiment per round.
 
 ## Publish a round
-0. Build from the sources through the real pipeline (`python -m editor.plates <spec> --draft --gpu`: it asks Colab for
+0. Frames drawn in code render first through `python -m editor.engine` (budget, farm, changed chunks: `docs/speed.md`).
+   Build from the sources through the real pipeline (`python -m editor.plates <spec> --draft --gpu`: it asks Colab for
    T4 and L4 from its first second and races this machine's CPU; watch its 30 s progress lines and act on a stall
    within minutes). `editor round` refuses a video without its build stamp, and shows the user how each was made; a
    video made another way needs the track's `made` line saying how. Never a desk copy or another compressed render

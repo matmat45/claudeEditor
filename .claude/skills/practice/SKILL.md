@@ -28,7 +28,8 @@ timeline on their own.
      how it was probably made.
    - Set its status in `practice/queue.json` (studying → building → review → done or parked).
 4. **Build it as a tool with knobs**, in the engine where it belongs (`practice/README.md` step 3), on our own
-   material (`practice/kit/`).
+   material (`practice/kit/`). Frames drawn in code go through `python -m editor.engine` (profile, sweep, render on
+   the fastest route: `docs/speed.md`); a drill waits no longer than a project does.
 5. **Compare and iterate**:
    - Run `python -m editor practice compare <slug> --ref <file> --ours <render> [--ref-from s --ours-from s --dur s]`.
    - Log each attempt in `attempts.md` (what changed, the numbers).

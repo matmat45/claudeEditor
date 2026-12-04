@@ -264,6 +264,22 @@ def check_one_asker(problems, files):
             problems.append(f'code: {f} asks Colab for a machine itself; use colab_gpu.Ask (lesson 71)')
 
 
+# frame render loops written before editor/engine.py: each moves to the engine when next touched; the list only shrinks
+LEGACY_RENDER_LOOPS = {'projects/ma-indar/picture/full_shots.py', 'projects/ma-indar/picture/r8_shots.py',
+                       'projects/ma-indar/picture/r9_shots.py'}
+
+
+def check_render_loops(problems, files):
+    """frames drawn in code are rendered by editor/engine.py (profile, budget, farm, chunk cache: docs/speed.md), never
+    by a loop of one's own that pipes frames into ffmpeg (lesson 72)"""
+    import re
+    pat = re.compile(r"""['"]rawvideo['"][^\]]{0,300}?['"]-i['"]\s*,\s*['"]-['"]""", re.S)
+    for f in files:
+        if f.endswith('.py') and not f.startswith(('editor/', 'colab/')) and f not in LEGACY_RENDER_LOOPS \
+                and pat.search(_read(os.path.join(REPO, f)) or ''):
+            problems.append(f'code: {f} renders frames in a loop of its own; make it an engine for editor/engine.py (lesson 72)')
+
+
 def check_library(problems):
     """catalog entries point at code that exists; every source that needs a key is one the doctor knows"""
     cat = os.path.join(REPO, 'library', 'catalog.json')
@@ -539,7 +555,7 @@ def run(quick=False, fix=False):
     problems = []; files = tracked()
     check_paths(problems); check_commands(problems); check_json(problems, files); check_skills(problems, fix)
     check_stale(problems, quick); check_privacy(problems, files); check_code(problems, files); check_one_asker(problems, files)
-    check_library(problems)
+    check_render_loops(problems, files); check_library(problems)
     check_borrowed(problems); check_coupled(problems)
     check_budget(problems, files); check_orphans(problems, files); check_duplicates(problems, files); check_guide(problems)
     return problems

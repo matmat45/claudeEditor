@@ -49,8 +49,8 @@ miss.
      `editor/selftest.py → BUDGET`.
    - **Parts the user has not used** across a few videos (practice drills, the scout, the looks): ask whether each
      still earns its place. Never retire one silently; most came from the user's ideas.
-8. **Speed**: ledger trends per job; pick the three backlog items most worth doing before the next video. Close items
-   that were done.
+8. **Speed** (`docs/speed.md`): ledger trends per job against the budget, engines with suspects left in their profile,
+   render loops outside `editor/engine.py`; do the three backlog items most worth it before the next video.
 9. **Write the audit log entry** in `docs/health.md`: date heading `### YYYY-MM-DD: …`, then found / fixed / open, and
    the shape numbers (`python -m editor selftest --shape`) next to the last review's: what an agent must read should
    stay flat or fall while capabilities grow. Clear the breadcrumbs you handled; `status` counts from this date.

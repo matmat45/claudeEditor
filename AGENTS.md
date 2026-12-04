@@ -41,9 +41,9 @@ start straight away. The user's own guide is `GUIDE.md`.
 7. **Get faster and better with every job** (`docs/improve.md`). At the start of a task, check the backlog of better
    methods (`python -m editor improve --for <task>`) and pick what lies on the path; at the end, answer the retro
    questions and add what you noticed. Borrow what others solved (skill `borrow`), engineer what nobody has; every idea
-   is measured, then adopted or dropped. **The fast route is the default** (lesson 70): profile a frame before a long
-   render and fix waste first; long renders go to the farm (`python -m editor.farm`), never this machine's cores by
-   habit; a speed item marked due is built before the next round, not filed.
+   is measured, then adopted or dropped. **The fast route is the default, in every project, drill and study**
+   (`docs/speed.md`, lessons 70-72): frames drawn in code go through `editor/engine.py` (profiled, a time budget, the
+   farm, only changed chunks); waste is fixed before a long run; a speed item marked due is built, not filed.
 8. **Brief before building, check before showing.** Before any section, cue, effect or drill, write a short brief:
    - the feeling;
    - the one idea;
@@ -161,7 +161,7 @@ it is out of date.
 | path | what |
 |---|---|
 | `pacer/` | voice stage (`python -m pacer <cmd> <p>`): fetch, transcript, analyze, align, prepare, inventory, render, chain, check, round (audio desk), session |
-| `editor/` | picture stage, desks, environment (`python -m editor <cmd>`). Build commands: `python -m editor.plates` (the picture build, `--draft --gpu`), `still_motion` (stills into motion on Colab: SHARP, layers; batch a video's stills), `toolcache` (heavy GPU setups kept in Drive), `round` (video desk), `join` (parts into one video), `farm` (a long frame render over Colab machines and this one), `desk serve` (the desks for agents without Claude's artifacts). Checks and status: `marks`, `frame`, `doctor`, `status`, `selftest`, `checkpoint` (before every merge), `improve`. Drills: `practice`. |
+| `editor/` | picture stage, desks, environment (`python -m editor <cmd>`). Build commands: `python -m editor.plates` (the picture build, `--draft --gpu`), `still_motion` (stills into motion on Colab: SHARP, layers; batch a video's stills), `toolcache` (heavy GPU setups kept in Drive), `round` (video desk), `join` (parts into one video), `engine` (any frames drawn in code: profile, sweep, render on the fastest route), `desk serve` (the desks for agents without Claude's artifacts). Checks and status: `marks`, `frame`, `doctor`, `status`, `selftest`, `checkpoint` (before every merge), `improve`. Drills: `practice`. |
 | `motion/` | Remotion: the type layer of plates builds (`src/plates.tsx`: labels, credits, alert card) |
 | `score/` | scores composed in code to the picture: tempo map, recorded samples (VSCO 2 CE, Salamander), performance, mix (`docs/sound/scoring-in-code.md`); libraries via `python -m score.libs` |
 | `colab/` | the jobs that run on Colab machines: `render_job.py` (plates on a GPU), `depth_job.py` (depth maps), `drive_io.py` |
@@ -183,7 +183,7 @@ it is out of date.
 | `docs/lessons.md` | mistakes and the rules they produced (1–27 voice and score, 28+ picture and desks) |
 | `docs/voice/` | pacing (values learned), treatment (cleaning, inhales, clicks, stretch, chain), upstream advice, session package |
 | `docs/sound/` | `scoring-in-code.md` (the current method), `score-attempts-2026.md` (what was rejected, and why) |
-| `docs/improve.md`, `docs/health.md` | the improvement loop (faster and better on our own initiative); keeping the repo healthy (`selftest`, audits) |
+| `docs/improve.md`, `docs/speed.md`, `docs/health.md` | the improvement loop; the fastest route for every job (budget, profiling, the farm); keeping the repo healthy (`selftest`, audits) |
 | `docs/inbox.md` | the user's drop point: what they do, how the agent classifies (reference / example / practice / asset / input), files and clears it |
 | `docs/picture.md` | the picture pipeline (plates: spec, finish, type layer, maps, depth) and what each round decided |
 | `docs/picture-craft.md` | rules every cut is checked against: attention, pace, transitions, text on a phone, surface, sound with the cut |
@@ -221,8 +221,8 @@ behind the projects.
   - **Picture:** the opening minute (0:00–1:21.7) is built with the plates pipeline: real footage and photos, finish in
     code, a remastered alert card, relief maps (atlas look), and an original score.
   - **Whole video** on desk round 17: 0:00–2:55 rebuilt on the round 16 notes (lessons 67–68), no grain. **Next:** its notes.
-- **Builds:** 960×540 drafts (`python -m editor.plates <spec> --draft --gpu`, a Colab GPU raced by this CPU); world
-  renders on the farm (`python -m editor.farm`, lesson 70); 1080p once a direction is approved.
+- **Builds:** 960×540 drafts (`python -m editor.plates <spec> --draft --gpu`, a Colab GPU raced by this CPU); frames
+  drawn in code through `python -m editor.engine` (`docs/speed.md`); 1080p once a direction is approved.
 - **Where things run:** Claude cloud sessions use the user's Lightning Studio through a Drive bridge; a persistent
   machine (Antigravity on the user's computer, the Studio) runs everything locally (`docs/environment.md`).
 - **Loops:** improvement (`docs/improve.md`), practice (`practice/`), health and the merge gate (`docs/health.md`),
