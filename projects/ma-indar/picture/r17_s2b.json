@@ -1,0 +1,70 @@
+{
+ "about": "Ma-Indar round 17, scene s2b: the round 16 notes (r17_beats.py, machinery r15_world.py)",
+ "t0": 81.72,
+ "duration": 51.82,
+ "fps": 25,
+ "voice": ".cache/voice/voice_v9.wav",
+ "gpu_policy": "draft",
+ "plates": [
+  {
+   "id": "s2b_world",
+   "src": ".cache/r15/world_s2b.mp4",
+   "from": 0,
+   "start": 0,
+   "end": 51.82,
+   "finish": {
+    "preset": "none"
+   },
+   "why": "the world (r15_world.py, WORLD_BEATS=r17_beats)"
+  }
+ ],
+ "texts": [],
+ "counters": [],
+ "alerts": [],
+ "final": {
+  "preset": "clean"
+ },
+ "sounds": [
+  {
+   "src": ".cache/research/s2b_evidence/clips/05_b_baraka_lesiteinfo_x8j5kkf.mp4",
+   "from": 72.0,
+   "start": 10.88,
+   "end": 16.68,
+   "gain_db": -24
+  },
+  {
+   "src": ".cache/research/s2b_evidence/clips/05_b_baraka_lesiteinfo_x8j5kkf.mp4",
+   "from": 114.0,
+   "start": 16.68,
+   "end": 22.88,
+   "gain_db": -24
+  }
+ ],
+ "room": [
+  {
+   "start": 0,
+   "end": 51.82,
+   "gain_db": -42
+  }
+ ],
+ "sfx": [],
+ "lufs": -15,
+ "end_fade": 0.0,
+ "fonts": [
+  [
+   "Alexandria",
+   "fonts/Alexandria[wght].ttf",
+   "100 900"
+  ],
+  [
+   "Noto Kufi Arabic",
+   "fonts/NotoKufiArabic[wght].ttf",
+   "100 900"
+  ]
+ ],
+ "score": {
+  "file": ".cache/score/full_r15_s2b.wav",
+  "gain_db": -16.5,
+  "why": "the round 16 score, unchanged"
+ }
+}

@@ -52,11 +52,11 @@ Before a build, `editor.plates` checks that every file the spec names exists and
 (`python -m editor kit <p>`), before any machine starts. A plate already finished elsewhere (`picture/r8_shots.py`)
 takes `"finish": {"preset": "none"}`: the spec's `final` grain and vignette then apply once, over the whole minute.
 
-### A whole video (since Ma-Indar round 15, 2026-12-04; lesson 66)
-Planned as a visual spine, not a clip per sentence: one world the camera travels, recurring stages (the phone),
-the ideas drawn as said, footage in windows only for proof or weight. Machinery: `projects/ma-indar/picture/r15_world.py`
-(choreography in `r15_beats.py`; specs, clip sounds and the spine report in `r15_spec.py`); scenes build alone and
-`python -m editor.join OUT PARTS…` joins them, sound levelled once.
+### A whole video (since Ma-Indar round 15; lessons 66, 68)
+A visual spine, not a clip per sentence: footage full frame, entering through its place on the map when the place
+matters; clean stages for diagrams and timelines; the map only for places, never zoomed past its source; the `clean`
+final finish (no grain). Machinery: `projects/ma-indar/picture/r15_world.py` (beats: `r17_beats.py`); scenes build
+alone and `python -m editor.join OUT PARTS…` joins them, sound levelled once.
 
 ## History
 Records of what was tried. Not instructions: paths and commands here may no longer exist.

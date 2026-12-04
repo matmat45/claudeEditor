@@ -1,0 +1,84 @@
+{
+ "about": "Ma-Indar round 15, scene s9: one animated world (r15_world.py, r15_beats.py); lesson 66 | r16: the first whole-video score (score/ma_indar_full.py) | r17: the clean final finish (no grain: round 16 note)",
+ "t0": 581.09,
+ "duration": 83.48,
+ "fps": 25,
+ "voice": ".cache/voice/voice_v9.wav",
+ "gpu_policy": "draft",
+ "plates": [
+  {
+   "id": "s9_world_0",
+   "src": ".cache/r15/world_s9.mp4",
+   "from": 0.0,
+   "start": 0.0,
+   "end": 83.48,
+   "finish": {
+    "preset": "none"
+   },
+   "why": "the world (r15_world.py)"
+  }
+ ],
+ "texts": [],
+ "counters": [],
+ "alerts": [],
+ "final": {
+  "preset": "clean"
+ },
+ "sounds": [
+  {
+   "src": ".cache/research/s8_s9_hawaii_valencia/clips/test_rtve_paiporta.mp4",
+   "from": 26.0,
+   "start": 20.81,
+   "end": 24.01,
+   "gain_db": -20
+  },
+  {
+   "src": ".cache/research/s8_s9_hawaii_valencia/clips/test_rtve_paiporta.mp4",
+   "from": 70.0,
+   "start": 24.01,
+   "end": 27.31,
+   "gain_db": -20
+  },
+  {
+   "src": ".cache/research/yt/07_d_maindar_announce_medi1_kHxYLWby_bY.mp4",
+   "from": 26.0,
+   "start": 38.11,
+   "end": 43.01,
+   "gain_db": -26
+  },
+  {
+   "src": ".cache/research/yt/08_d_maindar_test_medi1_sqCQgdWls0E.mp4",
+   "from": 14.0,
+   "start": 66.01,
+   "end": 71.31,
+   "gain_db": -26
+  }
+ ],
+ "room": [
+  {
+   "start": 0,
+   "end": 83.48,
+   "gain_db": -42
+  }
+ ],
+ "sfx": [],
+ "lufs": -15,
+ "end_fade": 0.0,
+ "fonts": [
+  [
+   "Alexandria",
+   "fonts/Alexandria[wght].ttf",
+   "100 900"
+  ],
+  [
+   "Noto Kufi Arabic",
+   "fonts/NotoKufiArabic[wght].ttf",
+   "100 900"
+  ]
+ ],
+ "score": {
+  "file": ".cache/score/full_r15_s9.wav",
+  "gain_db": -16.5,
+  "why": "the whole video's first score (score/ma_indar_full.py), sliced to this part; level as r7/r13 (-16.4 LUFS reference)"
+ }
+}

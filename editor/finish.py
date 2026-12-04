@@ -38,6 +38,11 @@ PRESETS = {
               'bloom': {'amount': 0.06, 'threshold': 0.8, 'radius': 0.012},
               'vignette': {'amount': 0.35, 'inner': 0.5, 'outer': 1.2},
               'grain': {'amount': 0.035, 'size': 1.2, 'chroma': 0.2}},
+    # the clean finish (video r16, the user: grain "makes the video look low res ... my eyes feel a fatigue"; pros choose
+    # their effects deliberately): no grain, no glow; local contrast and a light sharpen so the footage pops; a soft edge
+    'clean': {'tone': {'lift': 0.0, 'contrast': 1.05, 'sat': 1.0, 'warm': 0.0},
+              'clarity': {'amount': 0.22, 'radius': 0.012}, 'sharpen': {'amount': 0.35, 'radius': 0.8},
+              'vignette': {'amount': 0.16, 'inner': 0.6, 'outer': 1.35}},
     # graphics / type on a matte: only what keeps a flat matte alive
     'graphic': {'vignette': {'amount': 0.3, 'inner': 0.55, 'outer': 1.25},
                 'grain': {'amount': 0.03, 'size': 1.2, 'chroma': 0.1},
@@ -171,6 +176,12 @@ def finish(img, params, t=0.0, frame=0, seed=7):
     x = img.astype(np.float32) / 255.0
     P = params
     if 'tone' in P: x = tone(x, P['tone'], t)
+    if 'clarity' in P:      # local contrast: the detail at mid scale, not the edges (unsharp with a wide radius)
+        c = P['clarity']; r = max(1.0, val(c.get('radius', 0.012), t) * x.shape[1])
+        x = x + val(c.get('amount', 0), t) * (x - cv2.GaussianBlur(x, (0, 0), r))
+    if 'sharpen' in P:      # a light edge sharpen (pixels at 1920 wide)
+        c = P['sharpen']; r = max(0.4, val(c.get('radius', 0.8), t) * x.shape[1] / 1920)
+        x = x + val(c.get('amount', 0), t) * (x - cv2.GaussianBlur(x, (0, 0), r))
     if 'leak' in P: x = leak(x, P['leak'], t, seed)
     if 'halation' in P: x = glow(x, P['halation'], t, tint=val(P['halation'].get('tint', [1, .4, .2]), t))
     if 'bloom' in P: x = glow(x, P['bloom'], t)
