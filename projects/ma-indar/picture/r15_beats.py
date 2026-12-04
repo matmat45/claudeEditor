@@ -114,7 +114,7 @@ E([dict(kind='card', t0=104.3, t1=112.4, img=IMG['room'], rect=(170, 150, 860, 5
 E(pin(148.9, 153.8, 'israel', 'إسرائيل', 'r', ring=True))
 E(pin(150.4, 153.8, 'kyiv', 'أوكرانيا', 't', ring=True))
 E(pin(151.9, 153.8, 'taiwan', 'تايوان', 'b', ring=True))
-E([dict(kind='clip', t0=149.0, t1=153.8, **at('israel'), rect=(1180, 120, 640, 360), segs=[(149.0, CLIP['israel'], 36.0)], dim=0.1)])
+E([dict(kind='clip', t0=149.0, t1=153.8, **at('israel'), rect=(80, 100, 640, 360), segs=[(149.0, CLIP['israel'], 36.0)], dim=0.1)])
 E([dict(kind='chain', t0=153.9, t1=161.2, nodes=[('tower', 154.2, 'ما إنذار'), ('radar', 156.6, 'رادارات الجيش'),
                                                  ('shelter', 159.2, 'ملاجئ للناس')], gap=440)])
 for i, k in enumerate(['haouz', 'safi', 'ksar', 'larache', 'guelmim', 'tata']):
@@ -134,14 +134,14 @@ E([dict(kind='label', t0=239.4, t1=242.6, x=1260, y=560, text='العربية ·
 # ---- 5 myths and questions (257.31-359.44): quick myth, then fact -----------------------------------------------------------
 SM = (520, 70, 460, 940); FP = (1120, 300, 280, 560)
 E([dict(kind='phone', t0=257.31, t1=296.0, rect=SM, fin=0.4,
-        states=[(257.31, 'lock', {}), (269.8, 'alert', {'lang': 'ar'}), (280.4, 'image', {'img': IMG['scam']})],
+        states=[(257.31, 'lock', {}), (269.8, 'alert', {'lang': 'ar'}), (280.4, 'image', {'img': IMG['scam'], 'credit': 'LE360'})],
         caption='تيليفون جديد', cap_t=257.6),
    dict(kind='phone', t0=257.8, t1=280.5, type='feature', rect=FP, states=[(257.8, 'feature', {'sms_at': 15.6})],
         caption='تيليفون قديم', cap_t=258.0),
    dict(kind='label', t0=281.0, t1=295.5, x=1180, y=1030, text='', size=1),
    dict(kind='mark', t0=0, t1=0)])
 E([dict(kind='phone', t0=296.0, t1=311.6, rect=SM, fin=0.01, cross=(304.3, 307.0),
-        states=[(296.0, 'image', {'img': IMG['scam']}), (297.0, 'off', {}), (307.1, 'lock', {'status': {'airplane': True}}),
+        states=[(296.0, 'image', {'img': IMG['scam'], 'credit': 'LE360'}), (297.0, 'off', {}), (307.1, 'lock', {'status': {'airplane': True}}),
                 (309.0, 'lock', {'status': {'bars': 0}})])])
 E(pin(312.6, 321.0, 'bouguemez', 'آيت بوكماز', 'b'))
 E([dict(kind='clip', t0=312.8, t1=316.6, **at('bouguemez'), rect=(1060, 140, 760, 428), segs=[(312.8, CLIP['village'], 26.0)], dim=0.15),
@@ -171,7 +171,7 @@ for i, (k, lab, side) in enumerate([('ksar', 'القصر الكبير', 'r'), ('
 E([dict(kind='clip', t0=398.2, t1=408.7, **at('ksar'), rect=BIG, segs=[(398.2, CLIP['ksar'], 93.0, KSAR), (404.3, CLIP['ksar'], 16.0, KSAR)],
         label='القصر الكبير · 2026', credit='2M', sound=-22),
    dict(kind='ring', t0=418.6, t1=423.4, **at('ksar'), strength=0.9, size=200),     # "فثواني": the message, not a crier
-   dict(kind='clip', t0=424.2, t1=432.2, **at('larache'), rect=BIG, segs=[(424.2, CLIP['larache'], 3.0, KSAR)],
+   dict(kind='clip', t0=424.2, t1=432.2, **at('larache'), rect=BIG, segs=[(424.2, CLIP['larache'], 3.0, {'scale': 1.35, 'x': 0.6, 'y': 1.0})],
         label='العرائش · 2022', credit='AFP', sound=-20, close=0.01, fold=False),
    dict(kind='ring', t0=438.6, t1=441.6, **at('larache'), strength=0.8, size=200),
    dict(kind='card', t0=446.9, t1=453.2, **at('guelmim'), img=IMG['guelmim'], rect=BIG, label='كلميم · 2014', credit='HESPRESS'),

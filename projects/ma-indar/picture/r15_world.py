@@ -353,7 +353,14 @@ def draw_geo(a, el, T, cam, s):
             return a, None
         if k == 'pin':
             pop = 1 + 1.4 * math.exp(-max(0.0, T - el['t0']) * 4)
-            a = glow(a, [x], [y], [0.8 * f * pop], 5 * s, AMBER if el.get('col') != 'red' else RED)
+            m = np.zeros(a.shape[:2], np.float32)        # a dark ring under the light: a marker that reads on pale land
+            cv2.circle(m, (int(x * 4), int(y * 4)), int(9 * s * 4), 1.0, -1, cv2.LINE_AA, shift=2)
+            a = a * (1 - 0.55 * f * cv2.GaussianBlur(m, (0, 0), 2 * s))[..., None]
+            core = np.zeros(a.shape[:2], np.float32)
+            cv2.circle(core, (int(x * 4), int(y * 4)), int(5 * s * 4), 1.0, -1, cv2.LINE_AA, shift=2)
+            col = AMBER if el.get('col') != 'red' else RED
+            a = a * (1 - f * core[..., None]) + f * core[..., None] * np.clip(col * 1.1, 0, 1)
+            a = glow(a, [x], [y], [0.5 * f * pop], 5 * s, col)
         if k == 'ring':
             a = rings(a, x, y, T, el['t0'], el['t1'], s, el.get('strength', 0.8), RED if el.get('col') == 'red' else WARM, el.get('size', 160))
         lab = el.get('label')
@@ -451,6 +458,9 @@ def draw_stage(a, lay_list, el, T, cam, s, credits):
         return a
     if k == 'phone':
         lay_list.append(('phone', el, T))
+        st = [x for x in el['states'] if x[0] <= T]
+        if st and st[-1][1] == 'image' and st[-1][2].get('credit'):      # a real screenshot on the screen keeps its credit
+            credits.append(st[-1][2]['credit'])
         return a
     if k in ('chain', 'menu', 'day'):
         lay_list.append((k, el, T))
