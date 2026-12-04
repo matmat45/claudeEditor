@@ -26,7 +26,8 @@ It works the same with **Claude Code** or **Antigravity**: the knowledge lives i
 
 You never need to touch GitHub, code or the repo's folders: the brain saves everything itself, at every step.
 Two things are called Studio: your **Lightning Studio**, a computer in the cloud that works for the brain, and the
-**Studio folder** in your Google Drive, where your media lives.
+**Studio folder** in your Google Drive, where your media lives. Pictures are built in Python (footage and maps
+finished on Colab's GPUs, animation drawn frame by frame); on-screen text is set by **Remotion** (`motion/`).
 
 ### Why each part exists
 Most parts came from your ideas. Each answers a need of the work, and studios keep the same (their names in brackets):
