@@ -120,9 +120,8 @@ the next version, and writes down what it learned, so the same note never has to
 You only ever put things in the **inbox**; the brain files the rest. Each video gets a folder inside its channel's:
 **input** (your take, script and transcript), **versions** (every round's render), **work** (the brain's, including what
 it rebuilds the picture from: it stays) and **final** (the finished video, ready for you to upload). Please don't delete
-or rename anything there: ask in chat. If you see something in Studio that the READ ME doesn't explain, say so: that's a
-slip, and it gets fixed for good. Keep your **rvc_project** folder: Ma-Indar's original take and voice versions live
-there, and Studio only links to them. If the old re-pacer repo is still on your GitHub, deleting it is your click
+or rename anything there: ask in chat; something the READ ME doesn't explain is a slip, so say so. Keep your
+**rvc_project** folder: Ma-Indar's original take and voice versions live there, and Studio only links to them. If the old re-pacer repo is still on your GitHub, deleting it is your click
 (Settings → Delete this repository); nothing needs it.
 
 **Starting a new video.** Put three files in the inbox, loose or in one folder: the voice take (the WAV after RVC), the
@@ -208,9 +207,9 @@ from a look often beats it: say **update the *Night alert* look with this one** 
 
 **Which effort level when.** Day to day, work at your usual setting (Claude high; Neon high in Antigravity). Medium or
 low is fine for *using* the brain (builds, rounds, the inbox): its rules arrive by themselves and its checks refuse
-mistakes, so a lower setting runs the same machinery faster. It is not for *changing the brain's own rules, skills or
-engines*: those wait for high, or for the deep review; a lower setting writes the idea down and leaves it. This is not
-proven on your projects yet: run a round at medium, tell the assistant so, and the notes per round will say.
+mistakes. It is not for *changing the brain's own rules, skills or engines*: those wait for high, or for the deep review.
+Slowness is rarely the setting: in the round you found slow, 35 of its 53 minutes were renders, not thinking (lesson 69).
+Not proven on your projects yet: run a round at medium in a new chat and tell it so; the notes per round will say.
 
 **The deep review.** Every few weeks, or after each finished video, the start of a chat says **"deep review due"**. Open
 a fresh chat at the **highest effort** and say:
@@ -241,8 +240,8 @@ deeper. Then it tells you in plain words. No need to keep old chats for it.
   checks that fire at every start and every merge. *Its own speed* is measured, and an idea that makes you wait is built
   before the next round. *The deep review* keeps a memory (section 7). The fourth way is a habit, not a guarantee:
   **noticing a better method nobody asked for**. The assistant has to spot it while working; the brain makes skipping it
-  hard (a retro at the end of each job, the improvement list, reminders in every message), and the deep review catches
-  what slips by. Nothing runs between chats.
+  hard (every checkpoint asks for the retro when jobs ran, the improvement list, reminders in every message), and the
+  deep review catches what slips by. Nothing runs between chats.
 - **It cannot hear and only sees still frames**, and no other model listens for it: your ears decide, which is why the
   desks and blind tests exist. **First passes are not final**, early in a channel especially; each round makes the next better.
 - **Occasional hiccups, and what it does about them:**
@@ -256,8 +255,9 @@ deeper. Then it tells you in plain words. No need to keep old chats for it.
   - **Your Lightning Studio:** it sleeps after 10 idle minutes; close its tab when done. The scout stops by itself.
   - **Storage:** Drive is the store (Ma-Indar's own folders hold under 1 GB of your 5 TB; a whole video 5 to 15 GB). The
     Studio is a workbench: it held 31 GB on 2026-12-04, about 17 of it rebuildable (the AI's own job history grows by
-    about 0.7 GB a day). The brain keeps a list of what may go and shows it (**"show the storage"**). It removes only what
-    it can rebuild, and only when you say so (**"clean the Studio"**, or **"always"**).
+    about 0.7 GB a day). Since you said so (2026-12-04) the brain tidies the Studio itself, at the start of chats that wake
+    it: only what it can rebuild, never a project's research before that project is finished, never Drive without your
+    yes. **"Show the storage"** lists what is there.
 
 ---
 
@@ -322,6 +322,7 @@ file); **nothing lives only in a chat** (what you say, ask or decide is written 
 | **set up everything** | the setup conversation (new machine or agent) |
 | **is everything ready?** | shows the setup checklist |
 | **continue** | picks up where things stand |
+| **switch to …** | lets go of this project and takes the other one |
 | **new project: …** / **new voiceover** | makes the video's folder, files what you put in the inbox, starts the voice |
 | **check the desk** | reads your notes, replies, builds the next version |
 | **check the inbox** | files and learns from what you dropped |
@@ -332,7 +333,7 @@ file); **nothing lives only in a chat** (what you say, ask or decide is written 
 | **keep / rename / delete the … look** | curating the catalogue |
 | **check the brain** | shows what the brain says applies to what you are discussing |
 | **finish the project** | the close-out: retro, lessons over the whole video, library, leftovers listed |
-| **show the storage** / **clean the Studio** | what the Studio and Drive hold; removes what can be rebuilt (only on your word) |
+| **show the storage** / **clean the Studio** | what the Studio and Drive hold / tidies the Studio now (it also does so by itself) |
 | **deep review** | the top-to-bottom check, at the highest reasoning level |
 | **start the scout** | starts the inbox scout on your Lightning Studio; its link lands in Drive (Studio → Inbox scout link) |
 | **is there a ready-made skill for this?** | looks for one others already made, reads it, tries it on the task (section 5) |

@@ -121,8 +121,9 @@ def _corpus():
                 continue
             txt = ' '.join(str(e.get(k, '')) for k in ('id', 'name', 'what', 'when', 'for', 'function', 'domain', 'avoid'))
             av = f' · avoid: {str(e["avoid"])[:90]}' if e.get('avoid') else ''
+            used = f' · used {len(e["used_in"])}x (vary it: library/README.md → anti-template)' if len(e.get('used_in') or []) >= 2 else ''
             docs.append(dict(kind='library', id=e['id'], title=e.get('name', e['id']), text=txt,
-                             show=f"library {e['id']} [{e.get('status')}]: {str(e.get('what', ''))[:110]}{av}"))
+                             show=f"library {e['id']} [{e.get('status')}]: {str(e.get('what', ''))[:110]}{av}{used}"))
     except Exception:
         pass
     for f in sorted((REPO / 'channels').glob('*/bible.md')):
@@ -258,6 +259,17 @@ def ready_note():
     if r.get('code') == 0 or time.time() - r.get('time', 0) < 3 * 3600:
         return ''                                     # ready, or it ran and waits on the user's sign-in or a download
     return '`python -m editor ready` ran a while ago and did not finish: run it again before building.'
+
+
+def active_channel():
+    """the channel of the project this chat holds (its claim, cached by `ready`), else of the newest project in work"""
+    try:
+        mine = json.loads((STATE / 'claims.json').read_text()).get('mine') or []
+        for p in mine or []:
+            return json.loads((REPO / 'projects' / p / 'project.json').read_text(encoding='utf-8')).get('channel')
+    except Exception:
+        pass
+    return None
 
 
 def claims_note():
@@ -414,6 +426,8 @@ def prompt_text(prompt, sess='x'):
     p = (prompt or '').strip()
     if len(tokens(p)) >= 4 and not TRIVIAL.match(p) and not p.lower().startswith(MACHINE):
         rows = find(p, quota={'lesson': 3, 'skill': 1, 'library': 2, 'bible': 2, 'profile': 1, 'improve': 1, 'doc': 2})
+        ch = active_channel()                                  # another channel's rules are not this video's rules
+        rows = [(sc, d) for sc, d in rows if not (d['kind'] == 'bible' and ch and d['id'] != ch)]
         top = rows[0][0] if rows else 0
         rows = [(sc, d) for sc, d in rows if sc >= max(7.5, 0.45 * top) and not (d['kind'] == 'profile' and sc < 9)]   # weak matches are noise
         lines = _shown(sess, ['  · ' + d['show'][:300] for _, d in rows])
@@ -443,11 +457,18 @@ def mark_turn_start(sess):
 
 
 def closeout_reason(sess):
-    """why this turn may not end yet, or '' (only when the turn changed files that no checkpoint has seen)"""
+    """why this turn may not end yet, or '' (only when the turn changed files that no checkpoint has seen). Asked ONCE per turn:
+    Antigravity's payload did not say it was continuing (it blocked five times in the 2026-12-04 test), so the brain remembers."""
     try:
-        start = json.loads(_turn_file(sess).read_text()).get('sig')
+        t = json.loads(_turn_file(sess).read_text()); start = t.get('sig'); turn_at = t.get('time')
     except Exception:
         return ''
+    asked = STATE / f'asked_{re.sub(r"[^A-Za-z0-9_-]", "", str(sess))[:40] or "x"}.txt'
+    try:
+        if asked.read_text() == str(turn_at):
+            return ''                                      # already asked in this turn
+    except OSError:
+        pass
     sig = content_sig()
     if not sig or sig == start:
         return ''                                      # nothing changed during this turn
@@ -465,6 +486,10 @@ def closeout_reason(sess):
         why.append(f'{len(dirty) or "some"} changed file(s) (e.g. {", ".join(dirty[:3])}) have not been through `python -m editor checkpoint`')
     if n_un:
         why.append(f'{n_un} commit(s) are not pushed (a cloud machine is reclaimed after a while, and what is not pushed is lost)')
+    try:
+        STATE.mkdir(parents=True, exist_ok=True); asked.write_text(str(turn_at))
+    except OSError:
+        pass
     return ('Before you end this turn: ' + '; '.join(why) + '. Run `python -m editor checkpoint` (health, the docs that describe '
             'what you changed, the closeout questions), answer its questions in one line each, commit and push the session '
             'branch (at a checkpoint: pull request into main and merge: AGENTS.md → who does what). If you are in the '
@@ -608,6 +633,22 @@ def check(run=True):
                              '(the index is broken: python -m editor brain brief "render preview")')
             if time.time() - t0 > 8:
                 probs.append(f'brain hook {agent} {ev} took {time.time() - t0:.0f} s (a hook must stay quick)')
+        def hook_out(agent, ev, payload):
+            return subprocess.run([sys.executable, '-m', 'editor', 'brain', 'hook', agent, ev], input=json.dumps(payload), capture_output=True,
+                                  text=True, cwd=str(REPO), timeout=40, env=dict(os.environ, CLAUDE_BRAIN_STATE=state)).stdout
+        probe = REPO / '.brain-probe'                          # the end-of-turn gate: a file changed in the turn is asked about, once
+        try:
+            hook_out('claude', 'UserPromptSubmit', {'session_id': 'probe', 'prompt': 'a probe of the gate'})
+            probe.write_text('x')
+            first, second = hook_out('claude', 'Stop', {'session_id': 'probe'}), hook_out('claude', 'Stop', {'session_id': 'probe'})
+            if '"block"' not in first:
+                probs.append('brain hook claude Stop did not ask for a checkpoint after a file changed in the turn (the closeout gate is broken)')
+            if second.strip():
+                probs.append('brain hook claude Stop asked twice in one turn (it must ask once, or an agent loops)')
+        except Exception as e:                                 # noqa: BLE001
+            probs.append(f'the closeout gate could not be tested: {str(e)[:60]}')
+        finally:
+            probe.unlink(missing_ok=True)
         shutil.rmtree(state, ignore_errors=True)
     return probs
 

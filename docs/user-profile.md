@@ -75,6 +75,7 @@ staying on top. Channel taste belongs in the channel bible (`channels/`), not he
 | sound | the score's direction for Tarik Dante: atmospheric and cinematic (slow bowed and glass tones, deep swells, sparse piano, rhythm only in build-ups), picked after the investigative pulse was rejected; provisional until the desk | 2026-12-03 |
 | sound | no model listens for the agent: music is composed by craft in one pass and the user's ears are the only listening verdict (lesson 61) | 2026-12-03 |
 | workflow | all GitHub by the agent; in Drive the user only uses the inbox and each video's input and final | 2026-12-01 |
+| storage | the brain keeps the Studio lean by itself (what it can rebuild, by the rules in `editor/storage.py`: `studio.json → lightning_studio`); Drive is what matters and is never cleaned without a yes | 2026-12-04 |
 | workflow | looks: used and updated only on request; deep reviews at the highest reasoning level, on a rhythm | 2026-12-02 |
 | tools | the best tool for the result; a tool's licence is noted, never a veto ("allow using it in content creation even on youtube, everyone does it") | 2026-12-03 |
 | picture | a still is not 2.5D by default; strong models on Colab for any job, not only depth ("you have access to google colab, so you should be able to utilize better models for any job") | video r8 desk note |
@@ -86,7 +87,6 @@ Channel style (type, palette, music family, rejected directions): the channel bi
 ## Open
 - Optional, agreed ("yes sure", 2026-12-02) and not done yet: Drive on their own Google client, about 5 minutes; the
   setup checklist offers it (`improve/backlog.json` → workflow.own-drive-quota). Don't press.
-- Open questions about a channel's style live in its bible (for example "too classic?" about the round 7 score).
 
 ## History: the user's words, verbatim
 Grouped by theme as they were recorded; newer themes further down.
@@ -574,3 +574,4 @@ Then, asked in chat: "So, the new estimation is for one job right, but if there 
 - **Is the machinery self-improving?** (asked 2026-12-04): "is the machinery of making fast renders, previews and builds self improving and efficient ... will the brain always improve its code, video making and rendering process for better and faster result for any video? is the brain truly self improving." → GUIDE §8 (Speed; Is it truly self-improving?); the scoreboard (`improve scoreboard`).
 - **Taste, not copying** (asked 2026-12-04): "does the brain learns the machinery from references, pacing, practice drills..etc. and my feedback. not as a rigid copy paste dumb robot. does it learn the taste, the finesse, the quality work from anything I scout and send to inbox?" → GUIDE §5 (It learns taste, not copies).
 - **After the scout; many items; a finished project** (asked 2026-12-04): "what happens when a project is finished? and about anything I scout and send to inbox. how the workflow is usually done? by opening a new chat and saying check inbox? or practice this? ... does it learn one at a time, do I chose what to learn and next, does it suggest order" → GUIDE §5 (what happens after you send something), §10 (finish the project).
+- Studio cleaning (2026-12-04), verbatim: "clean studio, the unused stuff, the brain should manage it, the storage that matters and is big is the drive." Also: "I started actually scounting, still didnt send any to inbox. will do when I finish some cool videos I saved links for." and, asking whether to compact the 750k-token deep review chat and what "continue" is for: answered in chat (new chat per round; GUIDE §3).
