@@ -14,6 +14,9 @@ its line here in the same change, and the deep review checks that none is missin
   haze, motion blur, push-throughs and whips. The quick screen now also catches stray half-second shots.
 - **What you mark is learned without saying "practice"**; the scout gets a **Whole look** choice, a look can be learned
   from someone else's video, and `use the … look` builds a whole first cut in it. ([teach-it-your-taste.md](teach-it-your-taste.md))
+- **A first treatment reel**: Ma-Indar's platforms moment (1:00-1:14) as round 17 did it, then two new treatments made with
+  the new motion tools, shown blind (Drive → Studio → practice). Your pick and your words teach the editor which moves to
+  carry into the video.
 - **Your reference studies are safe**: the Studio's tidy-up would have deleted the studies of your seven references from
   8 December; it keeps them now, and a check stops that kind of rule.
 

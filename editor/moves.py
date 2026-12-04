@@ -161,7 +161,7 @@ class Camera:
         img = pyr.sample(X, Y, lvl)
         depth = t / D
         hz = np.asarray(haze if haze is not None else (0.5, 0.5, 0.5), np.float32)
-        h = 1 - np.exp(-haze_k * np.clip(depth - 0.6, 0, None)) if haze is not None else np.zeros_like(depth)
+        h = 1 - np.exp(-haze_k * np.clip(depth - 1.0, 0, None)) if haze is not None else np.zeros_like(depth)   # beyond the subject
         if edge:                                                       # within `edge` of the plate's border: into the haze
             m = np.clip(np.minimum(np.minimum(X, PW - 1 - X), np.minimum(Y, PH - 1 - Y)) / (edge * max(PW, PH)), 0, 1)
             h = np.maximum(h, 1 - m * m * (3 - 2 * m))                 # smoothstep: no line where the fade begins
@@ -260,7 +260,7 @@ def scale_about(img, s, centre, out=None):
     return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 
 
-def push_through(a, b, u, pa=None, pb=None, zoom=3.0, bloom=0.35, blur=0.55):
+def push_through(a, b, u, pa=None, pb=None, zoom=3.0, bloom=0.18, blur=0.55):
     """a cut hidden in a push: the camera rushes into point pa of A, and arrives out of point pb of B, settling.
     u in [0, 1]; the join is at 0.5, under a bloom of light. a, b: float32 pictures of the same size."""
     H, W = a.shape[:2]
@@ -276,10 +276,10 @@ def push_through(a, b, u, pa=None, pb=None, zoom=3.0, bloom=0.35, blur=0.55):
         img = scale_about(b, s, pb, out=tween(k, 0, 1, (W / 2, H / 2), (pb[0], pb[1]), 'in_out_sine'))
         speed = math.log(zoom) * (eo(min(1, (u - 0.5 + 0.02) / 0.5)) - eo(max(0, (u - 0.5 - 0.02) / 0.5))) / 0.04
         img = zoom_blur(img, (W / 2, H / 2), blur * speed * 0.08)
-    flash = bloom * math.exp(-((u - 0.5) / 0.07) ** 2)
+    flash = bloom * math.exp(-((u - 0.5) / 0.07) ** 2)                 # a lift of light that hides the join, never a white-out
     if flash > 1e-3:
-        img = glow(img, img, radius=W / 40, strength=flash * 2.0)
-        img = img + flash * 0.6
+        img = glow(img, img, radius=W / 40, strength=flash * 0.9)
+        img = img + flash * 0.25
     return np.clip(img, 0, 1)
 
 

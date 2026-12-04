@@ -81,7 +81,7 @@
  },
  "status": {
   "stage": "desk round 17: 0:00-2:55 rebuilt on the round 16 notes (full-frame footage, a clean stage, no grain); 2:55-11:21 still round 16's picture, cleaned; the first whole-video score",
-  "next": "First `python -m editor ready ma-indar`. Read the round 17 notes. If the direction holds, rebuild 2:55-11:21 the same way (picture/r17_beats.py is the model; WORLD_BEATS=<beats> WORLD_FINISH=none python projects/ma-indar/picture/r15_world.py render <scene>; a still sweep first), specs with the clean final and the score slices, build, join, next round.",
+  "next": "First `python -m editor ready ma-indar`. Read the round 17 notes AND the user's verdict on the treatment reel (practice/2026-12-04_treatment-map-to-footage: round 17's 1:00-1:14 beside two new treatments, blind; key.json). Then write projects/ma-indar/direction.md (docs/direction.md → each video's direction: the atlas world kept, the moves palette from the picked treatment, the signature moments). Round 17's own screen shows 17 stock tells in 0:00-2:55 (lesson 83): redo them with editor/moves.py (the reel's reel.py is the model, not r17_beats.py), then carry the same moves through 2:55-11:21 with a still sweep first. Designing new moves is high or max work; at medium follow the reel's moves and say \"this needs a new move\".",
   "updated": "2026-12-04"
  },
  "archive": {
