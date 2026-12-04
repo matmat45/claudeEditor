@@ -8,7 +8,7 @@
    "when": "picture r7 / video round 5",
    "what": "The type layer is 252-261 s of a 382-385 s minute build (r5, r6: 66 %). Remotion renders all 2043 frames through headless Chrome, and 1882 of them carry type, almost all of it static corner credits and labels that only fade in and out."
   },
-  "idea": "Render each static text item once (one frame at full opacity, cached by its own hash) and apply its fade on the GPU when compositing. Only animated items (the alert card, moving labels) go through a frame-by-frame render, and only over their own frame range.",
+  "idea": "Render each static text item once (one frame at full opacity, cached by its own hash) and apply its fade on the GPU when compositing. Only animated items (the alert card, moving labels) go through a frame-by-frame render, and only over their own frame range. And all cores: the build never passes --concurrency, so Remotion uses its default, half the CPU threads (at most 8: 2 on a 4-core cloud session; found 2026-12-04 in @remotion/renderer get-concurrency.js).",
   "gain": "Type change: about 250 s down to under 40 s per minute build. Changing one label re-renders that label only.",
   "impact": 3,
   "freq": 3,
