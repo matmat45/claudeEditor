@@ -6,8 +6,8 @@ new channel never starts from scratch (`channels/README.md` → inheritance).
 
 1. **Identity**: ask the user (topic territory, audience, language and dialect, the channel's promise, tone).
 2. **Voice and pacing**: studio defaults, `docs/voice/pacing.md`.
-3. **Picture language**: not decided: topic-specific choices every time (anti-template rule, `library/README.md`), with
-   the studio craft rules (`docs/picture-craft.md`).
+3. **Picture**: each video's own direction, from its topic (`docs/direction.md`; anti-template rule, `library/README.md`),
+   with the studio craft rules (`docs/picture-craft.md`).
 4. **Sound**: designed with the picture and composed in code (`docs/sound/scoring-in-code.md`).
 5. **Structure**: from the script.
 6. **References**: what the user names (`references/`).

@@ -4,10 +4,10 @@ Read the part above **History** at every session start: it is what is true now, 
 words, verbatim: the evidence, for when you need the exact words. When the user says something new, their words go to
 History (dated, verbatim; a question about how the brain works is marked "asked" and points to the guide section that
 answers it). The top changes only when what is true changes: newest wins, and the old line goes to History rather than
-staying on top. Channel taste belongs in the channel bible (`channels/`), not here.
+staying on top. A video's look belongs to its `direction.md`, what holds across a channel to its bible, not here.
 
 ## Who they are
-- Makes faceless documentary channels in NEO / Fern / Imperial / James Jani / Johnny Harris territory. First channel:
+- Makes faceless channels in NEO / Fern / Imperial / James Jani / Johnny Harris territory, not strictly documentary. First channel:
   Tarik Dante (Moroccan Darija); first video: Ma-Indar. Writes the scripts; the voice is Gemini TTS with line-by-line
   direction, then RVC v2 "to make the voice unique".
 - Not a coder ("I am no coder"). Wants to create, not administer: they bring taste, references, decisions and
@@ -26,10 +26,10 @@ staying on top. Channel taste belongs in the channel bible (`channels/`), not he
 - **Borrow before building**: before engineering, look at what reputable makers already solved (skills, plugins, MCP
   servers, tools); take them whole or learn the part needed, only when a task needs it; experiment, since some cannot
   be trusted, and keep, improve or drop them by their verdicts (2026-12-03; skill `borrow`, GUIDE §5).
-- **Nothing templated**: intentional choreography per topic ("youtube flags stuff that looks templated"); taste per
-  channel, shared where proven; a look reused only when they ask, "'inspired' not copy paste".
-- **Trust without babysitting**: a guide they can read (`GUIDE.md`), one setup conversation, plain answers; nothing
-  confusing, no lazy generic shortcuts: an editor who translates their feel (`docs/direction.md`), no spaghetti.
+- **A seasoned editor, not a technician** (2026-12-04): "the machinery is the pro editor ... Me I am the client". Their
+  notes, references and scout picks are a client showing taste: translate them, study and replicate what they show and
+  improve it, propose, exceed the brief; never default (`docs/direction.md`). Style per video, from its topic, nothing
+  templated; a look reused only when they ask, "'inspired' not copy paste". Plain answers, no spaghetti.
 
 ## How they work with us
 - Step by step: they watch or listen before moving on, and judge whole sequences, not fragments ("I cant decide how I
@@ -72,17 +72,17 @@ staying on top. Channel taste belongs in the channel bible (`channels/`), not he
 | process | judge a whole minute, not a 15 s fragment | video r2 |
 | sound | music from the first draft as a pacing aid, composed in code to the picture (no AI music for now); continuous, changing inside; drops short, rare and earned | r10, video r3–r4 |
 | workflow | Antigravity (Hydrogen) for YouTube, research and tedious labour; the Studio for what the cloud cannot do | 2026-12-01 |
-| sound | the score's direction for Tarik Dante: atmospheric and cinematic (slow bowed and glass tones, deep swells, sparse piano, rhythm only in build-ups), picked after the investigative pulse was rejected; provisional until the desk | 2026-12-03 |
+| sound | a score's genre is picked per video at the fork; Ma-Indar's: atmospheric and cinematic (slow bowed and glass tones, deep swells, sparse piano, rhythm only in build-ups), after the investigative pulse was rejected | 2026-12-03 |
 | sound | no model listens for the agent: music is composed by craft in one pass and the user's ears are the only listening verdict (lesson 61) | 2026-12-03 |
 | workflow | all GitHub by the agent; in Drive the user only uses the inbox and each video's input and final | 2026-12-01 |
 | storage | the brain keeps the Studio lean by itself (what it can rebuild, by the rules in `editor/storage.py`: `studio.json → lightning_studio`); Drive is what matters and is never cleaned without a yes | 2026-12-04 |
-| workflow | looks: used and updated only on request; deep reviews at the highest reasoning level, on a rhythm | 2026-12-02 |
+| workflow | looks (ours, or learned from someone else's video) used only on request, a whole first cut from one; deep reviews and changes to the brain's rules: Opus at max, never Sonnet; each chat names its model first | 2026-12-02, 12-04 |
 | tools | the best tool for the result; a tool's licence is noted, never a veto ("allow using it in content creation even on youtube, everyone does it") | 2026-12-03 |
 | picture | a still is not 2.5D by default; strong models on Colab for any job, not only depth ("you have access to google colab, so you should be able to utilize better models for any job") | video r8 desk note |
 | picture | a person in a still: SHARP's real camera move with a soft background (picked blind over layered and over an editor's cut-in) | video r9 blind test |
 | tools | heavy setups (compiled kernels, weights, wheels) kept in Drive `Studio/library/tools` when they save time, for any GPU provider; stills batched in one job | 2026-12-03 |
 
-Channel style (type, palette, music family, rejected directions): the channel bible.
+A video's look: its `direction.md`; what holds across a channel's videos (rejections, type rules): its bible.
 
 ## Open
 - Optional, agreed ("yes sure", 2026-12-02) and not done yet: Drive on their own Google client, about 5 minutes; the
@@ -587,3 +587,28 @@ Then, asked in chat: "So, the new estimation is for one job right, but if there 
 - **Changes to the machinery reach both assistants** (asked 2026-12-04): "every change or update to the machinery, it does enforce it for both, in case working on pure antigravity and in case of Claude right when necessary, what ever that source of the change was, antigravity or claude." → GUIDE §6; `docs/health.md` (lesson 82).
 - The taste problem (2026-12-04), verbatim: "I noticed its lazy, I dont mean writing code lazy, its taste lazy ... in ma-indar ... it defaults to making simple dull edits or animations and even those feel super basic and not smooth, look at transitions, like when I asked it to make the transitions immersive on the map, it defaulted to stock basic transition. reminded me of windows xp's Windows Movie Maker ... with no machinery and just basic barebone chat with no skills, if you asking make something cool, it does, if you ask to polish it, it makes it even better ... the idea of the machinery, is to act like seasoned professional editor with strong base. the practice drills and references and my feedback is just like what a client communicate to a pro editor and shows it what he likes, get inspired from, replicate and improve ... a client might not have the eye or wording to communicate what he wants better, but the seasoned editor understands hime from experience and even exceeds the client expectations. the client have the taste and feel. the editor is the translator of that taste and feel. for all, pacing, visuals, sound, motion ... the direction and execution brain of this machinery is too dull, basic and rigid." → lesson 81; `docs/direction.md`; `python -m editor tells`; the `craft.*` cards.
 - **What `docs/` is for** (asked 2026-12-04): "I do see a docs folder in the repo but thats intended for the brain/machinery no?" → yes: `docs/` is the assistants' manual, `handbook/` is yours (GUIDE §1).
+
+### 2026-12-04 (evening): the client and the editor
+- On taste (asked twice, the second time after finding the chat had run on Sonnet): "I noticed its lazy, I dont mean
+  writing code lazy, its taste lazy ... it defaults to making simple dull edits or animations and even those feel super
+  basic and not smooth ... when I asked it to make the transitions immersive on the map, it defaulted to stock basic
+  transition. reminded me of windows xp's Windows Movie Maker ... with no machinery and just basic barebone chat with no
+  skills, if you asking make something cool, it does, if you ask to polish it, it makes it even better ... the idea of
+  the machinery, is to act like seasoned professional editor with strong base ... the client have the taste and feel.
+  the editor is the translator of that taste and feel. for all, pacing, visuals, sound, motion ... the direction and
+  execution brain of this machinery is too dull, basic and rigid." → `docs/direction.md`, lesson 83.
+- On style: "i didn't find yet my style, I am just starting, its not strictly documentary, and each video might command
+  unique style and creative direction or angle that the topic in question dictates for optimal exoerience. Same for
+  every channel." → each video's direction; the bible holds no fixed look.
+- On the roles: "the machinery is the pro editor, seasoned editor with strong craftsmanship for anything genre that
+  trains and make itself better. Me I am the client. And the scout, I use to communicate what I like, what I would the
+  editor practice to replicate or improve so can be adapted to projects and saved as specs ... Basically I am the client
+  says, look, this looks awesome, maybe it can be useful in a project for some reason" → `docs/inbox.md`, `practice/`.
+- On looks: "save a result I made and liked, or even replicating and reverse engineering an entire look from a video I
+  like to save as look. Which have aesthetics, pacing, choreography, sound design...etc and can be useful in one
+  shot-ing and adapting it to a topic when I give my audio, transcript, research...etc and select designer saved one."
+  → `looks/README.md` (study, one shot from a look).
+- On models: "the machinery deep review and improvements is opus 5.5 max's job not sonnet ... I hope it does not switch to
+  sonnet again" → lesson 84; every chat names its model and effort in its first reply.
+- "PLEASE DON'T SKIP ANY CONCERN AND MAKE SURE THE MACHINERY IS HEALTHY, please understand me, I am bad at
+  communicating my problems and concerns." (asked) → the review of everything the Sonnet chat did (GUIDE §8).

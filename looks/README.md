@@ -1,9 +1,12 @@
-# Looks: a catalogue of looks we made, to be inspired by on request
+# Looks: a catalogue of whole looks, ours or learned, to start a video from on request
 
 The user (2026-12-02): "what if we arrived at a specific look/aesthetics, for a project ... a curated catalogue we
 build and evolve, for each channel/genre ... the brain works normally for any project without it, unless I prompt it
 to get inspired by a vibe we made, 'inspired' not copy paste, since each project commands its own palette and pacing.
-and also can delete what I dont like anymore."
+and also can delete what I dont like anymore." And (2026-12-04): "the reason is to save a result I made and liked, or
+even replicating and reverse engineering an entire look from a video I like to save as look. Which have aesthetics,
+pacing, choreography, sound design ... and can be useful in one shot-ing and adapting it to a topic when I give my
+audio, transcript, research ... and select a saved one."
 
 **How it differs from what we already have:**
 
@@ -11,13 +14,18 @@ and also can delete what I dont like anymore."
 |---|---|---|
 | `references/` | other creators' work, measured | to learn taste |
 | `library/` | single techniques, tools and pipelines | in any video, by function |
-| the channel bible | the channel's identity (its type, its don'ts) | always, for that channel |
-| **`looks/`** | **a whole look of ours that the user approved**: grade and finish, type, camera language, pacing, sound palette, with stills | **only when the user asks**, as a starting point |
+| the channel bible | the channel's character and what its rounds taught (its don'ts) | always, for that channel |
+| **`looks/`** | **a whole look**, ours (a result the user liked) or learned from someone else's video: world, palette and light, type, camera and motion, moves, pacing, choreography, sound | **only when the user asks**, as a video's starting direction |
 
 ## The rules
-1. **Captured from approved work only.** When the user signs off a video, or says a look is right, the agent saves it
-   as a `candidate` and tells them in one line ("saved this video's look as *Night alert*"). Nothing rejected becomes
-   a look.
+1. **Two ways in.**
+   - **Ours**: when the user signs off a video, or says a look is right, the agent saves it as a `candidate` and tells
+     them in one line ("saved this video's look as *Night alert*"). Nothing rejected becomes a look.
+   - **Learned from someone else's video** (the scout's *Whole look*, or "learn this whole look"): `python -m editor.looks
+     study "Name" --source <link>`. The agent studies it like a drill at the scale of a whole look (`practice/README.md`):
+     frames, curves and sound measured; `look.md` filled in numbers in the terms of a video direction; a drill queued
+     for each signature technique; a 15-20 s **proof** built on our own material and shown on the practice desk. On the
+     user's yes it is `keep`. Only the method is ours: none of the source's footage, art, music or type enters a video.
 2. **Never used by default.** Every project starts fresh from its topic. A look comes in only when the user asks:
    "use the *Night alert* look as inspiration".
 3. **Inspired, not pasted.** The brief (`AGENTS.md` rule 8) splits the look in two:
@@ -63,10 +71,19 @@ fits and when not, every version with its why, and where it was used as inspirat
 In Drive, `Studio/looks/<name>/` holds "About this look" (the same card) and one folder of stills and a contact sheet
 per version (`v1`, `v2` …), so the user can browse the catalogue and its history visually; media never goes into git.
 
+## One shot from a look
+"New project: … use the *X* look" (with the take, the script, the research): the video's direction
+(`docs/direction.md`) starts from the look instead of from two or three proposals; the agent re-derives what the topic
+changes (palette from its world, type for its text, the camera for its beats, the pacing for its script, the score for
+its feelings) and builds the **whole video as round 1**, not a minute at a time: the direction is already agreed. The
+first desk round says in one line what was kept from the look and what was re-derived.
+
 ## Phrases
 - **save this look** (or "…as *name*"): captures the current or last approved video's look (`capture`);
+- **learn this whole look** (or the scout's *Whole look*): a look from someone else's video (`study`, then the proof, then `keep`);
 - **show me the looks**: the list, with links to the stills (`list`, `show`);
-- **use the *name* look as inspiration**: as rule 3 (`use`: the card, and the use is logged);
+- **use the *name* look**: with a new video's files, its whole first cut in that look (one shot), or as inspiration for
+  a section; as rule 3 (`use`: the card, and the use is logged);
 - **update the *name* look with this one**: rule 5 (`update`);
 - **go back to the previous version of the *name* look**: (`history`, `revert`);
 - **keep / rename / delete the *name* look** (`keep`, `rename`, `delete`).

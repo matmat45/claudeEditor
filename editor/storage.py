@@ -29,9 +29,12 @@ RULES = [
     ('terrain', '~/work/terrain*', 'auto', 14, 'parked 3D terrain tests'),
     ('score-rounds', '~/work/r[0-9]*', 'auto', 14, 'score round outputs: re-rendered from the cue file; the desk holds what the user heard'),
     ('score-out', '~/work/score/out*', 'auto', 14, 'finished score renders: re-rendered from the cue file'),
-    ('references', '~/work/refs*', 'auto', 7, 'reference videos kept for study; the link is in references/'),
-    ('hydro', '~/work/hydro', 'auto', 7, "Hydrogen's study of the references (the moments are in references/)"),
-    ('study', '~/work/study', 'auto', 14, 'contact sheets of studies'),
+    ('references', '~/work/refs*', 'auto', 30, 'reference videos kept for study; the link is in references/ (a month: a drill needs the frames)'),
+    # the studies OF the user's references are their taste, not scratch: references/*.md point at these files and nothing
+    # else holds them (Hydrogen's 318 "must study" moments of set 1, the contact sheets). Kept until archived to Drive
+    # (Studio/references/<id>/), then freed by hand (lesson 85; selftest refuses an `auto` rule over a path a reference names)
+    ('hydro', '~/work/hydro', 'keep', 0, "Hydrogen's moment lists of the user's references: references/*.md point here, nothing else holds them"),
+    ('study', '~/work/study', 'keep', 0, "contact sheets of the user's references: references/*.md point here"),
     ('scratch', '~/work/{hooktest,coldstart,test,research,refframes,renders}', 'auto', 3, 'tests and scratch'),
     ('scout-items', '~/work/scout/items/*', 'ask', 0, 'inbox scout items: some may be waiting to be sent'),
     ('project-work', '~/work/mi', 'ask', 0, "a project's research footage: freed by `editor close <p>` once its picks are in Drive"),
@@ -97,6 +100,22 @@ print(json.dumps(dict(total_gb=round(du.total / 1e9), used_gb=round(du.used / 1e
 
 def _rules():
     return json.dumps([dict(id=i, glob=g, cls=c, days=d, why=w) for i, g, c, d, w in RULES])
+
+
+REFETCH = {'references'}      # the only `auto` rule allowed over a path a reference names: the video comes back from its link
+
+
+def rule_for(path):
+    """the rule the scan applies to a `~/...` path (the first that matches, as the scan does), or None"""
+    import fnmatch, re as _re
+
+    def alts(g):
+        m = _re.search(r'\{([^}]*)\}', g)
+        return [g] if not m else [x for a in m.group(1).split(',') for x in alts(g[:m.start()] + a + g[m.end():])]
+    for r in RULES:
+        if any(fnmatch.fnmatch(path, g) for g in alts(r[1])):
+            return r
+    return None
 
 
 def scan(where, apply=False, free=''):

@@ -3,12 +3,26 @@
 Newest first, one or two lines each, with where to read more. The assistant that makes a change you would notice adds
 its line here in the same change, and the deep review checks that none is missing.
 
+## 2026-12-04 (evening, reviewed by Opus at max)
+- **Every chat names its model and effort in its first line.** Deep reviews, `review the last chat` and changes to the
+  brain are Opus at max; the brain flags it when another model is asked (the afternoon's chat ran on Sonnet unnoticed;
+  its six changes were reviewed and corrected). ([daily-use.md](daily-use.md))
+- **Each video finds its own look.** A new video's first picture round proposes two or three directions for its topic;
+  you pick. The channel's style guide keeps what holds across videos, never a fixed look. ([teach-it-your-taste.md](teach-it-your-taste.md))
+- **The editor polishes before you see a round**: it watches its work back, fixes the weakest moments, and brings one idea
+  you did not ask for, marked. It has new motion tools: eased camera moves, a camera that tilts over a map with depth and
+  haze, motion blur, push-throughs and whips. The quick screen now also catches stray half-second shots.
+- **What you mark is learned without saying "practice"**; the scout gets a **Whole look** choice, a look can be learned
+  from someone else's video, and `use the … look` builds a whole first cut in it. ([teach-it-your-taste.md](teach-it-your-taste.md))
+- **Your reference studies are safe**: the Studio's tidy-up would have deleted the studies of your seven references from
+  8 December; it keeps them now, and a check stops that kind of rule.
+
 ## 2026-12-04
 - **Your words are translated, not just obeyed.** A note like "boring" or "there must be a pro way" now goes through a
   dictionary of your own words (what each means, what to try), the whole cut is swept for the same problem, and each
   transition gets three treatments before one is chosen (a plain fade needs a reason). 14 craft moves are on file; a
-  quick screen before each round flags plain dissolves, dead holds and constant-speed moves. The channel's picture
-  language is drafted in its style guide for your verdict. ([teach-it-your-taste.md](teach-it-your-taste.md))
+  quick screen before each round flags plain dissolves, dead holds and constant-speed moves. A channel picture language
+  was drafted, then withdrawn the same evening: each video finds its own look. ([teach-it-your-taste.md](teach-it-your-taste.md))
 - **`check the desk` with several projects** picks the desk with unanswered notes (and asks if two have); a chat tells
   you when your copy of the brain is behind GitHub's. ([daily-use.md](daily-use.md))
 - **In Claude you never run the setup again.** A new chat installs what it needs by itself and asks only for the

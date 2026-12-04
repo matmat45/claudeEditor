@@ -10,8 +10,8 @@ Reference: `docs/desks.md` → Video Review Desk (and which project's desk). The
 **Before anything**, even before reading notes: `python -m editor ready <p>`; any sign-in links it prints go to the
 user in your first reply, all at once (lesson 57). Read and plan while they sign in.
 
-Before building: `python -m editor improve --for <build|type|score|qa>`. Take at most one or two items on the path
-(`docs/improve.md` → triage); one experiment per round.
+Before building: `python -m editor improve --for <build|type|score|qa>` (one or two items on the path). A video's first
+picture round is its direction (`docs/direction.md` → each video's direction), unless the client chose a look.
 
 ## Publish a round
 0. Frames drawn in code render first through `python -m editor.engine` (budget, farm, changed chunks: `docs/speed.md`).
@@ -30,7 +30,7 @@ Before building: `python -m editor improve --for <build|type|score|qa>`. Take at
    conversation: `Artifact action:"read"` the URL first, then publish with `url`. Do not pass `capabilities` again.
 4. The full-quality render goes to Drive (`versions/picture_r<N>/`) by itself: `editor round` starts the upload detached and
    `rounds/video/kept.json` records it; `checkpoint` says when a round's is missing (lesson 74: none was kept for rounds 9-17).
-5. Tell the user in a few lines what changed and what to watch for.
+5. Tell the user in a few lines what changed, what to watch for, and the round's proposal (one idea they did not ask for).
 
 Without Claude's Artifact tools (Antigravity, other agents): after step 2, serve the desk with
 `python -m editor desk serve <p>` (background) and give the user the link. Read the notes with
@@ -49,9 +49,9 @@ paste the text (or drop the saved file in the Drive inbox), then `python -m edit
    Then decide: timing (cut, hold, pace), picture (replace, reframe, grade), text, motion, sound. Too long ≈ cut 15–25 %
    of the shot; too short ≈ +0.5–1 s; wrong visual → propose a replacement.
 4. Treat, do not default: for each move or transition write three treatments in the brief (the default, a good one, the
-   best for this story: `craft.*` cards; sketch a new move first). Build the chosen one from data (timeline JSON with
-   `why: "round K: ..."`), render, then `python -m editor qc`: fix each stock tell or say why it stays; one look at its
-   contact sheet; at most two polish passes (no frame-by-frame: lesson 59).
+   best for this story: `craft.*` cards, `editor/moves.py`; sketch a new move first). Build it from data (`why: "round
+   K: ..."`), render, then **watch it back** once: `python -m editor qc` (tells), its contact sheet, a strip of each
+   transition, the first 20 s; fix the three weakest moments and each tell you cannot justify (no fault-hunting: lesson 59).
 5. Reply to every note (`ArtifactData batch`, `update` with `if_version`: `reply` = what it was + what you did + where it is
    now, `status: "done"`).
 6. Publish round K+1. Record what was learned (`docs/user-profile.md`, `docs/lessons.md`, style rules with evidence).

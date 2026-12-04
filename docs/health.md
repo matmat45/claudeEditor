@@ -199,8 +199,9 @@ one or few projects, I open fresh new session, switch to max reasoning and ask y
 - **Day to day**: Claude at high effort; Antigravity with Neon high or the orchestrator. The repo carries the rigour, so
   a normal session does not need to rediscover it: rules with evidence, briefs (rule 8), skills, `selftest` at every
   session start, the improvement loop.
-- **The deep review**: a fresh session at the highest reasoning level (Claude max effort; in Antigravity its strongest
-  setting, for example Neon xhigh). Run it:
+- **The deep review**: a fresh session on **Opus at max effort** (the user, 2026-12-04: "the machinery deep review and
+  improvements is opus 5.5 max's job not sonnet"; lesson 84). The first reply names the model; a deep review asked of
+  another model is flagged by the hooks and waits for the user's word. Run it:
   - after each finished project, or every three weeks or so;
   - after a big new capability;
   - when `python -m editor status` says it is due (21 days or 5 review rounds since the last one);
@@ -217,11 +218,11 @@ the brain".) Fine for *using* the brain, not for *rewriting* it. The brain carri
 budgets, refusals), so a lower level that runs a recipe, a build or a round is protected by them; what a check cannot see
 is whether a sentence written into a rule is right. So:
 
-| effort | may | may not |
+| model and effort | may | may not |
 |---|---|---|
-| low, medium | run recipes, builds, rounds and the inbox; process notes whose rules are written; append evidence (a lesson, a bible log line, a ledger or library status) | rewrite a rule, a skill, an engine or a check; settle a contradiction; retire anything |
-| high | the above, and fix a defect met on the way (a doc, a tool, a new check) | restructure the brain; raise a reading ceiling |
-| max (deep review) | everything: restructure, distil, retire, change ceilings, with the reason in the audit log | |
+| any model; low, medium | run recipes, builds, rounds and the inbox; process notes whose rules are written; append evidence (a lesson, a bible log line, a ledger or library status) | rewrite a rule, a skill, an engine or a check; settle a contradiction; retire anything |
+| Opus, high | the above, and fix a defect met on the way (a doc, a tool, a new check) | restructure the brain; raise a reading ceiling |
+| Opus, max (deep review, `review the last chat`) | everything: restructure, distil, retire, change ceilings, with the reason in the audit log | |
 
 Designing a *new move* is design work too (`docs/direction.md`): at medium, follow the library's `craft.*` cards and say
 "this needs a new move" rather than defaulting. A lower level that finds something it may not fix leaves a breadcrumb. The gate (`checkpoint`, GitHub's check) catches
@@ -270,6 +271,42 @@ Any mix: Claude and Antigravity, two of each. The rules, each with its guard:
   (`improve/backlog.json` → qa.skill-scanner).
 
 ## Audit log
+### 2026-12-04 (evening): Opus at max reviews the Sonnet chat, and the editor's direction is rebuilt
+Asked by the user, after finding that the afternoon's chat (the deep review above and pull requests #75-#80) had run on
+Sonnet: "did it carry my earlier requests correctly? please backtrack along the way ... everything from the start", and
+again: "taste lazy ... the direction and execution brain of this machinery is too dull, basic and rigid", with three
+corrections: each video's style comes from its topic, the scout is a client showing an editor what to learn, looks can be
+learned from someone else's video and drive a whole first cut.
+
+**How it was done**: the models from the transcripts (this chat: 1,244 Sonnet replies 13:55-20:16, Opus since; the
+Ma-Indar and brain-building chats configured Opus at max, 91 replies sampled, no fallback); every message the user sent
+in that chat against what was done and what they were told; the six pull requests read (code first: storage, claims,
+hooks, desks, Colab, checkpoint; then rules, guide and handbook); Antigravity's own hooks documentation recovered from the
+transcript; round 17's first three minutes fetched from the desk and looked at (contact sheets at 1:02-1:26 and 2:14-2:46)
+and screened (15, then 17 tells).
+
+**Verdict on the Sonnet chat**: its engineering held (selftest, the scoreboard's 4.7 → 1.7, claims, the hooks, Colab's
+scoped sweep, the desk's Notes to go, the handbook's facts); its judgment calls slipped, and are fixed: the Studio tidy-up
+would have deleted the studies of the user's references (lesson 85); the taste question was answered "this is how it
+works by design"; the direction layer drafted a fixed channel look; "should practice drills and looks stay?"; lesson 73
+overstated the Antigravity test. None of it damaged a project or the user's files.
+
+**Found and fixed** (F-0040 to F-0047 in `improve/findings.jsonl`):
+- **The root of "taste lazy"** (lesson 83): process-only chat starts, a workflow that said "fix only clear errors ... let
+  the user's notes direct anything finer", Don'ts with no do's, flat primitives (one ease, no depth, no motion blur), speed
+  pressure, no direction per video. Now: the editor's stance opens every chat; each video opens with its direction; a
+  watch-back pass and one proposal per round; "instead of" pairs; `editor/moves.py`; the tell `flash`; rule 7 says speed
+  never comes out of the look.
+- **The model guard** (lesson 84): every chat names its model and effort; a deep review asked of another model is flagged.
+- **Learning from the client**: marked moments are drills by default, the scout's "Just sharing" is understood, "Whole look"
+  added, `python -m editor.looks study`, one shot from a look, "then improve it" in every drill.
+- **Pages corrected** so none says a channel has a fixed look (channels, the default bible, looks, the learning loop,
+  practice, the guide, the handbook).
+
+**Open**: the moves toolkit has not been used on a desk yet (backlog `craft.moves-toolkit`, `craft.treatment-reel`); the
+reference studies wait to be archived to Drive (`storage.archive-reference-studies`); the scout's new choice reaches the
+Studio with the next deploy; the user's decision on the repo's visibility (F-0033) is still theirs.
+
 ### 2026-12-04: the second deep review (after Ma-Indar video round 17; the user's twelve questions)
 Asked by the user: "the AI often goes against the brain, it does not consult it or improve or anything ... should I always
 include in a prompt and every message/reply to look at the brain?" and eleven more: several projects at once in any mix

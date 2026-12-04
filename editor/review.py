@@ -109,6 +109,12 @@ CANARIES = [   # (name, the lesson or finding it guards, expected words in selft
      lambda d: _w(d, 'editor/brain.py', _r(d, 'editor/brain.py').replace("if not n.isdigit() or int(n) == 0:", "if True:"))),
     ('direction-words', 'lesson 81: the client\'s own words must bring back their dictionary row', 'do not bring back their dictionary row',
      lambda d: _w(d, 'editor/brain.py', _r(d, 'editor/brain.py').replace("if s >= floor and (hit >= 2 or direct <= 3 and hit >= 1):", "if s >= floor and hit >= 2:"))),
+    ('reference-studies', 'lesson 85: the Studio tidy-up would have deleted the studies of the user\'s references', 'reference studies',
+     lambda d: _w(d, 'editor/storage.py', _r(d, 'editor/storage.py').replace("('hydro', '~/work/hydro', 'keep', 0,", "('hydro', '~/work/hydro', 'auto', 7,"))),
+    ('model-guard', 'lesson 84: a deep review ran on Sonnet for six hours and nothing said so', 'model guard',
+     lambda d: _w(d, 'editor/brain.py', _r(d, 'editor/brain.py').replace("    if model_ln:\n        out.append(model_ln)", "    pass"))),
+    ('scout-intents', 'F-0046: "Just sharing" reached the inbox as an intent nothing knew', 'scout intents',
+     lambda d: _w(d, 'editor/inbox.py', _r(d, 'editor/inbox.py').replace("'project', 'sharing', 'look')", "'project')"))),
     ('media-in-git', 'AGENTS hard rule', 'media in git', lambda d: (_w(d, 'projects/ma-indar/zz_big.mp4', 'x'),
                                                                     _git(d, 'add', '-f', 'projects/ma-indar/zz_big.mp4'))),
 ]

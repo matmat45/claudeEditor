@@ -34,7 +34,8 @@ the user's own emphasis, then the cheapest (`python -m editor inbox` proposes it
 5. **Compare and iterate**:
    - Run `python -m editor practice compare <slug> --ref <file> --ours <render> [--ref-from s --ours-from s --dur s]`.
    - Log each attempt in `attempts.md` (what changed, the numbers).
-   - Up to about five attempts on your own; then show the best one and say what is still off.
+   - Up to about five attempts on your own; then show the best one and say what is still off. Once it matches, make one
+     version that goes past the reference (ease, blur, sound, fit) and show both: "replicate and improve".
 6. **The user judges** on the practice desk.
    - Build a round with project `practice`:
      - tracks: reference | ours side by side (`compare_K.mp4`), ours on a project-like shot;
@@ -46,7 +47,7 @@ the user's own emphasis, then the cheapest (`python -m editor inbox` proposes it
    - `card.md` (the technique card: function, energy and family, when / avoid / how often, knobs, cost, adapt,
      pairs with / clashes with, evidence);
    - a `library/catalog.json` entry (kind `technique`, status `trial`, the same card fields);
-   - the channel bible if it defines a channel's style;
+   - the video's `direction.md` when a project uses it;
    - `references/` if the source creator matters.
 
    Then the ledger line (`from editor.improve import log`), the retro (`docs/improve.md`), commit, and a pull request

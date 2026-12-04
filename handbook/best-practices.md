@@ -5,8 +5,8 @@ follow; it is what works with this brain.
 
 ## Before a video
 1. **Start with references, and say why.** A new channel or look needs three to seven videos you admire, each with a
-   line on what you like ("how the animations explain the idea", "the pacing"). Your words become the channel's style
-   guide. A picture direction built without references was rejected whole in round 1 (lesson 39).
+   line on what you like ("how the animations explain the idea", "the pacing"). Your words become the brain's picture of
+   your taste. A picture direction built without references was rejected whole in round 1 (lesson 39).
 2. **Agree a new look on stills before motion.** Ask for stills first; judge the look; then move it. It saves whole rounds.
 3. **Your script is the source of truth.** If an assistant "corrects" a name or spelling you wrote, say so: it should
    keep yours (lesson 55).

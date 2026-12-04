@@ -5,14 +5,14 @@ description: Review the whole repo at the highest reasoning level and improve it
 
 # Deep review
 
-Why and when: `docs/health.md` → deep reviews. Take your time: this is the session that catches what fast sessions miss.
+Why and when: `docs/health.md` → deep reviews. Opus at max only: if the start-of-chat line names another model or level,
+say so and wait for the user (lesson 84). Take your time: this is the session that catches what fast sessions miss.
 "Review the last chat" is the quick version: only `docs/health.md` → the quick review (Q1-Q5), no cold read, no audit entry.
 
 0. **Memory first**: `python -m editor review report`, then `review verify` (each earlier finding's fix still holds, and
    the canaries prove each guard still fires). A finding marked `recurred` means its fix did not close its class: go
    deeper than a patch. Read "For the next deep review" in `docs/health.md`.
-1. **Health**: `python -m editor selftest` (full), `python -m editor doctor`, `python -m editor improve scoreboard`.
-   Fix every problem first.
+1. **Health**: `python -m editor selftest` (full), `doctor`, `improve scoreboard`. Fix every problem first.
 2. **Cold read by other eyes**: run the cold-start prompt (`docs/health.md` → audit log) with another model family.
    Claude reviewing: Antigravity on the Studio, read-only (how: the 2026-12-04 audit; its shell takes single commands, so
    say "read with view_file"). Antigravity reviewing: a fresh Claude session. Fix what it finds, or note why not; verify

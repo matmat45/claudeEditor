@@ -19,7 +19,7 @@ the description.
 ## The deep review
 - **When:** the start of a chat says "deep review due" (about three weeks or five review rounds), or after each finished
   video, or whenever something feels off.
-- **How:** open a **new chat at the highest effort** and say `deep review`. It takes a few hours, so start it when you do
+- **How:** open a **new chat on Opus at max effort** (its first line says which model it runs on) and say `deep review`. It takes a few hours, so start it when you do
   not need an assistant right after (it is the biggest single use of your plan's limit).
 - **What it does:** checks the brain itself; asks Gemini to read it cold (another AI family sees what the first one
   cannot); reads the records of recent chats; replays old mistakes to prove the checks still catch them; rereads this

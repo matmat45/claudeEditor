@@ -1125,7 +1125,7 @@
    "craft.sound-with-the-move",
    "craft.map-dive"
   ],
-  "where": "docs/direction.md",
+  "where": "editor/moves.py (push_through); docs/direction.md",
   "evidence": [
    {
     "project": "ma-indar",
@@ -1184,7 +1184,7 @@
    "craft.motion-blur",
    "craft.sound-with-the-move"
   ],
-  "where": "docs/direction.md",
+  "where": "editor/moves.py (whip, directional_blur); docs/direction.md",
   "evidence": [
    {
     "result": "filed 2026-12-04 from general craft knowledge; not yet tried by us (trial until the user's verdict on its first use)"
@@ -1211,7 +1211,7 @@
    "recipe.real-3d-place",
    "craft.push-through"
   ],
-  "where": "docs/direction.md",
+  "where": "editor/moves.py (Camera: pitch, scale, glide); docs/direction.md",
   "evidence": [
    {
     "project": "ma-indar",
@@ -1284,7 +1284,7 @@
    "technique.photo-3d-sharp",
    "technique.photo-depth-parallax"
   ],
-  "where": "docs/direction.md",
+  "where": "editor/moves.py (Camera, depth_of_field); docs/direction.md",
   "evidence": [
    {
     "project": "ma-indar",
@@ -1336,7 +1336,7 @@
   "pairs_with": [
    "craft.motion-blur"
   ],
-  "where": "docs/direction.md",
+  "where": "editor/moves.py (ease, tween, glide); docs/direction.md",
   "evidence": [
    {
     "project": "ma-indar",
@@ -1365,7 +1365,7 @@
    "craft.eased-motion",
    "craft.whip-pan"
   ],
-  "where": "docs/direction.md",
+  "where": "editor/moves.py (motion_blur, zoom_blur); docs/direction.md",
   "evidence": [
    {
     "result": "filed 2026-12-04 from general craft knowledge; not yet tried by us (trial until the user's verdict on its first use)"
@@ -1388,7 +1388,7 @@
   "pairs_with": [
    "craft.parallax-travel"
   ],
-  "where": "docs/direction.md",
+  "where": "editor/moves.py (light_sweep, glow); docs/direction.md",
   "evidence": [
    {
     "project": "ma-indar",
@@ -1416,7 +1416,7 @@
   "pairs_with": [
    "craft.parallax-travel"
   ],
-  "where": "docs/direction.md",
+  "where": "editor/moves.py (Camera.project); docs/direction.md",
   "evidence": [
    {
     "project": "ma-indar",
@@ -1469,7 +1469,7 @@
   "pairs_with": [
    "craft.parallax-travel"
   ],
-  "where": "docs/direction.md",
+  "where": "editor/moves.py (depth_of_field); docs/direction.md",
   "evidence": [
    {
     "result": "filed 2026-12-04 from general craft knowledge; not yet tried by us (trial until the user's verdict on its first use)"

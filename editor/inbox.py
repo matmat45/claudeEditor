@@ -13,15 +13,20 @@ at once, so each agent invented an order. The answer, the same for any agent:
     emphasis ("first", "important"), then the cheapest. More than three drills: the user is asked which first, once.
   * **A reference teaches in sets**: one reference is a data point, so references of a channel are measured together and
     their rules stay provisional until a second one agrees (docs/learning-loop.md → rules about rules).
+  * **What the client shows is a request to learn it** (the user, 2026-12-04: "the scout, I use to communicate what I
+    like, what I would the editor practice to replicate or improve so can be adapted to projects and saved as specs"):
+    every moment they marked in a reference or a "just sharing" item is a drill candidate by default, and "whole look"
+    asks for a look learned from that video (looks/README.md). They never have to say "practice".
 This command only looks: the filing and the learning are the agent's steps in docs/inbox.md.
 """
 import json, os, re, sys, tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-INTENTS = ('reference', 'practice', 'tutorial', 'use', 'project')
+INTENTS = ('reference', 'practice', 'tutorial', 'use', 'project', 'sharing', 'look')
 EFFORT = {'project-input': 'now (it starts a video)', 'use': '5 min each (licence, filing)', 'reference': '10-20 min each (measure, card)',
           'example': '10 min each', 'practice': '1-3 h per drill', 'tutorial': '30-60 min to study, then a drill',
+          'look': '2-4 h: the study, a 15-20 s proof on our material, then the client\'s verdict',
           'tool': '20 min to read before anything runs (skill borrow)', 'unknown': 'ask in one line'}
 VIDEO = ('.mp4', '.mov', '.mkv', '.webm', '.m4v'); AUDIO = ('.wav', '.mp3', '.flac', '.m4a', '.aac'); IMAGE = ('.png', '.jpg', '.jpeg', '.webp', '.gif')
 URL = re.compile(r'https?://\S+')
@@ -29,9 +34,11 @@ URL = re.compile(r'https?://\S+')
 
 def _hint(text):
     t = (text or '').lower()
-    for w in ('tutorial', 'practice', 'reference', 'use', 'new project', 'learn this', 'replicate', 'can you do'):
+    for w in ('whole look', 'this look', 'as a look', 'tutorial', 'practice', 'reference', 'use', 'new project', 'learn this',
+              'replicate', 'can you do'):
         if w in t:
-            return {'new project': 'project', 'learn this': 'practice', 'replicate': 'practice', 'can you do': 'practice'}.get(w, w)
+            return {'new project': 'project', 'learn this': 'practice', 'replicate': 'practice', 'can you do': 'practice',
+                    'whole look': 'look', 'this look': 'look', 'as a look': 'look'}.get(w, w)
     return None
 
 
@@ -40,7 +47,7 @@ def classify(item, note=''):
     name = item['name'].lower()
     if item.get('intent') in INTENTS:
         c = item['intent']
-        return {'project': 'project-input', 'use': 'use'}.get(c, c), 'intent from the scout'
+        return {'project': 'project-input', 'use': 'use', 'sharing': 'reference'}.get(c, c), 'intent from the scout'
     h = _hint(note)
     if h:
         return {'project': 'project-input'}.get(h, h), 'the note says "' + h + '"'
@@ -109,7 +116,7 @@ def active_project():
 def plan(items):
     """the proposed order: blocks a project → what the active project needs → the user's emphasis → cheapest first"""
     p = active_project()
-    rank = {'project-input': 0, 'use': 1, 'reference': 2, 'example': 2, 'tool': 3, 'tutorial': 4, 'practice': 4, 'unknown': 5}
+    rank = {'project-input': 0, 'use': 1, 'reference': 2, 'example': 2, 'tool': 3, 'tutorial': 4, 'practice': 4, 'look': 4, 'unknown': 5}
     def key(it):
         emph = any(w in (it['note'] or '').lower() for w in ('first', 'important', 'urgent', 'asap', 'need this'))
         mine = it.get('project') == p if it.get('project') else False
@@ -129,9 +136,12 @@ def main(argv=None):
     for i, it in enumerate(ordered, 1):
         print(f"  {i:>2}. [{it['cls']}] {it['name']}  {it['mb']} MB  {it['modified']}  - {it['why']}"
               + (f"  (project {it['project']})" if it.get('project') else '') + (f"  {it['moments']} marked moment(s)" if it.get('moments') else ''))
-    drills = [x for x in ordered if x['cls'] in ('practice', 'tutorial')]
+    drills = [x for x in ordered if x['cls'] in ('practice', 'tutorial', 'look')]
+    marked = sum(x.get('moments', 0) for x in ordered if x['cls'] == 'reference')
     print('\nWhat happens next (docs/inbox.md): every item is filed and given a first look now (cheap); '
-          f'{len(drills)} drill(s) go to practice/queue.json in the order above, one at a time.')
+          f'{len(drills)} drill(s) and look studies go to practice/queue.json in the order above, one at a time.'
+          + (f' The {marked} moment(s) marked in references are drill candidates too: the client showed what they love; '
+             'name the technique in each and queue the ones worth learning (say which in one line).' if marked else ''))
     if len(drills) > 3:
         print(f'More than three drills: ask the user once which to do first, or whether to follow this order ({len(drills)} x about 1-3 h).')
     unknown = [x for x in ordered if x['cls'] == 'unknown']

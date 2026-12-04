@@ -35,10 +35,10 @@ Most parts came from your ideas. Each answers a need of the work, and studios ke
 | **Review desks** | you judge by watching and listening; nothing you'd see or hear changes without a round (dailies) |
 | **Inbox and scout** | one place to hand over anything; the scout sends only the moments you marked (ingest) |
 | **References** | what you admire elsewhere, measured, so the brain learns your taste (a reference reel) |
-| **Channel style guide** | your taste as rules that every video on the channel follows (a show bible) |
+| **Channel style guide** | what holds across a channel's videos (audience, voice, what you rejected); each video finds its own look (a show bible) |
 | **Library** | what worked, ready to reuse, with its licence, including skills and tools borrowed from other makers (an asset library) |
 | **Practice drills** | a technique learned by imitation before it goes into a video (R&D) |
-| **Looks** | a whole look you loved, kept to be inspired by when you ask (a look book) |
+| **Looks** | a whole look you loved, ours or learned from someone else's video, to start a video from when you ask (a look book) |
 
 Parts you haven't needed yet (looks, practice drills) cost nothing until you ask; if one hasn't earned its place after
 a few videos, the deep review asks you about it. New ideas fit into these parts first; a new part has to earn its place.
@@ -78,8 +78,8 @@ Open a new chat (in Claude: the **Editor** environment, which holds your Lightni
 - **"check the desk"**: you left notes on a review page.
 - **"check the inbox"**: you dropped something in Drive.
 
-At the start it checks itself (setup and repo health) and tells you, in a few lines, where each project stands and what
-it will do next. If it says a **deep review is due**, see section 7.
+At the start it checks itself, names the model and effort it runs on, and tells you in a few lines where each project
+stands and what it will do next. If it says a **deep review is due**, see section 7.
 
 **You never have to tell it to look at the brain.** It switches itself on in every chat, in Claude and in Antigravity: at
 the start (and again after a long chat is squeezed down) it reads the state and the working rules, and every message you
@@ -113,16 +113,17 @@ the next version, and writes down what it learned, so the same note never has to
 
 **How it reads a note.** As a feeling, not a ticket: "boring", "goofy", "PowerPoint", "immersive", "there must be a pro
 way". It translates your words into craft (a dictionary in `docs/direction.md`, grown from your own), sweeps the whole
-cut for the same problem, and picks a treatment instead of a default. Say what you felt; the how is its job.
+cut for the same problem, and designs the move instead of a default. Before you see a round it watches it back once, as
+you would, and fixes its weakest moments; each round brings one idea you did not ask for, marked, so you can say no. A
+new video's first picture round is its direction: two or three looks for this topic (stills or a short proof); you pick.
 
 **What to expect**:
 - Previews are **960×540 drafts** built from your originals: about 2½ minutes a minute of picture (text is drawn
   once, so changing it adds little; a change to the look alone re-runs only the finish, under a minute a scene);
   1080p once you like the direction. Each round says how it was made: where it ran, from what.
-- The desk **streams**: it plays within seconds, and a jump loads only that part. Before a round the brain runs one
-  quick check (it flags plain dissolves, dead holds, constant-speed moves) and looks at one sheet of frames, not frame by frame.
+- The desk **streams**: it plays within seconds, and a jump loads only that part.
 - The first rounds of a new video or a new channel need several notes. The trend is **fewer notes per round**, because
-  your taste is written into the channel's style guide.
+  your taste is written into the brain: your profile, the dictionary of your words, the style guide.
 
 ---
 
@@ -142,7 +143,7 @@ channel, if it isn't the one we're on). The brain makes the video's folder, file
 work. To keep files where they are, paste their Drive links instead: it links to them and moves nothing.
 
 **The inbox** (Drive → Studio → **inbox**): drop anything. A note is optional; one word helps: **reference** (you like
-the style, pacing or sound), **practice** (learn to do this), **tutorial** (learn from what they explain), **use**
+the style, pacing or sound), **practice** (learn to do this), **whole look** (learn its entire look), **tutorial**, **use**
 (material for a video). Add a project name if it is for one. You can also paste a link in chat with a line on what you like.
 
 **What happens after you send something** (from the scout, or by dropping it). Nothing runs between chats, so it waits in
@@ -156,10 +157,10 @@ one at once). Then, in any assistant:
 - **References are learned together**: one is one data point; what several agree on becomes a rule marked provisional
   until a second video or reference confirms it. Anything with no note is asked about in one line, never guessed.
 
-**It learns taste, not copies.** A reference keeps your words, what was measured (numbers, not adjectives) and which of
-your channels it informs. A technique is practised by imitation until ours matches, then filed as a tool with knobs and a
-note on when *not* to use it; every video re-tunes it to its own topic, and a look you approved comes back only when you
-ask, as inspiration, never pasted. What it cannot do is hear: your ears decide.
+**What you show is what you want learned**, as a client shows an editor: you never have to say "practice". Every moment
+you mark is studied, rebuilt until ours matches, pushed one step further, and kept as a tool with notes on when *not* to
+use it; a whole look can be learned the same way. Every video re-tunes what it uses to its own topic, never pasted.
+What it cannot do is hear: your ears decide.
 
 **The inbox scout** is the fast way for long videos, links (YouTube, Shorts, Facebook reels …), pictures and sounds
 (how to scout well: `handbook/teach-it-your-taste.md`; a fresh install: `handbook/new-studio-and-scout.md`):
@@ -186,12 +187,11 @@ Some published skills are malicious, so it reads every file before anything runs
 helps make passes your review; otherwise it improves it, swaps it or builds its own. To point it at one, say **learn
 from this skill: (link)**, or ask **is there a ready-made skill for this?**
 
-**The looks catalogue**: when you approve a video, or say a look is right, its whole look is saved (grade, type, camera,
-pacing, sound; stills in Drive → Studio → **looks**). It is never used on its own. Say **use the *Night alert* look as
-inspiration** and it keeps the feel and re-makes palette, type, camera, pacing and score for the new topic. A video made
-from a look often beats it: say **update the *Night alert* look with this one** and it becomes the look's next version
-(each keeps its stills; **go back to the previous version of the … look** works). You curate it: **show me the looks**,
-**keep / rename / delete the … look**.
+**The looks catalogue**: a look you approved, or one learned from someone else's video (**learn this whole look**, or
+*Whole look* in the scout: studied, proven on our material, kept on your word), saved whole with stills in Drive → Studio
+→ **looks**. Never used on its own: say **use the *Night alert* look** with a new video's files and the whole first cut
+is built in it, re-made for the new topic. **update the … look with this one** makes a video the look's next version
+(**go back to the previous version** works); **show me the looks**, **keep / rename / delete the … look**.
 
 ---
 
@@ -215,12 +215,12 @@ from a look often beats it: say **update the *Night alert* look with this one** 
 
 ## 7. Keeping it top-tier: effort levels and the deep review
 
-**Which effort level when.** Day to day, work at your usual setting (Claude high; Neon high in Antigravity). Medium or
-low is fine for *using* the brain (builds, rounds, the inbox): its rules arrive by themselves and its checks refuse
-mistakes. It is not for *changing the brain's own rules, skills or engines*: those wait for high, or for the deep review.
-Slowness is rarely the setting: in the round you found slow, 35 of its 53 minutes were renders, not thinking (lesson 69).
-Not proven on your projects yet. The test: a new chat at medium, say "continue, this round at medium"; afterwards, in a
-chat at high, say **"review the last chat"** (it reports what that chat changed and how many notes the round needed).
+**Which model and effort when.** Day to day, your usual (Claude Opus high; Neon high in Antigravity). Medium, or another
+model, is fine for *using* the brain (builds, rounds, the inbox). *Changing the brain's own rules, skills or engines*,
+"review the last chat" and the deep review are **Opus at max**. Every chat's first line says what it runs on: if it says
+Sonnet when you wanted Opus, switch in the model menu before it starts (a whole chat once ran on Sonnet unnoticed).
+Slowness is rarely the setting (35 of 53 slow minutes were renders: lesson 69). To test medium on a round, say "this round
+at medium"; afterwards, in a chat on Opus at max, **"review the last chat"** (what it changed, how many notes it needed).
 
 **The deep review** (and the habits that give the best videos: `handbook/best-practices.md`). Every few weeks, or after each finished video, the start of a chat says **"deep review due"**. Open
 a fresh chat at the **highest effort** and say:
@@ -330,7 +330,7 @@ file); **nothing lives only in a chat** (what you say, ask or decide is written 
 | **check the inbox** | files and learns from what you dropped |
 | **practice: (link or file) — what you like** | a practice drill |
 | **here's a tutorial: (link)** | learns from the explanation, then practices it |
-| **save this look** / **use the … look as inspiration** / **show me the looks** | the looks catalogue |
+| **save this look** / **learn this whole look** / **use the … look** / **show me the looks** | the looks catalogue (ours, or learned from someone else's video) |
 | **update the … look with this one** / **go back to the previous version of the … look** | a look's versions |
 | **keep / rename / delete the … look** | curating the catalogue |
 | **check the brain** | shows what the brain says applies to what you are discussing |

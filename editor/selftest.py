@@ -46,9 +46,11 @@ MEDIA = re.compile(r'\.(mp4|mov|mkv|webm|wav|mp3|flac|m4a|aif+|png|jpe?g|webp|gi
 
 
 def tracked():
+    """the files the repo holds, and the new ones not yet added (not ignored): a file written in this change is checked
+    before it is committed, not first by GitHub (2026-12-04: editor/moves.py's docstring slipped past the local gate)"""
     try:
-        out = subprocess.run(['git', '-C', REPO, 'ls-files'], capture_output=True, text=True, check=True).stdout
-        return [l for l in out.splitlines() if l]
+        out = subprocess.run(['git', '-C', REPO, 'ls-files', '-co', '--exclude-standard'], capture_output=True, text=True, check=True).stdout
+        return [l for l in out.splitlines() if l and os.path.exists(os.path.join(REPO, l))]
     except Exception:
         return []
 
@@ -434,6 +436,39 @@ def check_project_order(problems):
         problems.append(f'project order: the check itself failed: {str(e)[:100]}')
 
 
+def check_reference_studies(problems):
+    """the Studio's tidy-up never deletes what the user's references and drills point at (lesson 85: Hydrogen's 318 moments
+    of reference set 1 and its contact sheets were one `ready` away from going, under a rule that said "the moments are in
+    references/" when references/ only pointed at them). Every `~/work/...` path named in references/ or practice/ falls
+    under a storage rule that keeps it or asks first; only the reference videos themselves may go, their link is the card"""
+    try:
+        from editor import storage
+        named = set()
+        for f in glob.glob(os.path.join(REPO, 'references', '**', '*.md'), recursive=True) + glob.glob(os.path.join(REPO, 'practice', '**', '*.md'), recursive=True):
+            named |= set(re.findall(r'~/work/[A-Za-z0-9_.-]+', _read(rel(f))))
+        for p in sorted(named):
+            r = storage.rule_for(p)
+            if r and r[2] == 'auto' and r[0] not in storage.REFETCH:
+                problems.append(f'reference studies: {p} is named by references/ or practice/ but storage rule `{r[0]}` deletes it after '
+                                f'{r[3]} days (lesson 85): keep it, or archive it to Drive first')
+    except Exception as e:                                             # noqa: BLE001
+        problems.append(f'reference studies: the check itself failed: {str(e)[:100]}')
+
+
+def check_scout_intents(problems):
+    """every choice on the scout's page is one its server accepts and the inbox understands (finding F-0046: "Just
+    sharing" reached the inbox as an intent nothing knew, and a marked moment never became a drill)"""
+    try:
+        from editor import inbox, scout
+        page = set(re.findall(r"\[\s*'([a-z]+)'\s*,\s*'[^']+'\s*,", _read('review-desk/scout.html').split('const INTENTS', 1)[1].split('];', 1)[0]))
+        for i in sorted(page - set(scout.INTENTS)):
+            problems.append(f'scout intents: the page offers "{i}" but editor/scout.py refuses it')
+        for i in sorted(set(scout.INTENTS) - set(inbox.INTENTS)):
+            problems.append(f'scout intents: the scout sends "{i}" but editor/inbox.py does not know it (the item would be guessed at)')
+    except Exception as e:                                             # noqa: BLE001
+        problems.append(f'scout intents: the check itself failed: {str(e)[:100]}')
+
+
 def check_direction_retrieval(problems):
     """each phrase of the user's in the direction dictionary brings back its own row (editor/brain.py): the client's
     words reach the translation, or the dictionary is decoration (lesson 81)"""
@@ -758,7 +793,7 @@ def run(quick=False, fix=False):
     problems = []; files = tracked()
     check_paths(problems); check_commands(problems); check_docstrings(problems, files); check_json(problems, files); check_skills(problems, fix)
     check_stale(problems, quick); check_privacy(problems, files); check_code(problems, files); check_one_asker(problems, files)
-    check_render_loops(problems, files); check_brain(problems, quick); check_lessons(problems); check_handbook(problems); check_outside_facts(problems); check_tells(problems); check_stale_checkout(problems); check_project_order(problems); check_direction_retrieval(problems); check_loop_data(problems); check_library(problems)
+    check_render_loops(problems, files); check_brain(problems, quick); check_lessons(problems); check_handbook(problems); check_outside_facts(problems); check_tells(problems); check_stale_checkout(problems); check_project_order(problems); check_reference_studies(problems); check_scout_intents(problems); check_direction_retrieval(problems); check_loop_data(problems); check_library(problems)
     check_borrowed(problems); check_coupled(problems)
     check_budget(problems, files); check_orphans(problems, files); check_duplicates(problems, files); check_guide(problems)
     return problems

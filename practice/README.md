@@ -24,6 +24,9 @@ card that says when to use it. A reference (`references/`) is studied and measur
   shows them.
 - **In a project**: the user likes something and wants it adapted to a moment of the video. The drill records the
   project and the moment (`for`). Its last step is the adaptation on the project's desk, not a separate round.
+- **From the scout or the inbox, unasked**: a moment the user marked is a drill candidate by default (`docs/inbox.md`):
+  the client showing it is the request. A **whole look** (aesthetics, pacing, choreography, sound) is a look study:
+  its signature techniques become drills, and the look is kept in `looks/` (`looks/README.md`).
 
 A drill never changes a project's timeline on its own, and it is committed separately. One drill at a time, unless the
 user asks for more.
@@ -78,6 +81,9 @@ what done means. Use `python -m editor practice new <slug> --kind â€¦ --title â€
 
    Fix what the numbers and your eyes show. Up to about five attempts before the user sees it; after that, show the
    best one and say plainly what is still off.
+   **Then improve it**: once ours matches, make one version that goes past the reference (a cleaner ease, motion blur
+   where theirs judders, a richer sound, a better fit to our material) and show both. The user asks to "replicate and
+   improve"; a copy is the floor, not the goal.
 5. **The user judges** on the practice desk (`python -m editor round practice â€¦`, or `desk serve practice` without
    Claude):
    - reference | ours, side by side;
@@ -91,7 +97,7 @@ what done means. Use `python -m editor practice new <slug> --kind â€¦ --title â€
    - `card.md`, the technique card (below).
    - A `library/catalog.json` entry: kind `technique`, status `trial`. It becomes `proven` once a real video uses it
      and the user approves that round.
-   - A line in the channel bible if it defines a channel's style.
+   - A line in the video's `direction.md` when a project uses it (a look is per video).
    - The reference in `references/` if the source creator matters.
    - The ledger (`improve/ledger.jsonl`: how long the drill took) and the retro (`docs/improve.md`).
 
