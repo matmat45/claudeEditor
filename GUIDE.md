@@ -234,6 +234,8 @@ in plain words. No need to keep old chats for it. Any top model at its highest s
   minute. A new tool's first run is slow (Nassif's 7 s took an hour: one-time setups, a lost job, text re-drawn); now
   heavy setups wait in your Drive (`Studio/library/tools`), text is drawn once, and many stills share one job: the
   machine's start (3-6 min, plus Colab's queue) is paid once, then ~1 min per shot.
+  A round of notes on the whole 11-minute video takes about an hour today (round 17: 53 min, two thirds of it waiting
+  on renders); the times it reports come from its own log. Changes that make that shorter are in `improve/backlog.json`.
 - **It cannot hear and only sees still frames**, and no other model listens for it. It composes by craft; your ears
   decide. That is why the desks exist, and why blind tests are used when choices are close.
 - **First passes are not final**, early in a channel especially; each round makes the next better. It learns while you

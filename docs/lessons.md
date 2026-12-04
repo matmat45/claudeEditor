@@ -421,4 +421,11 @@ music work. 28 onwards: picture, desks and tooling.
     grain; local contrast and a light sharpen); footage plays full frame, entering through its place only when the place
     matters; diagrams and timelines get a clean stage; a map never zooms past its source (R ≤ 4500 for Natural Earth);
     map masks are judged in real, not screen, size (editor/reliefmap.py).
+69. **A look change rebuilt the whole film, and the round's time was misreported** (found 2026-12-04, the user after
+    round 17: "why this is taking so long, just these few fixes took almost two hours ?"). The session log shows 53 min
+    from the notes to the merge: ~9 min reading notes and writing code, ~35 min waiting on renders, ~9 min joining,
+    publishing and merging; I had reported "about 1 h 45 min". Two thirds of the wait was dropping the grain from scenes
+    4-10, which changed nothing but the final finish yet rebuilt every plate (scene 7 fell back to this CPU for 24 min).
+    → Times reported to the user come from the session log, never an estimate. A finish-only change re-runs the finish
+    over the kept picture (backlog `picture.finish-only-pass`), never a full rebuild.
 
