@@ -6,6 +6,7 @@ cause, and adds a check so that kind of slip cannot come back. You can start wit
 | what you see | what it means | what to do |
 |---|---|---|
 | a new Claude chat asks for sign-ins again | normal: each chat starts on a fresh machine | open the links, approve, paste the one-time codes |
+| the chat's first line names a model you did not choose (Sonnet when you wanted Opus) | the model menu was on another model when the chat opened | switch in the model menu before it starts; deep reviews and changes to the brain are Opus at max |
 | the assistant never mentions the brain, or breaks a rule you know | a slip (the start-up rules should prevent it) | say `check the brain`, then say what it broke: it becomes a check |
 | a chat is very long and sluggish, or forgets things | long chats lose their own rules | start a new chat and say `continue`; nothing is lost |
 | you hit a usage limit mid-work | nothing breaks | wait for the reset, new chat, `continue`; at most the last unsaved step is redone |

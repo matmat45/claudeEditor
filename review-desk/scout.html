@@ -100,7 +100,7 @@ const el = (t, a = {}, ...k) => { const e = document.createElement(t);
     else if (n.startsWith('on')) e.addEventListener(n.slice(2), v); else e.setAttribute(n, v); }
   for (const c of k) if (c != null) e.append(c); return e; };
 const INTENTS = [['reference', 'Reference', 'I like the style, pacing or sound'], ['practice', 'Practice', 'learn to do this'],
-  ['use', 'Use it', 'material for a video'], ['tutorial', 'Tutorial', 'learn from what they explain'], ['sharing', 'Just sharing', '']];
+  ['look', 'Whole look', 'learn this video\'s whole look: aesthetics, pacing, choreography, sound'], ['use', 'Use it', 'material for a video'], ['tutorial', 'Tutorial', 'learn from what they explain'], ['sharing', 'Just sharing', '']];
 const STATUS = { uploading: ['uploading', 'busy'], queued: ['waiting', 'busy'], fetching: ['fetching', 'busy'], preparing: ['preparing', 'busy'], ready: ['ready to mark', ''],
   sending: ['sending', 'busy'], sent: ['in the inbox', 'ok'], error: ['problem', 'bad'] };
 let items = [], projects = [], open = new Set((location.hash.match(/send=([\w-]+)/) || [])[1] ? [(location.hash.match(/send=([\w-]+)/))[1]] : []);

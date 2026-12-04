@@ -25,7 +25,7 @@ mixes it under that spec's finished picture in seconds, and refuses when any pic
     center, zc}`.
   - **Camera on the finished plate**: `push [z0, z1]` (an eased zoom), with `push_center [x, y]` (a fixed point) or
     `push_track [[x0, y0], [x1, y1]]` (the frame centre travels: a seamless pull-back); `fade_in` / `fade_out` in
-    seconds.
+    seconds, each with its reason (a real move: an engine with `editor/moves.py`, `docs/direction.md`).
 - **`texts`** (`motion/src/plates.tsx`): `text, at, out, size, weight, align, right/left/top/bottom, shadow
   (true | 'strong'), scrim, mono, dir`. Text only for what the picture cannot say: place and date, a name and role, a
   source credit (`docs/picture-craft.md` → round 4).

@@ -54,15 +54,18 @@ Nothing breaks. Work is saved at every checkpoint, so at most the last unsaved s
 - Antigravity serves the review page from its own machine (a link it gives you); Claude publishes it in your Claude
   account. Notes written on one are not visible on the other until you do the step above.
 
-## The thinking setting (effort level)
-- Your usual (Claude high, Neon high) is right for everything.
+## The model and the thinking setting (effort level)
+- **The first line of every chat names its model and effort.** Check it. If it says Sonnet (or anything) when you wanted
+  Opus, switch in the model menu before it starts: a whole chat once ran on Sonnet and nobody noticed for six hours.
+- Your usual (Claude Opus high, Neon high) is right for everything.
 - Medium or low is fine for **using** the brain: builds, rounds, the inbox. Its rules arrive by themselves and its
-  checks refuse mistakes. Inventing a **new move** (a transition or camera move the library does not have) is design work:
-  high does it; medium follows the library and says "this needs a new move".
-- Changing the brain's own rules, skills or engines wants high; the deep review wants the highest.
+  checks refuse mistakes. Inventing a **new move** or a video's direction is design work: high does it; medium follows
+  the library and the video's direction and says "this needs a new move".
+- Changing the brain's own rules, skills or engines, `review the last chat` and the deep review: **Opus at max**; the
+  brain flags it when another model is asked.
 - Slowness is rarely the setting: in the round you found slow, 35 of 53 minutes were renders, not thinking.
 - **To test medium:** open a new chat, set it to medium, say `continue` and "this round at medium" (the assistant writes
-  it in the round's record). Afterwards, in a new chat at high, say **`review the last chat`**. It lists what that chat
+  it in the round's record). Afterwards, in a new chat on Opus at max, say **`review the last chat`**. It lists what that chat
   changed, flags anything inside the brain's own rules, skills, engines or checks (medium may not rewrite those), reads
   the breadcrumbs it left, and compares the notes the round needed with the earlier rounds. It does not need to be this
   chat: any new one will do, and a fresh one is cheaper.

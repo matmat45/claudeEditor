@@ -30,8 +30,9 @@ on my own initiative, is `docs/improve.md`.
 2. **One data point is not a rule.** Mark it provisional until a second video, rating or reference agrees. Test-clip
    results (desk-test) are the weakest evidence.
 3. **Global or channel?** A rule goes to `docs/` when it is about craft or the user in general (a clipped word is always
-   wrong), to the channel bible when it is about that channel's style (pace, palette, music family). When unsure, put it
-   in the bible and promote it once a second channel agrees.
+   wrong), to the channel bible when it is about that channel (its audience, voice, the rejections its rounds taught), to
+   the video's `direction.md` when it is about that video's look (a look is per video; kept ones go to `looks/`). When
+   unsure, put it in the bible and promote it once a second channel agrees.
 4. **Newest decision wins, history stays.** Supersede with a new entry; never delete one (lessons, profile, bibles).
 5. **Re-validate** after changing detection or rendering code: the old user marks are the regression suite (below).
 6. **Read feedback as a direction** (lesson 25): keep what was not criticised.

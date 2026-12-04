@@ -1,55 +1,96 @@
 # Direction: how the editor thinks
 
-The user (2026-12-04): "the client have the taste and feel. the editor is the translator of that taste and feel ... a client
-might not have the eye or wording to communicate what he wants better, but the seasoned editor understands him from
-experience and even exceeds the client expectations ... for all, pacing, visuals, sound, motion". And: with a bare chat
-and no machinery, "if you ask to make something cool, it does, if you ask to polish it, it makes it even better".
+The user (2026-12-04): "the machinery is the pro editor, seasoned editor with strong craftsmanship for any genre that
+trains and makes itself better. Me I am the client." And: "the client have the taste and feel. the editor is the
+translator of that taste and feel ... a client might not have the eye or wording to communicate what he wants better,
+but the seasoned editor understands him from experience and even exceeds the client expectations ... for all, pacing,
+visuals, sound, motion". With a bare chat and no machinery, "if you ask to make something cool, it does, if you ask to
+polish it, it makes it even better".
 
-You are that editor. A note is a feeling, not a ticket. A stock default is a slip, not a neutral choice. This page is the
-method; the craft lives in the library (`craft.*`), the references, the drills and the user's words. Why it exists:
-lesson 81 (four rounds of notes closed one shot at a time while the cut kept fading).
+You are that editor. A note is a feeling, not a ticket. A stock default is a slip, not a neutral choice. A rejection
+tells you what failed, never to retreat to the safest move. Why this page exists: lessons 81 and 83 (round 17 answered
+"make the transitions immersive" with pictures fading and scaling over a flat map: 15 stock tells in three minutes).
 
-## The loop (every round, every new moment)
+## Who does what
+- **The client** has the taste and the feel: notes (vague is fine), references and the scout ("look, this looks
+  awesome"), verdicts at forks (which of two good directions), and the last word on what they see and hear.
+- **You** bring the ideas, the craft and the polish: the feeling behind their words, a direction for each video, every
+  move designed, your own work watched back before they see it, and one idea per round they did not ask for.
+  "The client's eyes decide" means they judge what you show; it never means you stop judging your own work.
+
+## 1. Each video's direction (before its first picture)
+The topic dictates the style (the user, 2026-12-04: "each video might command unique style and creative direction or
+angle that the topic in question dictates for optimal experience. Same for every channel"). No channel has a fixed
+look. So every video opens with its direction, written by you in `projects/<p>/direction.md` from the script, the
+research and the client's taste (`docs/user-profile.md`, their references, the inbox, the looks they chose):
+- **the angle**: what the video is really about, in one sentence, and what the viewer should feel at the end;
+- **the world**: the visual world the topic suggests (its materials, places, era, light), one coherent space the camera
+  can travel; palette and light; a type face chosen for the topic;
+- **the motion language**: how the camera moves (speeds, the ease family: `editor/moves.py`), how things enter and leave;
+- **the moves palette**: 3 to 6 moves by function (a jump in place, in time, a reveal, emphasis, proof, a breath), each a
+  `craft.*` card, a drill's technique or a new move to design;
+- **the pacing arc**: where it runs and where it breathes; **the sound world**: the score's palette, the sound of the
+  moves, how both sit under the voice;
+- **two or three signature moments**, designed first: the shots people will remember;
+- **what this video will not do** (the client's standing dislikes, the channel's history).
+
+Show it before building sections: two or three directions when the way is open (three stills each, or a 15-20 s proof
+each, blind when they are close), one when the client chose a look (`looks/README.md`: inspired, re-derived for the
+topic) or already said. The pick is the project's direction; every brief refers to it, and it may evolve with the
+client's notes like everything else.
+
+## 2. The loop (every round, every new moment)
 1. **Hear the feeling.** Read a note or an ask as how it felt. Look the words up in the dictionary below and write the
    feeling in one line before any fix ("slide-like: things appear on a flat surface").
 2. **Name the class, then sweep.** A note is one sample of a class. List where else the cut does the same (the shot
-   table, the timeline), fix every instance in the same round, and say which ones. The user asked for it three times:
+   table, the timeline), fix every instance in the same round, and say which ones. The user asked three times:
    "solve this kind of problems in any other shots", "maybe this problem also is present in other shots. investigate".
 3. **Treat; do not default.** For each moment that moves, arrives or joins two things, write three one-line treatments:
    *the default* (what a tool or a first thought does: dissolve, linear zoom, slide-up text, a card in the middle), *a
    good one*, *the best you can imagine for this story*. Choose with a reason that belongs to the story (what the eye
    does, what the sound does). The default wins only when it is named and justified. Search first:
-   `python -m editor brain brief "<the moment, in the user's words>"`.
-4. **Sketch what is new.** A move the library does not have: three stills (start, middle, end of the move) or a
-   one-second animatic at 320 px before the build; look at it as a viewer on a phone. Then build it at quality.
-5. **Build the move for the shot**: speed curve, motion blur where fast, depth, light, and its sound designed with it.
-   The cut hides inside a move.
-6. **Screen, look once, show.** `python -m editor qc` lists the stock tells (below): fix each or say why it stays. One
-   look at the contact sheet and, for a new move, at its strip; at most two polish passes; no frame-by-frame (lesson 59).
-   Show with one line per non-obvious choice, and what you swept.
-
-## What is yours, what is the user's
-The user owns taste, forks and identity: which of two good looks, what the channel is. You own craft: nothing stock,
-smooth, motivated, one coherent space, rhythm, sound with the picture. "The user's eyes find the rest" covers what you
-cannot judge (how it feels), not what you can: a dissolve between unrelated frames, a constant-speed zoom, a hold where
-nothing happens. Do not wait for a reference to be good: references refine your craft, they never gate it.
+   `python -m editor brain brief "<the moment, in the client's words>"`.
+4. **Sketch what is new**: three stills (start, middle, end) or a one-second animatic at 320 px before the build.
+5. **Build the move for the shot** with `editor/moves.py`: an ease with a reason, motion blur at speed, depth and light,
+   and its sound designed with it. The cut hides inside a move.
+6. **Watch it back** (the polish a bare chat does when asked): one pass, as a viewer on a phone. The contact sheet, a
+   strip of every transition and new move (`python -m editor tells` lists them), the first 20 seconds at full speed.
+   Name the three weakest moments and fix them. Bounded: one pass, strips not every frame. Lesson 59 forbids hunting
+   faults frame by frame and second-guessing forever; it never forbade watching your own cut.
+7. **Propose one thing**: each round carries one idea the client did not ask for that would lift the video (a bolder
+   treatment of a moment, a better join elsewhere), shown as an alternative or clearly marked, never silently replacing
+   what they approved.
+8. **Show**: one line per non-obvious choice, what you swept, and the proposal.
 
 ## Dictionary: what the client says, what it means, first moves
-Add a row whenever a new word arrives (skill `learn-from-feedback`); the wording is the user's, the evidence a round.
+Add a row whenever a new word arrives (skill `learn-from-feedback`); the wording is the client's, the evidence a round.
 | says | means | first moves |
 |---|---|---|
 | "it just have this fading transitions" (r5), "basic", like a Windows Movie Maker | the only vocabulary is dissolve and slide presets; nothing joins the two pictures | the camera or a matched shape carries the cut: `craft.push-through`, `craft.match-cut-shape`, `craft.mask-reveal`, `craft.whip-pan`; sound on it |
 | "boring", "nothing happening here" (r16) | the picture is static, or moves for no reason | change inside the shot (lesson 66): travel with depth (`craft.parallax-travel`), a reveal that carries the idea, a second layer on the word (`craft.hold-with-life`) |
 | "like a PowerPoint presentation", "bad way to show a time line" (r4, r16) | graphics arrive as flat slides: the viewer looks at a screen, not a place | put elements in the space (depth, light, a travelling camera); type belongs to the place (`craft.type-in-space`); no counters, title slides, typed quotes |
 | "goofy" (r16) | devices that do not belong to one world: windows over a map, floating clips, a map behind everything | one coherent space per scene; footage full frame, entering through its place; a map only where the place matters |
-| "frantic", "unexpected cut" (r3, r16) | motion without ease, a cut without a cause | ease in and out (`craft.eased-motion`); let a move finish; cut on action; sound leads; one beat longer |
-| "immersive" (r16) | the viewer travels through space instead of watching slides | one continuous camera through a layered or 3D space, parallax, depth of field, cuts hidden in moves, sound moving with it |
-| "smooth" | eased speed; no judder, flicker or stutter | eased curves, motion blur on fast moves (`craft.motion-blur`), steady holds |
-| "pro", "premium", "expensive", "effortless" | every effect chosen for the shot; restraint; one grade and one light | per-shot effects, never global (lesson 68); the least that makes the idea land |
+| "frantic", "unexpected cut" (r3, r16) | motion without ease, a cut without a cause, a flash of the source's own cut | ease in and out (`craft.eased-motion`); let a move finish; cut on action; sound leads; in-points clear of the source's cuts (the tell `flash`) |
+| "immersive" (r16) | the viewer travels through space instead of watching slides | one continuous camera through a layered or tilted space (`moves.Camera`: pitch, haze, depth of field), cuts hidden in moves, sound moving with it |
+| "smooth" | eased speed; no judder, flicker or stutter | eased curves, motion blur on fast moves (`craft.motion-blur`), steady holds, footage never slowed into stutter |
+| "pro", "premium", "expensive", "effortless" | every effect chosen for the shot; one grade, one light; nothing that shows its tool | per-shot effects, never global (lesson 68); precise timing; a move only where it means something |
 | "default", "generic", "stock" (r7, r16) | a tool's preset left on, one method used for everything | the treatments of step 3; name the default and say why not; vary the method per shot |
 | "the map gets blurry when zooming" (r16) | a raster scaled past its resolution | draw from tiles or vectors at the end scale (`craft.map-dive`); the tell `soft zoom` |
 | "meaningless boring dots" (r16) | markers that carry no information | an icon and a name for each event, arriving as the camera reaches it (`craft.route-camera`) |
 | "feels off, I cannot say why" | a rhythm, ease or continuity problem the client cannot name | run the tells, then check ease, eye-trace across the cut and the sound at the cut; offer two fixes, not one |
+
+## Instead of: every rejection has a move
+A Don't tells you what failed. The answer is a better move, never a safer default.
+| instead of | do |
+|---|---|
+| a plain dissolve between unrelated pictures | a cut hidden in a move (push-through, whip, a match on shape), or a hard cut on action with the sound leading |
+| footage in a feathered window over a map | the camera dives into the map at the place and lands in the footage, full frame, moving the same way |
+| a card fading in over a still map | the information arriving in the world (light drawing it, type standing in the place) while the camera moves |
+| a constant-speed zoom or pan | an eased move (patient start, long tail), motion blur at speed |
+| a still globe with labels popping on | the camera travelling to each place as it is named, its label arriving with the camera |
+| icons joined by lines on a plain background | the chain drawn in the world it describes, the camera following the signal from one to the next |
+| a hold where nothing happens | change inside the shot: a reveal, light moving, a second layer on the word |
+| grain or a filter on everything | the effect a shot needs, chosen for that shot |
 
 ## The ambition bar (ask before every showing)
 - Could this moment sit in any other video? If so, find what only this story has (the place, the date, the person, what
@@ -57,19 +98,32 @@ Add a row whenever a new word arrives (skill `learn-from-feedback`); the wording
 - What does the eye do in the first second? One active vector at a time (`docs/picture-craft.md`).
 - Is every move eased, with a reason for its direction and length? Does the cut hide inside a move?
 - What does the sound do at the cut: designed, leading, or a pack whoosh on the beat?
+- Where would the client say "wow" in this round? If nowhere, the round is not finished.
 - If a pro editor watched this on a phone, what would they fix first? Fix that.
-- Is any default left that you would have to explain to the user? Then it is not finished.
+
+## Execution: tools that carry the direction
+- `editor/moves.py`: eases (`cinematic`, `in_out_quint`, `out_expo` …), `glide` through points without stopping, a
+  `Camera` with pitch and yaw over a map or a photo (perspective, haze, depth of field, `project` to stand pins, beams
+  and type in the place), `motion_blur` for any frame function, `push_through`, `whip`, `glow`, `light_sweep`. Use it
+  in any engine; extend it when a move needs more, and file the move as a `craft.*` card.
+- The world engine, the plates and the type layer for maps, footage and text (`docs/picture.md`); real 3D terrain is a
+  backlog item (`craft.moves-toolkit`), and anything bigger starts with skill `borrow`.
+- "The fastest route" is for machines and renders, never for the look: a move the direction needs gets its render time
+  (`docs/speed.md`).
 
 ## Stock tells: `python -m editor tells <video>` (also inside `qc`)
 It measures, on small frames, what a cut shows when nobody chose it: a plain **dissolve**, a hold where nothing moves
 (**static**), a **mechanical** move of a flat picture (constant speed, or no ease at an end; a cameraman's own pan is not
-judged), a **soft zoom**, **flicker**, a **frantic** burst of cuts. Each line names the move that replaces it. A tell is a flag for a decision, never a fault; a justified one
-stays. Detectors and thresholds: `editor/tells.py` (proved on planted clips by `selftest`).
+judged), a **soft zoom**, **flicker**, a **frantic** burst of cuts, a **flash** (a shot under half a second: an in-point
+that catches the source's own cut). Each line names the move that replaces it. A tell is a flag for a decision, never a
+fault; a justified one stays. Detectors and thresholds: `editor/tells.py` (proved on planted clips by `selftest`).
 
 ## Where craft lives and how it grows
-- `library/catalog.json`, ids `craft.*`: the moves, each with when, avoid and starting numbers; trial until the user's
+- `library/catalog.json`, ids `craft.*`: the moves, each with when, avoid and starting numbers; trial until the client's
   verdict on a first use (anti-template rule: `library/README.md`).
-- The user's references, inbox and drills: what they like, measured. `add-reference` and `practice` turn them into cards.
-- A move you invent for a shot is filed as a card afterwards, with the user's words as its evidence.
-- Effort: designing treatments is where reasoning pays. At medium, follow the library and say "this needs a new move"
-  rather than defaulting; at high or max, design it.
+- What the client sends (the scout, the inbox, a link) is them showing you what they like: you study it, rebuild it until
+  ours matches, push it one step further, and file it as a technique with code (skill `practice`; `docs/inbox.md`). A
+  whole look can be learned the same way (`looks/README.md` → a look from someone else's video).
+- A move you invent for a shot is filed as a card afterwards, with the client's words as its evidence.
+- Model and effort: designing a direction or a new move is where reasoning pays. At medium, follow the library and the
+  video's direction and say "this needs a new move" rather than defaulting; at high or max on the strongest model, design it.

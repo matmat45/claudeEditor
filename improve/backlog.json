@@ -941,13 +941,13 @@
  {
   "id": "craft.moves-toolkit",
   "kind": "engineer",
-  "status": "idea",
+  "status": "trying",
   "seen": {
    "project": "ma-indar",
    "when": "2026-12-04",
    "what": "the user: 'its taste lazy ... transitions ... stock basic ... Windows Movie Maker' (lesson 81)"
   },
-  "idea": "editor/moves.py: reusable eased, motion-blurred move primitives for the frame engine (push-through, whip, mask-reveal, map-dive hooks), so the engine's vocabulary is more than fade_in and fade_out",
+  "idea": "editor/moves.py: eases (bezier families), glide through points, a Camera with pitch, yaw, haze and depth of field over a map or photo plate, motion blur for any frame function, push-through, whip, glow, light sweep (built 2026-12-04, self-checked). Still to do: real 3D terrain (a heightmap under the camera, or Blender on a Colab GPU) and mask-reveal",
   "gain": "a pro move costs minutes to place instead of a new hand-built function per shot",
   "impact": 3,
   "freq": 2,
@@ -960,7 +960,7 @@
    "fade_in"
   ],
   "test": "a clean eased move built with it shows no tell (python -m editor tells); a round uses at least two of its moves",
-  "result": "",
+  "result": "2026-12-04: the camera and the transitions work on the atlas plate (stills checked by eye); waiting for a first use on a desk and the user's verdict",
   "created": "2026-12-04"
  },
  {
@@ -984,7 +984,7 @@
    "blind",
    "taste"
   ],
-  "test": "the user picks blind; their words and pick go to the dictionary and the craft cards",
+  "test": "the user picks blind; their words and pick go to the dictionary and the craft cards (2026-12-04: the user said yes, \"do the best to solve the problem\")",
   "result": "",
   "created": "2026-12-04"
  },
@@ -1035,6 +1035,30 @@
    "zoom"
   ],
   "test": "the tells of a round against the user's notes on it: which they felt, which the screen missed",
+  "result": "",
+  "created": "2026-12-04"
+ },
+ {
+  "id": "storage.archive-reference-studies",
+  "kind": "engineer",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "2026-12-04",
+   "what": "lesson 85: the Studio tidy-up would have deleted reference set 1's studies"
+  },
+  "idea": "copy ~/work/hydro (Hydrogen's moment lists, JSON) and ~/work/study (contact sheets) of each reference to Drive Studio/references/<id>/, record the ids in the reference card, then free the Studio copies",
+  "gain": "the user's taste evidence lives in Drive, not on one machine's disk; the Studio stays lean",
+  "impact": 2,
+  "freq": 1,
+  "cost": "S",
+  "try_when": [
+   "storage",
+   "reference",
+   "studio",
+   "clean"
+  ],
+  "test": "every ~/work path a reference card names is also a Drive id in that card; selftest's reference-studies check passes with the rules back to auto",
   "result": "",
   "created": "2026-12-04"
  }

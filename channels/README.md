@@ -1,8 +1,11 @@
 # Channels
 
-Each YouTube channel commands its own taste ("each channel might command different taste and style bible", the user,
-2026-12-01). A channel folder holds its **style bible**; projects point to it (`project.json → channel`). The user says
-when a new channel starts; until then projects use `_default/`.
+A channel has its own character ("each channel might command different taste and style bible", the user, 2026-12-01),
+but no fixed look: each video's style comes from its topic, on every channel (the user, 2026-12-04; `docs/direction.md`
+→ each video's direction). So a channel's **style bible** holds what stays
+true across its videos (audience, language, voice, tone, the lessons and dislikes its rounds taught) and each video
+opens with its own direction (`docs/direction.md`). Projects point to their channel (`project.json → channel`); until
+the user names one, `_default/`.
 
 ```
 channels/<slug>/
@@ -13,8 +16,8 @@ channels/<slug>/
 ## Style bible format (`bible.md`)
 1. **Identity**: topic territory, audience, language and dialect, promise of the channel, tone.
 2. **Voice and pacing**: TTS voice / RVC model, words per minute, pause values that differ from `docs/voice/pacing.md`.
-3. **Picture language**: source mix (archive / stock / code-made / AI), shot length range, cut rhythm against the voice,
-   camera moves, colour and grade, type (fonts, sizes, where text appears), maps and diagrams, transitions.
+3. **Picture**: never a fixed look (each video's direction decides it); what the channel's rounds taught that every
+   direction must respect (how footage is treated, text and type rules for its language, maps, what the client rejected).
 4. **Sound**: music families (thinking / feeling), density under the voice, SFX density and style ("sound candy"),
    atmospheres, mix numbers.
 5. **Structure**: hook length, chapter cards, recurring segments, end.
@@ -32,8 +35,8 @@ aesthetics experience". Knowledge sits in three layers:
    automatically. It is about doing things well, not about a look.
 2. **Shared style** (library entries and bible rules that can travel): looks, motion habits, type systems, transitions,
    sound families, pacing values. Each carries where it was proven (`library/catalog.json → evidence, used_in`).
-3. **Channel identity** (`channels/<c>/bible.md`): what makes this channel itself; it never leaks into another channel
-   unless the user wants it to.
+3. **Channel character** (`channels/<c>/bible.md`): its audience, language, voice and tone, and what its rounds taught;
+   it never leaks into another channel unless the user wants it to. A look lives with its video, and in `looks/` if kept.
 
 A bible starts with an **inherits** line: `inherits: <channel> (look, pacing) · <channel> (sound) · studio craft`, then
 lists only its own decisions and its overrides. Precedence inside a bible: its own rules → what it inherits → studio.

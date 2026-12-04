@@ -16,8 +16,8 @@ when the container goes away.
 2. **Update knowledge** (each change cites project + round + quote):
    - `docs/direction.md` → dictionary: every new word of the user's, what it means, the first moves (the class of the problem, not only a Don't).
    - `docs/user-profile.md`: decisions table, sensitivities, new preferences (newest wins, keep history).
-   - `channels/<c>/bible.md`: style decisions for this channel, and **one evidence-log line for every round**, even
-     when the round changed nothing channel-wide (`selftest` flags a bible older than the project's round notes).
+   - `projects/<p>/direction.md`: what the round decided about this video's look (a look is per video); the channel's
+     `bible.md`: what holds across its videos, and **one evidence-log line for every round** (`selftest` checks it).
    - `projects/<p>/picture/assets.json`: every new source in the round with source, licence and credit.
    - `docs/voice/pacing.md`: calibration table rows for every rated pause (designed → user → final); adjust principles only
      when the evidence repeats (mark "provisional" otherwise).

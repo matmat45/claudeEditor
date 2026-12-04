@@ -370,9 +370,9 @@ set up without the user; the user then switched the permission mode and approved
 The user (2026-12-04): "its storage gets larger, which costs money even when idle. that's why i pay for drive." So the
 Studio keeps only what its next job needs; `python -m editor storage` reports (Studio, this machine, `--drive <p>`) and
 `--clean` removes what is rebuildable and old (the rules and their reasons are the table in `editor/storage.py`):
-- **keep**: slow to make (the score libraries, the bridge's gcloud). **auto**: rebuildable, removed after its days
-  (Antigravity's history of our jobs 3 days, score renders 14, reference videos 21, a parked Blender 30). **ask**: a
-  project's research footage and anything unknown: freed by `python -m editor close <p>` once the picks are in Drive.
+- **keep**: slow to make (score libraries, gcloud), and the studies of the user's references until archived to Drive
+  (lesson 85). **auto**: rebuildable, removed after its days (Antigravity's job history 3, score renders 14, reference
+  videos 30, a parked Blender 30). **ask**: a project's research footage and anything unknown: freed by `close <p>`.
 - Cleaning is automatic (the user, 2026-12-04: "the brain should manage it", `studio.json → lightning_studio.auto_clean`):
   `ready` runs `storage.auto()` while the Studio is awake. "Show the storage" is the report; "clean the Studio" does it now.
 - Download per step, not per project; 480p proxies where the step allows. Upload results to the project's output folder,

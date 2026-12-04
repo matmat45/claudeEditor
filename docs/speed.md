@@ -6,6 +6,10 @@ figure out the fastest render and build route, ... watch out for how videos are 
 that causes painful slowdowns ... I don't want to wait an hour or so for few preview minuets, that's insane." Every
 project draws different things, so the rules are about how any picture is made, not about one engine (lessons 67, 69-72).
 
+**Speed never comes out of the look** (lesson 83). The fast route is engineering: the right machine, profiling, caches,
+only what changed. It is never a cheaper move, a skipped motion blur or a fade where the direction asks for a camera
+move: a move the video's direction needs gets its render time, and `--over-budget "why"` exists for exactly that.
+
 ## The budget
 - **A draft render: at most 2 min + 1.5 x its picture's duration** (three preview minutes: under 6.5 min).
   `python -m editor.engine` projects the time before it starts and refuses a render over budget unless it gets a

@@ -26,7 +26,7 @@ Studio's terminal. No bridge is needed: the Studio is the machine.
 
 ## The inbox scout
 A small web page on your Studio. Paste a link or drop a file, mark the moments and frames you like (on the same desk
-as the reviews), say what it is for (reference, practice, use, tutorial), press **Send to inbox**. Only what you marked
+as the reviews), say what it is for (reference, practice, whole look, use, tutorial), press **Send to inbox**. Only what you marked
 travels to Drive: the clips, the frames, and your words.
 - **Start it:** in any chat say `start the scout`. Within a few minutes your private link is in Drive → Studio → "Inbox
   scout link". The link is new each time, and the scout switches itself off 15 minutes after you stop, so the Studio can

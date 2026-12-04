@@ -355,6 +355,76 @@ def behind_note(repo=None, force=False):
             '(`git pull --ff-only`, or start a branch from origin/main): the rules, tools or skills may have changed since.')
 
 
+# ---------------------------------------------------------------- which model and effort run this chat (lesson 84)
+# The user (2026-12-04): "the machinery deep review and improvements is opus 5.5 max's job not sonnet". A chat they
+# opened with Sonnet selected ran a deep review and five follow-ups for six hours, and nothing said so. Claude Code gives
+# hooks `effort` always and `model` at SessionStart (a later switch shows in the transcript); Antigravity gives `modelName`.
+HEAVY = re.compile(r'deep review|review the (?:last|previous) chat|\baudit\b|review the (?:repo|brain|machinery)|'
+                   r'(?:fix|improve|change|rewrite|update)\s+(?:the\s+)?(?:brain|machinery|rules?|skills?|engine)', re.I)
+
+
+def model_of(d, sess):
+    """(model, effort) of this chat: the hook's own fields, else the transcript's latest switch or answer, else what the
+    chat started with (saved at SessionStart)"""
+    model, effort = d.get('model') or d.get('modelName'), d.get('effort')
+    if isinstance(effort, dict):                                       # Claude Code sends {"level": "max"}
+        effort = effort.get('level')
+    f = STATE / f'model_{re.sub(r"[^A-Za-z0-9_-]", "", str(sess))[:40] or "x"}.json'
+    if not model and d.get('transcript_path'):
+        try:
+            with open(d['transcript_path'], 'rb') as fh:
+                fh.seek(0, 2); fh.seek(max(0, fh.tell() - 3_000_000))
+                lines = fh.read().decode('utf-8', 'ignore').splitlines()
+            for ln in reversed(lines):
+                if '"model"' not in ln and '/model<' not in ln:
+                    continue
+                e = json.loads(ln)
+                m = (e.get('message') or {}).get('model') if e.get('type') == 'assistant' else None
+                if not m and e.get('type') == 'user':
+                    c = (e.get('message') or {}).get('content')
+                    c = c if isinstance(c, str) else json.dumps(c)
+                    sw = re.search(r'<command-name>/model</command-name>.*?<command-args>([^<]+)</command-args>', c, re.S)
+                    m = sw.group(1).strip() if sw else None
+                if m and not m.startswith('<'):
+                    model = m; break
+        except Exception:                                              # noqa: BLE001
+            pass
+    try:
+        old = json.loads(f.read_text())
+    except Exception:                                                  # noqa: BLE001
+        old = {}
+    model, effort = model or old.get('model'), effort or old.get('effort')
+    if model or effort:
+        try:
+            STATE.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps({'model': model, 'effort': effort}))
+        except OSError:
+            pass
+    return model, effort
+
+
+def model_line(model, effort):
+    """what the first reply says about the model, and the warning when the chat is not the one deep work needs"""
+    if not model and not effort:
+        return ''
+    m = (model or 'unknown').replace('claude-', '')
+    line = (f'This chat runs on {m}' + (f' at {effort} effort' if effort else '') + '. Say it in your first reply, in one line '
+            '(the user, 2026-12-04: a deep review ran on Sonnet for six hours and nobody knew).')
+    if 'opus' not in (model or '').lower() or (effort and effort not in ('max', 'xhigh', 'high')):
+        line += (' Not Opus at high or max: rounds, builds and the inbox are fine here; a deep review, "review the last chat" or '
+                 'a change to the brain\'s rules, skills, engines or checks is Opus-at-max work: tell the user before starting it.')
+    return line
+
+
+def heavy_note(prompt, model, effort):
+    if not HEAVY.search(prompt or ''):
+        return ''
+    if 'opus' in (model or '').lower() and (effort in (None, 'max', 'xhigh')):
+        return ''
+    return (f'! This asks for a deep review or a change to the brain, which the user keeps for Opus at max effort; this chat runs on '
+            f'{(model or "an unknown model").replace("claude-", "")}' + (f' at {effort}' if effort else '') + '. Say so in one line first, '
+            'and go on only if the user confirms (or switches the model: the model menu, or /model).')
+
+
 def rule_titles():
     """the bold lead of each 'How we work' rule in AGENTS.md: the rules are said once, there"""
     t = _read('AGENTS.md')
@@ -397,9 +467,16 @@ def project_lines():
     return out
 
 
-def session_text(agent='claude', source='startup'):
+EDITOR = ('You are the editor, the user is the client: a seasoned editor with strong craft in any genre. They bring '
+          'feelings, references and verdicts; you bring the ideas, the craft and the polish, and you aim past the brief. Read a '
+          'note for the feeling behind it and sweep the cut for its kind; never ship a stock default (a plain dissolve, a '
+          'constant-speed zoom, footage fading in a window over a flat map); watch your work back once before the desk; each '
+          'video finds its own look from its topic (docs/direction.md).')
+
+
+def session_text(agent='claude', source='startup', model_ln=''):
     out = ['THE STUDIO BRAIN IS ACTIVE: this repo\'s hooks load it; the user does not have to ask for it, and a plain '
-           'message like "continue" or a question needs no mention of it. (AGENTS.md is the entry point.)']
+           'message like "continue" or a question needs no mention of it. (AGENTS.md is the entry point.)', EDITOR]
     try:
         from editor import doctor
         where = doctor.machine()
@@ -407,6 +484,8 @@ def session_text(agent='claude', source='startup'):
         where = 'unknown'
     branch = _git('rev-parse', '--abbrev-ref', 'HEAD').strip()
     out.append(f'You are {agent_name(agent)} on a {where} machine, branch {branch}. Today: {time.strftime("%Y-%m-%d")}.')
+    if model_ln:
+        out.append(model_ln)
     if source in ('compact', 'resume', 'clear'):
         out.append(f"This chat was {dict(compact='compacted', resume='resumed', clear='cleared').get(source, source)}: what you "
                    'remember of the brain may have been lost; the rules below are current.')
@@ -425,17 +504,20 @@ def session_text(agent='claude', source='startup'):
             f'{i}. {t[:70]}' for i, t in enumerate(titles, 1)))
     out.append('Consult before acting: `python -m editor brain brief "<what you are about to do>"` gives the lessons, '
                'the channel\'s Don\'ts, the library and the skills that apply; each message you get is briefed below '
-               'automatically. Fastest route by default (docs/speed.md); times you report come from the ledger.')
+               'automatically. Fastest route by default for machines and renders, never a cheaper look (docs/speed.md); times you '
+               'report come from the ledger.')
     out.append('Learn before you stop: a decision, a reaction or a mistake goes to the brain in the same change (rounds, '
                'lessons, bible evidence, library status, ledger, backlog); `python -m editor checkpoint` before every '
                'merge. A turn that changed files and ends without a checkpoint is asked to run it.')
     out.append('Several projects and agents: one agent per project (`python -m editor claim`); a project another agent '
-               'holds is not yours to edit. Your effort level decides what you may rewrite: any level runs recipes, '
-               'builds and rounds and appends evidence; only high or max rewrites rules, skills, engines or checks, '
-               'otherwise leave a breadcrumb under docs/health.md → For the next deep review.')
+               'holds is not yours to edit. Your model and effort decide what you may rewrite: any level runs recipes, '
+               'builds and rounds and appends evidence; only Opus at high or max rewrites rules, skills, engines or checks '
+               '(a deep review: Opus at max), otherwise leave a breadcrumb under docs/health.md → For the next deep review.')
     return '\n'.join(out)
 
 
+FEEL = {'immersive', 'boring', 'goofy', 'powerpoint', 'smooth', 'frantic', 'dull', 'basic', 'lazy', 'cheap', 'premium',
+        'cinematic', 'polish', 'generic', 'stock', 'flat', 'fading', 'transitions', 'transition', 'pro'}
 MACHINE = ('this session\'s worker process', '<system-reminder', '[request interrupted', 'caveat:', '<command-name>', '<local-command',
            'the user sent a new message', '<task-notification')          # text the harness sends as a "prompt": nothing to brief
 TRIVIAL = re.compile(r'^\W*(ok(ay)?|yes|yep|no|nope|thanks?|thank you|cool|nice|great|good|sure|go|go on|do it|continue|'
@@ -477,7 +559,8 @@ def prompt_text(prompt, sess='x'):
     if ck:
         out.append('! ' + ck)
     p = (prompt or '').strip()
-    if len(tokens(p)) >= 3 and not TRIVIAL.match(p) and not p.lower().startswith(MACHINE):      # a short note is still a note
+    feel = FEEL & set(re.findall(r'[a-z]+', p.lower()))                 # "make it immersive" is two words and a whole note
+    if (len(tokens(p)) >= 3 or feel) and not TRIVIAL.match(p) and not p.lower().startswith(MACHINE):
         rows = find(p, quota={'lesson': 3, 'skill': 1, 'library': 2, 'bible': 2, 'profile': 1, 'improve': 1, 'doc': 2, 'direction': 2})
         ch = active_channel()                                  # another channel's rules are not this video's rules
         rows = [(sc, d) for sc, d in rows if not (d['kind'] == 'bible' and ch and d['id'] != ch)]
@@ -572,10 +655,11 @@ def hook(agent, event, raw):
     sess = d.get('session_id') or d.get('conversationId') or 'x'
     if agent == 'claude':
         if event == 'SessionStart':
-            _out_claude(event, session_text('claude', d.get('source', 'startup')))
+            _out_claude(event, session_text('claude', d.get('source', 'startup'), model_line(*model_of(d, sess))))
         elif event == 'UserPromptSubmit':
             mark_turn_start(sess)
-            _out_claude(event, prompt_text(d.get('prompt', ''), sess))
+            hn = heavy_note(d.get('prompt', ''), *model_of(d, sess))
+            _out_claude(event, '\n'.join(x for x in (hn, prompt_text(d.get('prompt', ''), sess)) if x))
         elif event == 'Stop':
             _heartbeat()
             if not d.get('stop_hook_active'):
@@ -585,7 +669,7 @@ def hook(agent, event, raw):
     else:                                              # antigravity: JSON in, JSON out, always an object
         res = {}
         if event == 'SessionStart':
-            res = {'injectSteps': [{'systemMessage': {'systemMessage': session_text('antigravity')}}]}
+            res = {'injectSteps': [{'systemMessage': {'systemMessage': session_text('antigravity', model_ln=model_line(d.get('modelName'), None))}}]}
         elif event == 'PreInvocation':
             last = d.get('lastUserInput') or ''
             seen = STATE / f'last_{re.sub(r"[^A-Za-z0-9_-]", "", str(sess))[:40]}.txt'
@@ -593,7 +677,7 @@ def hook(agent, event, raw):
             if last and (not seen.exists() or seen.read_text() != h):      # one briefing per user message, not per model call
                 STATE.mkdir(parents=True, exist_ok=True); seen.write_text(h)
                 mark_turn_start(sess)
-                t = prompt_text(last, sess)
+                t = '\n'.join(x for x in (heavy_note(last, d.get('modelName'), None), prompt_text(last, sess)) if x)
                 if t:
                     res = {'injectSteps': [{'systemMessage': {'systemMessage': t}}]}
         elif event == 'Stop':
@@ -689,6 +773,13 @@ def check(run=True):
         def hook_out(agent, ev, payload):
             return subprocess.run([sys.executable, '-m', 'editor', 'brain', 'hook', agent, ev], input=json.dumps(payload), capture_output=True,
                                   text=True, cwd=str(REPO), timeout=40, env=dict(os.environ, CLAUDE_BRAIN_STATE=state)).stdout
+        start = hook_out('claude', 'SessionStart', {'session_id': 'mg', 'source': 'startup', 'model': 'claude-sonnet', 'effort': {'level': 'max'}})
+        ask = hook_out('claude', 'UserPromptSubmit', {'session_id': 'mg', 'prompt': 'NOW run the deep review process', 'effort': {'level': 'max'}})
+        if 'You are the editor' not in start:
+            probs.append('brain hook claude SessionStart does not open with the editor\'s stance (lesson 83)')
+        if 'runs on sonnet' not in start or 'Opus-at-max work' not in start or 'deep review' not in ask.split('\n')[0]:
+            probs.append('brain hook claude: a chat on Sonnet is not named in its first reply, or a deep review asked of it is not '
+                         'flagged (lesson 84: the model guard)')
         probe = REPO / '.brain-probe'                          # the end-of-turn gate: a file changed in the turn is asked about, once
         try:
             hook_out('claude', 'UserPromptSubmit', {'session_id': 'probe', 'prompt': 'a probe of the gate'})

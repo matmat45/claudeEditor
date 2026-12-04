@@ -469,7 +469,8 @@ music work. 28 onwards: picture, desks and tooling.
     `.agents/hooks.json`) put the state and the rules in front of the agent at the start of a chat and after a compaction,
     add `brief` (the lessons, the channel's Don'ts, library entries and skills matched to the message) to every message,
     and ask for `checkpoint` once before a turn that changed files ends. `ready` leaves a stamp the hooks read.
-    `selftest` fails when a hook is missing, and both agents were tested end to end. The user never has to mention it.
+    `selftest` fails when a hook is missing. Tested end to end in Claude, and in Antigravity on the Studio for its start and
+    message hooks (its end-of-turn fix only on the hook itself: lesson 84's review). The user never has to mention it.
 74. **"Every version is kept" was promised and not done since round 8** (found 2026-12-04, deep review; GUIDE §9, the Drive
     READ ME). The skill step said "upload the render ... when there is one": rounds 9-17 were never uploaded,
     `project.json → desks.video.rounds` said 9 at round 17, and the chats that built them are gone. → `editor round` starts
@@ -532,3 +533,38 @@ music work. 28 onwards: picture, desks and tooling.
     on, so a persistent clone (Antigravity) worked with old rules. → one order everywhere (`claims.rank`: date, last git
     change, name); `docs/desks.md` says which desk "check the desk" means; `brain.behind_note` fetches and says how far
     behind; `selftest` proves both on throwaway repos (canaries `project-order`, `stale-checkout`).
+83. **The machinery made a careful technician of a creative model** (found 2026-12-04, Opus at max looking at round
+    17's frames after the user's "taste lazy" note; lesson 81 had found part of it). The three minutes rebuilt on the
+    round 16 notes carry 17 stock tells (9 plain dissolves, 4 constant-speed moves, 2 bursts, 2 flashes); the platforms
+    shot the user called boring became footage folding into a feathered blob over a top-down map, labels fading in, the
+    souk growing out of a blob and cut 0.4 s later. The same model makes something cool in a bare chat; here, at every
+    turn, it was told to be careful and fast and never to judge its own work:
+    - the start of every chat printed only process (sign-ins, claims, checkpoints, speed), nothing of the editor's stance;
+    - `docs/workflow.md` said after a build "fix only clear errors ... and let the user's notes direct anything finer"
+      (lesson 59, a ban on frame-by-frame fault-hunting, read as a ban on polish);
+    - the bible held a growing list of Don'ts and no do's: the dissolve, which breaks none of them, was the safe answer;
+    - the engines had one ease, no camera with depth, no motion blur, no light: every move scaled or faded a flat picture;
+    - lessons 67-72 pushed every round to the quickest build, and nothing said speed never comes out of the look;
+    - no step set a video's direction before cutting; the look was the channel's, and lesson 81's fix drafted a fixed
+      channel "picture language" that the user then rejected ("each video might command unique style").
+    → The editor's stance opens every chat (`editor/brain.py` → `EDITOR`; `AGENTS.md`); each video opens with its own
+    direction (`docs/direction.md` → 1, `docs/workflow.md` → 0); a watch-back pass before every desk and one proposal per
+    round; "instead of" pairs for the Don'ts; `editor/moves.py` (eases, a camera with pitch, haze and depth of field,
+    motion blur, push-through, whip, glow); the tell `flash`; speed only from machines and renders (rule 7).
+84. **A deep review and five follow-ups ran on Sonnet, and nothing said so** (found 2026-12-04, the user: "I didnt notice
+    that sonnet 5.5 was the model doing this ... the machinery deep review and improvements is opus 5.5 max's job not
+    sonnet"). The chat was opened with Sonnet selected: 1,244 replies from 13:55 to 20:16, pull requests #75-#80. Its
+    engineering held up on review (selftest, the scoreboard, the hooks, the claims, Antigravity's own hook docs); its
+    judgment calls slipped: lesson 85's storage rule, "taste works by design" as the answer to the user's taste question,
+    a fixed picture language for the channel, "should practice drills and looks stay?". The hooks receive the model
+    (Claude Code: `model` at the start, `effort` as `{"level": ...}` in every hook; Antigravity: `modelName`) and never
+    said it. → Every chat's first reply names its model and effort (the start-of-chat hook prints it, with a warning when
+    it is not Opus at high or max); a deep review or a change to the brain asked of another model is flagged before work
+    starts (`brain.heavy_note`); `AGENTS.md` → models and effort; `selftest` proves both (canary `model-guard`).
+85. **The Studio's tidy-up would have deleted the studies of the user's references** (found 2026-12-04, reviewing pull
+    request #75). `editor/storage.py` removed `~/work/hydro` after 7 days and `~/work/study` after 14, "the moments are
+    in references/", while the reference cards only point at those files: Hydrogen's 318 "must study" moments and the
+    contact sheets of reference set 1, the brain's main evidence of the user's taste, one `ready` away from going (from
+    2026-12-08). → Both are `keep` until archived to Drive (backlog `storage.archive-reference-studies`); `selftest`
+    refuses an automatic rule over any Studio path a reference or drill names; only the videos themselves, which come
+    back from their link, may go (canary `reference-studies`).

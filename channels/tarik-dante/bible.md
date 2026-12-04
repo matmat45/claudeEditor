@@ -3,46 +3,29 @@
 inherits: studio craft (`docs/`). First channel: nothing to inherit from another channel yet; everything below is
 provisional until a Tarik Dante video confirms it.
 
-1. **Identity**: Tarik Dante. Faceless investigative documentaries and explainers (NEO, Fern, Imperial; James Jani, Johnny Harris, Sam
-   Ellis for sound). First project: Ma-Indar, Moroccan Darija, Morocco's emergency alert system.
+1. **Identity**: Tarik Dante. Faceless videos in investigation and explainer territory, not strictly documentary (the
+   user, 2026-12-04); NEO, Fern, Imperial, James Jani, Johnny Harris, Sam Ellis. First project: Ma-Indar, Moroccan
+   Darija, Morocco's emergency alert system.
 2. **Voice and pacing**: Gemini TTS + RVC v2; `docs/voice/pacing.md` (brisk baseline, contrast at turns, scene turns
    2.5–4 s held for the score).
-3. **Picture language** (drafted 2026-12-04 from the user's own words, for their verdict; provisional): calm, premium,
-   effortless. The viewer travels through *space*: each scene is one coherent place filmed by a moving camera (depth,
-   light on the ground), never a flat slide; footage full frame, entering through its place; change inside the shot; type
-   belongs to the place; effects chosen per shot; sound moves with the picture. Topic-specific every time (`library/README.md`).
-   Test clip (desk-test r0, blind): a fade-in from black beat a hard cut with a slide; a long hold worked when something
-   kept moving in it, a slow abstract drift did not. REJECTED (Ma-Indar v1, r1, "amateurish, no premium taste at all"):
-   night desk with printed clippings, amber/red alert accents, point-of-view border maps, numbers as events, cuts on the
-   word (`docs/picture.md`). Lean: Johnny Harris, "but thats what the video will dictate" (2026-12-01); reference set 1
-   (`references/picture/2026-12-01_set-1.md`): look made for the subject, real material carries the film, one idea
-   followed through, fast/slow contrast, sound cut with picture. r2 stills "feel cheap": default Arabic type, flat
-   compositions, flat photos; kept: real headlines, the official alert, real epicentre photos. 3D place shots parked.
-   r3 stills (2026-12-01) "close, but not quite": real footage + surface + one focus point is the right road. Display
-   face: **Alexandria** (OFL, provisional, the user: "looks nice, for now at least"). Surfaces from real scanned
-   textures; grain, halation, leaks, weave, vignette built in code.
-   **Where the look stands after video rounds 2–5** (Ma-Indar, 2026-12-01/02; provisional until the user approves a
-   minute):
-   - real footage and photos carry the film, each plate finished in code;
-   - photos move, but not by default in 2.5D: the method suits the moment and the tool is the strongest (History, r8);
-     a person is never one warped image;
-   - institutional material is remastered in our type: the alert card keeps the official words, without device chrome
-     or badges;
-   - maps: REJECTED in r7 (desk round 5), the graded night maps: "too dark and not clear. and does not communicate the
-     idea". A map must make its sentence's point visible (Africa: Morocco first; the 12 platforms: where they are).
-     Chosen blind (r8 stills, 2026-12-03): the **atlas relief globe** (`editor/reliefmap.py`, style `atlas`);
-   - **one map language per video** (2026-12-03: "we dont want a Frankenstein map, it should respect same aesthetic as
-     the one showed in beginning"): every map in a video shares the first map's look (terrain, palette, lines, type,
-     markers); a map that has to show more (places, routes) adds to that look, never switches it;
-   - an element that only fades in and out reads as lazy (r7: "it just have this fading transitions"): give it an
-     entrance that belongs to it. Not a phone notification sliding in: "on an horizontal video [it] does not feel
-     right" (2026-12-03). The frame is 16:9, so device metaphors do not fit;
-   - when the narrator quotes someone, show who (r7: "a viewer would likely want to see [who] said the quote"): a real
-     picture with name and role, never the name alone over b-roll;
+3. **Picture: no fixed look; each video's comes from its topic** (the user, 2026-12-04: "I didn't find yet my style, I
+   am just starting, its not strictly documentary, and each video might command unique style and creative direction or
+   angle that the topic in question dictates for optimal experience"). Each video opens with its own direction
+   (`docs/direction.md`; `projects/<p>/direction.md`); a look the user keeps goes to `looks/`. What the Ma-Indar rounds
+   taught is the client's taste, carried into every direction as lessons, never as a style:
+   - real footage and photos carry the film, graphics explain what footage cannot (reference set 1); a still moves by
+     the method that suits it, never one warped image (r8: "double hands and double head");
+   - institutional material is remastered in our type, the official words kept, no device chrome or badges (r6-r7);
+   - **one map language per video** (2026-12-03: "we dont want a Frankenstein map"); a map makes its sentence's point
+     visible (r7: "too dark and not clear"), never zoomed past its sharpness (r16: "blurry");
+   - every element gets an entrance that belongs to it, never a lone fade (r7: "it just have this fading transitions");
+     no phone notification sliding into a 16:9 frame ("does not feel right", 2026-12-03);
+   - when the narrator quotes someone, show who: a real picture with name and role (r7);
    - big camera moves get time: one 8.6 s pull-back instead of a 2.9 s zoom;
-   - Arabic text is right-aligned in Alexandria, with a strong shadow and a soft scrim over bright footage, never a box;
-   - source credits are small, bottom-left;
-   - on-screen text only says what the picture cannot (a place and date, a name and role).
+   - Arabic text right-aligned, a strong shadow and a soft scrim over bright footage, never a box; credits small,
+     bottom-left; on-screen text says only what the picture cannot (a place and date, a name and role);
+   - Ma-Indar's display face: Alexandria (OFL; "looks nice, for now at least"); textures, grain and light from real
+     scans and code, never generated (r3).
 3b. **Viewing (2026-12-01)**: the viewer's attention map, small phone screens, low eye fatigue, no frantic cuts,
    effortless understanding. **Explain, don't compile** (r14: "uses clips when necessary and explains using animation"):
    one visual spine (a world, the phone), ideas drawn as said; footage for proof or weight only (lesson 66), full frame;
@@ -50,7 +33,7 @@ provisional until a Tarik Dante video confirms it.
 4. **Sound**: designed with the picture. Premium and modern; thinking music under information, feeling music only where
    earned; no constant bed, no drone, no frantic stops; sound candy at turns (`docs/sound/score-attempts-2026.md`;
    spotting: `docs/sound/scoring-in-code.md`).
-   - **Genre** (the user's pick, 2026-12-03, provisional): atmospheric and cinematic (`docs/sound/scoring-in-code.md`).
+   - **Genre**: picked per video at the fork (Ma-Indar, 2026-12-03: atmospheric and cinematic; `docs/sound/scoring-in-code.md`).
    - **Every sound but the narrator ducks under the voice.** Each plate's own sound is used (J/L). Rooms and beds are
      quiet and low-passed.
    - **Scores are composed in code to the picture** (round 4, the user: "you try composing yourself with code ...
@@ -72,6 +55,13 @@ provisional until a Tarik Dante video confirms it.
 Records, not instructions.
 
 **Evidence log**: 2026-12-01 channel named by the user; bible started from the studio defaults; Ma-Indar is its first video.
+   2026-12-01 desk-test r0 (blind): a fade-in from black beat a hard cut with a slide; a long hold worked when something kept
+   moving in it, a slow abstract drift did not. Ma-Indar v1 REJECTED ("amateurish, no premium taste at all"): night desk
+   with printed clippings, amber/red accents, point-of-view border maps, numbers as events, cuts on the word. Lean: Johnny
+   Harris, "but thats what the video will dictate". Reference set 1: a look made for the subject, real material carries
+   the film, one idea followed through, fast/slow contrast, sound cut with picture.
+   2026-12-04 a "positive picture language" drafted by the editor for the channel was withdrawn the same day: the user's
+   style is per video (lesson 83).
    2026-12-01 picture r2 stills: "feel cheap" (type, texture, flat images); 3D parked (lesson 40).
    2026-12-01 picture r3 stills: "close, but not quite": Alexandria, effects in code, no generated textures (lesson 41).
    2026-12-01 r4 test (15 s, desk round 2): too short to judge the flow → build the whole minute.

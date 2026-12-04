@@ -56,22 +56,20 @@ room, effects; and a draft score from the first full draft, because the user fee
 "add music score, just initial draft so I get the feel of pacing"). Work in stretches of about a minute, with a desk round each. Builds
 are 960×540 drafts until the user approves a direction; then 1080p. Speed (`docs/speed.md`): frames drawn in code go
 through `python -m editor.engine` (profiled, a time budget, the farm, only changed chunks), whatever the project draws.
-1. **Brief** (`AGENTS.md`, rule 8) for the stretch and for each section in it:
-   - the feeling;
-   - the one picture idea;
-   - text: only what the picture cannot say;
-   - the sound's role;
-   - the bible rules and the rejected directions that apply.
-
-   Then `python -m editor improve --for build` (the backlog items on the path), and the library by *function*
-   (`library/catalog.json`, technique cards from `practice/`), chosen into a small palette of moves for this video.
+0. **The video's direction**, before its first picture (`docs/direction.md` → each video's direction): the angle, the
+   world, the motion language, the moves palette, the pacing arc, the sound world and the signature moments, in
+   `projects/<p>/direction.md`; shown as two or three directions (stills or a short proof, blind when close), or one
+   when the client chose a look. The topic dictates the style; no channel has a fixed look.
+1. **Brief** (`AGENTS.md`, rule 8) for the stretch and each section: the feeling, the one picture idea, text only where
+   the picture cannot speak, the sound's role, the direction and the Don'ts that apply, three treatments for every move.
+   Then `python -m editor improve --for build`, and the library by *function* (`craft.*`, drill techniques).
 2. **Sources**: the research folder first, then archives and stock (`docs/environment.md` → assets; lesson 35). YouTube
    and tedious searches go to Antigravity (the user, 2026-12-01). Institutional material is remastered, never shown
    as is (lesson 43). Every asset goes in `picture/assets.json` with source, licence and credit.
 3. **Spec** `projects/<p>/picture/<name>.json`: plates (footage cut, speed, cover-fit, finish preset, the plate's own
-   sound with J/L offsets; photos with depth parallax), camera push/track, fades, tone keyframes, texts and the alert
-   card (type layer), room beds, effects, score. Format: `docs/picture.md` → plates spec. Every change carries a
-   `why` ("round K: …").
+   sound with J/L offsets; photos with depth), the moves (an engine with `editor/moves.py`: camera, eases, motion blur,
+   push-throughs; a fade only with its reason), texts and cards (type layer), beds, effects, score (`docs/picture.md`).
+   Every change carries a `why` ("round K: …").
 4. **Build**: `python -m editor.plates projects/<p>/picture/<name>.json --draft --gpu`.
    - Colab is asked for a T4 or L4 from the first second; this machine's CPU races it, and the first finished wins
      (`docs/environment.md` → Colab). Its progress lines every 30 s show a stall within a minute.
@@ -80,10 +78,9 @@ through `python -m editor.engine` (profiled, a time budget, the farm, only chang
      alone re-runs only the finish (`finish_only`, ~40 s a scene). Each build logs its time to
      `improve/ledger.jsonl` and leaves a build stamp the desk shows the user.
    - Then `python -m editor qc <video> --project <p> --spec <spec> --changed <ranges>` (about 10 s): length, black or
-     frozen stretches, silence, loudness, and ONE contact sheet of what changed. Look at it once, fix only clear errors
-     (a wrong word, a missing or black shot, a broken layout), and let the user's notes direct anything finer. No
-     frame-by-frame passes: they cost time and quota, and a model's eye can make a good result worse (the user,
-     2026-12-03; lesson 59). Frame-exact looks are for the user's drawn marks (`editor marks`) and practice drills.
+     frozen stretches, silence, loudness, the stock tells, ONE contact sheet of what changed. **Watch it back** once, as
+     the client will (`docs/direction.md` → the loop, step 6): the sheet, a strip of each transition, the first 20 s;
+     fix the three weakest moments and every tell you cannot justify. No frame-by-frame fault-hunting (lesson 59).
    - A Hydrogen QA pass (`editor/agy_research.py`) is a screen, not a judge: verify each claim on the frame
      (lesson 43). Never for listening: no model judges music or sound; the user's ears do (lesson 61).
 5. **Round** (skill `video-review-round`, video desk): notes, drawn marks, shot ratings. Then `learn-from-feedback`,

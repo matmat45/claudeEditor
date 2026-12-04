@@ -38,7 +38,7 @@ FF = ['ffmpeg', '-v', 'error', '-y']
 SITES = ('youtube.com', 'youtu.be', 'facebook.com', 'fb.watch', 'instagram.com', 'tiktok.com', 'vimeo.com', 'x.com',
          'twitter.com', 'dailymotion.com', 'reddit.com', 'streamable.com', 'archive.org', 'twitch.tv', 'soundcloud.com',
          'bandcamp.com', 'bilibili.com', 'linkedin.com')
-INTENTS = ['reference', 'practice', 'use', 'tutorial', 'sharing']
+INTENTS = ['reference', 'practice', 'look', 'use', 'tutorial', 'sharing']
 TAGS = ['Love it', 'How did they do this?', 'Practice this', 'Use this', 'Transition', 'Motion', 'Look', 'Type', 'Pacing',
         'Sound', 'Music', 'Story']
 VERDICTS = [['love', 'Love it'], ['like', 'Like'], ['skip', 'Not for us']]

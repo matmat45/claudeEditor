@@ -15,8 +15,11 @@ never organises. Agreed with the user on 2026-12-01 ("I am just trying to unders
   channel we are working on); **where it came from**, if it is meant to be used in a video (needed to check the licence).
 - No need to say whether it is a reference, an example or a library asset: the agent decides and says so. One word
   in the note helps and settles it: **reference** (taste: style, pacing, sound), **practice** (learn to do this),
-  **tutorial** (learn from what they explain), **use** (material for a video), plus a project or channel if it is
-  for one.
+  **whole look** (learn this video's entire look), **tutorial** (learn from what they explain), **use** (material for a
+  video), plus a project or channel if it is for one.
+- **What you show is what you want learned** (the user, 2026-12-04: "I am the client says, look, this looks awesome,
+  maybe it can be useful in a project"). You never have to say "practice": every moment you mark is studied, rebuilt
+  until ours matches, pushed one step further, and kept as a technique the editor reaches for when a video needs it.
 - **The inbox scout** (on the Studio; your private link is in Drive: `Studio/Inbox scout link`). It is the quick way
   for long videos, links (YouTube and Shorts work; Facebook reels, Instagram and TikTok are tried, and when a site refuses it
   asks for the file), pictures and sounds. Mark moments and
@@ -30,18 +33,20 @@ never organises. Agreed with the user on 2026-12-01 ("I am just trying to unders
    first: it has the intent, the project, each note with times, tags and words, the clips (1 s handles, with motion
    and sound curves) and the drawn frames. Do not re-watch the whole source. Act on the intent:
    - practice or tutorial → a drill;
-   - reference → `add-reference`;
-   - use → an asset with its licence;
-   - sharing → file it and learn what can be learned.
+   - whole look → a look study (`looks/README.md` → a look from someone else's video);
+   - reference or sharing → `add-reference`, and every moment the user marked is a drill candidate: name the technique in
+     each (a transition, an animation style, a pacing pattern, a sound move, a choreography) and queue the ones worth
+     learning, saying which in one line (the client showed what they love; that is the request);
+   - use → an asset with its licence.
 3. **Classify** each item, with the channel it serves (default: the active channel; ask only if it really matters):
    - **reference**: a whole video, sequence or track the user admires → measured, `references/<kind>/` + the Drive copy in
      `Studio/references/` (skill `add-reference`);
    - **example**: one specific move or technique to adapt (a transition, a title animation, a code snippet) → a library
      entry `kind: "example"`, status `trial`;
-   - **practice**: a technique the user wants us to be *able to do* ("learn this", "can you do this?", "replicate it",
-     "reverse engineer this"), or any example the active project needs now → a drill in `practice/` (skill `practice`):
-     studied by imitation until our version matches, then a technique card and a library entry. When unsure between
-     example and practice, file the example and offer the drill in one line;
+   - **practice**: a technique the user shows or wants us to be *able to do* ("learn this", "can you do this?", "replicate
+     it", "reverse engineer this", or a moment marked in the scout) → a drill in `practice/` (skill `practice`): studied
+     by imitation until our version matches, improved one step, then a technique card with code and a library entry.
+     When unsure between example and practice, it is a drill: the client showing it is the ask;
    - **asset**: raw material to use in videos (footage, texture, sound, font, LUT) → `Studio/library/<type>/` + a catalog
      entry with source and licence; without a usable licence it is filed as a reference only, and the user is told.
    - **a skill, plugin or tool** (a link to its code, or a note like "learn from this skill") → skill `borrow`:

@@ -17,6 +17,8 @@ Footage keeps its own edits: a broadcaster's dissolve inside a clip is reported,
 - soft zoom  a zoom-in whose sharpest edges lose a third or more by the end (a low-resolution source at the end scale)
 - flicker    a region of the picture alternating bright and dark frame by frame
 - frantic    five or more cuts within four seconds
+- flash      one shot under half a second between two joins (an in-point that catches the source's own cut: round 17's
+             reporter for 0.4 s before the souk at 1:09, the user's "bad unexpected frantic cut" of round 16)
 """
 import argparse, json, os, subprocess, sys
 import numpy as np
@@ -35,7 +37,10 @@ REPLACE = {
     'soft zoom': 'draw the zoom from a higher-resolution or vector source at its end scale; do not scale up a small raster',
     'flicker': 'hold each state steady and change it on a beat, not frame by frame',
     'frantic': 'let one shot breathe, or make the burst a montage with a reason and a long hold after it',
+    'flash': 'move the in-point or out-point clear of the source\'s own cut (a cut inside the clip), or make the flash a '
+             'deliberate beat with its sound',
 }
+FLASH_S = 0.5          # a shot shorter than this between two joins reads as a mistake, unless it is part of a montage
 
 
 # ---------------------------------------------------------------------------------------------------------- frames
@@ -277,6 +282,25 @@ def scan(video, t0=None, t1=None, flicker=True):
         run = [c for c in ct if ct[k] <= c <= ct[k] + 4.0]
         if len(run) >= 5 and not any(x['kind'] == 'frantic' and x['t0'] <= ct[k] <= x['t1'] for x in tl):
             add('frantic', run[0], run[-1], f'{len(run)} cuts in {run[-1] - run[0]:.1f} s')
+    joins = []                                                        # where a shot ends and the next starts; one cut seen on two
+    for a, b in sorted([(c, c) for c in ct] + [(x['t0'], x['t1']) for x in tl if x['kind'] == 'dissolve']):   # frames is one join
+        if joins and a - joins[-1][1] < 2.5 / FPS:
+            joins[-1] = (joins[-1][0], max(joins[-1][1], b))
+        else:
+            joins.append((a, b))
+    hist = np.stack([np.histogram(x, bins=32, range=(0, 256))[0] for x in f]).astype(np.float32)
+    hist /= np.maximum(hist.sum(1, keepdims=True), 1)
+    arriving = np.zeros(len(f), bool)                                 # the picture's content still changing (not a camera move:
+    arriving[1:-1] = 0.5 * np.abs(hist[2:] - hist[:-2]).sum(1) > 0.18  # a pan keeps its histogram, a new picture growing does not)
+    for c in cuts:
+        w = arriving[max(0, c - 6):c]
+        if len(w) >= 5 and w.sum() >= 4 and not any(x['kind'] in ('frantic', 'dissolve', 'flash') and x['t0'] - 0.1 <= T(c) <= x['t1'] + 0.3 for x in tl):
+            add('flash', T(max(0, c - 6)), T(c), 'cut away before the picture settled: it was still arriving (a shot opening out of '
+                'a window or a blend, cut 0.5 s in)')
+    for (a0, a1), (b0, b1) in zip(joins, joins[1:]):
+        gap = b0 - a1
+        if 2.5 / FPS <= gap < FLASH_S and not any(x['kind'] in ('frantic', 'flash') and x['t0'] - 0.1 <= a1 <= x['t1'] + 0.3 for x in tl):
+            add('flash', a1, b0, f'a {gap:.2f} s shot between two joins: the in-point or out-point probably catches the source\'s own cut')
     return sorted(tl, key=lambda x: x['t0'])
 
 
@@ -334,6 +358,7 @@ def selfcheck():
     clips['mechanical'] = [_view(big[0], 1.0 + 0.5 * u) for u in np.linspace(0, 1, n)]
     clips['soft zoom'] = [_view(low, 1.0 + 1.0 * smooth(u)) for u in np.linspace(0, 1, n)]
     clips['flicker'] = [np.clip(_view(big[3], 1.0).astype(np.int16) + (4 if k % 2 else -4), 0, 255).astype(np.uint8) for k in range(36)]
+    clips['flash'] = hold(big[0], 36) + hold(big[1], 5) + hold(big[2], 36)
     clips['clean'] = [_view(big[0], 1.0 + 0.22 * smooth(u)) for u in np.linspace(0, 1, n)]
     clean_sharp = [_view(big[0], 1.0 + 1.0 * smooth(u)) for u in np.linspace(0, 1, n)]
     problems = []
@@ -348,6 +373,8 @@ def selfcheck():
                 problems.append(f'tells: the planted "{name}" was not found (found: {", ".join(sorted(kinds)) or "nothing"})')
             elif name != 'dissolve' and 'dissolve' in kinds and name != 'frantic':
                 problems.append(f'tells: the "{name}" clip was also flagged as a dissolve')
+            if name in ('frantic', 'dissolve') and 'flash' in kinds:
+                problems.append(f'tells: the "{name}" clip was also flagged as a flash (a montage or a blend is not a stray shot)')
     return problems
 
 

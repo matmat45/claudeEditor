@@ -10,8 +10,12 @@
     python -m editor.looks list | show <slug> | keep <slug> | retire <slug>
     python -m editor.looks rename <slug> --name "New name"
     python -m editor.looks delete <slug>               # only when the user asks: the entry goes, its Drive folder to the trash
+    python -m editor.looks study "Name" --source <link or file> [--words "..."]
+                                  # a look learned from someone else's video (the user, 2026-12-04: "replicating and
+                                  # reverse engineering an entire look from a video I like to save as look"): look.md is
+                                  # filled from the study, proven on our material, kept on the user's word
 
-A look is a list of versions. Each version is one approved video, measured: the plates spec (finish, type, camera,
+A captured look is a list of versions. Each version is one approved video, measured: the plates spec (finish, type, camera,
 transitions, pacing, sound) and, when there is a render, the frames (a palette of 6 colours, brightness, contrast,
 saturation, stills and a contact sheet). With two versions or more, the card separates the look's **core** (what stayed
 the same in every video made from it) from what **varied with the topic**: the core is what "inspired by" keeps.
@@ -211,7 +215,38 @@ def drift(versions, new):
 
 
 # --- the card ----------------------------------------------------------------------------------------------------------
+STUDY_CARD = """# {name}
+- learned from: {source} · status: {status} (study → kept on the user's word after the proof) · started {created}
+- the user's words: "{words}"
+
+Fill in from the study (`practice/README.md` → study: numbers, not adjectives), in the terms of a video's direction
+(`docs/direction.md`), so "use the {name} look" can drive a whole first cut adapted to a new topic:
+- **world and materials**: 
+- **palette and light** (measured from frames): 
+- **type** (faces, sizes, how text enters and leaves): 
+- **camera and motion** (eases, speeds, how long moves last, motion blur): 
+- **moves by function** (each a drill or a `craft.*` card; `editor/moves.py` for what we build): 
+- **pacing** (shot lengths median / p10 / p90, cuts a minute, where it breathes): 
+- **choreography** (how information arrives, holds and leaves; what the eye follows): 
+- **sound** (the score's palette, the sound of the moves, the mix under the voice): 
+- **signature devices** (what makes it recognisable): 
+- **what it is not / where it would fight a topic**: 
+
+## The proof
+A 15-20 s piece on our own material in this look (practice desk), judged by the user: nailed / close / off.
+
+## Drills from it
+(the signature techniques, each a drill in `practice/queue.json`)
+
+## Rights
+Only the method is ours: none of the source's footage, art, music or type files enter a video (`practice/README.md` → rights).
+"""
+
+
 def card_md(look):
+    if look.get('kind') == 'studied':
+        return STUDY_CARD.format(name=look['name'], source=look['from'].get('source'), status=look['status'],
+                                 created=look.get('created'), words=look.get('words') or '—')
     p, s = look['picture'], look['sound']
     m = look.get('measured') or {}
     pal = ', '.join(c['hex'] for c in m.get('palette', [])) or 'not measured'
@@ -257,7 +292,7 @@ def load(slug):
         known = ', '.join(l['slug'] for l in all_looks()) or 'none yet'
         raise SystemExit(f'no look {slug!r} (looks: {known})')
     look = json.load(open(f, encoding='utf-8'))
-    if not look.get('versions'):                     # an entry from before versions: its state is version 1
+    if not look.get('versions') and look.get('kind') != 'studied':   # an entry from before versions: its state is version 1
         look['versions'] = [dict(v=1, date=look.get('created'), drive_folder='', **{k: look.get(k) for k in CURRENT})]
         look['version'] = 1
     return look
@@ -273,12 +308,14 @@ def _mirror(look):
 def _save(look, drive=True):
     d = os.path.join(LOOKS, look['slug']); os.makedirs(d, exist_ok=True)
     json.dump(look, open(os.path.join(d, 'look.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    open(os.path.join(d, 'look.md'), 'w', encoding='utf-8').write(card_md(look))
+    card = os.path.join(d, 'look.md')
+    if look.get('kind') != 'studied' or not os.path.exists(card):   # a studied look's card is written by hand, from the study
+        open(card, 'w', encoding='utf-8').write(card_md(look))
     if drive and (look.get('drive') or {}).get('id'):
         try:
             sys.path.insert(0, REPO)
             from pacer import drive as DR
-            DR.write_doc('About this look', look['drive']['id'], card_md(look))
+            DR.write_doc('About this look', look['drive']['id'], open(card, encoding='utf-8').read())
         except Exception as e:                       # noqa: BLE001 — the repo card is the source; Drive catches up next time
             print(f'(Drive card not updated: {str(e)[:80]}; it is refreshed at the next change)')
 
@@ -336,6 +373,22 @@ def capture(project, spec_rel, name, video=None, words=None, keep=False, drive=T
     _save(look, drive)
     print(f"look '{name}' saved as {look['status']}: {os.path.relpath(os.path.join(LOOKS, slug), REPO)}"
           + (f", stills in Drive {look['drive']['folder']}/v1" if look.get('drive') else ''))
+    return look
+
+
+def study(name, source, words=None):
+    """a look learned from someone else's video: the card to fill from the study, the proof, then `keep`"""
+    slug = slugify(name)
+    if os.path.exists(_path(slug)):
+        raise SystemExit(f'a look called {slug} exists')
+    look = dict(name=name, slug=slug, kind='studied', status='study', created=today(), updated=today(), words=words,
+                used_in=[], versions=[], drills=[], **{'from': dict(project='reference', source=source)})
+    _save(look, drive=False)
+    print(f"look '{name}' started as a study: {os.path.relpath(os.path.join(LOOKS, slug, 'look.md'), REPO)}\n"
+          '  1. get the source and study it like a drill (python -m editor practice study …): its frames, curves and sound;\n'
+          '  2. fill look.md in numbers, in the terms of a video direction; queue a drill for each signature technique;\n'
+          '  3. build a 15-20 s proof on our own material (practice desk) and ask the user: nailed / close / off;\n'
+          f'  4. on their yes: python -m editor.looks keep {slug}. Then "use the {name} look" drives a whole first cut.')
     return look
 
 
@@ -437,13 +490,16 @@ def delete(slug):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='python -m editor.looks')
-    ap.add_argument('action', choices=['capture', 'use', 'update', 'history', 'revert', 'list', 'show', 'keep', 'retire', 'rename', 'delete'])
+    ap.add_argument('action', choices=['capture', 'study', 'use', 'update', 'history', 'revert', 'list', 'show', 'keep', 'retire', 'rename', 'delete'])
     ap.add_argument('target', nargs='?'); ap.add_argument('project', nargs='?')
     ap.add_argument('--spec'); ap.add_argument('--name'); ap.add_argument('--video'); ap.add_argument('--words'); ap.add_argument('--why')
     ap.add_argument('--to', type=int); ap.add_argument('--keep', action='store_true'); ap.add_argument('--no-drive', action='store_true')
+    ap.add_argument('--source')
     a = ap.parse_args(argv)
     if a.action == 'capture':                        # capture <project> --spec … --name …
         return capture(a.target, a.spec, a.name or a.target, a.video, a.words, a.keep, not a.no_drive)
+    if a.action == 'study':                          # study "Name" --source <link or file>
+        return study(a.target, a.source, a.words)
     if a.action == 'use':
         return use(a.target, a.project)
     if a.action == 'update':
@@ -454,7 +510,8 @@ def main(argv=None):
         return revert(a.target, a.to)
     if a.action == 'list':
         ls = all_looks()
-        return print('\n'.join(f"■ {l['slug']}  [{l['status']}, v{l.get('version', 1)}]  {l['name']} — from {l['from']['project']}"
+        return print('\n'.join(f"■ {l['slug']}  [{l['status']}, " + (f"learned from {l['from'].get('source')}]" if l.get('kind') == 'studied'
+                                 else f"v{l.get('version', 1)}]  from {l['from']['project']}") + f"  {l['name']}"
                                + (f"  ({l['drive']['folder']})" if l.get('drive') else '') for l in ls)
                      if ls else 'no looks yet: one is saved when the user approves a video\'s look (looks/README.md)')
     if a.action == 'show':
