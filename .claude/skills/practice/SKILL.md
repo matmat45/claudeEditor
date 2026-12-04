@@ -6,7 +6,8 @@ description: Learn a technique by imitating it until our version matches, then f
 # Practice drill
 
 Method, rights and folder layout: `practice/README.md`. One drill at a time; drills never change a project's
-timeline on their own.
+timeline on their own. Many waiting in `practice/queue.json`: the order is what the active project's next step needs, then
+the user's own emphasis, then the cheapest (`python -m editor inbox` proposes it); more than three, ask the user once.
 
 1. **Open the drill**:
    `python -m editor practice new <slug> --kind <transition|effect|animation|type|camera|pacing|music|sound|other> --title "…" --source <link or file> --words "<the user's words, verbatim>"`

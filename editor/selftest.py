@@ -105,7 +105,10 @@ def cli_commands():
     src = open(os.path.join(REPO, 'editor', '__main__.py'), encoding='utf-8').read()
     m = re.search(r"choices=\[([^\]]*)\]", src)
     cmds = set(re.findall(r"'([a-z-]+)'", m.group(1))) if m else set()
-    return cmds | set(re.findall(r"if sub == '([a-z-]+)'", src))
+    cmds |= set(re.findall(r"if sub == '([a-z-]+)'", src))
+    for grp in re.findall(r"if sub in \(([^)]*)\)", src):                # `if sub in ('storage', 'close'):`
+        cmds |= set(re.findall(r"'([a-z-]+)'", grp))
+    return cmds
 
 
 def check_commands(problems):
@@ -128,6 +131,20 @@ def check_commands(problems):
             for c in re.findall(r'python3? -m pacer ([a-z][a-z-]+)', text):
                 if f"'{c}'" not in pacer_src and f'"{c}"' not in pacer_src:
                     problems.append(f'command: `python -m pacer {c}` named in {rel(doc)} is not a pacer command')
+
+
+def check_docstrings(problems, files):
+    """the usage lines at the top of a module name commands too: `python -m editor bridge` (a space) stood in editor/bridge.py
+    for weeks, and an agent copying it failed"""
+    cmds = cli_commands()
+    for f in files:
+        if not f.endswith('.py') or f.split('/')[0] not in ('editor', 'pacer', 'score'):
+            continue
+        m = re.match(r'\s*(?:#[^\n]*\n)*\s*(?:"""(.*?)"""|\'\'\'(.*?)\'\'\')', _read(f), re.S)
+        doc = (m.group(1) or m.group(2)) if m else ''
+        for c in re.findall(r'python3? -m editor ([a-z][a-z-]+)', doc):
+            if c not in cmds:
+                problems.append(f'command: `python -m editor {c}` in the docstring of {f} is not an editor command')
 
 
 def check_json(problems, files):
@@ -153,6 +170,11 @@ def check_json(problems, files):
                 problems.append(f"backlog: {b.get('id')} lacks {miss}")
             if b.get('status') not in ('idea', 'trying', 'adopted', 'dropped', 'ask-user'):
                 problems.append(f"backlog: {b.get('id')} has status {b.get('status')!r}")
+            # types: a string try_when is read letter by letter, a numeric cost scores as M, a freq of 5 outranks everything
+            # (the 2026-12-04 cold read found six items like that: `improve --for` never matched them)
+            if b.get('cost') not in ('S', 'M', 'L') or b.get('freq') not in (1, 2, 3) or b.get('impact') not in (1, 2, 3) \
+                    or not isinstance(b.get('try_when'), list):
+                problems.append(f"backlog: {b.get('id')} needs cost S|M|L, freq and impact 1-3, and try_when as a list (docs/improve.md)")
         for d in {i for i in ids if ids.count(i) > 1}:
             problems.append(f'backlog: id {d} is used twice')
 
@@ -196,13 +218,12 @@ def _date(s):
 
 
 def check_stale(problems, quick=True):
+    # AGENTS.md used to carry a dated "Current state" that every project checkpoint had to edit: with two projects (or two
+    # agents) that was one shared file everybody collided on, and it fell behind anyway. Where each project stands is
+    # `python -m editor status`, generated from project.json (2026-12-04, lesson 77): nothing here compares it any more.
     agents = open(os.path.join(REPO, 'AGENTS.md'), encoding='utf-8').read()
-    m = re.search(r'## Current state \((20\d\d-\d\d-\d\d)\)', agents)
-    cur = m.group(1) if m else ''
-    for pj in glob.glob(os.path.join(REPO, 'projects', '*', 'project.json')):
-        meta = json.load(open(pj, encoding='utf-8')); up = _date((meta.get('status') or {}).get('updated'))
-        if up and cur and up > cur:
-            problems.append(f"stale: AGENTS.md current state ({cur}) is older than {rel(os.path.dirname(pj))}'s checkpoint ({up})")
+    if re.search(r'## Current state \(20\d\d', agents):
+        problems.append('stale: AGENTS.md has a dated "Current state" again: where a project stands is `python -m editor status` (project.json), said once')
     if quick:
         return
     # a channel bible must move when its projects' round notes are saved (the learn-from-feedback step)
@@ -280,12 +301,59 @@ def check_render_loops(problems, files):
             problems.append(f'code: {f} renders frames in a loop of its own; make it an engine for editor/engine.py (lesson 72)')
 
 
+def check_brain(problems, quick=False):
+    """the brain loads itself: both agents' hooks exist, run, and answer in time (editor/brain.py). Without them an agent
+    consults the brain only if it remembers to, which is how lessons 57, 64, 70, 71 and 72 happened"""
+    try:
+        from editor import brain
+        problems.extend('brain: ' + p for p in brain.check(run=not quick))
+    except Exception as e:                                  # noqa: BLE001
+        problems.append(f'brain: editor/brain.py does not run ({e})')
+
+
+def check_lessons(problems):
+    """lesson numbers are unique and in order: two chats working at once may both write the next one (docs/health.md → parallel work)"""
+    nums = [int(n) for n in re.findall(r'^(\d+)\. \*\*', _read('docs/lessons.md'), re.M)]
+    for n in sorted({x for x in nums if nums.count(x) > 1}):
+        problems.append(f'lessons: number {n} is used twice in docs/lessons.md (renumber the newer one, and the places that cite it)')
+    if nums and nums != sorted(nums):
+        problems.append('lessons: docs/lessons.md is not in numeric order')
+
+
+def check_loop_data(problems):
+    """the learning loop's own data: findings have their fields; `ready` asks Colab for any project in picture work"""
+    f = os.path.join(REPO, 'improve', 'findings.jsonl')
+    if os.path.exists(f):
+        for i, l in enumerate(open(f, encoding='utf-8')):
+            if l.strip():
+                r = json.loads(l)
+                miss = [k for k in ('id', 'date', 'cls', 'where', 'what', 'fix', 'guard', 'status') if k not in r]
+                if miss:
+                    problems.append(f'findings: improve/findings.jsonl line {i + 1} lacks {miss}')
+    try:
+        from editor import ready
+        for pj in glob.glob(os.path.join(REPO, 'projects', '*', 'project.json')):
+            p = os.path.basename(os.path.dirname(pj)); stage = ((json.load(open(pj, encoding='utf-8')).get('status') or {}).get('stage') or '').lower()
+            need, _ = ready.needs(p)
+            if re.search(r'picture|score|sound|mix|desk round|video', stage) and not stage.startswith('done') and 'colab' not in need:
+                problems.append(f'ready: {p} is in picture work ("{stage[:40]}") but `ready` would not ask for Colab (editor/ready.py → needs)')
+    except Exception as e:                                  # noqa: BLE001
+        problems.append(f'ready: could not check what `ready` needs ({str(e)[:60]})')
+
+
 def check_library(problems):
     """catalog entries point at code that exists; every source that needs a key is one the doctor knows"""
     cat = os.path.join(REPO, 'library', 'catalog.json')
     for e in json.load(open(cat, encoding='utf-8')) if os.path.exists(cat) else []:
         if e.get('status') == 'retired':
             continue
+        cmds = cli_commands()                              # `python -m editor <cmd>` and `python -m editor.<module>` in `where`
+        for c in re.findall(r'python3? -m editor ([a-z][a-z-]+)', e.get('where') or ''):
+            if c not in cmds:
+                problems.append(f"library: {e['id']} points at `python -m editor {c}`, which is not an editor command (retire the entry, or fix it)")
+        for m in re.findall(r'python3? -m (?:editor|score|pacer)\.([a-z_]+)', e.get('where') or ''):
+            if not any(os.path.exists(os.path.join(REPO, d, m + '.py')) for d in ('editor', 'score', 'pacer')):
+                problems.append(f"library: {e['id']} points at `python -m ... .{m}`, which has no module")
         for tok in re.findall(r'(?:^|[\s,;(])((?:editor|colab|score|pacer|motion|bridge)/[\w./-]+\.(?:py|tsx|ts|json))', e.get('where') or ''):
             if not os.path.exists(os.path.join(REPO, tok)):
                 problems.append(f"library: {e['id']} points at {tok}, which does not exist")
@@ -423,7 +491,8 @@ def check_orphans(problems, files):
     for f in files:
         if '/' not in f and not f.startswith('.') and f not in ('AGENTS.md', 'README.md') and f not in agents:
             problems.append(f'shape: the file {f} is not named in AGENTS.md')
-        if f.startswith('docs/') and f.endswith('.md') and f not in agents and os.path.dirname(f) + '/' not in agents:
+        if f.startswith('docs/') and f.endswith('.md') and f not in agents and (
+                os.path.dirname(f) == 'docs' or os.path.dirname(f) + '/' not in agents):
             problems.append(f'shape: {f} is not on the AGENTS.md map (an agent would never find it)')
     corpus = {f: _read(f) for f in files if f.endswith(EXT) and os.path.isfile(os.path.join(REPO, f))
               and os.path.getsize(os.path.join(REPO, f)) < 3_000_000}
@@ -517,6 +586,11 @@ def check_guide(problems):
                                 'GUIDE.md answers it (add "GUIDE §N", and the answer to that section)')
             for n in sorted(nums - sections):
                 problems.append(f'guide: "{m.group(1)}" points to GUIDE §{n}, which does not exist')
+    if os.path.exists(prof):                                 # "(asked: GUIDE §8, "Speed")": the heading must be in that section
+        for n, head in re.findall(r'\(asked: GUIDE §(\d+), "([^"]+)"\)', open(prof, encoding='utf-8').read()):
+            sec = re.search(rf'^## {n}\.(.*?)(?=^## \d+\.|\Z)', guide, re.M | re.S)
+            if not sec or _norm(head) not in _norm(sec.group(1)):
+                problems.append(f'guide: the profile says GUIDE §{n} answers "{head}", and that section does not say it')
     # the other way round: every phrase the guide hands the user is one an agent's docs say what to do with (lesson 50)
     agent = ''
     for d in DOCS:
@@ -553,9 +627,9 @@ def shape(files=None):
 
 def run(quick=False, fix=False):
     problems = []; files = tracked()
-    check_paths(problems); check_commands(problems); check_json(problems, files); check_skills(problems, fix)
+    check_paths(problems); check_commands(problems); check_docstrings(problems, files); check_json(problems, files); check_skills(problems, fix)
     check_stale(problems, quick); check_privacy(problems, files); check_code(problems, files); check_one_asker(problems, files)
-    check_render_loops(problems, files); check_library(problems)
+    check_render_loops(problems, files); check_brain(problems, quick); check_lessons(problems); check_loop_data(problems); check_library(problems)
     check_borrowed(problems); check_coupled(problems)
     check_budget(problems, files); check_orphans(problems, files); check_duplicates(problems, files); check_guide(problems)
     return problems

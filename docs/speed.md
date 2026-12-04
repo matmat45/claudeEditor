@@ -85,7 +85,9 @@ project draws different things, so the rules are about how any picture is made, 
   (`score/`).
 
 ## The loop that keeps it fast
-- **Every job logs its time** (`improve/ledger.jsonl`).
+- **Every job logs its time** (`improve/ledger.jsonl`); `python -m editor improve scoreboard` shows per job whether it is
+  getting faster (builds: 4.7 → 1.7 times real time over 75 builds, 2026-12-04) and flags a run 1.5x slower than its
+  kind's median; `status` shows the headline and `checkpoint` the regressions.
 - **Speed ideas live in `python -m editor improve`.** Ideas with impact 3 are due, and the checkpoint lists them at every
   merge. A due idea is built before the next round on its path, never left filed (lesson 70).
 - **A slow step found by the user, the ledger or a profile** becomes a lesson, a fix and a check (`docs/health.md` → the

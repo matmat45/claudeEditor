@@ -6,7 +6,7 @@ finish a job ... to shut it down, because it consumes compute units when idle ..
 lesser available one."
 
 Rules built in:
-- Every machine is stopped when its job ends, also when the job fails (`with gpu(...)`); `sweep` stops strays.
+- Every machine is stopped when its job ends, also when the job fails (`with gpu(...)`); `sweep` stops what this chat left running (never another chat's).
   Build machines (policies draft and render) stay warm for WARM_S (5 min) after a job so the next build in a fix-and-
   rebuild loop reuses them (the user agreed 2026-12-02: "yes"; a T4 warm window costs about 0.1 units). Two guards stop
   them: a detached reaper here (`reap`), and a watchdog on the machine itself that releases it (runtime.unassign) when
@@ -173,9 +173,28 @@ def stop(name):
     return False
 
 
-def sweep():
+def mine(name):
+    """a machine this checkout asked for (its asker's tag has a note here): two chats on one Colab account must never
+    stop each other's machines (the user works on several projects at once, 2026-12-04)"""
+    try:
+        tags = {f.name.split('.')[0] for f in ACQ_DIR.iterdir()}
+    except OSError:
+        tags = set()
+    try:
+        with _warm() as w:
+            tags |= set(w)
+    except Exception:
+        pass
+    return any(name == t or name.startswith(t + '-') for t in tags)
+
+
+def sweep(everything=False):
+    """stop the machines this chat started and left running; another chat's (or the user's) are left alone"""
     for n in sessions():
-        print('stopping', n); stop(n)
+        if everything or mine(n):
+            print('stopping', n); stop(n)
+        else:
+            print('leaving', n, '(not started here: another chat or the user may be using it; `sweep --all` stops it too)')
     with _warm() as w:
         w.clear()
 
@@ -597,6 +616,7 @@ def main():
                                     'acquire', 'strays'])
     ap.add_argument('--gpu', default='L4'); ap.add_argument('--name'); ap.add_argument('--released', type=float)
     ap.add_argument('--tag'); ap.add_argument('--kinds', default='T4,L4'); ap.add_argument('--minutes', type=float, default=20)
+    ap.add_argument('--all', action='store_true', help='sweep: also machines this chat did not start')
     a = ap.parse_args()
     if a.cmd == 'usage':
         colab('usage')
@@ -607,7 +627,7 @@ def main():
     elif a.cmd == 'sessions':
         print(sessions())
     elif a.cmd == 'sweep':
-        sweep()
+        sweep(a.all)
     elif a.cmd == 'reap':
         reap(a.name, a.released)
     elif a.cmd == 'warm':

@@ -22,14 +22,13 @@ the checkpoints.
   (`{"name": "voice-v9", "commit": "<sha>", "what": "..."}`). Restore with `git checkout <sha> -- projects/<p>` or
   re-render from that version's decision file. (Git tags would be the usual tool, but the Claude cloud proxy refuses tag
   pushes and the API's tag endpoints: lesson 34.)
-- **Debugging** starts from the logs each step writes (render logs, desk exports, `editor marks` output) and a diff with
-  the last good version; the fix goes in the code, the mistake in `docs/lessons.md`.
+- **Debugging** starts from the logs each step writes and a diff with the last good version; the fix goes in the code,
+  the mistake in `docs/lessons.md`.
 
 ## 0. Channel and project
 - The project belongs to a channel (`project.json → channel`; `null` until the user names one, which means
   `channels/_default/`). Read the channel bible before any creative decision.
-- `projects/<p>/project.json`: title, channel, sources (Drive ids), Drive input/output folders, desks, status.
-  Template: `projects/ma-indar/project.json`.
+- `projects/<p>/project.json`: title, channel, sources, Drive folders, desks, status (template: ma-indar's).
 
 ## 1. Voice (`pacer`; knowledge in `docs/voice/`)
 1. **Intake** (skill `voiceover-intake`): the take (WAV after RVC), the directed TTS script (.md), the Gemini
@@ -76,8 +75,9 @@ through `python -m editor.engine` (profiled, a time budget, the farm, only chang
 4. **Build**: `python -m editor.plates projects/<p>/picture/<name>.json --draft --gpu`.
    - Colab is asked for a T4 or L4 from the first second; this machine's CPU races it, and the first finished wins
      (`docs/environment.md` → Colab). Its progress lines every 30 s show a stall within a minute.
-   - About 2 min with the type layer cached (kept by its content, shared by every spec of the project: 116 s vs 312 s,
-     round 9), 5 min when the text changes. Each build logs its time to
+   - About 2 min a minute of picture. The type layer draws each text once and only the frames where something moves
+     (`editor/typelayer.py`: ~26 s a minute instead of ~4 min, 2026-12-04), kept by its content. A change to the look
+     alone re-runs only the finish (`finish_only`, ~40 s a scene). Each build logs its time to
      `improve/ledger.jsonl` and leaves a build stamp the desk shows the user.
    - Then `python -m editor qc <video> --project <p> --spec <spec> --changed <ranges>` (about 10 s): length, black or
      frozen stretches, silence, loudness, and ONE contact sheet of what changed. Look at it once, fix only clear errors
@@ -108,6 +108,8 @@ through `python -m editor.engine` (profiled, a time budget, the farm, only chang
 - **Final:** −14 LUFS integrated, −1 dBTP (YouTube). Under narration the score sits about 18–25 dB below the voice.
   Check the 1.5–4 kHz pocket (`docs/picture-craft.md` → sound under the voice).
 
-## 5. Delivery and learning
-Final render and project archive to the Drive output folder (ids in `project.json`). Run `learn-from-feedback` over the
-whole project: what became a rule, which reusables were promoted or retired, what the channel bible gained.
+## 5. Delivery, learning and close-out
+Final render and project archive to the Drive output folder (ids in `project.json`). On "finish the project": `python -m editor close <p>`:
+the retro drafted from the ledger, `learn-from-feedback` over the whole project (what became a rule, which reusables
+were promoted or retired, what the bible gained), the claim released, what the Studio and Drive hold listed (Drive is
+trashed only on the user's yes), the status set to done. A deep review follows (`status` says so).

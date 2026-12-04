@@ -238,6 +238,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <span class="chip round-n" id="roundN">Round</span>
       <span class="chip" id="roundT">Loading…</span>
       <span class="store" id="store">Connecting to notes…</span>
+      <button id="togo" title="Take your notes to another assistant" onclick="notesToGo()" style="margin-left:8px;padding:4px 10px;border-radius:8px;border:1px solid #444;background:transparent;color:inherit;font:inherit;cursor:pointer">Notes to go</button>
     </div>
   </header>
 
@@ -810,6 +811,27 @@ document.querySelector('.tabs').addEventListener('click',ev=>{ const b=ev.target
 
 /* ---------- storage ---------- */
 function storeMsg(m,err){ const s=$('store'); s.textContent=m; s.classList.toggle('err',!!err); }
+
+/* Notes to go (2026-12-04): notes live in this page's own database, which only Claude can read. When the user
+   switches to another assistant (Antigravity) before saying "check the desk", this puts every note, mark, rating and
+   pick into one block of text to paste or save; the assistant loads it with `python -m editor desk import`. */
+function notesToGo(){
+  const rid=S.cfg&&S.cfg.round?S.cfg.round.id:'';
+  const out={format:'studio-desk-notes-1',kind:'video',round:rid,title:(S.cfg&&S.cfg.desk_title)||'',exported:new Date().toISOString(),
+    notes:(S.notes||[]).map(n=>{ const d={...n}; delete d.id; return {id:n.id,data:d,version:0}; }),
+    verdicts:Object.entries(S.verdicts||{}).map(([id,data])=>({id,data})),votes:Object.entries(S.votes||{}).map(([id,data])=>({id,data}))};
+  const txt=JSON.stringify(out,null,1);
+  const box=document.createElement('div'); box.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99;display:flex;align-items:center;justify-content:center;padding:16px';
+  const card=document.createElement('div'); card.style.cssText='background:#16181d;color:#eee;border-radius:12px;padding:16px;max-width:620px;width:100%;display:flex;flex-direction:column;gap:10px;font:14px system-ui';
+  const msg=document.createElement('div'); msg.textContent='Your '+out.notes.length+' note(s), '+out.verdicts.length+' rating(s) and '+out.votes.length+' pick(s) as text. Copy it and paste it to the other assistant, or save it as a file and put it in your Drive inbox.';
+  const ta=document.createElement('textarea'); ta.value=txt; ta.readOnly=true; ta.style.cssText='height:200px;width:100%;background:#0d0e11;color:#cde;border:1px solid #333;border-radius:8px;font:12px monospace;padding:8px';
+  const row=document.createElement('div'); row.style.cssText='display:flex;gap:8px;justify-content:flex-end';
+  const mk=(t,f)=>{ const b=document.createElement('button'); b.textContent=t; b.style.cssText='padding:8px 14px;border-radius:8px;border:0;background:#2b6cb0;color:#fff;font:600 14px system-ui;cursor:pointer'; b.onclick=f; return b; };
+  const copy=mk('Copy',async()=>{ try{ await navigator.clipboard.writeText(txt); msg.textContent='Copied. Paste it to the assistant.'; }catch(e){ ta.focus(); ta.select(); try{ document.execCommand('copy'); msg.textContent='Copied. Paste it to the assistant.'; }catch(_){ msg.textContent='Select the text and copy it by hand.'; } } });
+  const save=mk('Save as file',()=>{ try{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'})); a.download='desk_notes_'+(rid||'round')+'.json'; document.body.appendChild(a); a.click(); a.remove(); }catch(e){ msg.textContent='Saving is off in this view: use Copy.'; } });
+  const close=mk('Close',()=>box.remove()); close.style.background='#444';
+  row.append(copy,save,close); card.append(msg,ta,row); box.append(card); document.body.append(box);
+}
 async function connect(){
   const timer=setTimeout(()=>storeMsg('Still connecting to notes…',true),10000);
   let db=null; try { db=window.claude&&window.claude.use?await window.claude.use('db'):null; } catch(e){ db=null; }

@@ -25,3 +25,5 @@ jobs:
           fetch-depth: 0            # the staleness check reads when files last changed
       - name: selftest
         run: python3 -m editor selftest
+      - name: the guards still fire        # each guarded fault is planted in a scratch copy; selftest must object (editor/review.py)
+        run: python3 -m editor review canaries

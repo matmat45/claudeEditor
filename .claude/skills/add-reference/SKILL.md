@@ -8,7 +8,8 @@ description: File something the user admires as a reference - when the user shar
 Format and what to measure: `references/README.md`. Learning rules: `docs/learning-loop.md`.
 
 1. **Capture first, verbatim**: the link, the user's words about what they like, the moments they point at, the channel
-   it should inform (ask if unclear: one of ours, or all).
+   it should inform (ask if unclear: one of ours, or all). Several at once: `python -m editor inbox` classifies and orders
+   them; file and measure all of them in one pass, and learn rules from the set (one reference is a data point).
 2. **Get what can be measured** (`references/README.md` → getting the material): files in `Studio/inbox/` on Drive,
    a timed transcript, a 480p copy or frames, page screenshots (`python -m editor shot <url> --out <png>`), code read
    directly. YouTube goes through Antigravity (`agy` on the Studio, or directly when you are Antigravity). A platform

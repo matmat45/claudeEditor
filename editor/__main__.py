@@ -10,10 +10,17 @@
   cache [<p>] [--clean]                local working files per project; --clean <p> frees its regenerable cache
   kit <p> [--keep]                     fonts, map data, textures, assets and voice for the picture stage (fresh machine);
                                        --keep puts the files we made (assets.json made_by) into the project's Drive
-  improve [ledger|all] [--for word]    the improvement loop (docs/improve.md): better methods to try, time per job
+  improve [ledger|scoreboard|all] [--for word]    the improvement loop (docs/improve.md): better methods, time per job, the trend
   desk serve|notes|reply <p> ...       the Review Desks without Claude's artifacts (editor/desk_local.py)
   practice new|study|compare|list ...  practice drills: learn a technique by imitating it (practice/README.md)
   ready [<p>] [--code drive=..|colab=..]   first command of a working chat: sign-in links, the project's files
+  brain brief <words>|hook ...|check   the brain consulted for a task; what both agents' hooks run (editor/brain.py)
+  claim [<p>] [--release|--take-over]  who holds which project: one agent per project (editor/claims.py)
+  inbox                                what waits in the Drive inbox, what each is, in what order to learn (editor/inbox.py)
+  review [list|add|recur|verify|canaries|report]  the deep review's memory: findings and the proof that guards fire (editor/review.py)
+  storage [--clean|--free <id>|--drive <p>]  what the Studio, this machine and Drive hold; what may go (editor/storage.py)
+  close <p> [--trash-drive]            a finished project: retro, learning, claim, storage; Drive only on the user's yes
+  keep <p> <video> --round N           the round's full-quality render into Drive versions/ (editor round does it by itself)
   qc <video> [--project p] [--spec s] [--changed a-b,..]   the check before a desk round: automatic, one contact sheet
   borrow fetch|screen|adopt|list|check|retire|validate ...   ready-made skills and tools, pinned and read before use (skill borrow)
   selftest [--quick] [--shape]         repo health: stale docs, broken paths, skills, privacy, shape (docs/health.md)
@@ -42,6 +49,21 @@ def main():
     if sub == 'ready':                                  # the first command of a working chat (editor/ready.py)
         from . import ready
         return sys.exit(ready.main(sys.argv[2:]))
+    if sub == 'brain':                                  # the brain loads itself: brief, hooks (editor/brain.py)
+        from . import brain
+        return sys.exit(brain.main(sys.argv[2:]))
+    if sub in ('storage', 'close', 'keep'):             # what the Studio and Drive hold; a finished project; a kept render (editor/storage.py)
+        from . import storage
+        return sys.exit({'close': storage.close, 'keep': storage.keep}.get(sub, storage.main)(sys.argv[2:]))
+    if sub == 'review':                                 # the deep review's memory: findings, canaries (editor/review.py)
+        from . import review
+        return sys.exit(review.main(sys.argv[2:]))
+    if sub == 'inbox':                                  # what waits in the Drive inbox, in what order to learn (editor/inbox.py)
+        from . import inbox
+        return sys.exit(inbox.main(sys.argv[2:]))
+    if sub == 'claim':                                  # who works on which project (editor/claims.py)
+        from . import claims
+        return sys.exit(claims.main(sys.argv[2:]))
     if sub == 'borrow':                                 # borrow before building (editor/borrow.py, skill borrow)
         from . import borrow
         return sys.exit(borrow.main(sys.argv[2:]))
@@ -70,6 +92,8 @@ def main():
         from . import improve
         if a.project == 'ledger':
             return improve.ledger(a.for_)
+        if a.project == 'scoreboard':
+            return improve.scoreboard() and None
         return improve.show(a.for_, every=a.project == 'all')
     if a.cmd == 'cache':
         from .doctor import cache

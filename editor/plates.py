@@ -6,7 +6,7 @@ a final finish pass over everything, and the sound (voice + each plate's real so
 --draft   960x540 (the default for iteration; the user: "you should not render 1080p for preview"); 1080p only once the
           direction is liked. Pixel amounts (grain, weave, parallax) scale with the width, so the look carries over.
 --gpu     plates, type and final finish on a Colab GPU in one pass (colab/render_job.py via editor/colab_gpu.py);
-          the machine is requested once the type layer is ready, then kept warm 5 min for the next build and stopped
+          the machine is asked for from the build's first second (lesson 57), then kept warm 5 min for the next build and stopped
           (editor/colab_gpu.py: reaper here + watchdog on the machine). Sound is mixed here meanwhile. No Colab: CPU.
 
 The full spec format (camera push/track, speed, fades, tone keyframes, alerts, sfx, score, ducking): docs/picture.md.

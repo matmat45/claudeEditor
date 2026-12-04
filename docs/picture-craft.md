@@ -49,14 +49,14 @@ Sources: Hydrogen research r3 (`projects/ma-indar/research/r3/attention_mobile.m
   `projects/ma-indar/research/r3/arabic_type.md`.
 
 ## Surface (why frames feel alive, set 1 + r3)
-- **Source of each layer** (the user, r3): what code can do is done in code — grain, halation, bloom, light leaks,
-  gate weave, vignette, chromatic aberration, scanlines — procedural, seeded per frame, every parameter controllable
-  and animatable. Surfaces (paper, fibre, print) come from **real scans** with a commercial licence. Image generation
-  is for other creative work (illustration, missing scenes), not for textures or light effects.
+- **Source of each layer** (the user, r3): what code can do is done in code (grain, halation, bloom, light leaks, gate
+  weave, vignette, scanlines), procedural and seeded per frame. Surfaces (paper, fibre, print) come from **real scans**
+  with a commercial licence. Image generation is for illustration and missing scenes, never textures or light effects.
 - No stock-documentary clichés: wooden desk, print-on-desk, polaroids, cork board and red string, generic dust packs.
-- Every frame has a material: paper/print texture on Multiply/Soft Light 15–30%, film grain (20–40% on Overlay),
-  subtle vignette, optional halation on highlights (15–35%), gate weave on archive. Textures move (stepped, 8–12 fps)
-  so they never read as frozen wallpaper.
+- **Material is chosen for a shot, never put on every frame** (lesson 68; replaces "every frame has a material", r3-r5:
+  grain and glow everywhere "makes the video look low res ... my eyes feel a fatigue"). The default finish is `clean`
+  (local contrast, a light sharpen, no grain). A shot that calls for a surface gets it, with the reason in the brief:
+  paper texture (Multiply/Soft Light 15–30%), grain (20–40% Overlay) and gate weave on archive, halation (15–35%).
 - Depth: stills separated into planes (depth map + segmentation + inpainted background) with a slow camera and shallow
   depth of field; cut-outs carry soft contact shadows (opacity 35–60%, softness 30–60 px).
 - Light: a slow light sweep or lamp falloff across documents and prints; never evenly lit flat cards.

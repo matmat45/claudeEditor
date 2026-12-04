@@ -4,6 +4,7 @@
                                                  skills and tools), then open items, best value first (impact x freq / cost)
     python -m editor improve ledger [--for build] time per job, oldest to newest, with the slowest steps
     python -m editor improve all                 every item, closed ones too (adopted / dropped, with results)
+    python -m editor improve scoreboard          are we getting faster? per job: runs, median, best, trend, regressions
 
 In code: `from editor.improve import log; log('picture.build', 'ma-indar', 'minute_r7 draft', 189.5, {...})`.
 """
@@ -81,6 +82,60 @@ def log(job, project, what, seconds, detail=None):
             f.write(json.dumps(row, ensure_ascii=False) + '\n')
     except Exception as e:                          # noqa: BLE001
         print('improve.log skipped:', e)
+
+
+def _ratio(r):
+    """seconds of work per second of picture, when the row says how long the picture was"""
+    import re
+    d = r.get('detail') or {}
+    if d.get('ratio_to_picture'):
+        return float(d['ratio_to_picture'])
+    m = re.search(r'(\d+(?:\.\d+)?) s\b', r.get('what', ''))
+    return r['seconds'] / float(m.group(1)) if m and float(m.group(1)) > 5 and r.get('job', '').startswith('picture') else None
+
+
+def scoreboard(quiet=False):
+    """the trend per job (docs/improve.md → the scoreboard): is each kind of job getting faster, and did the last one regress?
+    Returns the regressions: a run more than 1.5x its kind's median over earlier runs (at least four)."""
+    import statistics
+    if not os.path.exists(LEDGER):
+        return []
+    rows = [json.loads(l) for l in open(LEDGER, encoding='utf-8') if l.strip()]
+    by = {}
+    for r in rows:
+        by.setdefault(r['job'], []).append(r)
+    regress = []
+    if not quiet:
+        print(f"{'job':<24}{'runs':>5}  {'median':>8}  {'best':>8}  {'first→last 5':>14}  latest")
+    for job, rs in sorted(by.items(), key=lambda kv: -len(kv[1])):
+        key = [(_ratio(r) if any(_ratio(x) for x in rs) else r['seconds']) for r in rs]
+        unit = 'x real time' if any(_ratio(x) for x in rs) else 's'
+        vals = [v for v in key if v]
+        if len(vals) < 2:
+            continue
+        med = statistics.median(vals); first = statistics.median(vals[:5]); last = statistics.median(vals[-5:])
+        d_last = rs[-1].get('detail') or {}
+        in_budget = bool(d_last.get('budget_s')) and rs[-1]['seconds'] <= d_last['budget_s']   # inside its time budget: not a regression
+        bad = len(vals) >= 5 and vals[-1] > 1.5 * statistics.median(vals[:-1]) and not in_budget
+        if bad:
+            regress.append((job, vals[-1], statistics.median(vals[:-1]), unit))
+        if not quiet:
+            print(f"{job:<24}{len(rs):>5}  {med:>7.1f}  {min(vals):>8.1f}  {first:>6.1f} → {last:<5.1f}  {vals[-1]:.1f} {unit}" + ('   ! regression' if bad else ''))
+    if regress and not quiet:
+        print('\n! a run that is 1.5x slower than its kind\'s median is a lesson in the making: find out why before the next round (docs/speed.md).')
+    return regress
+
+
+def headline():
+    """one line for `status`: how fast are builds now against their first runs, and does anything regress"""
+    import statistics
+    rows = [json.loads(l) for l in open(LEDGER, encoding='utf-8') if l.strip()] if os.path.exists(LEDGER) else []
+    v = [x for x in (_ratio(r) for r in rows if r['job'] == 'picture.build') if x]
+    if len(v) < 10:
+        return ''
+    reg = scoreboard(quiet=True)
+    return (f"speed: a minute of picture builds in {statistics.median(v[-5:]):.1f} min now, {statistics.median(v[:5]):.1f} at first "
+            f"({len(v)} builds)" + (f"  ! slower than usual: {', '.join(j for j, *_ in reg)} (python -m editor improve scoreboard)" if reg else ''))
 
 
 def ledger(word=None):

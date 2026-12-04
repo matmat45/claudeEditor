@@ -18,7 +18,8 @@ never organises. Agreed with the user on 2026-12-01 ("I am just trying to unders
   **tutorial** (learn from what they explain), **use** (material for a video), plus a project or channel if it is
   for one.
 - **The inbox scout** (on the Studio; your private link is in Drive: `Studio/Inbox scout link`). It is the quick way
-  for long videos, links (YouTube, Shorts, Facebook reels, Instagram, TikTok …), pictures and sounds. Mark moments and
+  for long videos, links (YouTube and Shorts work; Facebook reels, Instagram and TikTok are tried, and when a site refuses it
+  asks for the file), pictures and sounds. Mark moments and
   sections, draw on frames, rate shots, pick what it is for, and press Send to inbox. Only the parts you marked
   travel, as a folder `<date>_<title>/` with `note.json`.
 
@@ -58,6 +59,19 @@ never organises. Agreed with the user on 2026-12-01 ("I am just trying to unders
    Studio: `bash ~/work/scout/link.sh`. On the user's own computer: `python -m editor.scout serve --host 127.0.0.1
    --no-key` and give them http://localhost:8770. The Studio writes the private link into Drive itself
    (`Studio/Inbox scout link`): tell the user it is there; the key never goes through chat (`docs/environment.md`).
+
+## Many items at once, and who chooses the order (the user, 2026-12-04)
+`python -m editor inbox` lists what waits, classifies each (by the scout's intent, a one-word note, or what it is) and
+proposes the order. The same for every agent:
+- **Everything is filed and given a first look in one pass** (moved to its home with its note, measured at the smallest
+  size that answers the question, a card with the user's words). It is cheap, so nothing waits in the inbox for its turn.
+- **The expensive part is queued**: practice drills and tutorials (hours each) go to `practice/queue.json`, one at a time,
+  in this order: what blocks a project (a new take), what the active project's next step needs, the user's own emphasis
+  ("first", "important"), then the cheapest. More than three: the user is asked once which first, or "your order".
+- **References teach as a set**: one is a data point; a channel's references are measured together, and what they agree
+  on becomes a provisional rule (`docs/learning-loop.md`). An item with no note is asked about in one line, never guessed.
+- After the scout's **Send to inbox** nothing happens until a chat opens: it checks the inbox by itself at its start, or the
+  user says "check the inbox". Nothing runs between chats (no agent is awake then).
 
 ## Channels
 Every filed item records the channel(s) it serves (`channel(s)` in references, `channels` in the catalog). Items can be

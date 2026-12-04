@@ -1,11 +1,11 @@
 """Agent side of the Studio bridge (bridge/studio_bridge.py runs on the user's Lightning Studio).
 
 Commands go through the user's Google Drive (Studio/bridge): a JSON file in to-studio, the result in from-studio.
-    python -m editor bridge status                 # is the Studio's bridge alive (heartbeat age)
-    python -m editor bridge run "<shell command>" [--timeout 600] [--wait 900]
-    python -m editor bridge put <local file>       # local -> Drive transfer folder -> prints a command to fetch it there
-    python -m editor bridge get <studio path> <local dest>   # Studio -> Drive -> here
-    python -m editor bridge prune [--hours 12]     # remove the bridge's own leftovers (also done once a session)
+    python -m editor.bridge status                 # is the Studio's bridge alive (heartbeat age)
+    python -m editor.bridge run "<shell command>" [--timeout 600] [--wait 900]
+    python -m editor.bridge put <local file>       # local -> Drive transfer folder -> prints a command to fetch it there
+    python -m editor.bridge get <studio path> <local dest>   # Studio -> Drive -> here
+    python -m editor.bridge prune [--hours 12]     # remove the bridge's own leftovers (also done once a session)
 Large outputs: write them to a file on the Studio and `get` it. Long jobs: start them with nohup and poll a log.
 
 The bridge clears itself (the Studio's READ ME promises it): `get` and `put` delete their transfer copy once it has

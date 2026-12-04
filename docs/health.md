@@ -15,8 +15,11 @@ user already corrected.
      (`--fix` repairs the link, or makes a copy on Windows);
    - every borrowed skill or tool carries its source, pinned commit, licence and catalog entry, and our changes to it
      say so in the file (`library/README.md` → borrowed skills and tools);
-   - the `AGENTS.md` current state is not older than a project's checkpoint;
-   - a channel bible is not older than that channel's round notes (full run only);
+   - a channel bible is not older than that channel's round notes (full run only); where a project stands is said once
+     (`project.json`, shown by `status`), so no README or AGENTS copy can fall behind it;
+   - the brain loads itself: both agents' hooks exist, run and answer in time (`editor/brain.py`);
+   - the backlog's fields have their types; every `python -m editor …` in a doc, a module docstring or a library entry
+     is a command that exists; the findings ledger parses;
    - no tokens, keys, emails or the signed-in account's email are in tracked files, and no media is in git;
    - every Python file compiles;
    - the shape: no orphan folder, doc or module; reading budgets, and `AGENTS.md` under the 24,000 bytes Antigravity
@@ -41,6 +44,10 @@ user already corrected.
    - **Antigravity**: run on the Studio through `editor/agy_research.py`, with the prompt in this file's audit log.
    - **Claude**: run in a new session.
 
+4. **The canaries** (`python -m editor review canaries`; GitHub runs them too): each guarded fault is planted in a scratch
+   copy of the repo and `selftest` must object. A check nobody has seen fail is not yet a check: on 2026-12-04 the
+   orphan-doc check turned out never to fire, and nothing had said so.
+
 ## The ratchet: how slips are caught, and why they do not pile up
 The user (2026-12-02), after noticing the Drive READ ME had not been updated when `bridge/` was added: "what if this
 behavior is present through all the repo ... does it catch it anyways in next runs or the slips are consolidated ...
@@ -58,7 +65,9 @@ The defence has five layers. Each one catches what the one before it misses:
 2. **Coupled-change rules.** Where generation is not practical, the pair is named: skills ↔ the skills table; tools ↔
    setup, doctor and selftest (the setup contract); user-visible changes ↔ `GUIDE.md`; the Studio layout ↔ the Drive
    layout section; each promise the READ ME makes ↔ what keeps it (`kept_by` in `editor/studio_layout.py`, lesson 52).
-3. **Checks at every session start.**
+3. **The hooks, and the checks at every session start.** Hooks (`.claude/settings.json`, `.agents/hooks.json`) put the
+   brain in front of the agent at the start of a chat, after a compaction and at every message, and ask for `checkpoint`
+   before a turn that changed files ends (`editor/brain.py`; lesson 73). Then the checks:
    - `selftest` (offline): paths, commands, JSON, skills, staleness, privacy, code (one way to ask Colab for a machine,
      lesson 71; no render loop outside `editor/engine.py`, lesson 72), library paths, and coupled pairs.
    - The doctor (online): the Studio folder against its READ ME, deployed tools against the repo, sign-ins.
@@ -199,14 +208,96 @@ one or few projects, I open fresh new session, switch to max reasoning and ask y
 - **Breadcrumbs.** A normal session that notices something off but outside its task writes one line under "For the
   next deep review" below (or a backlog item), instead of letting it pass.
 
+**Medium or low effort: when is it fine?** (the user, 2026-12-04: "is that fine? ... I am afraid that they might mess up
+the brain".) Fine for *using* the brain, not for *rewriting* it. The brain carries the rules in code (hooks, gates,
+budgets, refusals), so a lower level that runs a recipe, a build or a round is protected by them; what a check cannot see
+is whether a sentence written into a rule is right. So:
+
+| effort | may | may not |
+|---|---|---|
+| low, medium | run recipes, builds, rounds and the inbox; process notes whose rules are written; append evidence (a lesson, a bible log line, a ledger or library status) | rewrite a rule, a skill, an engine or a check; settle a contradiction; retire anything |
+| high | the above, and fix a defect met on the way (a doc, a tool, a new check) | restructure the brain; raise a reading ceiling |
+| max (deep review) | everything: restructure, distil, retire, change ceilings, with the reason in the audit log | |
+
+A lower level that finds something it may not fix leaves a breadcrumb. The gate (`checkpoint`, GitHub's check) catches
+structure at any level; the deep review reads meaning. To find out whether medium lands as well as high on a round, the
+user tells which level a chat ran at and the round's README row says it: notes per round and the scoreboard decide.
+
+## Parallel work: several projects, several agents (2026-12-04)
+Any mix: Claude and Antigravity, two of each. The rules, each with its guard:
+- **One agent per project**: a claim in the project's Drive working folder (`editor/claims.py`); `ready` takes it, the
+  hooks show another holder, 3 idle hours free it, only the user says "take it over". It is a warning, not a lock.
+- **One checkout per chat**: two chats in one folder share a working tree and an index; the hooks notice a second chat
+  within half an hour and say so, and it uses `git worktree add ../claudeEditor-b -b <branch> origin/main`. Claude cloud chats each have their own.
+- **Shared files cannot collide**: where a project stands is its `project.json` (and `status`), never `AGENTS.md`; the
+  logs under `improve/` are append-only with git's union merge (`.gitattributes`); lesson numbers must be unique and in
+  order (`selftest`: two chats that both wrote "75" are caught at the merge). Each project's files belong to the project; the brain's files (`docs/`, `editor/`, `library/`)
+  change in small pull requests that are merged quickly.
+- **Shared machines**: Colab's slots are one account's (an asker waits and tries again); `colab_gpu sweep` stops only what
+  this chat started; the Studio's bridge runs commands side by side but has four cores (lesson 65).
+
 ## For the next deep review
 (one line each: date, what was noticed, where)
-- 2026-12-03: borrowing is new (skill `borrow`, `editor/borrow.py`, `library/skills/`): put it in the cold-start test,
-  and try a second-opinion scanner on skill-creator (`improve/backlog.json` → qa.skill-scanner).
-- 2026-12-02: the cold-start test predates the looks' versions, the shape rules, the merge gate and GitHub's check:
-  run it on them. Then ask the user about parts not used yet (looks, practice drills, the scout).
+- 2026-12-04: the hooks' brief (`editor/brain.py`): too much or too little? Ask the user after a week; tune the quotas and the floor.
+- 2026-12-04: effort levels: have the user say which level a round ran at (the round's README row); compare notes per round.
+- 2026-12-04: run the Antigravity cold read again (prompt in the 2026-12-02 entry plus questions 7-14 of the 2026-12-04 one).
+- 2026-12-04: ask whether practice drills, the looks and the scout still earn their place (none used yet).
+- 2026-12-03: borrowing is new (skill `borrow`): put it in the cold-start test; a second-opinion scanner on skill-creator
+  (`improve/backlog.json` → qa.skill-scanner).
 
 ## Audit log
+### 2026-12-04: the second deep review (after Ma-Indar video round 17; the user's twelve questions)
+Asked by the user: "the AI often goes against the brain, it does not consult it or improve or anything ... should I always
+include in a prompt and every message/reply to look at the brain?" and eleven more: several projects at once in any mix
+of agents, the Studio's storage, continuing between Claude and Antigravity, medium or lower effort, redundancy, whether the
+deep review keeps a journal, whether the speed machinery and the whole brain truly self-improve, whether it learns taste
+from the inbox and not only copies, what happens after the scout and with twenty items, and when a project ends.
+Answers: `GUIDE.md` §3, §5, §6, §7, §8, §10 (asked entries in `docs/user-profile.md`).
+
+**How it was done**: `selftest` and the doctor first (clean); the last working chat read through `list_events` (the last
+three of its six turns in full, lessons 57-72 for the rest: its requests carried 360-640k tokens of context, a turn took
+22-30 minutes, $116 at list price); a cold read of the repo by Gemini 4 Neon (xhigh, 9 min) and Carbon (high, 14 min) on the
+Studio, read-only (the first attempt returned nothing: Antigravity's headless shell takes single commands, so the prompt
+says "read with view_file"); 11 guards tested by planting faults; the Studio measured; the hooks tested end to end in a
+real Claude Code process and a real Antigravity process.
+
+**Found and fixed** (24 findings in `improve/findings.jsonl`, each with its guard and a command that proves it):
+- **The brain never loaded itself** (lesson 73): no hook in either agent, so a rule was followed only if remembered. Now
+  hooks (`editor/brain.py`) at the start, after a compaction, on every message, and a closeout gate before a turn that
+  changed files ends. The first command of every chat skipped Colab and the Studio for the current stage (lesson 78).
+- **Nothing made "one agent per project" true, and almost everything was shared** (lesson 76): claims, an undated
+  `AGENTS.md`, union merges, lesson-number check, a safe merge rule, `colab sweep` scoped to the chat's own machines.
+- **"Every version is kept" was not done since round 8** (lesson 74): none of rounds 9-17 reached Drive; the desk counter
+  said 9. `editor round` now keeps each render; the gap is recorded as lost.
+- **The Studio kept everything** (lesson 77): 31 GB; `editor/storage.py` with rules, a report and `close`; the cleaning
+  waits for the user's word (1.3 GB is ready now).
+- **Notes could not leave a claude.ai page** (lesson 79): "Notes to go", `desk import`.
+- **Guards that could not fire** (lesson 75): the orphan-doc check, commands in docstrings and the library, backlog types;
+  14 canaries now prove the guards fire, GitHub runs them.
+- Smaller, from the cold read: a contradiction (grain on every frame vs lesson 68), stale timings and statuses in five
+  places, a retired tool standing proven, a reference tool that asked Hydrogen to listen (lesson 61) and ran six jobs
+  (lesson 65), a preview path, an import list, a social-link contradiction.
+- Redundancy: a 9-word shingle scan of 68 documents found no duplicated passage except by design (a template and its
+  instance, the user's quoted words); the duplicates that mattered were meanings, not words: where a project stands was
+  said in five places, now once (`project.json`, shown by `status`).
+
+**Is the deep review itself efficient and effective?** It found things no check could: 14 of the 24 by the cold read, 6 from
+the user's questions, 4 by itself, and it found three guards that could not fire. Its weak points, now addressed: it had no
+memory (one prose entry; now the findings ledger, `review verify`, `recur`), reading a chat was slow (a page of 100 events
+holds one result; the skill now says how), and it trusted guards it had never seen fail (the canaries). Still true: it takes
+a max-effort chat of a few hours, and it cannot see meaning (a rule that reads well and is wrong).
+
+**Open**: (1) the user's word on cleaning the Studio ("clean the Studio", or "always"); (2) the effort levels are a policy,
+not evidence: one round at medium, told to the assistant, will say; (3) rounds 9-17's renders are lost: round 18's must land
+in Drive (`kept.json`); (4) the hooks' brief may be too much or too little: judge after a week, tune `editor/brain.py`
+(quotas, floor); (5) practice drills and looks: none used yet, ask whether they still earn their place; (6) the Antigravity
+cold read should be run again on the new state: its answers to questions 7-14 should now exist.
+
+Shape numbers (`python -m editor selftest --shape`): 2026-12-02: 516 lines to read at session start, 42 docs, 52 modules
+(8,461 lines), 10 skills, library 7 proven / 17 trial / 10 retired. Before this review: 559, 43, 72 (13,547), 11, 7/22/13.
+After: 560, 43, 77 modules (15,388 lines), 11 skills, 6/22/14. What an agent must read stayed flat (+1 line) while five
+modules and the loops above were added: the AGENTS "Current state" went, the guide was distilled to make room.
+
 ### 2026-12-02: the first full audit (after Ma-Indar video round 5)
 Asked by the user: "is learning loops and skills improvement loops top tier ... if the repo is used in pure antigravity
 ... nothing that might cause lazy generic shortcuts ... will each iteration be better, faster".

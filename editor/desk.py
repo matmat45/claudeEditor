@@ -122,6 +122,15 @@ def build_round(P, n, meta):
     shutil.copy(state_path, os.path.join(desk, 'review.json'))
     files = sorted(os.path.relpath(os.path.join(d, f), desk) for d, _, fs in os.walk(desk) for f in fs
                    if not f.endswith('.m3u8'))             # artifacts do not serve playlists; the page needs none
+    try:   # the round's number and its renders go where a later chat looks (found 2026-12-04: the counter said 9 at round 17,
+        #        and no render after round 8 was in Drive although GUIDE §9 promises every version is kept)
+        dk = P.meta.setdefault('desks', {}).setdefault('video', {}); dk['rounds'] = max(int(dk.get('rounds') or 0), n); P.save_meta()
+        from . import storage
+        for t in meta['tracks']:
+            storage.keep_async(P.name, P.p(t['video']), n, t['id'])
+        print(f"  each version's full-quality render is going to Drive (versions/picture_r{n}/), detached; rounds/video/kept.json says when")
+    except Exception as e:                             # noqa: BLE001
+        print('  (render not kept in Drive:', str(e)[:80] + '; python -m editor keep <p> <video> --round N)')
     print(f"round {n} ready in {desk}: {len(tracks)} version(s), {len(rv['shots'])} shots, {len(tests)} test(s)")
     print('publish files:', json.dumps([f for f in files if f != 'index.html']))
     return desk

@@ -11,17 +11,18 @@ This file is the entry point for any agent (Claude Code reads it through `CLAUDE
 others read `AGENTS.md`). Skills live in `.claude/skills/`, linked as `.agents/skills/`.
 
 ## Start of every session (any agent, any machine)
-1. `bash setup.sh` — installs what is missing (`requirements.txt`, Node packages, tools) and ends with `python -m editor
-   doctor` (what this machine can do, what is missing, how to provide it).
-2. `python -m editor ready`: every sign-in the next step needs (Drive, Colab), all links at once in your **first
-   reply**, and the project's files fetched (lesson 57). Never build around a missing one; never put secrets in chat.
-3. `python -m editor status` — every project with its channel, stage and **next step**. Continue from there unless the
-   user says otherwise. The checkpoint lives in `projects/<p>/project.json → status` and the project's `README.md`.
-4. Read `docs/user-profile.md`, the channel bible (`channels/<channel>/bible.md`, or `channels/_default/`), the project's
-   `README.md`, then the docs for the stage you are in (`docs/workflow.md` points to them).
-The `session-start` skill does all of this. On a new machine or agent, the user can first open a dedicated setup
-conversation (skill `setup`; `python -m editor checklist`): every sign-in and key is guided there, so working sessions
-start straight away. The user's own guide is `GUIDE.md`.
+1. `bash setup.sh` installs what is missing (`requirements.txt`, Node, tools) and ends with `python -m editor doctor`.
+2. `python -m editor ready`: every sign-in the next step needs, all links at once in your **first reply**, the project's
+   files fetched, the project claimed (lesson 57). Never build around a missing one; never put secrets in chat.
+3. `python -m editor status`: every project's stage and **next step**; continue from there unless the user says
+   otherwise. Read `docs/user-profile.md`, the channel bible, the project's `README.md`, then the docs for the stage.
+
+**The brain loads itself.** Hooks (`.claude/settings.json`, `.agents/hooks.json`; both run `python -m editor brain hook …`)
+print the state and the working rules at the start of a chat and after a compaction, add to every message what the
+brain says about it (lessons, the channel's Don'ts, library, skills; more with `python -m editor brain brief "<words>"`),
+and ask once for `checkpoint` when a turn that changed files is about to end without it. The user never has to say "look
+at the brain": consult it before you act (lessons 57, 64, 70-73). Skill `session-start` does all of this; the setup
+conversation is skill `setup`; the user's own guide is `GUIDE.md`.
 
 ## How we work (the user asked for this explicitly)
 1. **Step by step; the user watches or listens before we move on.** Each step that changes what they see or hear ends
@@ -45,6 +46,7 @@ start straight away. The user's own guide is `GUIDE.md`.
    (`docs/speed.md`, lessons 70-72): frames drawn in code go through `editor/engine.py` (profiled, a time budget, the
    farm, only changed chunks); waste is fixed before a long run; a speed item marked due is built, not filed.
 8. **Brief before building, check before showing.** Before any section, cue, effect or drill, write a short brief:
+   - what the brain says about it (`python -m editor brain brief "<its words>"`: lessons, Don'ts, library, skills);
    - the feeling;
    - the one idea;
    - text: only what the picture cannot say;
@@ -84,6 +86,14 @@ about it".
   the repo's structure or anything on GitHub; ask only what needs their taste, their decision or their account, and
   explain choices in plain words. One exception: a Claude cloud session cannot delete or rename a repo (`docs/health.md`
   → repository settings); when the user wants that, give them the clicks.
+- **Several projects and agents at once** (the user, 2026-12-04): one agent per project, held by a claim (`ready` takes
+  it, `python -m editor claim` shows who holds what, 3 idle hours free it, `--take-over` only when the user says). A second
+  chat on one machine works in its own `git worktree`. Where a project stands is `status` (project.json), never a shared
+  file; the logs under `improve/` merge by union; never merge a branch you did not make unless its project is free.
+- **Effort levels** (the user asked, 2026-12-04): any level runs what the brain already knows how to do (recipes, builds,
+  rounds, notes, the inbox) and appends evidence (lessons, bible log lines, ledger, library status). Only high or max
+  effort rewrites rules, skills, engines or checks, or settles a contradiction; a lower level leaves a breadcrumb
+  (`docs/health.md` → For the next deep review). Checks catch structure, not meaning: the deep review reads what others wrote.
 - **The user's guide** (`GUIDE.md`, plain words: setup, everyday use, what to expect, trust) must stay true. Any change
   the user would notice (a new phrase, step, tool or habit), and any answer to a question they ask about how the
   brain works, updates it in the same pull request (lesson 48).
@@ -113,16 +123,12 @@ Delegated work is checked before the user sees it: a fast model's claims are ver
 `main` on GitHub plus the user's Drive, never one agent's memory:
 1. At the start, get the latest `main` (skill `session-start`). Antigravity needs GitHub access on its machine once:
    `gh auth login`, done by the user when asked.
-2. One agent at a time on a project. Before switching, the current agent finishes its checkpoint (commit, merge).
+2. One agent per project (the claim above). Before switching, the current agent reads the open desk notes ("check the
+   desk") and finishes its checkpoint (commit, merge); notes can also leave a claude.ai desk as text (`docs/desks.md`).
 3. Every checkpoint lands in `main` (a pull request merged by the agent, or a direct push where there is no PR
    tooling), with the learning steps done: they are what the next agent reads.
-4. What git does not hold:
-   - notes on a claude.ai desk (Claude saves them to `rounds/` when it processes a round);
-   - caches (rebuilt);
-   - sign-ins (per machine);
-   - the Studio's libraries.
-
-   `docs/desks.md` covers a round left open across agents.
+4. What git does not hold: notes still unread on a claude.ai desk, caches (rebuilt), sign-ins (per machine), the
+   Studio's libraries.
 5. Antigravity's own `/learn` and its built-in skill guide are welcome, but what they save goes where every agent reads
    it, never only to `GEMINI.md`, `.agents/rules/<name>.md` or `~/.gemini/config/` (`docs/health.md` → making a skill).
 
@@ -161,7 +167,7 @@ it is out of date.
 | path | what |
 |---|---|
 | `pacer/` | voice stage (`python -m pacer <cmd> <p>`): fetch, transcript, analyze, align, prepare, inventory, render, chain, check, round (audio desk), session |
-| `editor/` | picture stage, desks, environment (`python -m editor <cmd>`). Build commands: `python -m editor.plates` (the picture build, `--draft --gpu`), `still_motion` (stills into motion on Colab: SHARP, layers; batch a video's stills), `toolcache` (heavy GPU setups kept in Drive), `round` (video desk), `join` (parts into one video), `engine` (any frames drawn in code: profile, sweep, render on the fastest route), `research_media` (research clips made ready where they land; sheets first), `desk serve` (the desks for agents without Claude's artifacts). Checks and status: `marks`, `frame`, `doctor`, `status`, `selftest`, `checkpoint` (before every merge), `improve`. Drills: `practice`. |
+| `editor/` | picture stage, desks, environment (`python -m editor <cmd>`). Build commands: `python -m editor.plates` (the picture build, `--draft --gpu`), `still_motion` (stills into motion on Colab: SHARP, layers; batch a video's stills), `toolcache` (heavy GPU setups kept in Drive), `round` (video desk), `join` (parts into one video), `engine` (any frames drawn in code: profile, sweep, render on the fastest route), `research_media` (research clips made ready where they land; sheets first), `desk serve` (the desks for agents without Claude's artifacts). Checks and status: `marks`, `frame`, `doctor`, `status`, `selftest`, `checkpoint` (before every merge), `improve` (`scoreboard`: are we faster). Drills: `practice`. The brain's own loop: `brain` (hooks, `brief`), `claim` (who holds a project), `inbox` (what waits, in what order), `storage` and `close` (what the Studio and Drive hold; a finished project), `review` (findings, canaries). |
 | `motion/` | Remotion: the type layer of plates builds (`src/plates.tsx`: labels, credits, alert card) |
 | `score/` | scores composed in code to the picture: tempo map, recorded samples (VSCO 2 CE, Salamander), performance, mix (`docs/sound/scoring-in-code.md`); libraries via `python -m score.libs` |
 | `colab/` | the jobs that run on Colab machines: `render_job.py` (plates on a GPU), `depth_job.py` (depth maps), `drive_io.py` |
@@ -179,7 +185,7 @@ it is out of date.
 | `docs/workflow.md` | the stages, commands, checkpoints, what to show the user |
 | `docs/user-profile.md` | who you work for: decisions, words, sensitivities, vision |
 | `docs/learning-loop.md` | how feedback, references and reusables become knowledge |
-| `improve/` | the improvement loop: `backlog.json` (better methods to try, with evidence), `ledger.jsonl` (time per job) — `docs/improve.md` |
+| `improve/` | the improvement loop: `backlog.json` (better methods to try, with evidence), `ledger.jsonl` (time per job), `findings.jsonl` (the deep review's memory) — `docs/improve.md`, `docs/health.md` |
 | `docs/lessons.md` | mistakes and the rules they produced (1–27 voice and score, 28+ picture and desks) |
 | `docs/voice/` | pacing (values learned), treatment (cleaning, inhales, clicks, stretch, chain), upstream advice, session package |
 | `docs/sound/` | `scoring-in-code.md` (the current method), `score-attempts-2026.md` (what was rejected, and why) |
@@ -211,20 +217,13 @@ Review Desks are published with Claude's Artifact tools. An agent without them (
 serves the same desk from its own machine: `python -m editor desk serve <p>` (the user opens the printed link; notes,
 marks and replies are kept in a local file). Read and reply with `python -m editor desk notes|reply` (`docs/desks.md`).
 
-## Current state (2026-12-04)
-`python -m editor status` is the live checkpoint; this section is the overview, and `selftest` flags it when it falls
-behind the projects.
-- **One repo** since 2026-12-01 (the re-pacer merged in, then deleted); scores are composed in code (`score/`).
-- Channel **Tarik Dante** (`channels/tarik-dante/`), the user's first.
-- `projects/ma-indar`:
-  - **Voice:** done (v9 session).
-  - **Picture:** the opening minute (0:00–1:21.7) is built with the plates pipeline: real footage and photos, finish in
-    code, a remastered alert card, relief maps (atlas look), and an original score.
-  - **Whole video** on desk round 17: 0:00–2:55 rebuilt on the round 16 notes (lessons 67–68), no grain. **Next:** its notes.
-- **Builds:** 960×540 drafts (`python -m editor.plates <spec> --draft --gpu`, a Colab GPU raced by this CPU); frames
-  drawn in code through `python -m editor.engine` (`docs/speed.md`); 1080p once a direction is approved.
-- **Where things run:** Claude cloud sessions use the user's Lightning Studio through a Drive bridge; a persistent
-  machine (Antigravity on the user's computer, the Studio) runs everything locally (`docs/environment.md`).
-- **Loops:** improvement (`docs/improve.md`), practice (`practice/`), health and the merge gate (`docs/health.md`),
-  looks (`looks/`), borrowing before building (skill `borrow`).
-- `projects/desk-test`: the video desk test (rounds 0–1), done.
+## Where things stand
+`python -m editor status` is the live answer, generated from each `projects/<p>/project.json → status` (stage, next step,
+desks) and the ledger's speed trend; nothing here is dated, so no checkpoint has to edit this file.
+- **One repo** since 2026-12-01; scores are composed in code (`score/`); channel **Tarik Dante** (`channels/tarik-dante/`).
+- **Builds:** 960×540 drafts (`python -m editor.plates <spec> --draft --gpu`, a Colab GPU raced by this CPU); frames drawn in
+  code through `python -m editor.engine` (`docs/speed.md`); 1080p once a direction is approved.
+- **Where things run:** Claude cloud sessions use the user's Lightning Studio through a Drive bridge; a persistent machine
+  (Antigravity, the Studio) runs everything locally (`docs/environment.md`). Storage: Drive is the store, the Studio a
+  working set (`python -m editor storage`).
+- **Loops:** improvement (`docs/improve.md`), practice (`practice/`), health and the merge gate (`docs/health.md`), looks, borrowing.
