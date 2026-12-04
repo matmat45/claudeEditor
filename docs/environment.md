@@ -200,10 +200,10 @@ especially for T4 and L4" and "i cant weight an hour just to preview one minute"
   kills a request half-way (that can bring a machine nobody knows) and stops a machine that comes after the race.
 - **Builds race this machine's CPU** (`editor/plates.py → race`): asking starts with the build; the packed job (draft
   size) also starts here on the CPU; a GPU that comes in time runs it too; the first finished wins, the other stops
-  (full-size builds start the CPU after 10 min without a GPU). A progress line every 30 s says what each is doing.
-- **The render farm** (`editor/farm.py`, lessons 70-72): `editor/engine.py` hands it the chunks of a frame render;
-  it spreads them over Colab CPU high-RAM machines (8 cores; asked through `Ask`, policy `farm`) and this one. Round
-  17's world: 3 machines on the first try in 9-11 s, 2,664 frames in 200 s (335 s here alone). Guide: `docs/speed.md`.
+  (full-size builds start the CPU after 10 min without a GPU). A progress line every 30 s says what each is doing. A
+  GPU run silent for 5 min is stopped and the job asked once for another machine (the build stamp says what happened).
+- **The render farm** (`editor/farm.py`, lessons 70-72; `docs/speed.md`): `editor/engine.py` hands it a render's
+  chunks; Colab CPU high-RAM machines (8 cores; `Ask`, policy `farm`) and this one share them.
 - **A job that never starts** (an exec hung 20 min, unnoticed): it first writes `/content/claude/started_<mark>`; at
   1 min `run_job` checks it (`colab ls`), resends twice, then fails and the CPU run carries the build.
 - **Driver**: `editor/colab_gpu.py`. `with gpu('model') as (name, kind)` waits for a machine (Ask) and **always

@@ -2,7 +2,7 @@
  {
   "id": "picture.type-static-layers",
   "kind": "speed",
-  "status": "idea",
+  "status": "adopted",
   "seen": {
    "project": "ma-indar",
    "when": "picture r7 / video round 5",
@@ -21,7 +21,7 @@
    "overlay"
   ],
   "test": "Same frames as the full render (PSNR > 50 dB on 20 sampled frames); ledger type_layer time.",
-  "result": "",
+  "result": "2026-12-04: editor/typelayer.py. Remotion draws each text once at rest and only the frames where something moves (text intros, counters, alert cards), on every core; held and fading frames are made here with its own fade curve, a hold made once and linked. Minute r9a: ~4 min -> 26 s; Remotion drew 342 of 2,043 frames; the same 1,327 frames with type, within 2.5/255. In a real build (r17_s10): 11 s.",
   "created": "2026-12-02"
  },
  {
@@ -579,7 +579,7 @@
  {
   "id": "picture.remotion-concurrency",
   "kind": "speed",
-  "status": "idea",
+  "status": "adopted",
   "seen": {
    "project": "ma-indar",
    "when": "2026-12-03 review",
@@ -597,7 +597,7 @@
    "text"
   ],
   "test": "Same frames (byte-identical PNGs on 20 sampled frames); type_layer seconds in the ledger, before and after.",
-  "result": "",
+  "result": "2026-12-04: every Remotion render passes --concurrency (all cores); its default was half the cores, at most 8. Folded into picture.type-static-layers.",
   "created": "2026-12-03"
  },
  {
@@ -733,7 +733,7 @@
  {
   "id": "research.proxies-on-the-studio",
   "kind": "speed",
-  "status": "idea",
+  "status": "adopted",
   "seen": {
    "project": "ma-indar",
    "when": "whole-video draft (2026-12-04)",
@@ -752,7 +752,7 @@
    "studio"
   ],
   "test": "ledger: minutes from the research jobs' end to the shot table filled, next video",
-  "result": "",
+  "result": "2026-12-04: editor/research_media.py (standalone, beside agy_research.py on the Studio, which runs it as each job ends): a 1280-wide proxy, a 12-moment contact sheet and the facts of every clip, in <dir>/_ready/. `python -m editor.research_media fetch` brings the sheets and facts first: 4 Studio clips (5 min of footage) -> 744 KB, against 2-5 MB a proxy; then only the picked proxies (--clips). Here: 3 clips ready in 21 s, a repeat in 0.05 s.",
   "created": "2026-12-04"
  },
  {
@@ -806,7 +806,7 @@
  {
   "id": "picture.finish-only-pass",
   "kind": "speed",
-  "status": "idea",
+  "status": "adopted",
   "seen": {
    "project": "ma-indar",
    "when": "round 17 (2026-12-04)",
@@ -825,13 +825,13 @@
    "rebuild"
   ],
   "test": "ledger: seconds for a finish-only change across the film",
-  "result": "",
+  "result": "2026-12-04: the GPU job (and its CPU twin) keeps the picture before the final finish (prefinal, under a key of everything that made it: spec without finish and sound, size, files, code). A spec whose picture is unchanged runs only the finish, on every core here: r17_s10 with a new finish in 40 s and no machine. The clean finish matches the GPU one at 73-78 dB; a finish with grain differs only in the grain pattern (same strength, 74 dB without it).",
   "created": "2026-12-04"
  },
  {
   "id": "picture.build-gpu-run-watch",
   "kind": "speed",
-  "status": "idea",
+  "status": "adopted",
   "seen": {
    "project": "ma-indar",
    "when": "round 17 (2026-12-04)",
@@ -850,7 +850,7 @@
    "race"
   ],
   "test": "ledger: builds won by the CPU after a GPU came, and their gpu_run",
-  "result": "",
+  "result": "2026-12-04: the job's progress lines are read as they come (Colab streams them through a pipe, tested); 5 min of silence stops the run (tested at 30 s: stopped 33 s after its last line); a failed or silent run asks once for another machine while the CPU carries on; the build stamp records gpu_run, gpu_err, gpu_failures.",
   "created": "2026-12-04"
  },
  {

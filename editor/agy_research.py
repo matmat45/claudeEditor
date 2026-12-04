@@ -5,9 +5,10 @@
 JOBS.json: [{"name": "...", "prompt": "...", "allow": ["command(yt-dlp)", ...] (optional), "cwd": "..." (optional)}]
 Each job writes research/<name>.md (the answer) and research/<name>.json (envelope: usage, time). Jobs already answered
 are skipped. Antigravity owns YouTube and tedious research (the user, 2026-12-01); the orchestrating agent reads the
-answers, checks them, and keeps the taste calls.
+answers, checks them, and keeps the taste calls. When research_media.py sits beside this script, each job ends by making
+its clips ready (proxy, contact sheet, facts in <cwd>/_ready/): the editor fetches the sheets first, then only what it picks.
 """
-import argparse, json, os, subprocess
+import argparse, json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 
 AGY = os.path.expanduser('~/.local/bin/agy')
@@ -31,6 +32,9 @@ def run(job, out, model):
     open(md, 'w').write(env.get('response') or '')
     json.dump({k: env.get(k) for k in ('status', 'usage', 'duration_seconds', 'num_turns', 'conversation_id')} |
               {'stderr_tail': p.stderr[-2000:]}, open(os.path.join(out, job['name'] + '.json'), 'w'), indent=1)
+    rm = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'research_media.py')
+    if os.path.exists(rm):              # the job's own last step: its clips get proxies, sheets and facts where they landed,
+        subprocess.run([sys.executable, rm, 'prep', cwd], capture_output=True)   # so the editor fetches sheets first
     return job['name'], env.get('status')
 
 
