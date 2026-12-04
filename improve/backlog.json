@@ -802,5 +802,30 @@
   "test": "ledger: seconds per world pass",
   "result": "",
   "created": "2026-12-04"
+ },
+ {
+  "id": "picture.finish-only-pass",
+  "kind": "speed",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "round 17 (2026-12-04)",
+   "what": "dropping the grain meant rebuilding scenes 4-10 end to end (plates, type, finish, encode): 35 of the round's 53 minutes, one scene (7) falling back to this CPU for 24 min"
+  },
+  "idea": "keep each build's picture before the final finish (lossless or high-bitrate intermediate in the cache); a spec whose only change is `final` re-runs the finish over that intermediate on the GPU, like --reuse-picture does for sound",
+  "gain": "a finish-only change to the whole film from ~35 min to ~5 min",
+  "impact": 3,
+  "freq": 2,
+  "cost": "S",
+  "try_when": [
+   "finish",
+   "grade",
+   "grain",
+   "look",
+   "rebuild"
+  ],
+  "test": "ledger: seconds for a finish-only change across the film",
+  "result": "",
+  "created": "2026-12-04"
  }
 ]
