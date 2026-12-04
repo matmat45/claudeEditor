@@ -15,7 +15,7 @@ Borders: Natural Earth admin 0, the point-of-view edition chosen per channel (`p
 Geometry: orthographic projection centred on (lon0, lat0); `radius` is the globe's radius in output pixels, so the
 camera's pull-back is a change of radius (and of centre), and every frame stays a true view of the Earth.
 """
-import argparse, json, math
+import argparse, json, math, os
 from pathlib import Path
 import numpy as np
 import cv2
@@ -36,8 +36,18 @@ STYLES = {
 
 
 def raster(path):
+    """the raster as an array; kept beside it as .npy and memory-mapped, so every process of a render opens it at once
+    instead of decoding 700 MB (2.7 s a process, measured 2026-12-04): the same pixels"""
     if path not in _RASTERS:
-        _RASTERS[path] = np.asarray(Image.open(path).convert('RGB'))
+        npy = Path(path).with_suffix('.npy')
+        if npy.exists() and npy.stat().st_mtime >= Path(path).stat().st_mtime:
+            _RASTERS[path] = np.load(npy, mmap_mode='r')
+        else:
+            a = np.asarray(Image.open(path).convert('RGB')); _RASTERS[path] = a
+            try:
+                tmp = npy.with_name(f'{npy.stem}.{os.getpid()}.tmp.npy'); np.save(tmp, a); os.replace(tmp, npy)
+            except OSError:
+                pass
     return _RASTERS[path]
 
 

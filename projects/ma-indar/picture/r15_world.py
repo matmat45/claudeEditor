@@ -1,8 +1,8 @@
 """Ma-Indar round 15: the whole video as one animated world (lesson 66: "explain, don't compile").
 
-    python projects/ma-indar/picture/r15_world.py still T [T ...] [--w 960]     # check frames
-    python projects/ma-indar/picture/r15_world.py render s3 [s4 ...] [--w 960]  # .cache/r15/world_<scene>.mp4 on the farm
-                                                                                  # (editor/farm.py); --here: this machine only
+    python -m editor.engine projects/ma-indar/picture/r15_world.py profile|sweep s3|still T|render s3 s4 [--here]
+    (the shared machinery of editor/engine.py: measured first, the fastest route, only chunks that changed; the same
+    commands also run as `python projects/ma-indar/picture/r15_world.py ...`)
 
 One visual spine: the atlas world of the opening minute. A camera travels it continuously (globe → Morocco → a town →
 back); each idea is drawn into it as it is said (pins, rings, zones, arcs, a day line). A second stage, the phone, carries
@@ -12,7 +12,6 @@ calendar, the four disaster zones, the settings screen: full_shots.py) stay plat
 under them. The choreography (BEATS) is in r15_beats.py; this file is the machinery.
 """
 import hashlib, math, os, subprocess, sys
-from multiprocessing import Pool
 from pathlib import Path
 import numpy as np
 import cv2
@@ -960,11 +959,6 @@ def frame(T, Wd=960):
     return img
 
 
-def _job(args):
-    T, Wd = args
-    return frame(T, Wd).tobytes()
-
-
 def extractions(t0, t1, Wd):
     """every footage-frame folder the frames in [t0, t1) read (clip segments at their speed, video ribbon cards): made
     once before the workers fork (two workers making one folder could read half-written frames), and what a farm machine
@@ -986,78 +980,84 @@ def extractions(t0, t1, Wd):
     return list(dict.fromkeys(out))
 
 
-def render(name, t0, t1, Wd=960, procs=None, k0=None, k1=None, out=None):
-    """frames [k0, k1) (default: the whole scene) to an mp4 (default .cache/r15/world_<scene>.mp4), on every core"""
-    Hd = Wd * 9 // 16; out = Path(out) if out else OUT / f'world_{name}.mp4'; out.parent.mkdir(parents=True, exist_ok=True)
-    k0 = int(round(t0 * FPS)) if k0 is None else int(k0); k1 = int(round(t1 * FPS)) if k1 is None else int(k1)
-    ks = list(range(k0, k1))
-    for ex in extractions(k0 / FPS, k1 / FPS, Wd):
-        frames_dir(*ex)
-    basemap(cam_at(k0 / FPS, beats()['keys']), Wd, Hd)     # the raster and the outlines, loaded once, shared by the workers
-    wr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{Wd}x{Hd}', '-r', str(FPS),
-                           '-i', '-', '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', str(out)], stdin=subprocess.PIPE)
-    with Pool(procs or os.cpu_count()) as pool:
-        for b in pool.imap(_job, [(k / FPS, Wd) for k in ks], chunksize=25):   # a second per task: held cameras reuse their map
-            wr.stdin.write(b)
-    wr.stdin.close(); wr.wait(); print(name, len(ks), 'frames →', out, flush=True)
-    return out
-
-
-def farm_plan(scenes, Wd=960, chunk_s=20):
-    """editor/farm.py's contract: the work in chunks of ~chunk_s seconds, what every machine needs and what each chunk
-    needs. Footage is sent as the frames a chunk reads (extracted here), never as whole sources."""
+# ---- the engine contract (editor/engine.py: profile, sweep, budget, the farm, only changed chunks; docs/speed.md) ------
+def scenes():
     import importlib
-    B = importlib.import_module(os.environ.get('WORLD_BEATS', 'r15_beats')); root = S.ROOT; me = Path(__file__).resolve()
-    stills = set()
+    return importlib.import_module(os.environ.get('WORLD_BEATS', 'r15_beats')).SCENES
+
+
+def warm(T, Wd):
+    """the raster, the outlines and the fonts, loaded once before the workers fork"""
+    basemap(cam_at(T, beats()['keys']), Wd, Wd * 9 // 16)
+
+
+def needs(t0, t1, Wd):
+    return [str(frames_dir(*ex).relative_to(S.ROOT)) for ex in extractions(t0, t1, Wd)]
+
+
+def inputs(t0, t1):
+    """what frames in [t0, t1) are made of: the elements on screen, the camera keys around them, the made plates, and
+    the size and time of every media file they read (a replaced photo renders its chunks again)"""
+    B = beats(); keys = B['keys']
+    i0 = max([i for i, k in enumerate(keys) if k[0] <= t0] or [0]); i1 = min([i for i, k in enumerate(keys) if k[0] >= t1] or [len(keys) - 1])
+    els = [e for e in B['els'] if e['t1'] > t0 and e['t0'] < t1]; media = set()
+
+    def walk(v):
+        if isinstance(v, str) and len(v) < 300 and '/' in v and (P / v).is_file():
+            st = (P / v).stat(); media.add((v, st.st_size, int(st.st_mtime)))
+        elif isinstance(v, dict):
+            [walk(x) for x in v.values()]
+        elif isinstance(v, (list, tuple)):
+            [walk(x) for x in v]
+    walk(els)
+    return {'els': els, 'cam': keys[i0:i1 + 1], 'made': [m for m in B['made'] if m[1] > t0 and m[0] < t1], 'media': sorted(media)}
+
+
+def data_modules():
+    return [os.environ.get('WORLD_BEATS', 'r15_beats')]
+
+
+def env_vars():
+    return ['WORLD_BEATS', 'WORLD_FINISH']
+
+
+def common():
+    """every farm machine: the stills the beats name, the fonts, the borders (the raster it fetches itself)"""
+    import importlib
+    B = importlib.import_module(os.environ.get('WORLD_BEATS', 'r15_beats')); stills = set()
 
     def walk(v):
         if isinstance(v, str):
             if len(v) < 300 and '/' in v and v.rsplit('.', 1)[-1].lower() in ('jpg', 'jpeg', 'png', 'webp') and (P / v).is_file():
-                stills.add(str((P / v).relative_to(root)))
+                stills.add(str((P / v).relative_to(S.ROOT)))
         elif isinstance(v, dict):
             [walk(x) for x in v.values()]
         elif isinstance(v, (list, tuple)):
             [walk(x) for x in v]
     walk(B.ELEMENTS)
-    chunks, joins = [], {}
-    for n in scenes:
-        t0, t1 = B.SCENES[n]; k0, k1 = int(round(t0 * FPS)), int(round(t1 * FPS)); final = OUT / f'world_{n}.mp4'
-        joins[str(final.relative_to(root))] = {'frames': k1 - k0, 'parts': []}
-        for a in range(k0, k1, chunk_s * FPS):
-            b = min(k1, a + chunk_s * FPS); seg = OUT / 'farm' / f'{n}_{a:06d}_{b:06d}.mp4'
-            exs = extractions(a / FPS, b / FPS, Wd)
-            for ex in exs:
-                frames_dir(*ex)
-            chunks.append({'id': seg.stem, 'frames': b - a, 'out': str(seg.relative_to(root)),
-                           'needs': [str(frames_path(*ex).relative_to(root)) for ex in exs],
-                           'args': [str(me.relative_to(root)), 'range', n, str(a), str(b), str(seg.relative_to(root)), '--w', str(Wd)]})
-            joins[str(final.relative_to(root))]['parts'].append(seg.stem)
-    common = sorted(stills) + [str(S.FONT.relative_to(root)), str(S.GEO.relative_to(root))]
-    fetch = [f'mkdir -p {S.RASTER["atlas"].parent.relative_to(root)} && cd {S.RASTER["atlas"].parent.relative_to(root)} && '
-             f'test -f {S.RASTER["atlas"].name} || (curl -sS -o r.zip https://naciscdn.org/naturalearth/10m/raster/'
-             f'{S.RASTER["atlas"].stem}.zip && unzip -o -q r.zip {S.RASTER["atlas"].name} && rm r.zip)']
-    return {'chunks': chunks, 'joins': joins, 'common': common, 'system_files': [S.MONO], 'fetch': fetch,
-            'env': {k: os.environ[k] for k in ('WORLD_BEATS', 'WORLD_FINISH') if k in os.environ}}
+    for e in B.ELEMENTS:              # derived files the beats never name: a moving photo's depth map (parallax_photo)
+        if e['kind'] == 'parallax':
+            dp = Path(str(P / e['img'].rsplit('.', 1)[0]) + '_depth.png')
+            if dp.exists():
+                stills.add(str(dp.relative_to(S.ROOT)))
+    return sorted(stills) + [str(S.FONT.relative_to(S.ROOT)), str(S.GEO.relative_to(S.ROOT))]
 
 
-if __name__ == '__main__':
-    argv = sys.argv[1:]; Wd = 960; procs = None
-    if '--w' in argv:
-        i = argv.index('--w'); Wd = int(argv[i + 1]); del argv[i:i + 2]
-    if '--procs' in argv:
-        i = argv.index('--procs'); procs = int(argv[i + 1]); del argv[i:i + 2]
-    if argv[0] == 'still':
-        for t in argv[1:]:
-            Image.fromarray(frame(float(t), Wd)).save(OUT / f'still_{float(t):.1f}.png')
-    elif argv[0] == 'range':                       # one chunk: SCENE K0 K1 OUT (editor/farm.py runs these on each machine)
-        n, k0, k1, out = argv[1], int(argv[2]), int(argv[3]), argv[4]
-        render(n, 0, 0, Wd, procs, k0, k1, S.ROOT / out)
-    elif '--here' in argv:                         # only this machine's cores: for a short check, never a round's render
-        import importlib
-        B = importlib.import_module(os.environ.get('WORLD_BEATS', 'r15_beats'))
-        for n in [a for a in argv[1:] if a != '--here']:
-            t0, t1 = B.SCENES[n]; render(n, t0, t1, Wd, procs)
-    else:                                          # the default: the farm (Colab machines and this one; lesson 70)
-        from editor.farm import farm
-        farm(str(Path(__file__).resolve().relative_to(S.ROOT)), argv[1:], {k: v for k, v in os.environ.items() if k.startswith('WORLD_')},
-             Wd=Wd)
+def system_files():
+    return [S.MONO]
+
+
+def fetch():
+    d = S.RASTER['atlas'].parent.relative_to(S.ROOT); f = S.RASTER['atlas']
+    return [f'mkdir -p {d} && cd {d} && test -f {f.name} || (curl -sS -o r.zip '
+            f'https://naciscdn.org/naturalearth/10m/raster/{f.stem}.zip && unzip -o -q r.zip {f.name} && rm r.zip)']
+
+
+def final(scene):
+    return OUT / f'world_{scene}.mp4'
+
+
+if __name__ == '__main__':          # the same commands as `python -m editor.engine <this file> ...` (still, sweep, render)
+    from editor import engine
+    a = sys.argv[1:]
+    engine.main([str(Path(__file__).resolve().relative_to(S.ROOT))] + (['render'] + a[1:] if a and a[0] == 'render' else a))

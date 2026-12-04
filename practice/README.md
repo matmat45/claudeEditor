@@ -64,7 +64,9 @@ what done means. Use `python -m editor practice new <slug> --kind â€¦ --title â€
    - a move or transition in `colab/render_job.py` and the plates spec;
    - a type animation in `motion/src/`;
    - a sound move or arrangement idea in `score/`;
-   - a pacing rule in `docs/voice/pacing.md`.
+   - a pacing rule in `docs/voice/pacing.md`;
+   - an animation or a world drawn frame by frame: an engine for `editor/engine.py` (profiled, a time budget, the
+     fastest route; `docs/speed.md`), never a render loop of its own.
 
    Render it on our own material from `practice/kit/` (our footage, photos and text, so every drill is comparable),
    and on a still from the reference only for the private side-by-side.

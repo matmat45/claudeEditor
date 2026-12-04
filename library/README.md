@@ -48,7 +48,8 @@ inpainting on Colab, then layers and a camera move. Once one has worked on a rea
 (`kind: "pipeline"`) so the next video runs it in minutes instead of rebuilding it:
 - `where`: the code, with **one command** to run it (`python -m editor.<tool> …`, `colab/<tool>_job.py`).
 - `inputs` / `outputs`: what goes in and what comes out (formats, sizes).
-- `cost`: time and GPU or compute units per run, measured (the ledger).
+- `cost`: time and GPU or compute units per run, measured on our job (the ledger), and where it runs fastest. A tool
+  that cannot meet `docs/speed.md`'s budget for its job is not `proven`.
 - `models`: each model with its licence, noted in one line (what it limits: usually hosting or selling the model).
 - `fails_when`: the known failure modes and what to do then.
 - `knobs`, `function`, `when`, `avoid`, `adapt`: the same card as a technique.

@@ -55,7 +55,8 @@ Order of work, chosen 2026-12-01 (the user: "chose best practices ... the order 
 **picture first, cut to the signed-off voice, with the sound designed alongside** (the real sound of the footage, the
 room, effects; and a draft score from the first full draft, because the user feels pacing with music: video round 3,
 "add music score, just initial draft so I get the feel of pacing"). Work in stretches of about a minute, with a desk round each. Builds
-are 960×540 drafts until the user approves a direction; then 1080p.
+are 960×540 drafts until the user approves a direction; then 1080p. Speed (`docs/speed.md`): frames drawn in code go
+through `python -m editor.engine` (profiled, a time budget, the farm, only changed chunks), whatever the project draws.
 1. **Brief** (`AGENTS.md`, rule 8) for the stretch and for each section in it:
    - the feeling;
    - the one picture idea;

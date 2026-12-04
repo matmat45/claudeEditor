@@ -42,7 +42,8 @@ Each starts as `trial` in `library/catalog.json`. When a skill is all we need, t
 Read its SKILL.md and follow it inside our rules: the hard rules, the channel bible and the user's taste outrank it.
 Remotion's 3D flyover technique, for example, says to paste a map key into a source file; ours says keys come through
 `request_credential` or `.env` and never into a file. One experiment per round (`docs/improve.md` → try it safely),
-named in the round message; log the use in `used_in`.
+named in the round message; log the use in `used_in`. Measure its speed on our job and record it (`cost`): a tool
+that cannot meet `docs/speed.md`'s budget is fixed, run elsewhere, or not adopted.
 
 ## 5. The verdicts decide
 - The user approved what it helped make: `proven`, with the round as evidence.

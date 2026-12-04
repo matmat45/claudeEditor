@@ -230,9 +230,9 @@ in plain words. No need to keep old chats for it. Any top model at its highest s
 - **Is it ready? Yes.** Proven: the voice stage on a whole video, picture and score through nine rounds on Ma-Indar's
   first minute. First times still ahead (the rest of a video, 1080p, the final mix, publishing) may need fixes. When a
   chat cuts a corner anyway, say so: it is fixed, recorded and turned into a check.
-- **Speed**: a minute of picture in about 2 minutes (5 when its text changed), a score in 16 s, a scout link in about a
-  minute; a round of notes on the whole video, about an hour (two thirds renders; times come from its log). Long
-  renders are spread over Colab machines and this one by default; when Colab is busy it keeps asking (it passes).
+- **Speed**: every animation is measured before it renders and must fit a budget (a few preview minutes render in
+  minutes, not an hour); long renders are spread over Colab machines; only what changed renders again (a score: 16 s;
+  times come from its log). Any agent running the brain works this way (`docs/speed.md`).
 - **It cannot hear and only sees still frames**, and no other model listens for it. It composes by craft; your ears
   decide. That is why the desks exist, and why blind tests are used when choices are close.
 - **First passes are not final**, early in a channel especially; each round makes the next better. It learns while you

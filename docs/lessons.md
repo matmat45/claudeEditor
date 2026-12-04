@@ -448,4 +448,15 @@ music work. 28 onwards: picture, desks and tooling.
     and round 17's world took 200 s. → One asker: `selftest` fails any other code that asks Colab for a machine; a
     refusal is reported as tries and wait, never as an outage, with the asker's log as evidence; no tool releases a
     machine it did not name; a build records what its GPU side did (`gpu_run`, `gpu_err` in the build stamp).
+72. **Speed rules that lived in one engine** (found 2026-12-04, the user: "did you update the brain to never do these
+    mistakes? I dont mean for just this project but for all future project, to always figure out the fastest render
+    and build route ... for every project, even practice drills, studying from reffrenceses, libraries ... I don't want
+    to wait an hour or so for few preview minuets, that's insane ... this should work also for pure antigravity").
+    Lessons 70-71 fixed one engine: its loop, its farm hooks, its caches. Three older shot modules, the drills and any
+    future engine each carried a render loop of their own, and nothing measured a new engine before it ran. → One
+    machinery for every frame drawn in code (`editor/engine.py`): a project writes `frame()` and a few hooks and gets a
+    profile with suspects, a time budget (2 min + 1.5 x the picture) that refuses a slow render without a written
+    reason, the fastest route (here or the farm) and a chunk cache (one label changed: 250 of 336 frames rendered
+    again). `docs/speed.md` is the guide for every agent and every kind of work; AGENTS rule 7, the workflow, the
+    practice and library guides and five skills point to it; `selftest` refuses a new render loop of its own.
 

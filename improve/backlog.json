@@ -776,7 +776,7 @@
    "choreography"
   ],
   "test": "ledger: re-renders per round",
-  "result": "round 17 (2026-12-04): the sweep caught the timeline camera (pictures off frame, hidden behind each other) before any render; no full re-render this round",
+  "result": "round 17 (2026-12-04): the sweep caught the timeline camera (pictures off frame, hidden behind each other) before any render; no full re-render this round; since lesson 72 any engine has it: python -m editor.engine ENGINE sweep SCENE",
   "created": "2026-12-04"
  },
  {
@@ -850,6 +850,56 @@
    "race"
   ],
   "test": "ledger: builds won by the CPU after a GPU came, and their gpu_run",
+  "result": "",
+  "created": "2026-12-04"
+ },
+ {
+  "id": "picture.one-engine-machinery",
+  "kind": "speed",
+  "status": "adopted",
+  "seen": {
+   "project": "ma-indar",
+   "when": "2026-12-04, after round 17",
+   "what": "each frame engine (the world, three shot modules, drills to come) carried its own render loop; the speed fixes of lessons 70-71 reached one of them"
+  },
+  "idea": "editor/engine.py: one machinery for frames drawn in code: profile with suspects, a time budget, the fastest route (here or the farm), a chunk cache keyed by inputs and code; projects write frame() and hooks",
+  "gain": "every new engine starts measured and on the fastest route; notes on a few moments re-render a few chunks",
+  "impact": 3,
+  "freq": 3,
+  "cost": "M",
+  "try_when": [
+   "engine",
+   "render",
+   "animation",
+   "frames",
+   "practice",
+   "drill",
+   "world"
+  ],
+  "test": "ledger: picture.engine rows (ratio to the picture, rendered vs unchanged frames)",
+  "result": "2026-12-04: the world engine moved onto it with the same pixels; a repeat render found nothing to do (5 s); one label changed re-rendered 250 of 336 frames; the raster memory-mapped (2.7 s -> 0 s a process); selftest refuses new loops of their own",
+  "created": "2026-12-04"
+ },
+ {
+  "id": "picture.legacy-shots-to-engine",
+  "kind": "speed",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "2026-12-04",
+   "what": "full_shots.py, r8_shots.py and r9_shots.py still render with loops of their own (selftest LEGACY_RENDER_LOOPS)"
+  },
+  "idea": "move each to editor/engine.py the next time it is touched (hooks: scenes, frame, warm), then drop it from the legacy list",
+  "gain": "their shots get the profile, the farm and the chunk cache",
+  "impact": 2,
+  "freq": 1,
+  "cost": "S",
+  "try_when": [
+   "full_shots",
+   "made shots",
+   "engine"
+  ],
+  "test": "selftest: the legacy list shrinks",
   "result": "",
   "created": "2026-12-04"
  }
