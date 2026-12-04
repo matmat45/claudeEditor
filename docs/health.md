@@ -59,7 +59,8 @@ The defence has five layers. Each one catches what the one before it misses:
    setup, doctor and selftest (the setup contract); user-visible changes ↔ `GUIDE.md`; the Studio layout ↔ the Drive
    layout section; each promise the READ ME makes ↔ what keeps it (`kept_by` in `editor/studio_layout.py`, lesson 52).
 3. **Checks at every session start.**
-   - `selftest` (offline): paths, commands, JSON, skills, staleness, privacy, code, library paths, and coupled pairs.
+   - `selftest` (offline): paths, commands, JSON, skills, staleness, privacy, code (and one way to ask Colab for a
+     machine: lesson 71), library paths, and coupled pairs.
    - The doctor (online): the Studio folder against its READ ME, deployed tools against the repo, sign-ins.
 
    A slip that gets past one session is reported at the start of the next.

@@ -40,6 +40,7 @@ POLICIES = {
     'render': (('T4', 'L4'), 30),
     'model': (('L4', 'T4'), 20),
     'big-model': (('L4', 'A100'), 20),
+    'farm': (('CPUHI',), 30),       # editor/farm.py: CPU work; asked until the farm's work is all handed out
 }
 PAUSE_S = 5                     # after a refused request, before the next one for the same kind
 ACQ_DIR = Path.home() / '.cache' / 'claude-colab' / 'asking'
@@ -203,7 +204,8 @@ def lease(name):
 
 
 def _plan(policy):
-    """(kinds, minutes) for a policy name or an explicit ((kinds...), minutes); 'CPU' is a plain runtime (I/O jobs)"""
+    """(kinds, minutes) for a policy name or an explicit ((kinds...), minutes); 'CPU' is a plain runtime (I/O jobs),
+    'CPUHI' a high-RAM one (8 cores: the render farm, editor/farm.py)"""
     kinds, minutes = POLICIES[policy] if isinstance(policy, str) else policy
     return ((kinds,) if isinstance(kinds, str) else tuple(kinds)), minutes
 
@@ -267,7 +269,7 @@ def _asking(tag):
 def _try_new(name, kind):
     """one assignment request, the CLI's own retries off: a refusal comes back in about 30 s. True when assigned."""
     e = env(); e['COLAB_CLI_ASSIGN_RETRIES'] = '0'
-    acc = [] if kind == 'CPU' else ['--gpu', kind]      # 'CPU': a plain runtime (I/O jobs)
+    acc = {'CPU': [], 'CPUHI': ['--high-mem']}.get(kind, ['--gpu', kind])   # 'CPU': a plain runtime; 'CPUHI': 8 cores (farm)
     try:
         r = subprocess.run(['colab', 'new', '-s', name, *acc], capture_output=True, text=True, env=e, timeout=900,
                            stdin=subprocess.DEVNULL)

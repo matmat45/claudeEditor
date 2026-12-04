@@ -201,9 +201,9 @@ especially for T4 and L4" and "i cant weight an hour just to preview one minute"
 - **Builds race this machine's CPU** (`editor/plates.py → race`): asking starts with the build; the packed job (draft
   size) also starts here on the CPU; a GPU that comes in time runs it too; the first finished wins, the other stops
   (full-size builds start the CPU after 10 min without a GPU). A progress line every 30 s says what each is doing.
-- **The render farm** (`editor/farm.py`, lesson 70; how it ships and joins: its docstring): long frame renders in ~20 s
-  chunks over Colab CPU high-RAM machines (8 cores, in ~4 s when Colab has room) and this one. On 2026-12-04 Colab
-  later refused every kind (503) and H100 is not on this account: then this machine renders alone. Measure, never assume.
+- **The render farm** (`editor/farm.py`, lessons 70-71; how it ships and joins: its docstring): long frame renders in
+  ~20 s chunks over Colab CPU high-RAM machines (8 cores; asked through `Ask`, policy `farm`) and this one. Round 17's
+  world: 3 machines on the first try in 9-11 s, 2,664 frames in 200 s (335 s here alone). H100 is not on this account.
 - **A job that never starts** (an exec hung 20 min, unnoticed): it first writes `/content/claude/started_<mark>`; at
   1 min `run_job` checks it (`colab ls`), resends twice, then fails and the CPU run carries the build.
 - **Driver**: `editor/colab_gpu.py`. `with gpu('model') as (name, kind)` waits for a machine (Ask) and **always

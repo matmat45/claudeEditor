@@ -9,10 +9,12 @@ ENGINE is a frame engine with the farm contract (projects/ma-indar/picture/r15_w
     farm_plan(scenes, Wd, chunk_s) → {'chunks': [{'id', 'frames', 'out', 'needs', 'args'}],
         'joins': {final: {'frames', 'parts'}}, 'common': [repo paths], 'system_files': [paths], 'fetch': [shell], 'env': {}}
     python ENGINE <chunk args> [--procs N]   renders one chunk to its 'out'
-How, as measured on 2026-12-04:
-- Machines: Colab CPU high-RAM, 8 cores, assigned in ~4 s (that day every GPU kind was refused, and this work needs
-  none). Colab allows 3 at once; idle build machines kept warm are stopped to make room. This machine works too, on
-  the chunks whose footage it already has.
+How, as measured on 2026-12-04 (round 17's world, 2,664 frames: 200 s on the farm, 335 s here alone, ~600 s before
+the profile of lesson 70):
+- Machines: Colab CPU high-RAM (8 cores), asked through the brain's one asker (`colab_gpu.Ask`, policy 'farm'): again
+  and again, side by side for each slot, until one comes or the work is all handed out. A refusal is temporary (the
+  user, 2026-12-03); it is never read as an outage (lesson 71). Colab allows 3 machines at once; idle build machines
+  kept warm give up their slots. This machine works from the first second, on the chunks whose footage it has.
 - Shipping from a cloud session runs at ~2.5 MB/s and Colab refuses one upload over ~80 MB, so a machine gets only:
   the repo's tracked files and the plan's `common` files (tars of at most 25 MB); the image libraries at this machine's
   versions (pip: chunks from different machines must match, or the joins would show); public data fetched by the
@@ -20,7 +22,8 @@ How, as measured on 2026-12-04:
 - Chunks are handed out as machines free up: the farm takes those needing the least shipping, this machine those with
   the most footage. A chunk that fails on a farm machine is done here. Segments are joined without re-encoding, and
   each final is checked for its frame count.
-- Every machine is stopped at the end, also on failure; a watchdog on each releases it if this process vanishes.
+- Every machine is stopped at the end, also on failure; the asker's watchdog on each releases it if this process
+  vanishes. Machines with no name here are never touched (they may be the user's: `colab_gpu.strays`).
 """
 import argparse, importlib.util, json, os, shlex, subprocess, sys, tarfile, tempfile, threading, time
 from pathlib import Path
@@ -78,30 +81,6 @@ def tars(paths, base, system_files=(), gz=True):
     return out
 
 
-_ASSIGN = threading.Lock()
-UNASSIGN = """import sys
-from colab_cli.common import state
-for ep in sys.argv[1:]:
-    state.client.unassign(ep); print('unassigned', ep)
-"""
-
-
-def assignments():
-    """{endpoint: name} of the account's machines as `colab sessions` lists them ('?': a machine with no name here)"""
-    out = subprocess.run(['colab', 'sessions'], capture_output=True, text=True, env=G.env(), timeout=120).stdout or ''
-    return {l.split(']', 1)[1].split('|')[0].strip(): l[1:l.index(']')] for l in out.splitlines() if l.startswith('[') and ']' in l and '|' in l}
-
-
-def stop_orphans(before):
-    """machines with no name that appeared during this run (a request that failed half-way can still bring one) are
-    released by their id; machines that were there before, or have a name, are never touched"""
-    new = [ep for ep, n in assignments().items() if n == '?' and ep not in before]
-    if new:
-        py = open(subprocess.run(['which', 'colab'], capture_output=True, text=True, env=G.env()).stdout.strip()).readline()[2:].strip()
-        print(subprocess.run([py, '-c', UNASSIGN, *new], capture_output=True, text=True, env=G.env(), timeout=300).stdout.strip(), flush=True)
-    return new
-
-
 class Machine:
     def __init__(self, name):
         self.name, self.sent, self.chunks, self.frames, self.setup_s, self.error = name, set(), 0, 0, None, None
@@ -133,14 +112,9 @@ class Machine:
         if not ok:
             raise RuntimeError('unpack: ' + out[-600:])
 
-    def start(self, common, plan, pin):
-        t = time.time(); e = G.env(); e['COLAB_CLI_ASSIGN_RETRIES'] = '0'
-        with _ASSIGN:                            # one request at a time; CPU machines come in seconds
-            r = subprocess.run(['colab', 'new', '-s', self.name, '--high-mem'], capture_output=True, text=True, env=e,
-                               timeout=600, stdin=subprocess.DEVNULL)
-        if r.returncode != 0 or self.name not in assignments().values():
-            raise RuntimeError('no machine: ' + ((r.stdout or '') + (r.stderr or ''))[-300:])
-        self.cli('exec', '-s', self.name, '--timeout', '120', inp=G.WATCHDOG, timeout=300)
+    def setup(self, common, plan, pin):
+        """a machine from the asker (its watchdog already runs): the files, the same libraries, the public data"""
+        t = time.time()
         self.put(common)
         setup = '\n'.join(['set -e', f'cd {REMOTE}', 'if [ -d _system ]; then cp -r _system/. / && rm -rf _system; fi',
                            '(pip uninstall -q -y opencv-python opencv-contrib-python opencv-python-headless >/dev/null 2>&1; '
@@ -176,6 +150,11 @@ class Work:
     def __init__(self, chunks):
         self.left, self.here_only, self.out, self.lock = list(chunks), [], 0, threading.Lock()
 
+    def handed_out(self):
+        """nothing left that a farm machine could take: stop asking for machines"""
+        with self.lock:
+            return not self.left
+
     def take(self, m=None):
         with self.lock:
             if m is None:
@@ -192,6 +171,11 @@ class Work:
             self.out -= 1
             if back:
                 self.here_only.append(back)
+
+
+def _tries(ask):
+    st = ask._state()
+    return {'tries': sum(st.get('tries', {}).values()), 'after_s': st.get('ready_after', round(time.time() - ask.t0, 1))}
 
 
 def join(plan, chunks):
@@ -214,24 +198,32 @@ def farm(engine, scenes, env=None, machines=3, local=4, Wd=960, chunk_s=20):
     frames = sum(c['frames'] for c in chunks); print(f'{len(chunks)} chunks, {frames} frames; planned in {time.time() - t0:.0f} s', flush=True)
     tmp = tempfile.mkdtemp(prefix='farm_')
     common = tars(tracked() + plan['common'], f'{tmp}/common', plan.get('system_files', ()))
-    if machines and len(G.sessions()) + machines > G.MAX_SESSIONS:
-        G.stop_warm()                                  # idle build machines kept warm give their slots to the farm
-    before = assignments()
-    ms = [Machine(f'farm{i + 1}') for i in range(max(0, min(machines, G.MAX_SESSIONS - len(before))))]
     work = Work(chunks); log = {'here': {'chunks': 0, 'frames': 0}}; lock = threading.Lock(); errors = []
+    asks, ms, slots = [], [], {}
 
-    def farm_worker(m):
+    def farm_worker(i):
+        ask = G.Ask('farm'); asks.append(ask); last = 0     # again and again until a machine comes (colab_gpu.Ask)
+        while not ask.got():
+            if work.handed_out():
+                ask.cancel(); slots[i] = {'machine': None, 'why': 'the work was handed out first', **_tries(ask)}; return
+            if ask.over():
+                slots[i] = {'machine': None, 'why': ask.line(), **_tries(ask)}; print(f'slot {i}: {ask.line()}', flush=True); return
+            if time.time() - last > 60:
+                last = time.time(); print(f'[{time.time() - t0:4.0f} s] slot {i}: {ask.line()}', flush=True)
+            time.sleep(3)
+        ask.take(); m = Machine(ask.got()[0]); ms.append(m); slots[i] = {'machine': m.name, **_tries(ask)}
+        print(f'[{time.time() - t0:4.0f} s] {m.name} came ({slots[i]}); setting it up', flush=True)
         try:
-            m.start(common, plan, pins()); print(f'{m.name}: {m.cores} cores, ready in {m.setup_s} s', flush=True)
+            m.setup(common, plan, pins()); print(f'[{time.time() - t0:4.0f} s] {m.name}: {m.cores} cores, ready in {m.setup_s} s', flush=True)
         except Exception as e:
-            m.error = f'start: {e}'; print(m.name, 'not used:', str(e)[-300:], flush=True); return
+            m.error = f'setup: {e}'; print(m.name, 'not used:', str(e)[-300:], flush=True); return
         while True:
             ch = work.take(m)
             if ch is None:
                 return
             try:
                 t = time.time(); m.run(ch, env, tmp); m.chunks += 1; m.frames += ch['frames']; work.done()
-                print(f'{m.name}: {ch["id"]} in {time.time() - t:.0f} s', flush=True)
+                print(f'[{time.time() - t0:4.0f} s] {m.name}: {ch["id"]} in {time.time() - t:.0f} s', flush=True)
             except Exception as e:
                 print(f'{m.name}: {ch["id"]} failed, done here instead: {str(e)[-300:]}', flush=True); work.done(back=ch)
 
@@ -250,15 +242,18 @@ def farm(engine, scenes, env=None, machines=3, local=4, Wd=960, chunk_s=20):
                     errors.append(f'{ch["id"]}: {r.stderr[-800:]}')
                 work.done(); continue
             log['here']['chunks'] += 1; log['here']['frames'] += ch['frames']; work.done()
-            print(f'here: {ch["id"]} in {time.time() - t:.0f} s', flush=True)
+            print(f'[{time.time() - t0:4.0f} s] here: {ch["id"]} in {time.time() - t:.0f} s', flush=True)
 
     import signal
+
     def _stop(*_):
+        for a in asks:
+            a.cancel()
         for m in ms:
             G.stop(m.name)
-        stop_orphans(before); os._exit(1)
+        os._exit(1)
     signal.signal(signal.SIGTERM, _stop); signal.signal(signal.SIGINT, _stop)
-    ths = [threading.Thread(target=farm_worker, args=(m,), daemon=True) for m in ms]
+    ths = [threading.Thread(target=farm_worker, args=(i + 1,), daemon=True) for i in range(max(0, min(machines, G.MAX_SESSIONS)))]
     if local:
         ths.append(threading.Thread(target=here_worker, daemon=True))
     try:
@@ -271,14 +266,15 @@ def farm(engine, scenes, env=None, machines=3, local=4, Wd=960, chunk_s=20):
             raise RuntimeError('chunks failed here: ' + ' | '.join(errors))
         join(plan, chunks)
     finally:
+        for a in asks:
+            a.cancel()                                  # a machine that comes after this is stopped by its asker
         names = G.sessions()
         for m in ms:
             if m.name in names:
                 G.stop(m.name)
-        stop_orphans(before)
     secs = round(time.time() - t0, 1)
-    detail = {'frames': frames, 'chunks': len(chunks), 'machines': {m.name: {'cores': getattr(m, 'cores', 0), 'setup_s': m.setup_s,
-              'chunks': m.chunks, 'frames': m.frames, 'error': m.error} for m in ms}, 'here': log['here'],
+    detail = {'frames': frames, 'chunks': len(chunks), 'slots': slots, 'machines': {m.name: {'cores': getattr(m, 'cores', 0),
+              'setup_s': m.setup_s, 'chunks': m.chunks, 'frames': m.frames, 'error': m.error} for m in ms}, 'here': log['here'],
               'frames_per_s': round(frames / secs, 1)}
     print(json.dumps(detail), flush=True)
     try:

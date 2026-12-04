@@ -436,5 +436,16 @@ music work. 28 onwards: picture, desks and tooling.
     not. → Before a long render, profile one frame and fix the waste (the map: 0.68 → 0.19 s a frame, the same pixels);
     long renders go to the farm (`python -m editor.farm`; `r15_world.py render` uses it by default, `--here` for a
     check); a speed item of impact 3 is due (`python -m editor improve`, the checkpoint lists it) and is built before
-    the next round on its path, not filed. Round 17's world: ~10 min before, 5.6 min after the profile alone.
+    the next round on its path, not filed. Round 17's world: ~10 min before, 5.6 min after the profile alone, 3.3 min
+    on the farm (lesson 71).
+71. **A settled point built again, wrong** (found 2026-12-04, the user: "The refusal of colab is in most cases just
+    temporary, especially for l4, t4 and cpu only machines, one refusal is not final. I thought this point was settled
+    in the Brain?"). It was: `colab_gpu.Ask` asks again and again (their words of 2026-12-03, lesson 57). The new farm
+    asked once per machine with its own `colab new`; one 503 was then reported as "Colab refused every kind all day",
+    while the asker's own logs that morning showed T4s after 1 to 8 tries, and scene 7's slow build was no refusal (a T4
+    came at once; its run never delivered, and nothing recorded why). The farm also released unnamed machines, which
+    the brain forbids (`strays`: they may be the user's). Through `Ask`, three machines came on the first try in 9-11 s
+    and round 17's world took 200 s. → One asker: `selftest` fails any other code that asks Colab for a machine; a
+    refusal is reported as tries and wait, never as an outage, with the asker's log as evidence; no tool releases a
+    machine it did not name; a build records what its GPU side did (`gpu_run`, `gpu_err` in the build stamp).
 
