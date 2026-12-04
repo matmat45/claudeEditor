@@ -8,6 +8,8 @@ frame or over a section, drawn marks, shot ratings, blind picks, and the agent's
     python -m editor desk serve <p> [--kind video|audio] [--port 8765] [--host 127.0.0.1]   # prints the link; keeps serving
     python -m editor desk notes <p> [--kind video|audio] [--round rK] [--out rounds/video/notes_rK.json]
     python -m editor desk reply <p> <note id> "what it was, what I did, where it is now" [--kind video] [--status done]
+    python -m editor desk import <p> <file|->     the notes a claude.ai desk exported ("Notes to go" on its page), from a file
+                                                  the user saved or the text they pasted (`-` reads stdin)
 
 <p> is a project folder name, or `practice` for the practice desk. The store is
 `projects/<p>/rounds/video/desk_db.json` (video) or `projects/<p>/rounds/desk_db.json` (audio, where the voice rounds
@@ -15,7 +17,7 @@ live): text, kept in git, so notes survive the machine. The page is the round bu
 by `python -m editor round` (video) or `python -m pacer round` (audio). If Antigravity runs on a remote machine (the
 Studio), open the port through its port forwarding; on the user's own computer the link opens directly.
 """
-import argparse, http.server, json, os, threading, time, uuid
+import argparse, http.server, json, os, sys, threading, time, uuid
 from . import Project
 
 KINDS = {'video': ('video_desk', ('rounds', 'video')), 'audio': ('desk', ('rounds',))}
@@ -170,6 +172,29 @@ def notes(project, kind='video', rid=None, out=None):
     return rows
 
 
+def import_notes(project, src):
+    """a round published on claude.ai keeps its notes in that page, which only Claude can read. The page's "Notes to go"
+    button gives the user their notes as text; this saves them where `desk notes --out` saves a local desk's (so `editor
+    marks` and the review skills work unchanged) and puts them into the local desk too, so a rebuilt round shows them."""
+    raw = sys.stdin.read() if src == '-' else open(src, encoding='utf-8').read()
+    d = json.loads(raw[raw.index('{'):raw.rindex('}') + 1])            # tolerate a pasted block with words around it
+    if d.get('format') != 'studio-desk-notes-1':
+        raise SystemExit('not a desk export (its "format" should be studio-desk-notes-1)')
+    kind = d.get('kind') if d.get('kind') in KINDS else 'video'
+    P, _, dbp = paths(project, kind)
+    rid = str(d.get('round') or 'rX'); rid = rid if rid.startswith('r') else 'r' + rid
+    rounds = P.p(*KINDS[kind][1]); os.makedirs(rounds, exist_ok=True)
+    notes_f, rat_f = os.path.join(rounds, f'notes_{rid}.json'), os.path.join(rounds, f'ratings_{rid}.json')
+    json.dump(d['notes'], open(notes_f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump({'verdicts': d.get('verdicts', []), 'votes': d.get('votes', [])}, open(rat_f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    st = Store(dbp)
+    st.apply([{'op': 'set', 'path': f'{col}/{r["id"]}', 'data': r['data']}
+              for col, key in (('notes', 'notes'), ('verdicts', 'verdicts'), ('votes', 'votes')) for r in d.get(key, [])])
+    print(f"imported {len(d['notes'])} note(s), {len(d.get('verdicts', []))} rating(s), {len(d.get('votes', []))} pick(s) of {rid} "
+          f"({kind} desk of {project}): {os.path.relpath(notes_f, P.dir)}, {os.path.relpath(rat_f, P.dir)}; the local desk shows them too")
+    return d
+
+
 def reply(project, note_id, text, kind='video', status='done'):
     _, _, dbp = paths(project, kind)
     st = Store(dbp)
@@ -181,7 +206,7 @@ def reply(project, note_id, text, kind='video', status='done'):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='python -m editor desk')
-    ap.add_argument('action', choices=['serve', 'notes', 'reply']); ap.add_argument('project')
+    ap.add_argument('action', choices=['serve', 'notes', 'reply', 'import']); ap.add_argument('project')
     ap.add_argument('rest', nargs='*'); ap.add_argument('--kind', default='video', choices=list(KINDS))
     ap.add_argument('--port', type=int, default=8765)
     ap.add_argument('--host', default=None, help='default 127.0.0.1; 0.0.0.0 on the Studio, so its port forwarding reaches it')
@@ -192,6 +217,10 @@ def main(argv=None):
         serve(a.project, a.kind, a.port, a.host or ('0.0.0.0' if machine() == 'lightning-studio' else '127.0.0.1'))
     elif a.action == 'notes':
         notes(a.project, a.kind, a.round, a.out)
+    elif a.action == 'import':
+        if len(a.rest) != 1:
+            raise SystemExit('import <p> <file>   (or - to read the pasted text from stdin)')
+        import_notes(a.project, a.rest[0])
     else:
         if len(a.rest) != 2:
             raise SystemExit('reply <p> <note id> "<text>"')

@@ -394,10 +394,12 @@
   "name": "Mark-box check before rendering",
   "kind": "code",
   "domain": "picture",
-  "status": "proven",
+  "status": "retired",
   "channels": [],
   "what": "draws every highlight/circle box on its crop at full resolution",
-  "where": "python -m editor checkmarks",
+  "where": "python -m editor checkmarks (removed)",
+  "retired_because": "The v1 picture engine drew boxes over zoomed crops; its code went with it (lesson 36 keeps the rule: coordinates are read off the full-resolution frame, never a scaled zoom). The remastered alert card and the type layer place their boxes in code.",
+  "code_removed": "2026-12-02: one current way per job; in git history up to commit 04db85d",
   "evidence": [
    {
     "project": "ma-indar",
@@ -632,7 +634,7 @@
   "status": "trial",
   "channels": [],
   "what": "Photoreal 3D terrain/city (photogrammetry tiles or similar) for shots that cannot be filmed: arrivals from orbit, an event over a real place",
-  "where": "editor/terrain_fetch.py (Copernicus DEM + Sentinel-2 2016 colour) → editor/terrain_prep.py (a Blender-ready kit) → editor/terrain_blender.py (headless Blender render); run on the Studio",
+  "where": "editor/terrain_fetch.py (Copernicus DEM + Sentinel-2 2016 colour) → editor/terrain_prep.py (a Blender-ready kit) → editor/terrain_blender.py (headless Blender render); run on the Studio. Blender 4.2.9 is not kept there: download https://download.blender.org/release/Blender4.2/blender-4.2.9-linux-x64.tar.xz (355 MB, checked 2026-12-04) and unpack it in ~/work (`python -m editor storage` lists it for removal after 30 unused days)",
   "evidence": [
    {
     "reference": "references/picture/2026-12-01_johnny-harris_nukes.md",

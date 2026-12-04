@@ -1,0 +1,25 @@
+{
+  "studio-brain": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "cd .. && (python -m editor brain hook antigravity SessionStart || python3 -m editor brain hook antigravity SessionStart)",
+        "timeout": 30
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "cd .. && (python -m editor brain hook antigravity PreInvocation || python3 -m editor brain hook antigravity PreInvocation)",
+        "timeout": 20
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "cd .. && (python -m editor brain hook antigravity Stop || python3 -m editor brain hook antigravity Stop)",
+        "timeout": 30
+      }
+    ]
+  }
+}

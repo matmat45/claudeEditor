@@ -17,10 +17,13 @@ versions switched at the same playhead, replies under notes, keys for everything
   (audio, beside the voice rounds), plain text, kept in git with the round.
 - **On the Studio**, the server listens on all interfaces (`--host 0.0.0.0` is the default there) so Lightning's port
   forwarding can reach it. Elsewhere it stays on `localhost`.
-- **A round already published on claude.ai** keeps its notes in that artifact, which only Claude can read. If another
-  agent takes over mid-round, ask the user to paste the notes in chat. Or rebuild the same round (`python -m editor
-  round`) and serve it locally; the user then re-enters the notes there. Claude saves every processed round's notes to
-  `rounds/video/notes_rK.json`, so finished rounds are never locked in.
+- **A round already published on claude.ai** keeps its notes in that artifact, which only Claude can read. Claude saves
+  every processed round's notes to `rounds/video/notes_rK.json`, so finished rounds are never locked in. When the user
+  switches agents before saying "check the desk" (2026-12-04: "what if I go to pure antigravity to continue?"), the page's
+  **Notes to go** button gives them every note, mark, rating and pick as text: they paste it in chat, or save the file in
+  the Drive inbox, and the agent runs `python -m editor desk import <p> <file or ->` (`--kind audio` for the voice desk).
+  That writes `notes_rK.json` and `ratings_rK.json` where `editor marks` reads them and fills the local desk, so a rebuilt
+  round shows them. The other way round (a local desk's notes) is plain git: `rounds/…/desk_db.json` after the checkpoint.
 - **Read**: `python -m editor desk notes <p> --round rK --out rounds/video/notes_rK.json` writes the same format as the
   artifact export, so `editor marks` works unchanged. The shot ratings and blind picks go beside it, in
   `ratings_rK.json`.

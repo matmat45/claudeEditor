@@ -171,7 +171,10 @@ def doctor(online=False):
             have['colab'] = ok and 'balance' in out.lower()
             bal = next((l.strip() for l in out.splitlines() if 'balance' in l.lower()), '')
             live = CG.sessions() if have['colab'] else []
-            line(have['colab'], 'Colab GPUs (colab CLI)', (bal + (f'; RUNNING: {live} → python -m editor.colab_gpu sweep' if live else '')) if have['colab']
+            mine = [n for n in live if CG.mine(n)]; other = [n for n in live if n not in mine]
+            run_note = (f'; RUNNING from this chat: {mine} → python -m editor.colab_gpu sweep' if mine else '') + \
+                       (f'; running, started elsewhere (another chat or the user; leave them): {other}' if other else '')
+            line(have['colab'], 'Colab GPUs (colab CLI)', (bal + run_note) if have['colab']
                  else 'sign in: python -m editor ready (it gives the link; docs/environment.md → Colab)')
             n = CG.strays() if have['colab'] else 0
             if n:                                  # never stopped blindly: it may be the user's own notebook
@@ -227,6 +230,12 @@ def doctor(online=False):
         stages.append(('score renders here' + ('' if ok else ' — install the libraries once: python -m score.libs'), ok))
     for name, ok in stages:
         line(ok, name)
+    try:                                    # the brain pushes itself into every message (editor/brain.py; lessons 57, 64, 70-72)
+        from . import brain
+        bp = brain.check(run=False)
+        line(not bp, 'the brain loads itself (hooks: Claude Code, Antigravity)', '' if not bp else bp[0][:110])
+    except Exception as e:                  # noqa: BLE001
+        line(False, 'the brain loads itself', str(e)[:100])
     try:                                    # repo health: stale docs, broken paths, skills link, privacy (docs/health.md)
         from . import selftest
         probs = selftest.run(quick=True)
@@ -282,6 +291,13 @@ def status():
         sm = summary()
         print(f"■ practice: {sm or 'no drills yet'}  →  python -m editor practice list" if sm else
               "■ practice: no drills yet (the user names a technique to learn: skill practice)")
+    except Exception:                       # noqa: BLE001
+        pass
+    try:                                    # are we getting faster? (docs/improve.md → the scoreboard)
+        from .improve import headline
+        h = headline()
+        if h:
+            print('■ ' + h)
     except Exception:                       # noqa: BLE001
         pass
     try:                                    # the improvement loop (docs/improve.md): what is worth trying next

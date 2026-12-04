@@ -1,0 +1,4 @@
+# Append-only logs: two agents (or two projects) add lines at the end of the same file; git keeps both sides' lines
+# instead of a conflict. Used by the merge the agent does locally before a pull request (docs/health.md → parallel work).
+improve/ledger.jsonl merge=union
+improve/findings.jsonl merge=union

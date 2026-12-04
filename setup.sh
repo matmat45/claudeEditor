@@ -12,7 +12,7 @@ echo "== python packages"
 pip3 install -q -r requirements.txt 2>&1 | tail -2
 python3 -c "import torch, torchaudio" 2>/dev/null || \
   pip3 install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -2
-python3 -c "import numpy, scipy, soundfile, librosa, pyloudnorm, parselmouth, uroman, torch, torchaudio, PIL" \
+python3 -c "import numpy, scipy, soundfile, librosa, pyloudnorm, parselmouth, uroman, torch, torchaudio, PIL, cv2, pedalboard, transformers" \
   && ok "voice + picture python deps" || miss "python deps (see the pip output above)"
 echo "== picture engine (motion/: Remotion)"
 if command -v npm >/dev/null; then (cd motion && { [ -d node_modules ] || npm ci --no-audit --no-fund 2>&1 | tail -1; }) && ok "motion/node_modules"; else miss "npm (picture engine)"; fi

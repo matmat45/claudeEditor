@@ -1,0 +1,10 @@
+[
+ {
+  "round": "r17",
+  "track": "",
+  "name": null,
+  "drive_id": null,
+  "lost": "the renders of video desk rounds 9-17 were never uploaded to Drive (found 2026-12-04, lesson 74): the chats that built them ended with their machines. Round 17 survives only as the desk's streamed preview; it can be rebuilt from the specs (picture/r17_*.json, r17_beats.py) and the sources in Drive. From round 18 on, `editor round` keeps each render by itself.",
+  "kept": "2026-12-04"
+ }
+]

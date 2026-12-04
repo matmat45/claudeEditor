@@ -13,7 +13,7 @@
 Why (2026-12-02): the user explained something in chat, and the explanation never reached their guide. The user: "the
 issue is if it happened for something critical related to actual code, creativity, pipelines ... essentially the brain".
 """
-import argparse, os, re, subprocess, sys
+import argparse, json, os, re, subprocess, sys, time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
@@ -31,7 +31,7 @@ CLOSEOUT = [
     'explanation or promise you gave → the doc agents read (it binds the next agent too).',
     'Anything the user would notice changed (a phrase, a step, a page, a Drive item, a timing, a cost)? → GUIDE.md.',
     'Did something replace an older way? → retire the old one in this same change (docs/health.md → the shape rules).',
-    'Did the work move? → the project checkpoint (project.json → status, README) and AGENTS.md → current state.',
+    'Did the work move? → the project checkpoint (project.json → status; its README keeps the history; nothing else says where it stands).',
     'Retro: a slow step, a rework, a check done by hand, a better method → improve/backlog.json.',
 ]
 
@@ -100,9 +100,29 @@ def main(argv=None):
     from .improve import due
     if due():                                   # lesson 70: what made the user wait is built, not filed
         print(f'   ! speed items due before the next round (python -m editor improve): {", ".join(b["id"] for b in due())}')
+    try:
+        from .improve import scoreboard
+        for job, v, med, unit in scoreboard(quiet=True):
+            print(f'   ! {job} regressed: the last run took {v:.1f} {unit}, its usual is {med:.1f} (python -m editor improve scoreboard)')
+    except Exception:                           # noqa: BLE001
+        pass
+    try:
+        from .storage import missing_renders
+        for pr, n in missing_renders():
+            print(f'   ! {pr}: the render of video desk round {n} is not recorded as kept in Drive (every version is kept: '
+                  f'python -m editor keep {pr} <video> --round {n}; lesson 74)')
+    except Exception:                           # noqa: BLE001
+        pass
     sh = ST.shape()
     print(f"\n4. Shape: {sh['session_start_reading']} lines to read at session start · {sh['docs']} docs · {sh['modules']} "
           f"modules ({sh['code_lines']} lines) · {sh['skills']} skills · library {sh['library']}")
+    if not probs:                                # what the end-of-turn gate asks about (editor/brain.py)
+        try:
+            from editor import brain
+            brain.STATE.mkdir(parents=True, exist_ok=True)
+            (brain.STATE / 'checkpoint.json').write_text(json.dumps({'sig': brain.content_sig(), 'time': time.time()}))
+        except Exception:                        # noqa: BLE001
+            pass
     return 1 if probs else 0
 
 

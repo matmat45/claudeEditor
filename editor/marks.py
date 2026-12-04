@@ -14,6 +14,13 @@ COL = {'red': (255, 69, 58), 'yellow': (255, 214, 10), 'cyan': (63, 208, 240), '
 FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 
 
+def _preview(P, tid):
+    """the desk's preview of a track: editor/desk.py names it {id}_{height}p_crf{crf}.mp4 (the newest one), older rounds {id}_480p.mp4"""
+    import glob
+    found = sorted(glob.glob(os.path.join(P.cache('previews'), f'{tid}_*p*.mp4')), key=os.path.getmtime)
+    return found[-1] if found else os.path.join(P.cache('previews'), f'{tid}_480p.mp4')
+
+
 def flat(doc):
     """Accept {id, data:{...}} (store export) or flat dicts."""
     if isinstance(doc, dict) and isinstance(doc.get('data'), dict):
@@ -89,7 +96,7 @@ def render_marks(P, notes_path, rid=None, use='master'):
             report.append(line); continue
         tr = tracks[n['track']]
         src = P.p(tr['master']['path']) if use == 'master' and os.path.exists(P.p(tr['master']['path'])) else \
-            os.path.join(P.cache('previews'), f"{tr['id']}_480p.mp4")
+            _preview(P, tr['id'])
         info = infos.setdefault(src, media.probe(src))
         for k, d in enumerate(D, 1):
             fno = round(d['frame'] / tr['fps'] * info['fps']) if abs(info['fps'] - tr['fps']) > 1e-3 else d['frame']

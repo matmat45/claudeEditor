@@ -16,7 +16,7 @@ measured, then **adopted or dropped**. A **ledger** of how long each job took sh
 |---|---|
 | the backlog: ideas for faster, better, more creative work, each with its evidence | `improve/backlog.json` |
 | the ledger: how long each job took (builds append to it automatically) | `improve/ledger.jsonl` |
-| the view: open items ranked, filtered by the task at hand; ledger trends | `python -m editor improve [--for <word>]`, `python -m editor improve ledger` |
+| the view: open items ranked, filtered by the task at hand; ledger trends | `python -m editor improve [--for <word>]`, `improve ledger`, `improve scoreboard` (faster? regressions) |
 | the end-of-project retro | `projects/<p>/retro.md` |
 
 ## The loop

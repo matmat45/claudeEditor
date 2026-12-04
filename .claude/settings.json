@@ -1,0 +1,37 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && (python -m editor brain hook claude SessionStart || python3 -m editor brain hook claude SessionStart)",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && (python -m editor brain hook claude UserPromptSubmit || python3 -m editor brain hook claude UserPromptSubmit)",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && (python -m editor brain hook claude Stop || python3 -m editor brain hook claude Stop)",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -49,11 +49,17 @@ def _project(p):
 
 
 def needs(p):
+    """what the project's next step needs. Anything that is not plainly voice work needs Drive AND Colab (and, in a Claude
+    cloud chat, the Studio): the stage text of a project in picture work begins "desk round 17", not "picture", and a
+    word-list of first words let `ready` skip Colab and the Studio for it (found by the 2026-12-04 cold read)."""
     stage = ((json.load(open(REPO / 'projects' / p / 'project.json')).get('status') or {}).get('stage', '') if p else '')
-    word = re.split(r'[:\s]', stage.strip().lower() + ' ')[0]
-    if word in ('picture', 'sound', 'mix', 'score', 'final', 'delivery'):
-        return ['drive', 'colab'], word
-    return ['drive'], word or 'unknown'
+    low = stage.strip().lower()
+    word = re.split(r'[:\s]', low + ' ')[0]
+    if low.startswith('done'):
+        return [], 'done'
+    if word in ('voice', 'intake', 'transcript', 'pacing', 'inventory') and not re.search(r'picture|score|sound|mix|desk round|video', low):
+        return ['drive'], word
+    return ['drive', 'colab'], word or 'unknown'
 
 
 def drive_ok():
@@ -178,24 +184,85 @@ def studio_check():
     print('  ok   Antigravity on the Studio' if agy else
           '  MISS Antigravity on the Studio: ask the user to open the Studio in the browser, a terminal there, and run '
           '~/.local/bin/agy once (its sign-in waits only 60 s, too short to pass through chat)')
+    try:                                                 # the Studio's disk costs money while idle (editor/storage.py)
+        from editor import storage
+        res = storage.scan('studio')
+        if res:
+            auto = [r for r in res['rules'] if r['cls'] == 'auto']
+            print(f"  ok   Studio disk: {res['used_gb']} GB used; {storage._mb(sum(r['ready_mb'] for r in auto))} rebuildable and old "
+                  f"enough to go, {storage._mb(sum(r['mb'] for r in auto))} rebuildable in all (python -m editor storage)")
+    except Exception as e:                               # noqa: BLE001
+        print('  (Studio disk not read:', str(e)[:60] + ')')
     return agy
 
 
+def latest_specs(pdir):
+    """the picture specs of the newest round (r17_s1.json ... r17_s10.json), else the newest minute_*.json"""
+    d = pdir / 'picture'
+    if not d.exists():
+        return []
+    rounds = {}
+    for f in d.glob('r*_*.json'):
+        m = re.match(r'r(\d+)_', f.name)
+        if m:
+            rounds.setdefault(int(m.group(1)), []).append(f)
+    if rounds:
+        return sorted(rounds[max(rounds)])
+    mins = sorted(d.glob('minute_*.json'), key=lambda f: f.stat().st_mtime)
+    return mins[-1:]
+
+
 def kit_missing(p):
-    """the project's working files that are not on this machine (fonts, maps, assets, the latest spec's files)"""
+    """the project's working files that are not on this machine (fonts, maps, assets, the newest round's files)"""
     pdir = REPO / 'projects' / p
-    specs = sorted((pdir / 'picture').glob('minute_*.json'), key=lambda f: f.stat().st_mtime) if (pdir / 'picture').exists() else []
+    specs = latest_specs(pdir)
     if not specs:
         return []
     from editor.plates import _files
-    return [f for f in sorted(set(_files(json.load(open(specs[-1]))))) if not (pdir / f).exists()]
+    out = set()
+    for sp in specs:
+        try:
+            out |= set(_files(json.load(open(sp))))
+        except Exception:                                  # a spec in another format (an engine's own): not a plates spec
+            continue
+    return [f for f in sorted(out) if not (pdir / f).exists()]
+
+
+def kit_can_make(p, f):
+    """does the kit fetch or make this file? (fonts, borders, relief, textures, the assets listed in picture/assets.json)"""
+    if f.startswith(('.cache/fonts/', '.cache/geo/', '.cache/relief/', '.cache/tex/', '.cache/voice/')):
+        return True
+    try:
+        a = json.load(open(REPO / 'projects' / p / 'picture' / 'assets.json'))
+        files = {it.get('file') for it in (a.get('assets', []) if isinstance(a, dict) else a) if isinstance(it, dict)}
+    except Exception:
+        return True
+    return f in files or f.replace('.cache/', '', 1) in files
+
+
+def stamp(code, project=None):
+    """what the brain's hooks read: has `ready` run on this machine, and did it finish (None while it runs)?"""
+    try:
+        RUN.mkdir(parents=True, exist_ok=True)
+        (RUN / 'last.json').write_text(json.dumps({'time': time.time(), 'code': code, 'project': project}))
+    except OSError:
+        pass
 
 
 def main(argv=None):
+    stamp(None)                                          # the hooks stop asking for it once it has run (editor/brain.py)
+    code = _main(argv)
+    stamp(code)
+    return code
+
+
+def _main(argv=None):
     ap = argparse.ArgumentParser(description='is this machine ready for the next step?')
     ap.add_argument('project', nargs='?'); ap.add_argument('--code', action='append', default=[],
                                                           help='drive=, colab= or lightning=<code>, as the user pasted it')
     ap.add_argument('--studio', action='store_true', help='wait for the Studio; check its bridge and Antigravity')
+    ap.add_argument('--brain', action='store_true', help='work on the brain itself (a deep review, a fix), not on a project: Drive only, no claim, no kit')
+    ap.add_argument('--take-over', action='store_true', help='hold the project although another agent\'s claim looks live (the user said so)')
     a = ap.parse_args(argv)
     for c in a.code:
         svc, _, code = c.partition('=')
@@ -205,7 +272,9 @@ def main(argv=None):
     if a.studio:
         return 0 if studio_check() else 1
     from editor import doctor
-    where = doctor.machine(); p = _project(a.project); need, stage = needs(p)
+    where = doctor.machine(); p = None if a.brain else _project(a.project); need, stage = needs(p)
+    if a.brain:
+        need, stage = ['drive'], 'the brain itself'      # a deep review or a fix: no project, so no claim and no kit
     if where == 'claude-cloud' and 'colab' in need:      # picture, sound, mix: the Studio too (Claude cloud only)
         need = need + ['lightning']
     print(f'== ready? project {p or "(none)"}, stage {stage}, machine {where}: needs ' + ' + '.join(need))
@@ -217,6 +286,21 @@ def main(argv=None):
             CG.load_token(); have['colab'] = colab_ok()
         except Exception as e:
             print('  (the Studio had no usable Colab sign-in:', str(e)[:80] + ')')
+    if have['drive'] and p:                              # one agent per project (editor/claims.py): ready takes the claim
+        from editor import claims
+        try:
+            if not a.project and not a.take_over:
+                p2 = claims.pick(p)
+                if p2 != p:
+                    print(f'  note: {p} is held by another agent right now; continuing with {p2}')
+                    return _main([p2])
+            ok, others = claims.take(p, force=a.take_over)
+            if not ok:
+                print('  !!   ' + claims.message(p, others))
+                return 3
+            print(f'  ok   holding {p} (claim in its Drive folder; other agents are told)')
+        except Exception as e:                           # noqa: BLE001
+            print(f'  (claims unknown: {str(e)[:70]})')
     links = {}
     for svc in need:
         if have[svc]:
@@ -246,15 +330,20 @@ def main(argv=None):
                   '`python -m editor ready --studio` checks it and its Antigravity sign-in once Drive is in')
     if not links and p and 'colab' in need:
         miss = kit_missing(p)
-        if miss:
+        fetch = [f for f in miss if kit_can_make(p, f)]
+        made = [f for f in miss if f not in fetch]
+        if fetch:
             status = 2
             log = RUN / f'kit_{p}.log'; RUN.mkdir(parents=True, exist_ok=True)
             subprocess.Popen([sys.executable, '-m', 'editor', 'kit', p], cwd=str(REPO), stdout=open(log, 'w'),
                              stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
-            print(f'  ...  {len(miss)} working file(s) missing here (e.g. {miss[0]}): fetching them from Drive now '
+            print(f'  ...  {len(fetch)} working file(s) missing here (e.g. {fetch[0]}): fetching them from Drive now '
                   f'(python -m editor kit {p}; log {log})')
         else:
-            print('  ok   the project\'s working files')
+            print('  ok   the project\'s working files (the kit has nothing to fetch)')
+        if made:
+            print(f'  note {len(made)} file(s) the newest round names are made by earlier steps and exist only where they '
+                  f'were made (e.g. {made[0]}): rebuild them with the round\'s own engine; the kit cannot fetch them')
     if status == 0:
         try:
             from editor import colab_gpu as CG

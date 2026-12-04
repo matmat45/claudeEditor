@@ -482,9 +482,11 @@
   "idea": "Run the offline selftest on GitHub for every pull request and every push to main, so a change is checked even when an agent skips `python -m editor checkpoint` (an Antigravity direct push included).",
   "gain": "enforcement that does not depend on any agent remembering; a red mark before the merge instead of at the next session start",
   "impact": 3,
-  "freq": 5,
-  "cost": 2,
-  "try_when": "when the user says \"turn on the GitHub checks\" (GUIDE §9). Explained to them on 2026-12-02: a failed run emails the account the work is done under, and the agent works under theirs (its pull requests and merges are credited to the user, not to a bot)",
+  "freq": 3,
+  "cost": "M",
+  "try_when": [
+   "when the user says \"turn on the GitHub checks\" (GUIDE §9). Explained to them on 2026-12-02: a failed run emails the account the work is done under, and the agent works under theirs (its pull requests and merges are credited to the user, not to a bot)"
+  ],
   "test": "a pull request with a planted broken path turns red; a clean one stays green in under a minute",
   "result": "Adopted 2026-12-02 on the user's word (\"you are a bit overblown here, I can just ignore the emails\"). `.github/workflows/health.yml` runs the full selftest on every pull request and push to main. Before turning it on: a fresh copy found one check that passed only on this machine (lesson 49, fixed); then a fresh copy passes and a planted broken path fails (exit 1). First GitHub run (pull request 36): green, 5 s from start to finish."
  },
@@ -501,8 +503,10 @@
   "gain": "the storage answer stays true without a hand measurement; a pile-up like the bridge's (335 MB unnoticed, lesson 52) shows at once",
   "impact": 2,
   "freq": 2,
-  "cost": 1,
-  "try_when": "the next deep review, or when the user asks about storage again"
+  "cost": "S",
+  "try_when": [
+   "the next deep review, or when the user asks about storage again"
+  ]
  },
  {
   "id": "qa.skill-scanner",
@@ -668,7 +672,9 @@
   "impact": 3,
   "freq": 2,
   "cost": "S",
-  "try_when": "the next SHARP job",
+  "try_when": [
+   "the next SHARP job"
+  ],
   "test": "time of the sharp part with and without the cache on a T4",
   "result": "2026-12-03: editor/still_motion.py keeps the build in Drive (Studio/library/models) and sends it up; a fresh L4 restored it (ext_cache: restored). The SHARP part on the machine: 407 s instead of 993 s (first move's render 216 s, gsplat's first-launch init included, instead of 829 s). Remaining: model weights download 136 s, and Colab's queue (10 min that day).",
   "created": "2026-12-03"
@@ -687,7 +693,9 @@
   "impact": 2,
   "freq": 2,
   "cost": "S",
-  "try_when": "the next SHARP job",
+  "try_when": [
+   "the next SHARP job"
+  ],
   "test": "sharp_load with and without",
   "result": "",
   "created": "2026-12-03"
@@ -706,7 +714,9 @@
   "impact": 2,
   "freq": 3,
   "cost": "S",
-  "try_when": "done",
+  "try_when": [
+   "done"
+  ],
   "test": "round 10: two versions mixed in 15 and 12 s",
   "result": "adopted: round 10, 15.3 s and 12.5 s per version",
   "created": "2026-12-03"
@@ -725,7 +735,9 @@
   "impact": 2,
   "freq": 3,
   "cost": "S",
-  "try_when": "the next score round",
+  "try_when": [
+   "the next score round"
+  ],
   "test": "compare its picks with the user's round 10 pick",
   "result": "dropped before the user's verdict (2026-12-03): the user, after round 10: \"relying on a model for hearing is a bad approach. the hearing verdict is me.\" Round 10 took about 50 min from 'continue' to the desk; about 23 of them were three listening passes, the rework they drove and onset/transient scripts to check their claims. A score round now: compose with craft in one pass, objective checks only, publish (lesson 61)",
   "created": "2026-12-03"

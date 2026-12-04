@@ -95,3 +95,11 @@ Records, not instructions.
    good method you can think off. I dont mean scrap 2.5D tho". Round 9: three ways blind (SHARP 3D, layered, no depth).
    2026-12-03 r9 blind (Nassif three ways): SHARP picked ("a little background blur which added depth and made the subject
    stand out"); layered close; the editor's cut-in on a still rejected (picture-craft → a cut-in needs a reason).
+   2026-12-03 r13: atmospheric score (bowed vibraphone, wine glasses, low strings) chosen after r12's pulse; kept for the whole video.
+   2026-12-04 r14 (the whole video, draft 1): "too much disconnect, cuts, unrelated b rolls ... looks like amateur compilation"
+   → a visual spine, footage only for proof or weight, held 5-8 s (lesson 66).
+   2026-12-04 r15 (the whole video as one animated world): asked for an initial score of the whole video to feel the overall
+   experience → r16.
+   2026-12-04 r16 (first whole-video score): "the grain ... makes the video look low res ... my eyes feel a fatigue"; footage in
+   framed windows over a map that never left "goofy"; a timeline "like a powerpoint" → effects per shot, never global (lesson 68).
+   2026-12-04 r17 (0:00-2:55 rebuilt, no grain): the direction awaits the user's notes; the round took too long (lessons 69-72).

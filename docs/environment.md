@@ -137,7 +137,7 @@ Studio/
                                                  (Ma-Indar: links to the originals in rvc_project)
   channels/<Channel Name>/<project>/final/     agent: the finished video, for the user to upload
   channels/<Channel Name>/<project>/versions/  agent: every round's previews, versioned, never overwritten
-  channels/<Channel Name>/<project>/work/      agent: working files during the project; cleaned when it is done
+  channels/<Channel Name>/<project>/work/      agent: working files the picture kit rebuilds from; kept (editor close asks first)
   library/{footage,photos,textures,sounds,music,fonts,luts,models}/   agent: curated assets (catalogued in library/catalog.json)
   library/tools/                          agent: heavy setups for GPU machines (editor/toolcache.py, library/toolcache.json)
   references/                             agent: reference material the user sent, filed
@@ -202,8 +202,7 @@ especially for T4 and L4" and "i cant weight an hour just to preview one minute"
   size) also starts here on the CPU; a GPU that comes in time runs it too; the first finished wins, the other stops
   (full-size builds start the CPU after 10 min without a GPU). A progress line every 30 s says what each is doing. A
   GPU run silent for 5 min is stopped and the job asked once for another machine (the build stamp says what happened).
-- **The render farm** (`editor/farm.py`, lessons 70-72; `docs/speed.md`): `editor/engine.py` hands it a render's
-  chunks; Colab CPU high-RAM machines (8 cores; `Ask`, policy `farm`) and this one share them.
+- **The render farm** (`editor/farm.py`): `docs/speed.md` → Routes.
 - **A job that never starts** (an exec hung 20 min, unnoticed): it first writes `/content/claude/started_<mark>`; at
   1 min `run_job` checks it (`colab ls`), resends twice, then fails and the CPU run carries the build.
 - **Driver**: `editor/colab_gpu.py`. `with gpu('model') as (name, kind)` waits for a machine (Ask) and **always
@@ -254,14 +253,10 @@ The user's tool for preparing inbox items (2026-12-02): paste a link or upload a
   - The link closes with the scout after 15 unused minutes.
   - Cloudflare refuses request bodies over 100 MB, so uploads go in 32 MB pieces (a 68 MB video tested).
   - A scout started with `--no-key` refuses a public link.
-- **Opening it**: port 8770 needs an address in the browser. Lightning's API cannot open it for us: `add_ports` and
-  `list_ports` both answer 403 (its API lockdown, 2026-12-02). So the user opens it once in the Studio's own screen;
-  the name differs between Lightning versions.
-  - A ports plugin in the Studio's side panel ("Port viewer", "Ports" or "Custom port", under the + that adds
-    plugins): add 8770 and open the link it shows.
-  - Or in the Studio's VS Code: the PORTS tab next to the terminal, Forward a Port, 8770, then the globe icon.
-
-  The scout uses relative paths only, so it also works behind path-based proxies (`…/proxy/8770/`).
+- **Opening it without the tunnel**: Lightning's API cannot open port 8770 (`add_ports` and `list_ports` answer 403: its
+  lockdown, 2026-12-02), so the user adds it in the Studio's own screen: a ports plugin in the side panel ("Port viewer",
+  "Ports", "Custom port"), or the VS Code PORTS tab → Forward a Port → 8770. The scout uses relative paths only, so
+  path-based proxies (`…/proxy/8770/`) work too.
 - **Access**: such an address may be public, so the scout needs a key (`~/.config/claude-scout/key`, mode 600). The key
   and the steps are in the user's Drive, `Studio/Inbox scout link`, written by the Studio itself: the key never passes
   through chat, git or logs. The browser keeps it in a cookie for a year. On the user's own computer the scout listens
@@ -371,14 +366,19 @@ set up without the user; the user then switched the permission mode and approved
 - **Antigravity CLI** installed on the Studio (`~/.local/bin/agy`, self-updating). Its sign-in waits only 60 s for the
   code, too short to relay through chat: the user runs `~/.local/bin/agy` in a Studio terminal once.
 
-## Local storage (the working set)
-Drive (≈5 TB) is the store; the machine holds only what the current step needs. Cloud machines have limited disk
-(Claude cloud ≈ 60 GB free here; lightning.ai and others can be smaller).
-- Download per step, not per project: the shots being edited, not the whole library. Work at 480p proxies where the
-  step allows; full resolution only for the final render.
-- Upload results to the project's output folder, list the folder to confirm (lesson 23), then free the local copy.
-- `python -m editor cache` shows each project's local files; `--clean <p>` frees its regenerable cache. The doctor warns
-  under 20 GB free. Never delete anything that exists only locally.
+## Storage: Drive is the store, every machine a working set
+The user (2026-12-04): "its storage gets larger, which costs money even when idle. that's why i pay for drive." So the
+Studio keeps only what its next job needs; `python -m editor storage` reports (Studio, this machine, `--drive <p>`) and
+`--clean` removes what is rebuildable and old (the rules and their reasons are the table in `editor/storage.py`):
+- **keep**: slow to make (the score libraries, the bridge's gcloud). **auto**: rebuildable, removed after its days
+  (Antigravity's history of our jobs 3 days, score renders 14, reference videos 21, a parked Blender 30). **ask**: a
+  project's research footage and anything unknown: freed by `python -m editor close <p>` once the picks are in Drive.
+- Cleaning is the user's call: "show the storage" is the free report; run `storage --clean` only on "clean the Studio" (they
+  may say "always": then it is a line in the profile). `ready --studio` shows the Studio's disk.
+- Download per step, not per project; 480p proxies where the step allows. Upload results to the project's output folder,
+  list it to confirm (lesson 23), then free the local copy. `python -m editor cache --clean <p>` frees a finished step.
+- Every round's render goes to Drive by itself (`editor round` → `keep`, `rounds/video/kept.json`); a finished video is
+  `python -m editor close <p>` (retro, learning, claim, storage; Drive trash only on the user's yes).
 
 ## Rendering
 - **Here** (4 CPU cores in a cloud session): voice stage and 480p previews are fast (below). Measure the first real

@@ -17,7 +17,8 @@ Reference: `docs/desks.md` → Audio Review Desk. The desk URL is in `projects/<
    `audio/voice_vN.mp3`, `peaks/voice_vN.json`, `peaks/voice_vN_hi.json`, and `null` for the previous round's three files.
    New conversation: `Artifact action:"read"` the URL first, then publish with `url`. Do not pass `capabilities` (keeps db).
    Without Claude's Artifact tools: serve the same page with `python -m editor desk serve <p> --kind audio` (in the
-   background) and give the user the printed link (`docs/desks.md`).
+   background) and give the user the printed link (`docs/desks.md`). Notes left on a claude.ai desk: "Notes to go" on that
+   page, then `python -m editor desk import <p> <file or -> --kind audio`.
 4. Upload `renders/voice_vN.wav` to the Drive output folder (`pacer.drive.upload`), record it in `project.json → previews`.
 5. Tell the user in a few lines what changed and what to listen for. Mention any spot you flagged.
 

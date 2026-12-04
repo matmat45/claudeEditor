@@ -460,3 +460,45 @@ music work. 28 onwards: picture, desks and tooling.
     again). `docs/speed.md` is the guide for every agent and every kind of work; AGENTS rule 7, the workflow, the
     practice and library guides and five skills point to it; `selftest` refuses a new render loop of its own.
 
+73. **The brain was written for agents that remember it, and nothing made them** (found 2026-12-04, the user after the
+    Desk-check chat: "the AI often goes against the brain, it does not consult it or improve or anything ... should I
+    always include in a prompt and every message/reply to look at the brain?"). Lessons 57, 64, 70, 71 and 72 were each
+    a rule the brain already held. That chat's requests carried 360-640k tokens of context, so `AGENTS.md` was a very
+    long way back, and the repo had no hook for either agent (the Gemini cold read said so too).
+    → The brain is pushed, not pulled. Hooks in both agents (`editor/brain.py`; `.claude/settings.json`,
+    `.agents/hooks.json`) put the state and the rules in front of the agent at the start of a chat and after a compaction,
+    add `brief` (the lessons, the channel's Don'ts, library entries and skills matched to the message) to every message,
+    and ask for `checkpoint` once before a turn that changed files ends. `ready` leaves a stamp the hooks read.
+    `selftest` fails when a hook is missing, and both agents were tested end to end. The user never has to mention it.
+74. **"Every version is kept" was promised and not done since round 8** (found 2026-12-04, deep review; GUIDE §9, the Drive
+    READ ME). The skill step said "upload the render ... when there is one": rounds 9-17 were never uploaded,
+    `project.json → desks.video.rounds` said 9 at round 17, and the chats that built them are gone. → `editor round` starts
+    the upload by itself (`editor/storage.py → keep`; `rounds/video/kept.json`), sets the counter, and `checkpoint` says
+    when a round's render is missing. The gap for rounds 9-17 is recorded as lost, not papered over.
+75. **A guard nobody had seen fire** (found 2026-12-04). The orphan-doc check could never flag a doc directly under `docs/`
+    (the folder's name was always in `AGENTS.md`); a `python -m editor …` line in a module docstring or a library entry was
+    never checked (`editor/bridge.py` said `python -m editor bridge`; a retired tool stood "proven"); six backlog items had
+    the wrong types, so `improve --for` never matched them. → `editor/review.py` plants each guarded fault in a scratch
+    copy and `selftest` must object (11 canaries, run by GitHub too); each deep review's findings are lines in
+    `improve/findings.jsonl` with their guard and a command that proves it, and a finding that comes back is `recur`red:
+    its class was not closed.
+76. **One agent per project was prose, and almost everything was shared** (found 2026-12-04, the user: "I never thought
+    about working with multiple projects at same time"). Nothing stopped two chats on one project; `AGENTS.md → Current
+    state` was a dated file every checkpoint had to edit; `ready` took the newest project even when another agent held it;
+    `session-start` told an agent to merge any branch ahead of `main` (another agent's unfinished work); `colab_gpu sweep`
+    and the doctor's advice would stop another chat's machines. → claims (`editor/claims.py`), where a project stands said
+    once (`status`), union merges for the logs, lesson numbers checked, a merge rule that excludes held projects, and a
+    sweep that stops only what this chat started.
+77. **The Studio kept everything** (found 2026-12-04, the user: "its storage gets larger, which costs money even when
+    idle"). 31 GB in its home: Antigravity's history of our jobs 7.6 GB, growing 0.7 GB a day; a Blender nobody had touched
+    in 598 days; reference videos; score renders. The docs said Drive `work/` is "cleaned when it is done" and nothing did
+    it (while the picture kit rebuilds from it). → `editor/storage.py` (keep / auto / ask rules, a report, `--clean` only
+    when the user says so) and `close <p>` for a finished project; `work/` is kept.
+78. **`ready` skipped Colab and the Studio for the project in picture work** (found 2026-12-04, the Gemini cold read).
+    `needs()` read the first word of the stage text; "desk round 17" was not in its list, so the first command of every
+    chat asked only for Drive. → Anything not plainly voice work needs Colab too, and `selftest` checks it for each
+    project in work. The same read found a stale `kit_missing` (it looked only at `minute_*` specs).
+79. **A round's notes could not leave the page they were written on** (the user, 2026-12-04: "what if I go to pure
+    antigravity to continue?"). Notes on a claude.ai desk live in that page's database, readable only by Claude; the
+    documented ways were "paste them" or "enter them again". → "Notes to go" on both desks, and `python -m editor desk
+    import` (`docs/desks.md`); the other direction was already git.

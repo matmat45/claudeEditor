@@ -28,13 +28,16 @@ Before building: `python -m editor improve --for <build|type|score|qa>`. Take at
    `projects/<p>/.cache/video_desk/<path>`, plus `null` for the previous round's video/thumbs/peaks files. Over 64 MB:
    two publishes (the later segments with the old page first, then the page, `review.json` and the rest). New
    conversation: `Artifact action:"read"` the URL first, then publish with `url`. Do not pass `capabilities` again.
-4. Upload the full-quality render to the project's Drive output folder when there is one; record it in `project.json`.
+4. The full-quality render goes to Drive (`versions/picture_r<N>/`) by itself: `editor round` starts the upload detached and
+   `rounds/video/kept.json` records it; `checkpoint` says when a round's is missing (lesson 74: none was kept for rounds 9-17).
 5. Tell the user in a few lines what changed and what to watch for.
 
 Without Claude's Artifact tools (Antigravity, other agents): after step 2, serve the desk with
 `python -m editor desk serve <p>` (background) and give the user the link. Read the notes with
 `python -m editor desk notes <p> --round rK --out rounds/video/notes_rK.json`, and reply with
-`python -m editor desk reply <p> <id> "…"` (`docs/desks.md`). The steps below are the same.
+`python -m editor desk reply <p> <id> "…"` (`docs/desks.md`). The steps below are the same. Notes the user left on a
+claude.ai desk (Claude published that round) are not readable here: ask them to press **Notes to go** on that page and
+paste the text (or drop the saved file in the Drive inbox), then `python -m editor desk import <p> <file or ->`.
 
 ## Process feedback
 1. `ArtifactData list` notes, verdicts, votes (other agents: `desk notes`). Save the notes verbatim to `projects/<p>/rounds/video/notes_rK.json` as
