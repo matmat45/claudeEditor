@@ -50,6 +50,20 @@ its files and commands.
   - Footage: 1280-wide proxies under `.cache/research/<job>/` (not in git); originals on the Studio
     (`~/work/mi/full/`), for the 1080p final. Research reports were lost to a Studio stall (lesson 65).
 
+## Round 15: one animated world (2026-12-04, after the round 14 verdict; lesson 66)
+Round 14 was "an amateur compilation": a clip per sentence. Round 15 rebuilds scenes 2b-9 on a visual spine:
+- **The atlas world**: one camera travels it continuously (globe → Morocco → a town → out again); ideas are drawn into it
+  as they are said (pins, rings, zones, arcs, the Valencia day line). The opening minute and scene 10 stay as they are.
+- **The phone**: one phone drawn in code for everything people receive: the alert (three languages, three levels), the
+  old phone's SMS, the real NARSA scam screenshot, switched off, airplane mode, no SIM (Android against iPhone), the
+  phone's languages (no Amazigh), Hawaii's alert.
+- **Diagrams**: the system with army radars and shelters (scene 3); Hawaii's message list and "Yes", recreated.
+- **Footage only for proof or weight**, in windows that open from their place on the map, held 5–10 s, about 20 in
+  all (`r15_spec.py → spine_report`: windows per minute and the share of time that explains, per scene).
+- Files: `picture/r15_world.py` (the machinery), `r15_beats.py` (the choreography: camera keys and elements on the
+  sentence times), `r15_spec.py` (the specs, sounds, desk rows, spine report); the made shots stay in `full_shots.py`
+  (the explainer now opens on the calls crossing the city). The round 14 shot table (`full_table.py`) is history.
+
 ## The steps, in order
 1. **Footage and sources** (about 1 hour, mostly waiting): first read the earlier research log in Drive
    (`YouTube Research/ma-indar/asset_log.csv`) and `research/r3/morocco_footage.md`. Then one Hydrogen job per scene for

@@ -1,0 +1,98 @@
+{
+ "desk_title": "Ma-Indar Video Desk",
+ "round": {
+  "title": "Round 15: the whole video, as one animated world (no music yet)",
+  "asks": [
+   "Round 14 was a compilation. This one explains: one map the camera travels, one phone for what people receive, footage only where it proves or weighs. Watch it like a viewer: does it flow? Where does it drag, rush or confuse?",
+   "Mark anything that feels cheap, off or unclear, at its spot, even vaguely: you said you would write notes this time.",
+   "No music on purpose: the score comes back once the picture is liked."
+  ],
+  "locked": [
+   [
+    "Opening minute and ending",
+    "As before (round 9 picture; the closing alert over Morocco)."
+   ],
+   [
+    "Placeholders",
+    "None. The Canada case is now a light over Pickering on the map."
+   ],
+   [
+    "Known blemish",
+    "The Casablanca drone shot of round 14 is gone; the evidence scene now starts on the map."
+   ],
+   [
+    "Sources",
+    "Footage, photos and documents are credited bottom-left; the Hawaii message list and the phone settings are recreations, marked so."
+   ],
+   [
+    "Size",
+    "960x540 on purpose (a fast draft). 1080p once you approve."
+   ]
+  ]
+ },
+ "tracks": [
+  {
+   "id": "full_r15",
+   "label": "The whole video, as one world",
+   "short": "r15",
+   "video": ".cache/full_draft/ma_indar_full_r15.mp4",
+   "height": 540,
+   "crf": 26,
+   "made": "Built 2026-12-04: scenes 2b-9 drawn in code as one world (picture/r15_world.py, r15_beats.py), the made shots of round 14 kept where they explained (the Casablanca explainer, now opening on the calls; the calendar; the disaster zones; the settings), ~20 footage windows; opening minute and scene 10 as before; 960x540, no score."
+  }
+ ],
+ "shots": "rounds/video/shots_r15.json",
+ "words": "rounds/video/words_full.json",
+ "scenes": [
+  {
+   "n": 1,
+   "name": "The hook",
+   "t": 0.0
+  },
+  {
+   "n": 2,
+   "name": "Always too late",
+   "t": 20.31
+  },
+  {
+   "n": 3,
+   "name": "War or disasters?",
+   "t": 133.54
+  },
+  {
+   "n": 4,
+   "name": "Why not a normal SMS?",
+   "t": 174.83
+  },
+  {
+   "n": 5,
+   "name": "Myths and questions",
+   "t": 257.31
+  },
+  {
+   "n": 6,
+   "name": "The lives at stake",
+   "t": 359.44
+  },
+  {
+   "n": 7,
+   "name": "Morocco's disasters, one by one",
+   "t": 398.04
+  },
+  {
+   "n": 8,
+   "name": "Hawaii",
+   "t": 528.75
+  },
+  {
+   "n": 9,
+   "name": "Valencia, and our transparency",
+   "t": 581.09
+  },
+  {
+   "n": 10,
+   "name": "Conclusion",
+   "t": 664.57
+  }
+ ]
+}

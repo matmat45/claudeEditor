@@ -43,10 +43,9 @@ provisional until a Tarik Dante video confirms it.
    - Arabic text is right-aligned in Alexandria, with a strong shadow and a soft scrim over bright footage, never a box;
    - source credits are small, bottom-left;
    - on-screen text only says what the picture cannot (a place and date, a name and role).
-3b. **Viewing (the user's brief, 2026-12-01)**: edit for the viewer's attention map (where the eye is at the cut, where
-   it must go next) and for small phone screens (big, few elements; text readable at phone size); low eye fatigue;
-   immersive transitions; no frantic cuts; pacing that makes understanding effortless. Footage gets the same care as
-   stills. Custom assets may be generated (Antigravity image generation, reference-guided) when real material is missing.
+3b. **Viewing (2026-12-01)**: the viewer's attention map, small phone screens, low eye fatigue, no frantic cuts,
+   effortless understanding. **Explain, don't compile** (r14: "uses clips when necessary and explains using animation"):
+   one visual spine (a world, the phone), ideas drawn as said; footage for proof or weight only (lesson 66).
 4. **Sound**: designed with the picture. Premium and modern; thinking music under information, feeling music only where
    earned; no constant bed, no drone, no frantic stops; sound candy at turns (`docs/sound/score-attempts-2026.md`;
    spotting: `docs/sound/scoring-in-code.md`).

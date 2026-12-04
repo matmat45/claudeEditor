@@ -20,7 +20,9 @@ Spec (times in the test's own seconds; `t0` = where the test starts on the voice
               {"id": "talat", "photo": "...jpg", "depth": "...png", "parallax": {...}, "start": 4.13, "end": 7.97}],
    "texts": [...], "counters": [...],                                # motion/src/plates.tsx
    "final": {"preset": "graphic", "set": {...}},
-   "room": [{"start": 4.13, "end": 7.97, "gain_db": -42}]}           # quiet air (pink noise, low-passed) in code
+   "room": [{"start": 4.13, "end": 7.97, "gain_db": -42}],          # quiet air (pink noise, low-passed) in code
+   "sounds": [{"src": ".cache/clips/x.mp4", "from": 12.0, "start": 3.0, "end": 9.0, "gain_db": -16}]}  # footage drawn
+                                                                     # inside a made plate (a clip window): its sound
 Outputs in projects/<p>/.cache/<spec name>[_draft]/.
 """
 import argparse, json, os, shutil, subprocess, sys, threading, time
@@ -420,6 +422,13 @@ def mix_and_mux(spec, pdir, out, name, dur, finished):
         delay = int(max(0, pl['start'] - lead) * 1000)
         filt.append(f"[{k}:a]aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d={max(0.05, lead)},"
                     f"afade=t=out:st={max(0, length - tail - 0.05)}:d={tail + 0.05},volume={s.get('gain_db', -14)}dB,adelay={delay}|{delay}[a{k}]")
+        labels.append(f'[a{k}]'); k += 1
+    for snd in spec.get('sounds', []):      # sound of footage drawn inside a made plate (a clip window over the map)
+        lead, tail = snd.get('lead', 0.2), snd.get('tail', 0.4); length = snd['end'] - snd['start'] + lead + tail
+        inputs += ['-ss', str(max(0, snd.get('from', 0) - lead)), '-t', str(length), '-i', str(pdir / snd['src'])]
+        delay = int(max(0, snd['start'] - lead) * 1000)
+        filt.append(f"[{k}:a]aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d={max(0.05, lead)},"
+                    f"afade=t=out:st={max(0, length - tail - 0.05)}:d={tail + 0.05},volume={snd.get('gain_db', -16)}dB,adelay={delay}|{delay}[a{k}]")
         labels.append(f'[a{k}]'); k += 1
     for j, rm in enumerate(spec.get('room', [])):
         import soundfile as sf

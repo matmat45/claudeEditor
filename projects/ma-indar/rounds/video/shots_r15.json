@@ -1,0 +1,682 @@
+[
+ {
+  "id": "s01",
+  "n": 1,
+  "t": 0,
+  "t2": 2.9,
+  "label": "Polisario mobilisation",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s02",
+  "n": 2,
+  "t": 2.9,
+  "t2": 5.55,
+  "label": "Anti-aircraft technical",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s03",
+  "n": 3,
+  "t": 5.55,
+  "t2": 14.2,
+  "label": "The alert drawn by light over Morocco, held, tipped onto Rabat; the signal spreads as the camera pulls back to Africa",
+  "kind": "plate",
+  "source": "",
+  "why": "round 5: 'just fading transitions' + the map 'too dark and not clear'; round 6: atlas look (blind pick), no notification, no tone"
+ },
+ {
+  "id": "s04",
+  "n": 4,
+  "t": 14.2,
+  "t2": 19.5,
+  "label": "Tanks in the dust; a short breath",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s05",
+  "n": 5,
+  "t": 19.8,
+  "t2": 23.0,
+  "label": "Guelmim floods, 2014",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s06",
+  "n": 6,
+  "t": 23.0,
+  "t2": 26.0,
+  "label": "Tata flood bus, 2024",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s07",
+  "n": 7,
+  "t": 26.0,
+  "t2": 28.55,
+  "label": "Disaster strikes: witness phone footage",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s08",
+  "n": 8,
+  "t": 28.55,
+  "t2": 30.5,
+  "label": "Relief comes after: Red Crescent at night",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s09",
+  "n": 9,
+  "t": 30.5,
+  "t2": 34.5,
+  "label": "The warning stays on the TV bulletin",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s10",
+  "n": 10,
+  "t": 34.5,
+  "t2": 37.6,
+  "label": "...never reaches the douars",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s11",
+  "n": 11,
+  "t": 37.6,
+  "t2": 41.73,
+  "label": "Al Haouz: street CCTV",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s12",
+  "n": 12,
+  "t": 41.73,
+  "t2": 45.57,
+  "label": "Talat N'Yaaqoub",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s13",
+  "n": 13,
+  "t": 45.57,
+  "t2": 48.82,
+  "label": "Rescue in the rubble",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s14",
+  "n": 14,
+  "t": 48.82,
+  "t2": 52.6,
+  "label": "The flattened village",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s15",
+  "n": 15,
+  "t": 52.6,
+  "t2": 60.3,
+  "label": "Abdellah Nassif: role, then name (three versions, blind)",
+  "kind": "plate",
+  "source": "",
+  "why": "round 5: 'a viewer would likely want to see [who] said the quote'; round 6: not a 'boring stock pic'; round 8: 'double hands and double head ... utilize better models ... dont default to 2.5D' -> three treatments, blind"
+ },
+ {
+  "id": "s16",
+  "n": 16,
+  "t": 60.3,
+  "t2": 64.85,
+  "label": "Real planning begins: relief tents",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s17",
+  "n": 17,
+  "t": 64.85,
+  "t2": 69.4,
+  "label": "Morocco: one light per region on '12 منصة إغاثة جهوية'",
+  "kind": "plate",
+  "source": "",
+  "why": "round 5: 'indicate on map neatly the locations'; round 6: same look as the first map"
+ },
+ {
+  "id": "s18",
+  "n": 18,
+  "t": 69.4,
+  "t2": 73.75,
+  "label": "Safi, December 2025: the wrecked souk",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s19",
+  "n": 19,
+  "t": 73.75,
+  "t2": 78.3,
+  "label": "Ksar El Kebir, January 2026, from the air",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s20",
+  "n": 20,
+  "t": 78.3,
+  "t2": 81.72,
+  "label": "The alert drawn again over Morocco: 'how does it reach every citizen in seconds?'",
+  "kind": "plate",
+  "source": "",
+  "why": "one map language (round 6)"
+ },
+ {
+  "id": "s021",
+  "n": 21,
+  "t": 92.7,
+  "t2": 103.8,
+  "label": "footage window: نزار بركة · وزير التجهيز والماء",
+  "kind": "clip",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s022",
+  "n": 22,
+  "t": 104.3,
+  "t2": 112.4,
+  "label": "document: HESPRESS",
+  "kind": "card",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s023",
+  "n": 23,
+  "t": 107.0,
+  "t2": 112.4,
+  "label": "document: HESPRESS",
+  "kind": "card",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s024",
+  "n": 24,
+  "t": 112.0,
+  "t2": 117.9,
+  "label": "document: HESPRESS",
+  "kind": "card",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s025",
+  "n": 25,
+  "t": 117.8,
+  "t2": 130.6,
+  "label": "made: calendar",
+  "kind": "made",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s026",
+  "n": 26,
+  "t": 149.0,
+  "t2": 153.8,
+  "label": "footage window",
+  "kind": "clip",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s027",
+  "n": 27,
+  "t": 153.9,
+  "t2": 161.2,
+  "label": "diagram",
+  "kind": "chain",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s028",
+  "n": 28,
+  "t": 167.7,
+  "t2": 174.83,
+  "label": "the phone",
+  "kind": "phone",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s029",
+  "n": 29,
+  "t": 174.83,
+  "t2": 229.6,
+  "label": "made: explainer",
+  "kind": "made",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s030",
+  "n": 30,
+  "t": 229.6,
+  "t2": 257.31,
+  "label": "the phone",
+  "kind": "phone",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s031",
+  "n": 31,
+  "t": 250.6,
+  "t2": 257.31,
+  "label": "footage window: THE INDEPENDENT",
+  "kind": "clip",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s032",
+  "n": 32,
+  "t": 257.31,
+  "t2": 296.0,
+  "label": "the phone",
+  "kind": "phone",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s033",
+  "n": 33,
+  "t": 257.8,
+  "t2": 280.5,
+  "label": "the phone",
+  "kind": "phone",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s034",
+  "n": 34,
+  "t": 296.0,
+  "t2": 311.6,
+  "label": "the phone",
+  "kind": "phone",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s035",
+  "n": 35,
+  "t": 312.8,
+  "t2": 316.6,
+  "label": "footage window",
+  "kind": "clip",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s036",
+  "n": 36,
+  "t": 316.1,
+  "t2": 321.6,
+  "label": "the phone",
+  "kind": "phone",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s037",
+  "n": 37,
+  "t": 322.1,
+  "t2": 339.4,
+  "label": "the phone",
+  "kind": "phone",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s038",
+  "n": 38,
+  "t": 322.4,
+  "t2": 339.4,
+  "label": "the phone",
+  "kind": "phone",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s039",
+  "n": 39,
+  "t": 335.3,
+  "t2": 339.4,
+  "label": "the phone",
+  "kind": "phone",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s040",
+  "n": 40,
+  "t": 339.2,
+  "t2": 350.8,
+  "label": "made: settings",
+  "kind": "made",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s041",
+  "n": 41,
+  "t": 359.6,
+  "t2": 364.2,
+  "label": "document: UNDRR · WMO",
+  "kind": "card",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s042",
+  "n": 42,
+  "t": 364.4,
+  "t2": 377.8,
+  "label": "footage window: REUTERS",
+  "kind": "clip",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s043",
+  "n": 43,
+  "t": 398.2,
+  "t2": 408.7,
+  "label": "footage window: القصر الكبير · 2026",
+  "kind": "clip",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s044",
+  "n": 44,
+  "t": 408.9,
+  "t2": 418.4,
+  "label": "made: zone_ksar",
+  "kind": "made",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s045",
+  "n": 45,
+  "t": 424.2,
+  "t2": 432.2,
+  "label": "footage window: العرائش · 2022",
+  "kind": "clip",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s046",
+  "n": 46,
+  "t": 432.2,
+  "t2": 438.4,
+  "label": "made: zone_larache",
+  "kind": "made",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s047",
+  "n": 47,
+  "t": 446.9,
+  "t2": 453.2,
+  "label": "document: كلميم · 2014",
+  "kind": "card",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s048",
+  "n": 48,
+  "t": 453.4,
+  "t2": 461.8,
+  "label": "footage window: طاطا · 2024",
+  "kind": "clip",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s049",
+  "n": 49,
+  "t": 461.8,
+  "t2": 466.8,
+  "label": "made: zone_tata",
+  "kind": "made",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s050",
+  "n": 50,
+  "t": 467.0,
+  "t2": 477.3,
+  "label": "footage window: آسفي · 14 دجنبر 2025",
+  "kind": "clip",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s051",
+  "n": 51,
+  "t": 477.3,
+  "t2": 483.8,
+  "label": "made: zone_safi",
+  "kind": "made",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s052",
+  "n": 52,
+  "t": 486.6,
+  "t2": 492.0,
+  "label": "footage window: CCTV · VIA BBC NEWS ARABIC",
+  "kind": "clip",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s053",
+  "n": 53,
+  "t": 492.0,
+  "t2": 498.2,
+  "label": "footage window: اليابان",
+  "kind": "clip",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s054",
+  "n": 54,
+  "t": 536.9,
+  "t2": 558.8,
+  "label": "the phone",
+  "kind": "phone",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s055",
+  "n": 55,
+  "t": 546.2,
+  "t2": 552.0,
+  "label": "footage window: KGMB · INTERNET ARCHIVE",
+  "kind": "clip",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s056",
+  "n": 56,
+  "t": 558.9,
+  "t2": 566.8,
+  "label": "recreation",
+  "kind": "menu",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s057",
+  "n": 57,
+  "t": 575.4,
+  "t2": 580.8,
+  "label": "footage window: INEWS",
+  "kind": "clip",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s058",
+  "n": 58,
+  "t": 589.9,
+  "t2": 601.6,
+  "label": "the day line",
+  "kind": "day",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s059",
+  "n": 59,
+  "t": 601.9,
+  "t2": 608.4,
+  "label": "footage window: RTVE",
+  "kind": "clip",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s060",
+  "n": 60,
+  "t": 608.5,
+  "t2": 613.9,
+  "label": "document",
+  "kind": "card",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s061",
+  "n": 61,
+  "t": 619.2,
+  "t2": 624.1,
+  "label": "footage window: MEDI1 TV",
+  "kind": "clip",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s062",
+  "n": 62,
+  "t": 624.2,
+  "t2": 630.8,
+  "label": "document: وزارة الداخلية · 23 نونبر 2026",
+  "kind": "card",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s063",
+  "n": 63,
+  "t": 632.0,
+  "t2": 638.8,
+  "label": "document: إنترسيك · 27 نونبر 2026",
+  "kind": "card",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s064",
+  "n": 64,
+  "t": 638.9,
+  "t2": 647.0,
+  "label": "document: BARLAMANE",
+  "kind": "card",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s065",
+  "n": 65,
+  "t": 647.1,
+  "t2": 652.4,
+  "label": "footage window: MEDI1 TV",
+  "kind": "clip",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s112",
+  "n": 112,
+  "t": 664.57,
+  "t2": 673.2,
+  "label": "made: alert",
+  "kind": "made",
+  "source": "",
+  "why": "the opening's image returns"
+ },
+ {
+  "id": "s113",
+  "n": 113,
+  "t": 673.2,
+  "t2": 677.0,
+  "label": "ourika",
+  "kind": "plate",
+  "source": "OURIKA · PHOTO FATHZER · CC BY-SA 2.0",
+  "why": ""
+ },
+ {
+  "id": "s114",
+  "n": 114,
+  "t": 677.0,
+  "t2": 681.51,
+  "label": "talat",
+  "kind": "plate",
+  "source": "TALAT N'YAAQOUB · PHOTO LUCYIN · CC BY-SA 4.0",
+  "why": ""
+ }
+]
