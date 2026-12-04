@@ -1136,7 +1136,13 @@
     "result": "filed 2026-12-04 from general craft knowledge; not yet tried by us (trial until the user's verdict on its first use)"
    }
   ],
-  "used_in": []
+  "used_in": [
+   {
+    "project": "practice",
+    "what": "2026-12-04_treatment-map-to-footage (the platforms moment of Ma-Indar, two treatments beside round 17)",
+    "verdict": "waiting for the user"
+   }
+  ]
  },
  {
   "id": "craft.match-cut-shape",
@@ -1190,7 +1196,13 @@
     "result": "filed 2026-12-04 from general craft knowledge; not yet tried by us (trial until the user's verdict on its first use)"
    }
   ],
-  "used_in": []
+  "used_in": [
+   {
+    "project": "practice",
+    "what": "2026-12-04_treatment-map-to-footage (the platforms moment of Ma-Indar, two treatments beside round 17)",
+    "verdict": "waiting for the user"
+   }
+  ]
  },
  {
   "id": "craft.map-dive",
@@ -1231,7 +1243,13 @@
     "result": "filed 2026-12-04 from general craft knowledge; not yet tried by us (trial until the user's verdict on its first use)"
    }
   ],
-  "used_in": []
+  "used_in": [
+   {
+    "project": "practice",
+    "what": "2026-12-04_treatment-map-to-footage (the platforms moment of Ma-Indar, two treatments beside round 17)",
+    "verdict": "waiting for the user"
+   }
+  ]
  },
  {
   "id": "craft.route-camera",
@@ -1295,7 +1313,13 @@
     "result": "filed 2026-12-04 from general craft knowledge; not yet tried by us (trial until the user's verdict on its first use)"
    }
   ],
-  "used_in": []
+  "used_in": [
+   {
+    "project": "practice",
+    "what": "2026-12-04_treatment-map-to-footage (the platforms moment of Ma-Indar, two treatments beside round 17)",
+    "verdict": "waiting for the user"
+   }
+  ]
  },
  {
   "id": "craft.mask-reveal",
@@ -1347,7 +1371,13 @@
     "result": "filed 2026-12-04 from general craft knowledge; not yet tried by us (trial until the user's verdict on its first use)"
    }
   ],
-  "used_in": []
+  "used_in": [
+   {
+    "project": "practice",
+    "what": "2026-12-04_treatment-map-to-footage (the platforms moment of Ma-Indar, two treatments beside round 17)",
+    "verdict": "waiting for the user"
+   }
+  ]
  },
  {
   "id": "craft.motion-blur",
@@ -1371,7 +1401,13 @@
     "result": "filed 2026-12-04 from general craft knowledge; not yet tried by us (trial until the user's verdict on its first use)"
    }
   ],
-  "used_in": []
+  "used_in": [
+   {
+    "project": "practice",
+    "what": "2026-12-04_treatment-map-to-footage (the platforms moment of Ma-Indar, two treatments beside round 17)",
+    "verdict": "waiting for the user"
+   }
+  ]
  },
  {
   "id": "craft.hold-with-life",
@@ -1452,7 +1488,13 @@
     "result": "filed 2026-12-04 from general craft knowledge; not yet tried by us (trial until the user's verdict on its first use)"
    }
   ],
-  "used_in": []
+  "used_in": [
+   {
+    "project": "practice",
+    "what": "2026-12-04_treatment-map-to-footage (the platforms moment of Ma-Indar, two treatments beside round 17)",
+    "verdict": "waiting for the user"
+   }
+  ]
  },
  {
   "id": "craft.rack-focus",

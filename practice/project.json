@@ -3,7 +3,19 @@
  "title_latin": "Practice",
  "channel": null,
  "what": "Techniques the user wants us to be able to do, learned by imitating them (practice/README.md). Not a video: no voice, no deliverable.",
- "desks": {"video": {"url": null, "note": "one Practice Desk for every drill, published on the first drill round (video-review-round with project 'practice')"}},
- "drive": {"folder": "Studio/practice (created on the first drill that stores media)"},
- "status": {"stage": "ready: no drills yet", "next": "the user names a technique to learn (skill practice)", "updated": "2026-12-02"}
+ "desks": {
+  "video": {
+   "url": null,
+   "note": "one Practice Desk for every drill, published on the first drill round (video-review-round with project 'practice')"
+  }
+ },
+ "drive": {
+  "folder": "Studio/practice",
+  "note": "one folder per drill; the treatment reel is in Studio/practice/2026-12-04_treatment-map-to-footage/"
+ },
+ "status": {
+  "stage": "a drill in review: the treatment reel (2026-12-04_treatment-map-to-footage): Ma-Indar 1:00-1:14 as round 17, then two new treatments, blind",
+  "next": "the user's pick between 2 and 3 and their words (key.json says which is which only after); then file the moves they liked as proven and carry them into Ma-Indar's next round",
+  "updated": "2026-12-04"
+ }
 }

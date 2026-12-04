@@ -966,7 +966,7 @@
  {
   "id": "craft.treatment-reel",
   "kind": "quality",
-  "status": "idea",
+  "status": "trying",
   "seen": {
    "project": "ma-indar",
    "when": "2026-12-04",
@@ -985,7 +985,7 @@
    "taste"
   ],
   "test": "the user picks blind; their words and pick go to the dictionary and the craft cards (2026-12-04: the user said yes, \"do the best to solve the problem\")",
-  "result": "",
+  "result": "2026-12-04: built (practice/2026-12-04_treatment-map-to-footage): B and C beside round 17, blind; 0 stock tells each against round 17's 1; waiting for the user's pick and words",
   "created": "2026-12-04"
  },
  {
