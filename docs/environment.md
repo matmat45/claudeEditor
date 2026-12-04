@@ -327,7 +327,7 @@ When the session *is* Antigravity, do the same work directly; nothing in this re
   the user's sign-in there failed twice (the localhost callback, then the paste prompt).
 
 - **The Studio stops itself after ~10 idle minutes** (the user, 2026-12-02: "use the cli to always check and starting
-  it if off"). `editor/studio.py` checks it with the Lightning SDK and starts it (~3 min); `editor/bridge.run` calls it
+  it if off"). `editor/studio.py` (the Studio's name: `studio.json → lightning_studio`) checks it with the Lightning SDK and starts it (~3 min); `editor/bridge.run` calls it
   whenever the bridge heartbeat is stale, so commands never wait on a stopped machine. Use the Studio for anything this
   machine cannot reach (GitHub repos outside the session's scope, freepats, NASA, YouTube) and for persistent libraries
   (`~/work/score/libs`).

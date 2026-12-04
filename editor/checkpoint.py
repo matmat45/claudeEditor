@@ -29,7 +29,7 @@ CLOSEOUT = [
     'Said in chat → in the brain? The user\'s words → docs/user-profile.md (History, verbatim). A question about how the '
     'brain works → marked "asked" with its GUIDE § in the profile, and the answer in that section of GUIDE.md. An '
     'explanation or promise you gave → the doc agents read (it binds the next agent too).',
-    'Anything the user would notice changed (a phrase, a step, a page, a Drive item, a timing, a cost)? → GUIDE.md.',
+    'Anything the user would notice changed (a phrase, a step, a page, a Drive item, a timing, a cost)? → GUIDE.md, and a line in handbook/whats-new.md.',
     'Did something replace an older way? → retire the old one in this same change (docs/health.md → the shape rules).',
     'Did the work move? → the project checkpoint (project.json → status; its README keeps the history; nothing else says where it stands).',
     'Retro: a slow step, a rework, a check done by hand, a better method → improve/backlog.json.',
@@ -95,8 +95,8 @@ def main(argv=None):
     for i, q in enumerate(CLOSEOUT, 1):
         print(f'   {i}. {q}')
     facing = [f for f in ch if f.startswith(USER_FACING)]
-    if facing and 'GUIDE.md' not in ch:
-        print(f'   ! user-facing files changed ({", ".join(facing[:5])}) and GUIDE.md did not: confirm question 2 on purpose')
+    if facing and 'GUIDE.md' not in ch and 'handbook/whats-new.md' not in ch:
+        print(f'   ! user-facing files changed ({", ".join(facing[:5])}) and neither GUIDE.md nor handbook/whats-new.md did: confirm question 2 on purpose')
     from .improve import due
     if due():                                   # lesson 70: what made the user wait is built, not filed
         print(f'   ! speed items due before the next round (python -m editor improve): {", ".join(b["id"] for b in due())}')

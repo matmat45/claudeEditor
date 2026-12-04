@@ -10,7 +10,9 @@ ready, so I can open another chat and start working normally with the brain". Th
 one step at a time, never a wall of instructions.
 
 1. **Install** what needs no one: `bash setup.sh` (a few minutes on a fresh machine). Then run
-   `python -m editor checklist`.
+   `python -m editor checklist`. A computer for Antigravity: `handbook/set-up-antigravity.md` is the user's page for it
+   (copy the repo, open the folder, GitHub, Drive, Colab); a new Lightning Studio or the scout:
+   `handbook/new-studio-and-scout.md` (the steps are there, and the Studio's name goes in `studio.json`).
 2. **Tell the user the plan in a few lines**:
    - what is already ready;
    - what needs them, with about how long each takes;

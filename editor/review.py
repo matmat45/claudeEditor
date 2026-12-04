@@ -95,6 +95,8 @@ CANARIES = [   # (name, the lesson or finding it guards, expected words in selft
      lambda d: _w(d, 'editor/zz_doc.py', '"""usage: python -m editor frobnicate now"""\n')),
     ('backlog-types', 'F: six items had the wrong types', 'needs cost S|M|L',
      lambda d: _w(d, 'improve/backlog.json', json.dumps([dict(json.loads(_r(d, 'improve/backlog.json'))[0], cost=2)] + json.loads(_r(d, 'improve/backlog.json'))[1:]))),
+    ('handbook-index', 'the handbook (2026-12-04)', 'is not listed in handbook/README.md',
+     lambda d: _w(d, 'handbook/zz-page.md', '# a page nobody can find\n')),
     ('stale-state', 'lesson 76: a dated Current state in AGENTS.md', 'dated "Current state"',
      lambda d: _w(d, 'AGENTS.md', '\n## Current state (2026-12-04)\nround 99\n', 'a')),
     ('media-in-git', 'AGENTS hard rule', 'media in git', lambda d: (_w(d, 'projects/ma-indar/zz_big.mp4', 'x'),

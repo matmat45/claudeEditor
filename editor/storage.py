@@ -3,7 +3,7 @@
     python -m editor storage [--drive <p>]    report (the Studio only when it is awake: it is never woken for this)
     python -m editor storage --clean          remove what is rebuildable and older than its rule says (nothing else)
     python -m editor storage --free <rule id>     remove an `ask` item (a project's research): only after its picks are in Drive
-    python -m editor close <p> [--trash-drive]    a finished project: retro, learning, claim, storage; Drive only on the user's yes
+    python -m editor close <p> [--trash-drive]    a finished project: retro, learning, claim, storage; older rounds in Drive's versions/ only on the user's yes
 
 Why (the user, 2026-12-04): "can you manage storage well? for example in studio, its storage gets larger, which costs
 money even when idle. that's why i pay for drive." The Studio keeps what it is given: on 2026-12-04 its home held 31 GB
@@ -345,15 +345,20 @@ def close(argv):
     try:
         sz = drive_sizes(p)
         print('       Drive: ' + ', '.join(f'{k} {_mb(m)}' for k, (m, n) in sz.items())
-              + '. Keep final/ and the restore points; the other versions and work/ can be trashed (recoverable 30 days) '
-              'ONLY when the user says yes: `python -m editor close ' + p + ' --trash-drive`.')
+              + '. Never touched: final/, input/ and work/ (the picture kit rebuilds from work/). Older round folders in versions/ '
+              'can be trashed (recoverable 30 days, the newest 3 stay) ONLY when the user says yes: '
+              '`python -m editor close ' + p + ' --trash-drive`.')
         if '--trash-drive' in argv:
+            import re
             from pacer import drive
-            for k in ('work',):
-                fid = (meta.get('drive') or {}).get(k)
-                for f in drive.ls(fid) if fid else []:
-                    if not f['name'].startswith('CLAIM ') and 'shortcut' not in f.get('mimeType', ''):
-                        drive.trash(f['id']); print('       trashed', k + '/' + f['name'])
+            vid = (meta.get('drive') or {}).get('versions')
+            rounds = []
+            for f in drive.ls(vid) if vid else []:
+                m = re.match(r'picture_r(\d+)', f['name'])
+                if m and f['mimeType'].endswith('folder'):
+                    rounds.append((int(m.group(1)), f))
+            for n, f in sorted(rounds)[:-3]:
+                drive.trash(f['id']); print('       trashed versions/' + f['name'])
     except Exception as e:                                           # noqa: BLE001
         print('       Drive not read:', str(e)[:80])
     st = meta.setdefault('status', {})

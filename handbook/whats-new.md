@@ -1,0 +1,34 @@
+# What changed for you
+
+Newest first, one or two lines each, with where to read more. The assistant that makes a change you would notice adds
+its line here in the same change, and the deep review checks that none is missing.
+
+## 2026-12-04
+- **You never have to tell an assistant to look at the brain.** It is switched on in every chat, in Claude and in
+  Antigravity, and every message is matched against it. Say `check the brain` to see what applies. ([daily-use.md](daily-use.md))
+- **Two projects at once, in any mix of assistants.** Each chat holds its project; a second chat on the same one is
+  warned. `switch to <project>` changes project inside a chat. ([daily-use.md](daily-use.md))
+- **Notes to go**: a button on the review pages that hands you your notes as text, for continuing in the other
+  assistant. It appears with the next round you publish. ([daily-use.md](daily-use.md))
+- **The Studio tidies itself**: it removes only what it can rebuild, never Drive. `show the storage` lists what is
+  there. ([where-things-run.md](where-things-run.md))
+- **`finish the project`**: the retro, the learning over the whole video, the leftovers listed. ([finishing-and-upkeep.md](finishing-and-upkeep.md))
+- **The inbox has an order**: everything is filed at once, long drills queue one at a time, and with more than three it
+  asks you which first. ([teach-it-your-taste.md](teach-it-your-taste.md))
+- **Every round's render is kept in Drive by itself.** Rounds 9 to 17 of Ma-Indar were not kept (they can be rebuilt from
+  their specs); from round 18 on they are.
+- **The deep review has a memory**: its findings are logged with the check that guards each, and it proves the checks
+  still catch old mistakes. ([finishing-and-upkeep.md](finishing-and-upkeep.md))
+- **This handbook.** ([README.md](README.md))
+
+## 2026-12-03
+- **The first reply of a Claude chat lists every sign-in at once** (Drive, Colab, Lightning), and wakes your Studio.
+- **Colab is asked for a T4 and an L4 side by side, again and again**, while your CPU starts the same build: you do not
+  wait on a refusal.
+- **Review pages stream**: the video plays within seconds and a jump loads only that part.
+- **Ready-made skills**: ask "is there a ready-made skill for this?" or "learn from this skill: (link)".
+
+## 2026-12-02
+- **The inbox scout** (`start the scout`), **practice drills** (`practice: …`), **looks** (`use the … look as
+  inspiration`) and the **deep review** (`deep review`).
+- **GitHub checks** run on every change; a "Run failed" email is the assistant's to fix, not yours.
