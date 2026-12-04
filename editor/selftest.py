@@ -254,6 +254,16 @@ def check_code(problems, files):
                 problems.append(f'code: {f} does not compile (line {e.lineno}: {e.msg})')
 
 
+def check_one_asker(problems, files):
+    """machines come only through editor/colab_gpu.py (its Ask asks again and again; a refusal is temporary): a second
+    way of asking took one refusal as final (lesson 71). Only Python is read; docs may quote the command."""
+    import re
+    pat = re.compile(r"""['"]colab['"]\s*,\s*['"](new|run)['"]""")
+    for f in files:
+        if f.endswith('.py') and f != 'editor/colab_gpu.py' and pat.search(_read(os.path.join(REPO, f)) or ''):
+            problems.append(f'code: {f} asks Colab for a machine itself; use colab_gpu.Ask (lesson 71)')
+
+
 def check_library(problems):
     """catalog entries point at code that exists; every source that needs a key is one the doctor knows"""
     cat = os.path.join(REPO, 'library', 'catalog.json')
@@ -528,7 +538,8 @@ def shape(files=None):
 def run(quick=False, fix=False):
     problems = []; files = tracked()
     check_paths(problems); check_commands(problems); check_json(problems, files); check_skills(problems, fix)
-    check_stale(problems, quick); check_privacy(problems, files); check_code(problems, files); check_library(problems)
+    check_stale(problems, quick); check_privacy(problems, files); check_code(problems, files); check_one_asker(problems, files)
+    check_library(problems)
     check_borrowed(problems); check_coupled(problems)
     check_budget(problems, files); check_orphans(problems, files); check_duplicates(problems, files); check_guide(problems)
     return problems

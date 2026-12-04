@@ -800,7 +800,7 @@
    "picture"
   ],
   "test": "ledger: seconds per world pass",
-  "result": "2026-12-04 (lesson 70): a profile first: half of each map frame was waste (outlines converted and projected one by one, four times a frame); fixed with the same pixels, 0.68 -> 0.19 s per map. editor/farm.py spreads chunks over Colab CPU high-RAM machines (8 cores, set up in 30-72 s with matching libraries and the raster fetched there) and this machine; round 17 world (2,664 frames): ~10 min -> 5.6 min here alone (Colab refused every machine at midday). The full farm speed is measured on the next round.",
+  "result": "2026-12-04 (lessons 70-71): a profile first: half of each map frame was waste (outlines converted and projected one by one, four times a frame); fixed with the same pixels, 0.68 -> 0.19 s per map. editor/farm.py: chunks over Colab CPU high-RAM machines asked through colab_gpu.Ask (3 came on the first try in 9-11 s; set up in 28-68 s with matching libraries and the raster fetched there) and this machine. Round 17 world (2,664 frames): ~10 min before, 5.6 min here alone, 200 s on the farm; output within encoding noise of round 17 (worst frame 42.8 dB).",
   "created": "2026-12-04"
  },
  {
@@ -829,27 +829,27 @@
   "created": "2026-12-04"
  },
  {
-  "id": "picture.builds-when-gpus-refuse",
+  "id": "picture.build-gpu-run-watch",
   "kind": "speed",
   "status": "idea",
   "seen": {
    "project": "ma-indar",
    "when": "round 17 (2026-12-04)",
-   "what": "Colab answered 503 for T4, L4, A100 and G4 for most of the day; a build then falls back to this machine's 4 cores (scene 7: 1,417 s for 131 s of picture)"
+   "what": "scene 7: a T4 came at once and the job went up to it at 10:46, but its run never delivered; this machine's CPU finished at 11:09 (1,417 s for 131 s of picture) and no record says what the GPU side did"
   },
-  "idea": "when no GPU comes in a minute, race the packed job (render_job.py --cpu) on a Colab CPU high-RAM machine as well, or split a build by frame ranges over the farm; with the user's consent, the Studio switched to a bigger Lightning machine for the render (CPU_X_16, DATA_PREP, or a GPU)",
-  "gain": "a build's worst case from ~24 min to ~5 min",
+  "idea": "the build stamp and ledger now record the GPU side's outcome (gpu_run, gpu_err); next, a stall watch on the GPU run: its progress lines read as they come, and a run silent for 5 min is sent to another machine",
+  "gain": "a lost GPU run costs ~5 min instead of the CPU's ~20",
   "impact": 3,
-  "freq": 3,
-  "cost": "M",
+  "freq": 2,
+  "cost": "S",
   "try_when": [
    "build",
    "plates",
    "gpu",
-   "render",
-   "colab"
+   "colab",
+   "race"
   ],
-  "test": "ledger: build seconds when race == cpu",
+  "test": "ledger: builds won by the CPU after a GPU came, and their gpu_run",
   "result": "",
   "created": "2026-12-04"
  }

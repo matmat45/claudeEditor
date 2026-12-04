@@ -183,7 +183,8 @@ def stamp(final, sp, W, H, draft, T):
     json.dump({'builder': 'editor.plates', 'spec': os.path.relpath(sp, REPO), 'built': time.strftime('%Y-%m-%d %H:%M'),
                'size': f'{W}x{H}', 'draft': bool(draft), 'ran_on': str(T.get('gpu', 'this machine (CPU path)')),
                'from': 'the original footage, photos and voice named in the spec', 'seconds': T.get('total'),
-               'bytes': os.path.getsize(final)}, open(str(final) + '.build.json', 'w'), indent=1)
+               'bytes': os.path.getsize(final), 'gpu_run': T.get('gpu_run'), 'gpu_err': T.get('gpu_err')},
+              open(str(final) + '.build.json', 'w'), indent=1)
 
 
 def overlay_props(spec, fps, dur, overlay):
@@ -341,6 +342,11 @@ def race(job, ask, T, policy, cpu_after=0):
             else:
                 print('stopping', machine[0], '(its run was still going)' if busy else '', flush=True); CG.stop(machine[0])
     T['race'] = winner; T['raced_for'] = round(time.time() - t0, 1)
+    T['gpu_run'] = res.get('gpu', 'never started')             # what the GPU side did, even when the CPU won (lesson 71:
+    if res.get('err'):                                         # round 17's scene 7 lost its T4 run and nothing said why)
+        T['gpu_err'] = res['err'][-300:]
+    elif winner == 'cpu' and th:
+        T['gpu_run'] = 'still running when the CPU finished'
     if winner == 'gpu':
         T['gpu'] = machine[1]; T.update({'job_' + k: v for k, v in res['T'].items()})
         T['remote'] = json.load(open(job / 'out' / 'timing.json'))
