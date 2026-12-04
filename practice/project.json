@@ -14,8 +14,8 @@
   "note": "one folder per drill; the treatment reel is in Studio/practice/2026-12-04_treatment-map-to-footage/"
  },
  "status": {
-  "stage": "a drill in review: the treatment reel (2026-12-04_treatment-map-to-footage): Ma-Indar 1:00-1:14 as round 17, then two new treatments, blind",
-  "next": "the user's pick between 2 and 3 and their words (key.json says which is which only after); then file the moves they liked as proven and carry them into Ma-Indar's next round",
+  "stage": "one drill done: the treatment reel (B picked blind over C and round 17); no drill waiting",
+  "next": "the user scouts or names a technique; every marked moment is a drill candidate (docs/inbox.md)",
   "updated": "2026-12-04"
  }
 }

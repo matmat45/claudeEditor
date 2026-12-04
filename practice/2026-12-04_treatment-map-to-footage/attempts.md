@@ -25,3 +25,9 @@ machine (the ledger), the platforms' map drawn from one 3600 px atlas plate.
 - Sent: `practice/.cache/treatment-map-to-footage/treatment_reel.mp4` (44 s: 1 = round 17, then 2 and 3 blind) and Drive
   `Studio/practice/2026-12-04_treatment-map-to-footage/`. Waiting for the user's words: which feels like a pro editor's,
   and what is still off.
+
+## Verdict (2026-12-04, blind)
+The user picked **3 = B** (push-throughs, a top-down glide with motion blur, lights igniting with a ring) over 2 = C (the
+whip into a flying 3D camera with pillars of light) and over round 17: "3 is better,, it is not perfect but ma-indar is not your job, I just mentioned it to give you an example of the problem. that problem I don't want to happen again in this project and future projects, and its obviously not just transitions, when I was explaining I explained the broad idea, I didn't say its transitions problem or whatever."
+→ B's moves get the verdict "better, not perfect" (still trial); C's are noted "not picked". The lesson kept is broad
+(`docs/direction.md` → ambition is craft, not spectacle, provisional), not a rule about this moment.

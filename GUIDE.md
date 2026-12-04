@@ -160,6 +160,7 @@ one at once). Then, in any assistant:
 **What you show is what you want learned**, as a client shows an editor: you never have to say "practice". Every moment
 you mark is studied, rebuilt until ours matches, pushed one step further, and kept as a tool with notes on when *not* to
 use it; a whole look can be learned the same way. Every video re-tunes what it uses to its own topic, never pasted.
+How it decides, and how what you show reaches a video: `handbook/teach-it-your-taste.md`.
 What it cannot do is hear: your ears decide.
 
 **The inbox scout** is the fast way for long videos, links (YouTube, Shorts, Facebook reels …), pictures and sounds
@@ -169,9 +170,8 @@ What it cannot do is hear: your ears decide.
 2. Paste a link or drop a file, open it, and mark what you like: moments, sections, drawings, shot ratings.
 3. Choose what it is for, then press **Send to inbox**. Only the parts you marked travel.
 
-The link changes each time. The scout switches itself off 15 minutes after you stop using it, which lets your
-Lightning Studio sleep and save credits. Without a chat open: open your Lightning Studio on lightning.ai, run
-`bash ~/work/scout/link.sh` in its terminal, open the link it prints, then close its tab (an open tab keeps it awake).
+The link changes each time; the scout switches itself off 15 minutes after you stop, so your Studio can sleep. To start
+it without a chat: `handbook/new-studio-and-scout.md`.
 
 **Practice mode**: when you like a technique, say for example:
 > practice: the transition at 2:10 in this video — the way the map folds into the street

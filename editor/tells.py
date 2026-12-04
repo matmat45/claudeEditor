@@ -17,6 +17,7 @@ Footage keeps its own edits: a broadcaster's dissolve inside a clip is reported,
 - soft zoom  a zoom-in whose sharpest edges lose a third or more by the end (a low-resolution source at the end scale)
 - flicker    a region of the picture alternating bright and dark frame by frame
 - frantic    five or more cuts within four seconds
+- metronome  eight or more shots in a row of about the same length (one rhythm, no contrast between runs and holds)
 - flash      one shot under half a second between two joins (an in-point that catches the source's own cut: round 17's
              reporter for 0.4 s before the souk at 1:09, the user's "bad unexpected frantic cut" of round 16)
 """
@@ -37,6 +38,8 @@ REPLACE = {
     'soft zoom': 'draw the zoom from a higher-resolution or vector source at its end scale; do not scale up a small raster',
     'flicker': 'hold each state steady and change it on a beat, not frame by frame',
     'frantic': 'let one shot breathe, or make the burst a montage with a reason and a long hold after it',
+    'metronome': 'contrast: let a run of short shots build into a long hold where the story lands, and cut on the voice\'s '
+                 'beats rather than a steady clock (docs/direction.md → instead of)',
     'flash': 'move the in-point or out-point clear of the source\'s own cut (a cut inside the clip), or make the flash a '
              'deliberate beat with its sound',
 }
@@ -297,6 +300,19 @@ def scan(video, t0=None, t1=None, flicker=True):
         if len(w) >= 5 and w.sum() >= 4 and not any(x['kind'] in ('frantic', 'dissolve', 'flash') and x['t0'] - 0.1 <= T(c) <= x['t1'] + 0.3 for x in tl):
             add('flash', T(max(0, c - 6)), T(c), 'cut away before the picture settled: it was still arriving (a shot opening out of '
                 'a window or a blend, cut 0.5 s in)')
+    shots = [(b0 - a1, a1, b0) for (a0, a1), (b0, b1) in zip(joins, joins[1:])]          # (length, start, end) between joins
+    k = 0
+    while k + 8 <= len(shots):
+        run = [x for x in shots[k:k + 8]]
+        L = np.array([x[0] for x in run])
+        if 1.2 <= L.mean() <= 6.0 and L.std() / L.mean() < 0.22:
+            j = k + 8                                                 # extend the run while the rhythm holds
+            while j < len(shots) and abs(shots[j][0] - L.mean()) < 0.3 * L.mean():
+                j += 1
+            add('metronome', run[0][1], shots[j - 1][2], f'{j - k} shots in a row of {L.mean():.1f} ± {L.std():.1f} s: one rhythm, no contrast')
+            k = j
+        else:
+            k += 1
     for (a0, a1), (b0, b1) in zip(joins, joins[1:]):
         gap = b0 - a1
         if 2.5 / FPS <= gap < FLASH_S and not any(x['kind'] in ('frantic', 'flash') and x['t0'] - 0.1 <= a1 <= x['t1'] + 0.3 for x in tl):
@@ -359,6 +375,7 @@ def selfcheck():
     clips['soft zoom'] = [_view(low, 1.0 + 1.0 * smooth(u)) for u in np.linspace(0, 1, n)]
     clips['flicker'] = [np.clip(_view(big[3], 1.0).astype(np.int16) + (4 if k % 2 else -4), 0, 255).astype(np.uint8) for k in range(36)]
     clips['flash'] = hold(big[0], 36) + hold(big[1], 5) + hold(big[2], 36)
+    clips['metronome'] = [_view(big[(k // 34) % 4], 1.0 + 0.02 * ((k // 34) % 2)) for k in range(34 * 11)]   # 11 shots of 2.8 s
     clips['clean'] = [_view(big[0], 1.0 + 0.22 * smooth(u)) for u in np.linspace(0, 1, n)]
     clean_sharp = [_view(big[0], 1.0 + 1.0 * smooth(u)) for u in np.linspace(0, 1, n)]
     problems = []

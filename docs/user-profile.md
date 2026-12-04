@@ -612,3 +612,13 @@ Then, asked in chat: "So, the new estimation is for one job right, but if there 
   sonnet again" → lesson 84; every chat names its model and effort in its first reply.
 - "PLEASE DON'T SKIP ANY CONCERN AND MAKE SURE THE MACHINERY IS HEALTHY, please understand me, I am bad at
   communicating my problems and concerns." (asked) → the review of everything the Sonnet chat did (GUIDE §8).
+- After the treatment reel (asked): "3 is better,, it is not perfect but ma-indar is not your job, I just mentioned it to
+  give you an example of the problem. that problem I don't want to happen again in this project and future projects, and
+  its obviously not just transitions ... I explained the broad idea ... did you really understand my issue and fixed it?"
+  And: "what does the machinery do now? how does the machinery take decisions when it comes to editing craft? how does
+  what I scout influence the decisions? and does what I scout get learned, practiced and saved as specs and the editor
+  understand its mechanism ... so it can be adapted to video at hand or evolved ... especially when replicating whole
+  look, will ... the experience from writing code to replicate something be adapted and learned from to be applied when
+  the creative decision calls for it?" and "about reference and looks catalogue, aren't they same thing, noting is
+  redundant?" → `handbook/teach-it-your-taste.md` (how it decides; three ways to show it something; references, drills
+  and looks are different things), GUIDE §5; `docs/direction.md` widened to every craft; the tell `metronome`.

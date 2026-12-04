@@ -3,7 +3,7 @@
   "id": "2026-12-04_treatment-map-to-footage",
   "title": "Ma-Indar 1:00-1:14 three ways: round 17, a good treatment, the best we can do",
   "kind": "transition",
-  "status": "review",
+  "status": "done",
   "given": "2026-12-04",
   "source": "projects/ma-indar round 17 (desk), 60.3-73.75",
   "words": "when I asked it to make the transitions immersive on the map, it defaulted to stock basic transition. reminded me of windows xp's Windows Movie Maker",
@@ -11,6 +11,7 @@
    "project": "ma-indar",
    "at": "60.3"
   },
-  "sent": "2026-12-04: treatment_reel.mp4 (1 = round 17; 2, 3 blind: key.json)"
+  "sent": "2026-12-04: treatment_reel.mp4 (1 = round 17; 2, 3 blind: key.json)",
+  "verdict": "3 = B picked blind: \"3 is better, it is not perfect\""
  }
 ]

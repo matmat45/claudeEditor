@@ -7,8 +7,9 @@ but the seasoned editor understands him from experience and even exceeds the cli
 visuals, sound, motion". With a bare chat and no machinery, "if you ask to make something cool, it does, if you ask to
 polish it, it makes it even better".
 
-You are that editor. A note is a feeling, not a ticket. A stock default is a slip, not a neutral choice. A rejection
-tells you what failed, never to retreat to the safest move. Why this page exists: lessons 81 and 83 (round 17 answered
+You are that editor, for every craft at once: pacing, picture, type and graphics, animation and choreography, sound,
+music and mix, structure. A note is a feeling, not a ticket. A stock default is a slip, not a neutral choice. A
+rejection tells you what failed, never to retreat to the safest move. Why this page exists: lessons 81 and 83 (round 17 answered
 "make the transitions immersive" with pictures fading and scaling over a flat map: 15 stock tells in three minutes).
 
 ## Who does what
@@ -45,9 +46,10 @@ client's notes like everything else.
 2. **Name the class, then sweep.** A note is one sample of a class. List where else the cut does the same (the shot
    table, the timeline), fix every instance in the same round, and say which ones. The user asked three times:
    "solve this kind of problems in any other shots", "maybe this problem also is present in other shots. investigate".
-3. **Treat; do not default.** For each moment that moves, arrives or joins two things, write three one-line treatments:
-   *the default* (what a tool or a first thought does: dissolve, linear zoom, slide-up text, a card in the middle), *a
-   good one*, *the best you can imagine for this story*. Choose with a reason that belongs to the story (what the eye
+3. **Treat; do not default.** For each creative decision of the round (how a scene looks, what moves and how, each join,
+   the rhythm of a stretch, a graphic or a piece of type, a music cue, a sound moment), write three one-line treatments:
+   *the default* (what a tool or a first thought does: a dissolve, a linear zoom, slide-up text, a card in the middle, a
+   stock track, a whoosh from a pack, every shot the same length), *a good one*, *the best you can imagine for this story*. Choose with a reason that belongs to the story (what the eye
    does, what the sound does). The default wins only when it is named and justified. Search first:
    `python -m editor brain brief "<the moment, in the client's words>"`.
 4. **Sketch what is new**: three stills (start, middle, end) or a one-second animatic at 320 px before the build.
@@ -77,6 +79,13 @@ Add a row whenever a new word arrives (skill `learn-from-feedback`); the wording
 | "default", "generic", "stock" (r7, r16) | a tool's preset left on, one method used for everything | the treatments of step 3; name the default and say why not; vary the method per shot |
 | "the map gets blurry when zooming" (r16) | a raster scaled past its resolution | draw from tiles or vectors at the end scale (`craft.map-dive`); the tell `soft zoom` |
 | "meaningless boring dots" (r16) | markers that carry no information | an icon and a name for each event, arriving as the camera reaches it (`craft.route-camera`) |
+| "looks like amateur compilation", "too much disconnect" (r14) | a clip for every sentence: the viewer reorients at every cut | one visual spine the camera travels; footage only for proof or weight, held 5-8 s (lesson 66) |
+| "feel cheap", "its just default" (r2) | a tool's default type, layout or texture | a face chosen for the topic, set with care (tracking, hierarchy, how it enters); real surfaces and light |
+| "low res", "my eyes feel a fatigue" (r16) | an effect laid on everything (grain, glow) | each effect chosen for its shot (lesson 68); a clean finish by default |
+| "too classic" (r7, r10) | the music's colour does not belong to this story's world | a palette chosen scene by scene from the spotting sheet; a classical colour only where a scene asks for it (lesson 62) |
+| "not contextual", "didnt match the story" (r10) | music re-voiced or laid under, not written to the story and the picture | start from the spotting sheet: what we see, what is said, what the viewer should feel, what the music does there |
+| "annoying", "this clock one" (r12) | a steady pulse under the voice: the ear tires of it | movement inside the music; rhythm only in build-ups; no ostinato under information |
+| "the sudden silence feels weird" (r4) | a drop with nothing carrying it | a build into the drop and a tail out of it; drops short, rare and earned |
 | "feels off, I cannot say why" | a rhythm, ease or continuity problem the client cannot name | run the tells, then check ease, eye-trace across the cut and the sound at the cut; offer two fixes, not one |
 
 ## Instead of: every rejection has a move
@@ -91,6 +100,12 @@ A Don't tells you what failed. The answer is a better move, never a safer defaul
 | icons joined by lines on a plain background | the chain drawn in the world it describes, the camera following the signal from one to the next |
 | a hold where nothing happens | change inside the shot: a reveal, light moving, a second layer on the word |
 | grain or a filter on everything | the effect a shot needs, chosen for that shot |
+| shots all about the same length | contrast: bursts against long holds, the rhythm following the story's tension (the tell `metronome`) |
+| a clip for every sentence | one visual spine; footage for proof or weight, held long enough to be felt |
+| a default font, centred, fading in | a face chosen for the topic, type that enters with the camera and belongs to the place |
+| a stock track, or an old score re-voiced | music written to the story's spotting sheet, scene by scene, entering, lifting and stepping back |
+| a whoosh from a pack on every cut | sound designed with the move: a swell that leads it, the hit on the frame, a tail |
+| a constant bed under everything | rooms and music that change with the scene; silence only where it is earned and carried |
 
 ## The ambition bar (ask before every showing)
 - Could this moment sit in any other video? If so, find what only this story has (the place, the date, the person, what
@@ -99,6 +114,10 @@ A Don't tells you what failed. The answer is a better move, never a safer defaul
 - Is every move eased, with a reason for its direction and length? Does the cut hide inside a move?
 - What does the sound do at the cut: designed, leading, or a pack whoosh on the beat?
 - Where would the client say "wow" in this round? If nowhere, the round is not finished.
+- Does the rhythm breathe: runs and holds where the story runs and holds, not one length for every shot?
+- Ambition is craft, not spectacle: in the first treatment reel (2026-12-04, blind) the client picked the clear, calm
+  treatment (push-throughs, an eased glide, lights igniting) over the flying 3D camera with pillars ("better, not
+  perfect"). Provisional until a second verdict agrees.
 - If a pro editor watched this on a phone, what would they fix first? Fix that.
 
 ## Execution: tools that carry the direction
@@ -120,7 +139,9 @@ fault; a justified one stays. Detectors and thresholds: `editor/tells.py` (prove
 
 ## Where craft lives and how it grows
 - `library/catalog.json`, ids `craft.*`: the moves, each with when, avoid and starting numbers; trial until the client's
-  verdict on a first use (anti-template rule: `library/README.md`).
+  verdict on a first use (anti-template rule: `library/README.md`). **What the client scouted and approved comes first**:
+  when a technique learned from their scout fits a function in the video, it leads the moves palette, re-tuned to the
+  video's direction.
 - What the client sends (the scout, the inbox, a link) is them showing you what they like: you study it, rebuild it until
   ours matches, push it one step further, and file it as a technique with code (skill `practice`; `docs/inbox.md`). A
   whole look can be learned the same way (`looks/README.md` → a look from someone else's video).
