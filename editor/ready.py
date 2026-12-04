@@ -168,7 +168,7 @@ def studio_wake():
 def studio_check():
     """wait for the Studio and its bridge (needs Drive), then ask the Antigravity CLI on it whether it is signed in"""
     from editor import studio, bridge
-    studio.ensure(wait_bridge=True, timeout=600)
+    studio.ensure(wait_bridge=True, timeout=240)         # a silent bridge on a running Studio is said in 4 min, not 10
     r = bridge.run('~/.local/bin/agy models >/dev/null 2>&1 && echo AGY_OK || echo AGY_NO', timeout=240)
     agy = 'AGY_OK' in (r.get('out') or '')
     print('  ok   Studio and its bridge')

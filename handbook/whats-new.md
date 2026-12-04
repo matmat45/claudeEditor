@@ -3,6 +3,14 @@
 Newest first, one or two lines each, with where to read more. The assistant that makes a change you would notice adds
 its line here in the same change, and the deep review checks that none is missing.
 
+## 2026-12-04 (night)
+- **One page on showing it what you like**: how the editor decides; the three ways to show it something (reference,
+  practice, whole look) from the scout or from a chat, and what you get back; why references, drills and looks are
+  different things. ([teach-it-your-taste.md](teach-it-your-taste.md))
+- **Your scout has the *Whole look* choice now**: updated on your Studio.
+- **The method covers every craft**: pacing, type and graphics, music and sound, not only picture and motion; the quick
+  screen also flags long runs of shots all one length. Your pick in the reel (3) is recorded: the calm, clear treatment.
+
 ## 2026-12-04 (evening, reviewed by Opus at max)
 - **Every chat names its model and effort in its first line.** Deep reviews, `review the last chat` and changes to the
   brain are Opus at max; the brain flags it when another model is asked (the afternoon's chat ran on Sonnet unnoticed;

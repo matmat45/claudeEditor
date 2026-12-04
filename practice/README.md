@@ -61,10 +61,15 @@ what done means. Use `python -m editor practice new <slug> --kind â€¦ --title â€
    - for type: font class, tracking, how letters enter;
    - for music: tempo, key, form, instrumentation, how dense it is under a voice, reverb and width.
 
-   End with how it was probably made and which of our tools can make it.
-3. **Build it as a tool, not a copy**: code with knobs in the engine where it belongs:
+   End with how it was probably made and which of our tools can make it. What the rebuild taught (what worked, what
+   failed, the trick that made it match) goes on the card's `adapt` and in `attempts.md`: it is the experience the next
+   similar job starts from.
+3. **Build it as a tool, not a copy**: code with knobs in the engine where it belongs, so what one drill learns serves
+   every later video (the user: "the experience from writing code to replicate something ... applied when the creative
+   decision calls for it"):
+   - a move, a transition, a camera behaviour, an ease or a light: `editor/moves.py`, the shared motion vocabulary every
+     engine uses (a new function with knobs, or new knobs on one; its self-check grows with it);
    - a GPU effect in `editor/gpu_finish.py`;
-   - a move or transition in `colab/render_job.py` and the plates spec;
    - a type animation in `motion/src/`;
    - a sound move or arrangement idea in `score/`;
    - a pacing rule in `docs/voice/pacing.md`;

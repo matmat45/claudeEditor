@@ -7,6 +7,9 @@ machine (docs/environment.md → Lightning Studio); the account name is read at 
 
     python -m editor.studio            # status
     python -m editor.studio start      # start if stopped, wait until the bridge answers
+    python -m editor.studio restart    # stop and start: the bridge starts with the Studio (Lightning refuses remote commands,
+                                       # 403). Running with a silent bridge needs this; ask first if the user may be on it
+                                       # (the scout, a terminal): a restart closes both (2026-12-04, ten minutes lost waiting)
 """
 import json, os, sys, time
 
@@ -60,12 +63,15 @@ def ensure(wait_bridge=True, timeout=600):
             except Exception:
                 pass
             time.sleep(10)
-        raise RuntimeError('Studio running but its bridge did not answer in time')
+        raise RuntimeError('Studio running but its bridge did not answer in time: `python -m editor.studio restart` starts it '
+                           '(ask the user first if they may be using the Studio: the scout or a terminal)')
     return True
 
 
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'start':
         ensure(); print('ready')
+    elif len(sys.argv) > 1 and sys.argv[1] == 'restart':
+        studio().stop(); print('stopped', flush=True); ensure(); print('ready: the bridge answers')
     else:
         print(status())

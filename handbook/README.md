@@ -17,7 +17,7 @@ Read it on GitHub (your repo → the `handbook` folder), or ask any assistant: "
 | understand where everything runs, and what costs money | [where-things-run.md](where-things-run.md) |
 | set up a new Lightning Studio, or the inbox scout | [new-studio-and-scout.md](new-studio-and-scout.md) |
 | know how a normal day, two projects or two assistants work | [daily-use.md](daily-use.md) |
-| teach it my taste: the inbox, the scout, practice | [teach-it-your-taste.md](teach-it-your-taste.md) |
+| show it what I like (the scout, practice, references, whole looks) and see how it decides | [teach-it-your-taste.md](teach-it-your-taste.md) |
 | get the best videos out of it | [best-practices.md](best-practices.md) |
 | finish a video, run a deep review, keep costs down | [finishing-and-upkeep.md](finishing-and-upkeep.md) |
 | fix something that feels wrong | [when-something-is-off.md](when-something-is-off.md) |
