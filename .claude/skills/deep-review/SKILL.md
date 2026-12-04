@@ -1,11 +1,12 @@
 ---
 name: deep-review
-description: Review the whole repo at the highest reasoning level and improve it - when the user asks for a "deep review", an audit, "review the repo", "make sure everything is top tier", or `python -m editor status` says a deep review is due (after a project, every few weeks, or after many rounds). Runs the health checks, a cold-start test by another model family, reconciles docs with code and with what the user said, curates the library and sources, reads the ledger and backlog, writes the audit log, and merges.
+description: Review the whole repo at the highest reasoning level and improve it - when the user asks for a "deep review", an audit, "review the repo", or the quick version "review the last chat" (steps Q1-Q5 only), "make sure everything is top tier", or `python -m editor status` says a deep review is due (after a project, every few weeks, or after many rounds). Runs the health checks, a cold-start test by another model family, reconciles docs with code and with what the user said, curates the library and sources, reads the ledger and backlog, writes the audit log, and merges.
 ---
 
 # Deep review
 
 Why and when: `docs/health.md` → deep reviews. Take your time: this is the session that catches what fast sessions miss.
+"Review the last chat" is the quick version: only `docs/health.md` → the quick review (Q1-Q5), no cold read, no audit entry.
 
 0. **Memory first**: `python -m editor review report`, then `review verify` (each earlier finding's fix still holds, and
    the canaries prove each guard still fires). A finding marked `recurred` means its fix did not close its class: go
