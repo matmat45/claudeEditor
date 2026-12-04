@@ -914,5 +914,28 @@
   "test": "selftest: the legacy list shrinks",
   "result": "",
   "created": "2026-12-04"
+ },
+ {
+  "id": "review.chat-command",
+  "kind": "tooling",
+  "status": "idea",
+  "seen": {
+   "project": "brain",
+   "when": "2026-12-04",
+   "what": "'review the last chat' is a recipe of git commands an agent runs by hand (deep-review skill, Q1-Q5)"
+  },
+  "idea": "python -m editor review chat: find the newest other chat from the Claude-Session lines, print its commits, the changed files grouped (project work, appended evidence, the brain's own rules/skills/engines/checks), the breadcrumbs and the notes per round",
+  "gain": "the same answer in seconds from any agent, and a flagged change cannot be missed",
+  "impact": 2,
+  "freq": 1,
+  "cost": "S",
+  "try_when": [
+   "review the last chat",
+   "medium effort",
+   "effort level"
+  ],
+  "test": "run it on the ma-indar round the user tests at medium; the flagged list matches what the recipe finds by hand",
+  "result": "",
+  "created": "2026-12-04"
  }
 ]

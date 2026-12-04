@@ -226,6 +226,18 @@ A lower level that finds something it may not fix leaves a breadcrumb. The gate 
 structure at any level; the deep review reads meaning. To find out whether medium lands as well as high on a round, the
 user tells which level a chat ran at and the round's README row says it: notes per round and the scoreboard decide.
 
+**The quick review, "review the last chat"** (the user testing a lower level, or doubting a chat; the `deep-review` skill
+points here). No cold read, no audit entry:
+- Q1. **Which chat.** The newest `Claude-Session:` id in `git log origin/main --format=%B` that is not this chat's, or the
+  newest merged pull requests (`gh api "repos/matmat45/claudeEditor/pulls?state=closed&sort=updated&direction=desc"`).
+- Q2. **What it changed**: `git show --stat` of its commits. Flag every change inside the brain's own rules, skills,
+  engines or checks (`AGENTS.md`, `.claude/`, `.agents/`, `editor/`, `pacer/`, `score/`, `GUIDE.md`, rules in `docs/`),
+  which the table above reserves for high and max, and read each as the user would: does it read well, is it right?
+- Q3. **Did the gate hold**: `python -m editor selftest`, and the `brain health` check on its pull requests.
+- Q4. **Did it land**: the notes the round needed against the earlier rounds (`projects/<p>/rounds/*/notes_r*.json`) and
+  the times in `python -m editor improve scoreboard`. Few notes and no flagged change: the level is fine for rounds.
+- Q5. **Say it in plain words**: fine, or what to fix; the level goes in the round's README row.
+
 ## Parallel work: several projects, several agents (2026-12-04)
 Any mix: Claude and Antigravity, two of each. The rules, each with its guard:
 - **One agent per project**: a claim in the project's Drive working folder (`editor/claims.py`); `ready` takes it, the

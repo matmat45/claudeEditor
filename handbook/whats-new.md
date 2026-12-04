@@ -4,6 +4,9 @@ Newest first, one or two lines each, with where to read more. The assistant that
 its line here in the same change, and the deep review checks that none is missing.
 
 ## 2026-12-04
+- **In Claude you never run the setup again.** A new chat installs what it needs by itself and asks only for the
+  sign-ins (about a minute); one chat per round beats compacting. New phrase **`review the last chat`**: after a round at
+  a lower effort level it reports what that chat changed. ([daily-use.md](daily-use.md))
 - **Correction: your GitHub repo is public, not private** (the handbook said private). It holds your unpublished
   Ma-Indar script and your notes (no keys, no email addresses), so you decide: private, or tell the assistant it may
   stay open. `python -m editor doctor` shows which it is. ([where-things-run.md](where-things-run.md), [set-up-antigravity.md](set-up-antigravity.md))

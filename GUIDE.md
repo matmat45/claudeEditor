@@ -65,9 +65,8 @@ What happens:
    the chat. Keys go into a secure form (Claude) or a private settings file (Antigravity), never into the chat.
 4. It checks everything again and ends with **"You're ready"**: about 10 to 15 minutes the first time.
 
-**How long sign-ins last.** On your own computer or the Lightning Studio, they stay. A new Claude chat starts fresh: its
-**first reply** asks for every sign-in at once (Drive, Colab, Lightning; about a minute) and wakes your Studio.
-You can always ask **"is everything ready?"** to see the checklist.
+**How long sign-ins last.** On your own computer or the Lightning Studio they stay; a new Claude chat starts fresh
+(section 3). You can always ask **"is everything ready?"** to see the checklist.
 
 ---
 
@@ -85,8 +84,13 @@ it will do next. If it says a **deep review is due**, see section 7.
 **You never have to tell it to look at the brain.** It switches itself on in every chat, in Claude and in Antigravity: at
 the start (and again after a long chat is squeezed down) it reads the state and the working rules, and every message you
 send is matched against the lessons, your channel's rejected directions, the library and the skills before the agent
-answers. To see it, say **"check the brain"**. Long chats are the risk (an assistant's memory of its own rules fades), so
-one chat per round beats one chat for a week: say "continue" in a new one, nothing is lost.
+answers. To see it, say **"check the brain"**.
+
+**In Claude you never run the setup again, and a new chat per round beats "compact".** Every new Claude chat is a
+fresh machine: the assistant installs what is missing itself, and its **first reply** lists the sign-ins (Drive, Colab,
+Lightning: open, approve, paste the one-time code; about a minute). You only say "continue"; "set up everything" is for
+the first time on a new computer or agent. In one chat the sign-ins stay, even squeezed down, but a long chat forgets
+its own rules and costs far more; a new one loses nothing, because every round is saved.
 
 ---
 
@@ -193,18 +197,14 @@ from a look often beats it: say **update the *Night alert* look with this one** 
   continue in the other. Each uses its strengths: Claude uses your Lightning Studio for what its cloud machine can't do
   (downloads, the music libraries, Antigravity's fast helpers); Antigravity does those directly. Review pages: in
   Claude, pages in your Claude account; in Antigravity, the same page, served from its machine with a link.
-- **One assistant per project at a time.** A chat that starts on a project puts a small note in that project's Drive
-  working folder. A second chat that tries the same project is warned (who, since when) and asks you: another project,
-  wait, or **"take it over"** (say so when the other chat is closed). The note expires after 3 idle hours.
-- **Two projects at once** works in any mix: Claude and Antigravity, two Claudes, two Antigravity chats. Each takes the
-  newest project nobody holds. Two chats in one computer folder are noticed, and one moves to its own folder. They share
-  your Colab account (machines go to whoever asks; expect small waits) and your Studio's four processors.
+- **One assistant per project at a time, any number of projects, any mix** (Claude and Antigravity, two of either). A
+  chat that starts on a project leaves a small note in its Drive working folder; a second chat on the same project is
+  warned (who, since when) and asks you: another project, wait, or **"take it over"** (when the other chat is closed).
+  The note expires after 3 idle hours. They share only your Colab account and your Studio's four processors: small waits.
 - **Switching assistants in the middle of a project.** Say **"check the desk"** to the one you leave: it reads your notes
-  and saves its checkpoint. If you forgot, press **Notes to go** on the review page: it hands you your notes as text.
-  Paste them to the other assistant (or save the file in the inbox) and it loads them. Practice drills, references and
-  the inbox need nothing: they live in the repo and your Drive.
-- **Skills and /learn:** Antigravity's /learn works, but what it saves must land in the brain: approve its proposal and
-  the lesson lands for both.
+  and saves its checkpoint. If you forgot, press **Notes to go** on the review page and paste the text to the other
+  assistant (or save the file in the inbox). Practice drills, references and the inbox live in the repo and your Drive.
+- **/learn in Antigravity** works: approve its proposal and the lesson lands in the brain for both assistants.
 
 ---
 
@@ -214,7 +214,8 @@ from a look often beats it: say **update the *Night alert* look with this one** 
 low is fine for *using* the brain (builds, rounds, the inbox): its rules arrive by themselves and its checks refuse
 mistakes. It is not for *changing the brain's own rules, skills or engines*: those wait for high, or for the deep review.
 Slowness is rarely the setting: in the round you found slow, 35 of its 53 minutes were renders, not thinking (lesson 69).
-Not proven on your projects yet: run a round at medium in a new chat and tell it so; the notes per round will say.
+Not proven on your projects yet. The test: a new chat at medium, say "continue, this round at medium"; afterwards, in a
+chat at high, say **"review the last chat"** (it reports what that chat changed and how many notes the round needed).
 
 **The deep review** (and the habits that give the best videos: `handbook/best-practices.md`). Every few weeks, or after each finished video, the start of a chat says **"deep review due"**. Open
 a fresh chat at the **highest effort** and say:
@@ -336,6 +337,7 @@ file); **nothing lives only in a chat** (what you say, ask or decide is written 
 | **finish the project** | the close-out: retro, lessons over the whole video, library, leftovers listed |
 | **show the storage** / **clean the Studio** | what the Studio and Drive hold / tidies the Studio now (it also does so by itself) |
 | **deep review** | the top-to-bottom check, at the highest reasoning level |
+| **review the last chat** | the quick check: what the previous chat changed, and whether a lower effort level kept the brain intact |
 | **start the scout** | starts the inbox scout on your Lightning Studio; its link lands in Drive (Studio → Inbox scout link) |
 | **is there a ready-made skill for this?** | looks for one others already made, reads it, tries it on the task (section 5) |
 | **learn from this skill: (link)** | reads it, then takes the skill, or the part we need, into the brain |

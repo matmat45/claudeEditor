@@ -13,10 +13,17 @@
 You never have to mention the brain: it is switched on in every chat, and every message you send is matched against it.
 Say `check the brain` if you want to see what applies.
 
-## One chat per round
-Long chats make an assistant forget its own rules and cost far more: the chat where the speed problems happened ran at
-640,000 tokens (about $116 at list price). A fresh chat costs you nothing, because the state is saved. After a round is
-saved: new chat, then `continue` or `check the desk`.
+## One chat per round, and what a new chat asks of you
+- **In Claude on the web every new chat is a fresh machine, and you never run the setup again.** The assistant installs
+  what is missing by itself, and its first reply lists the sign-ins (Drive, Colab, Lightning). Open each link, approve,
+  paste the one-time code: about a minute. Then you only say `continue` or `check the desk`.
+- **`set up everything`** is for the first time on a new computer or assistant, and for a new Studio. In Antigravity on
+  your own computer the sign-ins stay, so a new chat asks for nothing.
+- **A new chat per round beats compacting.** Inside one chat the sign-ins stay, even after a compact, and the brain's
+  rules are loaded again by themselves. But a long chat forgets its own rules and costs far more: the chat where the
+  speed problems happened ran at 640,000 tokens (about $116 at list price). A new chat costs only the minute of
+  sign-ins, and loses nothing, because every round is saved. Compact only to finish a round you are in the middle of.
+- A chat left idle for hours can lose its machine too: coming back to it may ask for the sign-ins again.
 
 ## If a chat stops (a usage limit, an error, a closed tab)
 Nothing breaks. Work is saved at every checkpoint, so at most the last unsaved step is redone. Open a new chat and say
@@ -47,4 +54,8 @@ Nothing breaks. Work is saved at every checkpoint, so at most the last unsaved s
   checks refuse mistakes.
 - Changing the brain's own rules, skills or engines wants high; the deep review wants the highest.
 - Slowness is rarely the setting: in the round you found slow, 35 of 53 minutes were renders, not thinking.
-- To test medium: start a new chat, say "this round at medium", and compare how many notes the round needs.
+- **To test medium:** open a new chat, set it to medium, say `continue` and "this round at medium" (the assistant writes
+  it in the round's record). Afterwards, in a new chat at high, say **`review the last chat`**. It lists what that chat
+  changed, flags anything inside the brain's own rules, skills, engines or checks (medium may not rewrite those), reads
+  the breadcrumbs it left, and compares the notes the round needed with the earlier rounds. It does not need to be this
+  chat: any new one will do, and a fresh one is cheaper.
