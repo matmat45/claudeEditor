@@ -186,11 +186,14 @@ def studio_check():
           '~/.local/bin/agy once (its sign-in waits only 60 s, too short to pass through chat)')
     try:                                                 # the Studio's disk costs money while idle (editor/storage.py)
         from editor import storage
-        res = storage.scan('studio')
-        if res:
-            auto = [r for r in res['rules'] if r['cls'] == 'auto']
-            print(f"  ok   Studio disk: {res['used_gb']} GB used; {storage._mb(sum(r['ready_mb'] for r in auto))} rebuildable and old "
-                  f"enough to go, {storage._mb(sum(r['mb'] for r in auto))} rebuildable in all (python -m editor storage)")
+        if storage.auto_allowed():                       # the user's standing permission: the brain manages it
+            storage.auto()
+        else:
+            res = storage.scan('studio')
+            if res:
+                auto = [r for r in res['rules'] if r['cls'] == 'auto']
+                print(f"  ok   Studio disk: {res['used_gb']} GB used; {storage._mb(sum(r['ready_mb'] for r in auto))} rebuildable and old "
+                      f"enough to go, {storage._mb(sum(r['mb'] for r in auto))} rebuildable in all (python -m editor storage --clean)")
     except Exception as e:                               # noqa: BLE001
         print('  (Studio disk not read:', str(e)[:60] + ')')
     return agy
@@ -324,6 +327,11 @@ def _main(argv=None):
         st = studio_state() or ''
         if 'Running' in st:
             print('  ok   Studio running (python -m editor ready --studio checks its Antigravity sign-in)')
+            try:
+                from editor import storage
+                storage.auto()                           # standing permission: tidy the Studio while it is awake
+            except Exception:                            # noqa: BLE001
+                pass
         else:
             studio_wake()
             print(f'  ...  Studio {st.lower() or "not running"}: starting it in the background (about 3 min); '

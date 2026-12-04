@@ -26,11 +26,11 @@ RULES = [
      "Antigravity's own history of our headless jobs: their answers are saved in research/ and the repo"),
     ('agy-brain', '~/.gemini/antigravity-cli/brain/*', 'auto', 3, 'what those jobs generated; what we keep was copied out'),
     ('blender', '~/work/blender*', 'auto', 30, 'a parked tool and its download; editor/terrain_blender.py fetches it again'),
-    ('terrain', '~/work/terrain*', 'auto', 30, 'parked 3D terrain tests'),
+    ('terrain', '~/work/terrain*', 'auto', 14, 'parked 3D terrain tests'),
     ('score-rounds', '~/work/r[0-9]*', 'auto', 14, 'score round outputs: re-rendered from the cue file; the desk holds what the user heard'),
     ('score-out', '~/work/score/out*', 'auto', 14, 'finished score renders: re-rendered from the cue file'),
-    ('references', '~/work/refs*', 'auto', 21, 'reference videos kept for study; the link is in references/'),
-    ('hydro', '~/work/hydro', 'auto', 21, "Hydrogen's study of the references (the moments are in references/)"),
+    ('references', '~/work/refs*', 'auto', 7, 'reference videos kept for study; the link is in references/'),
+    ('hydro', '~/work/hydro', 'auto', 7, "Hydrogen's study of the references (the moments are in references/)"),
     ('study', '~/work/study', 'auto', 14, 'contact sheets of studies'),
     ('scratch', '~/work/{hooktest,coldstart,test,research,refframes,renders}', 'auto', 3, 'tests and scratch'),
     ('scout-items', '~/work/scout/items/*', 'ask', 0, 'inbox scout items: some may be waiting to be sent'),
@@ -114,6 +114,32 @@ def scan(where, apply=False, free=''):
     q = "'" + args[0].replace("'", "'\\''") + "'"
     r = bridge.run(f"python3 ~/work/storage_scan.py {q} {' '.join(args[1:])}", timeout=300, ensure=False)
     return json.loads(r['out'].strip().splitlines()[-1])
+
+
+def auto_allowed():
+    """the user's standing permission (2026-12-04: "clean studio, the unused stuff, the brain should manage it"): studio.json"""
+    try:
+        return bool(json.loads((REPO / 'studio.json').read_text(encoding='utf-8')).get('lightning_studio', {}).get('auto_clean'))
+    except Exception:
+        return False
+
+
+def auto(quiet=False):
+    """clean the Studio by the rules when the user allowed it, and say in one line what went; called by `ready` while the Studio
+    is awake, so the brain manages it without being asked. Only `auto` rules: nothing a project needs, nothing in Drive."""
+    if not auto_allowed():
+        return ''
+    res = scan('studio', apply=True)
+    if res is None:
+        return ''
+    gone = sum(r['removed_mb'] for r in res['rules']); n = sum(r['removed_n'] for r in res['rules'])
+    left = sum(r['mb'] for r in res['rules'] if r['cls'] == 'auto')
+    line = (f"Studio disk: {res['used_gb']} GB used; cleaned {n} rebuildable item(s), {_mb(gone)} freed; {_mb(left)} of rebuildable files "
+            'kept until their age' + ('' if not [r for r in res['rules'] if r['cls'] == 'ask' and r['mb'] >= 1000] else
+                                       '; a project\'s research waits for `editor close`'))
+    if not quiet:
+        print('  ok   ' + line)
+    return line
 
 
 def _mb(x):

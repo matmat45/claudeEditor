@@ -41,5 +41,8 @@ those (or suggest a setup conversation: skill `setup`), then continue.
 10. **Tell the user in a few lines**: what is set up, what is missing (and whether it blocks the next step), where each
    unfinished project stands, and the next step you propose. Then continue, step by step (`AGENTS.md` → how we work).
 
+When the user says "switch to <project>": `python -m editor claim <this> --release`, then `python -m editor ready <project>`;
+the project's own checkpoint is saved first.
+
 When the user says "check the brain": run `python -m editor brain brief "<what is being discussed>"` and tell them, in a few
 lines, which rules and lessons apply (the hooks already add them to every message; this is the user asking to see them).

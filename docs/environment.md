@@ -373,8 +373,8 @@ Studio keeps only what its next job needs; `python -m editor storage` reports (S
 - **keep**: slow to make (the score libraries, the bridge's gcloud). **auto**: rebuildable, removed after its days
   (Antigravity's history of our jobs 3 days, score renders 14, reference videos 21, a parked Blender 30). **ask**: a
   project's research footage and anything unknown: freed by `python -m editor close <p>` once the picks are in Drive.
-- Cleaning is the user's call: "show the storage" is the free report; run `storage --clean` only on "clean the Studio" (they
-  may say "always": then it is a line in the profile). `ready --studio` shows the Studio's disk.
+- Cleaning is automatic (the user, 2026-12-04: "the brain should manage it", `studio.json → lightning_studio.auto_clean`):
+  `ready` runs `storage.auto()` while the Studio is awake. "Show the storage" is the report; "clean the Studio" does it now.
 - Download per step, not per project; 480p proxies where the step allows. Upload results to the project's output folder,
   list it to confirm (lesson 23), then free the local copy. `python -m editor cache --clean <p>` frees a finished step.
 - Every round's render goes to Drive by itself (`editor round` → `keep`, `rounds/video/kept.json`); a finished video is

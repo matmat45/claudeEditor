@@ -100,6 +100,11 @@ def main(argv=None):
     from .improve import due
     if due():                                   # lesson 70: what made the user wait is built, not filed
         print(f'   ! speed items due before the next round (python -m editor improve): {", ".join(b["id"] for b in due())}')
+    ran = 'improve/ledger.jsonl' in ch                       # jobs ran in this change: was anything learned about how they ran?
+    if ran and not any(f in ch for f in ('improve/backlog.json', 'improve/findings.jsonl')) and not any(f.endswith('/retro.md') for f in ch):
+        print('   ! this change logged jobs in the ledger but no backlog item, finding or retro: answer the retro questions '
+              '(docs/improve.md → retro: where did the time go, what did I redo, what check was by hand, what would I build?); '
+              'if nothing is worth improving, say "retro: nothing" in the pull request')
     try:
         from .improve import scoreboard
         for job, v, med, unit in scoreboard(quiet=True):
