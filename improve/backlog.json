@@ -782,7 +782,7 @@
  {
   "id": "picture.render-across-machines",
   "kind": "speed",
-  "status": "idea",
+  "status": "adopted",
   "seen": {
    "project": "ma-indar",
    "when": "rounds 15-17 (2026-12-04)",
@@ -800,7 +800,7 @@
    "picture"
   ],
   "test": "ledger: seconds per world pass",
-  "result": "",
+  "result": "2026-12-04 (lesson 70): a profile first: half of each map frame was waste (outlines converted and projected one by one, four times a frame); fixed with the same pixels, 0.68 -> 0.19 s per map. editor/farm.py spreads chunks over Colab CPU high-RAM machines (8 cores, set up in 30-72 s with matching libraries and the raster fetched there) and this machine; round 17 world (2,664 frames): ~10 min -> 5.6 min here alone (Colab refused every machine at midday). The full farm speed is measured on the next round.",
   "created": "2026-12-04"
  },
  {
@@ -825,6 +825,31 @@
    "rebuild"
   ],
   "test": "ledger: seconds for a finish-only change across the film",
+  "result": "",
+  "created": "2026-12-04"
+ },
+ {
+  "id": "picture.builds-when-gpus-refuse",
+  "kind": "speed",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "round 17 (2026-12-04)",
+   "what": "Colab answered 503 for T4, L4, A100 and G4 for most of the day; a build then falls back to this machine's 4 cores (scene 7: 1,417 s for 131 s of picture)"
+  },
+  "idea": "when no GPU comes in a minute, race the packed job (render_job.py --cpu) on a Colab CPU high-RAM machine as well, or split a build by frame ranges over the farm; with the user's consent, the Studio switched to a bigger Lightning machine for the render (CPU_X_16, DATA_PREP, or a GPU)",
+  "gain": "a build's worst case from ~24 min to ~5 min",
+  "impact": 3,
+  "freq": 3,
+  "cost": "M",
+  "try_when": [
+   "build",
+   "plates",
+   "gpu",
+   "render",
+   "colab"
+  ],
+  "test": "ledger: build seconds when race == cpu",
   "result": "",
   "created": "2026-12-04"
  }

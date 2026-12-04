@@ -55,8 +55,8 @@ takes `"finish": {"preset": "none"}`: the spec's `final` grain and vignette then
 ### A whole video (since Ma-Indar round 15; lessons 66, 68)
 A visual spine, not a clip per sentence: footage full frame, entering through its place on the map when the place
 matters; clean stages for diagrams and timelines; the map only for places, never zoomed past its source; the `clean`
-final finish (no grain). Machinery: `projects/ma-indar/picture/r15_world.py` (beats: `r17_beats.py`); scenes build
-alone and `python -m editor.join OUT PARTS…` joins them, sound levelled once.
+final finish (no grain). Machinery: `picture/r15_world.py` (beats: `r17_beats.py`), on the farm by default (lesson 70);
+scenes build alone and `python -m editor.join OUT PARTS…` joins them, sound levelled once.
 
 ## History
 Records of what was tried. Not instructions: paths and commands here may no longer exist.

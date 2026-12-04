@@ -82,18 +82,58 @@ def is_code(code):
     return lambda p: code in (p.get('ADM0_A3'), p.get('ISO_A3'), p.get('SOV_A3'), p.get('ADM0_A3_MA'))
 
 
-def draw(polys, W, H, view, fill=None, line=None, width=1.0, ss=4):
-    """Antialiased fill / line masks of lon-lat polygons (drawn with sub-pixel precision via cv2's shift)."""
+def ring_set(geo, key, test):
+    """the rings of the features passing `test` as one array of points and their offsets, plus each ring's bounding cap
+    on the sphere (centre, angular radius), made once per process. Each frame used to turn ~8,600 rings into arrays and
+    project them one by one, four times: half a frame's time (2026-12-04)."""
+    k = (geo, key)
+    if k not in _RINGS:
+        rs = [r for r in polygons(geo, test) if len(r)]
+        pts = np.concatenate(rs) if rs else np.zeros((0, 2))
+        n = np.array([len(r) for r in rs], np.int64); off = np.concatenate([[0], np.cumsum(n)]).astype(np.int64)
+        l, p = np.radians(pts[:, 0]), np.radians(pts[:, 1])
+        u = np.stack([np.cos(p) * np.cos(l), np.cos(p) * np.sin(l), np.sin(p)], 1)
+        cen = np.add.reduceat(u, off[:-1]) if len(n) else np.zeros((0, 3))
+        cen /= np.maximum(np.linalg.norm(cen, axis=1, keepdims=True), 1e-12)
+        cap = np.maximum.reduceat(np.arccos(np.clip((u * np.repeat(cen, n, 0)).sum(1), -1, 1)), off[:-1]) if len(n) else np.zeros(0)
+        _RINGS[k] = (pts, off, n, cen, cap + 1e-6)
+    return _RINGS[k]
+
+
+_RINGS = {}
+
+
+def draw(rs, W, H, view, fill=None, line=None, width=1.0, ss=4):
+    """Antialiased fill / line masks of lon-lat rings (`ring_set()`), drawn with sub-pixel precision via cv2's shift.
+    Rings wholly behind the globe, or wholly in front and outside the frame, are never projected (their bounding caps
+    say so); the rest are projected in one call, and rings with no visible point or outside the frame are skipped. The
+    masks are the same, pixel for pixel, as drawing every ring (tested 2026-12-04)."""
     m_fill = np.zeros((H, W), np.uint8); m_line = np.zeros((H, W), np.uint8)
-    for ring in polys:
-        x, y, vis = forward(ring[:, 0], ring[:, 1], W, H, *view)
-        if not vis.any():
-            continue
-        pts = np.round(np.stack([x, y], 1) * (1 << ss)).astype(np.int32)
-        if fill is not None:
-            cv2.fillPoly(m_fill, [pts], 255, cv2.LINE_AA, shift=ss)
-        if line is not None:
-            cv2.polylines(m_line, [pts], True, 255, max(1, int(round(width))), cv2.LINE_AA, shift=ss)
+    pts, off, n, cen, cap = rs
+    if len(pts):
+        lon0, lat0, R = view[0], view[1], view[2]
+        cx = W / 2 if len(view) < 4 or view[3] is None else view[3]; cy = H / 2 if len(view) < 5 or view[4] is None else view[4]
+        l0, p0 = math.radians(lon0), math.radians(lat0)
+        c = np.array([math.cos(p0) * math.cos(l0), math.cos(p0) * math.sin(l0), math.sin(p0)])
+        ang = np.arccos(np.clip(cen @ c, -1, 1)); pad = width + 4
+        rho = (max(math.hypot(x - cx, y - cy) for x in (0, W) for y in (0, H)) + pad) / R
+        view_r = math.asin(rho) if rho < 1 else math.pi / 2
+        front = ang + cap <= math.pi / 2                                # wholly in front: a true, unfolded projection
+        sel = (ang - cap <= math.pi / 2) & (~front | (ang - cap <= view_r))
+        if sel.any():
+            mask = np.repeat(sel, n); P0 = pts[mask]; o = np.concatenate([[0], np.cumsum(n[sel])])
+            x, y, vis = forward(P0[:, 0], P0[:, 1], W, H, *view)
+            starts = o[:-1]
+            keep = (np.logical_or.reduceat(vis, starts) & (np.minimum.reduceat(x, starts) < W + pad)
+                    & (np.maximum.reduceat(x, starts) > -pad) & (np.minimum.reduceat(y, starts) < H + pad)
+                    & (np.maximum.reduceat(y, starts) > -pad))
+            P = np.round(np.stack([x, y], 1) * (1 << ss)).astype(np.int32)
+            for i in np.flatnonzero(keep):
+                ring = P[o[i]:o[i + 1]]
+                if fill is not None:
+                    cv2.fillPoly(m_fill, [ring], 255, cv2.LINE_AA, shift=ss)
+                if line is not None:
+                    cv2.polylines(m_line, [ring], True, 255, max(1, int(round(width))), cv2.LINE_AA, shift=ss)
     return m_fill.astype(np.float32) / 255, m_line.astype(np.float32) / 255
 
 
@@ -134,10 +174,10 @@ def build(src, geo, out, style='atlas', center=(8.0, 14.0), radius=1400.0, size=
     img = raster(src); h, w = img.shape[:2]
     mx = ((lon + 180) % 360 / 360 * w).astype(np.float32); my = ((90 - lat) / 180 * h).astype(np.float32)
     a = cv2.remap(img, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_WRAP).astype(np.float32) / 255
-    land_all, _ = draw(polygons(geo, lambda p: True), W, H, view, fill=True)
+    land_all, _ = draw(ring_set(geo, 'all', lambda p: True), W, H, view, fill=True)
     land_all[np.isin(_lab := _holes(land_all, R), _lab_small(_lab, R))] = 1.0   # slivers between polygons (stable)
     land_all = cv2.GaussianBlur(land_all, (0, 0), 0.6 * ss)
-    cont, _ = draw(polygons(geo, lambda p: p.get('CONTINENT') == continent), W, H, view, fill=True) if continent else (land_all, None)
+    cont, _ = draw(ring_set(geo, ('continent', continent), lambda p: p.get('CONTINENT') == continent), W, H, view, fill=True) if continent else (land_all, None)
     if continent:
         lab = _holes(cont, R); cont[np.isin(lab, _lab_small(lab, R))] = 1.0   # the same slivers inside the continent
     cont = cv2.GaussianBlur(cont, (0, 0), 0.6 * ss)
@@ -148,8 +188,8 @@ def build(src, geo, out, style='atlas', center=(8.0, 14.0), radius=1400.0, size=
     ocean = o0 + (o1 - o0) * np.clip(near * 2.2, 0, 1)[..., None]
     a = a * land_all[..., None] + ocean * (1 - land_all[..., None])
     # every country but the focus steps back; the focus is lit and lifted (a soft cast shadow, a warm edge)
-    f_polys = polygons(geo, is_code(focus)) if focus else []
-    if f_polys:
+    f_polys = ring_set(geo, ('focus', focus), is_code(focus)) if focus else None
+    if f_polys is not None and len(f_polys[0]):
         foc, edge = draw(f_polys, W, H, view, fill=True, line=True, width=1.6 * ss)
         foc = cv2.GaussianBlur(foc, (0, 0), 0.5 * ss)
         sh = cv2.GaussianBlur(np.roll(np.roll(foc, int(0.004 * W), 1), int(0.006 * W), 0), (0, 0), 0.006 * W)
@@ -162,7 +202,7 @@ def build(src, geo, out, style='atlas', center=(8.0, 14.0), radius=1400.0, size=
         halo = cv2.GaussianBlur(edge, (0, 0), 0.004 * W)
         a = a + np.clip(halo * 1.4, 0, 1)[..., None] * light * 0.22 + edge[..., None] * light * 0.75
     # country borders: hairlines, quiet
-    _, bl = draw(polygons(geo, lambda p: not focus or not is_code(focus)(p)), W, H, view, line=True, width=0.8 * ss)
+    _, bl = draw(ring_set(geo, ('borders', focus), lambda p: not focus or not is_code(focus)(p)), W, H, view, line=True, width=0.8 * ss)
     a = a * (1 - 0.14 * bl[..., None]) + bl[..., None] * np.array(st['border'], np.float32) * 0.10
     # signal rings: small circles on the sphere around the origin (true distances), fading with distance
     if rings is not None:
