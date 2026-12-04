@@ -1,0 +1,583 @@
+{
+ "about": "Ma-Indar whole video, scene s5 (257.31-359.44 s on the voice): picture/full_spec.py, plan_full_video.md",
+ "t0": 257.31,
+ "duration": 102.13,
+ "fps": 25,
+ "voice": ".cache/voice/voice_v9.wav",
+ "gpu_policy": "draft",
+ "plates": [
+  {
+   "id": "s5_00_nokia",
+   "start": 0.0,
+   "end": 3.99,
+   "why": "",
+   "src": ".cache/research/s5_myths/clips/01_a_saharaphone_Vh_H4LwRB4Q.mp4",
+   "from": 64,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.12,
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s5_01_social",
+   "start": 3.99,
+   "end": 10.09,
+   "why": "",
+   "src": ".cache/research/s5_myths/clips/03_c_aziznawfal_NO2Oqbr2kLI.mp4",
+   "from": 5,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.12,
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s5_02_made_explainer",
+   "start": 10.09,
+   "end": 16.69,
+   "why": "a callback: all at once",
+   "src": ".cache/full/explainer.mp4",
+   "from": 37.0,
+   "finish": {
+    "preset": "none"
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s5_03_made_explainer",
+   "start": 16.69,
+   "end": 23.39,
+   "why": "a callback: one by one",
+   "src": ".cache/full/explainer.mp4",
+   "from": 4.5,
+   "finish": {
+    "preset": "none"
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s5_04_narsa",
+   "start": 23.39,
+   "end": 31.89,
+   "why": "",
+   "photo": ".cache/research/s5_myths/images/02_b_le360_phishing_sms.jpeg",
+   "depth": ".cache/research/s5_myths/images/02_b_le360_phishing_sms_depth.png",
+   "parallax": {
+    "zoom": [
+     1.03,
+     1.09
+    ],
+    "shift": [
+     6,
+     2
+    ],
+    "focus": 0.6,
+    "dof": 4,
+    "center": [
+     0.5,
+     0.55
+    ],
+    "zc": [
+     0.5,
+     0.55
+    ]
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   }
+  },
+  {
+   "id": "s5_05_narsa2",
+   "start": 31.89,
+   "end": 39.09,
+   "why": "",
+   "src": ".cache/research/s5_myths/clips/02_b_medi1_ar_4yYDbwKUYNY.mp4",
+   "from": 20,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.3,
+    "x": 0.5,
+    "y": 0.0
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s5_06_poweroff",
+   "start": 39.09,
+   "end": 49.79,
+   "why": "the rumour itself is not shown: its original was not found",
+   "src": ".cache/research/s5_myths/clips/05_e_poweroff_8FNRRNuVPjs.mp4",
+   "from": 36,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.12,
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s5_07_airplane",
+   "start": 49.79,
+   "end": 54.59,
+   "why": "",
+   "src": ".cache/research/s5_myths/clips/05_e_android_w1jsqkMxoKM.mp4",
+   "from": 40,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.12,
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s5_08_ourika",
+   "start": 54.59,
+   "end": 58.79,
+   "why": "",
+   "photo": ".cache/photos/ourika.jpg",
+   "depth": ".cache/photos/ourika_depth.png",
+   "parallax": {
+    "zoom": [
+     1.02,
+     1.08
+    ],
+    "shift": [
+     6,
+     2
+    ],
+    "focus": 0.6,
+    "dof": 4,
+    "center": [
+     0.5,
+     0.55
+    ],
+    "zc": [
+     0.5,
+     0.55
+    ]
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   }
+  },
+  {
+   "id": "s5_09_village",
+   "start": 58.79,
+   "end": 64.79,
+   "why": "",
+   "src": ".cache/research/s5_myths/clips/04_d_aitbouguemez_intro_cCOkS_d9t_M.mp4",
+   "from": 26,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.12,
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s5_10_phone_hand",
+   "start": 64.79,
+   "end": 69.09,
+   "why": "",
+   "photo": ".cache/research/s2b_evidence/images/08_c_hespress_el_hajeb_test.jpg",
+   "depth": ".cache/research/s2b_evidence/images/08_c_hespress_el_hajeb_test_depth.png",
+   "parallax": {
+    "zoom": [
+     1.03,
+     1.09
+    ],
+    "shift": [
+     6,
+     2
+    ],
+    "focus": 0.6,
+    "dof": 4,
+    "center": [
+     0.5,
+     0.55
+    ],
+    "zc": [
+     0.5,
+     0.55
+    ]
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   }
+  },
+  {
+   "id": "s5_11_smartphone",
+   "start": 69.09,
+   "end": 77.99,
+   "why": "",
+   "src": ".cache/research/s5_myths/clips/05_e_iphone_j_Ol6o639do.mp4",
+   "from": 6,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.12,
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s5_12_nokia2",
+   "start": 77.99,
+   "end": 81.89,
+   "why": "",
+   "src": ".cache/research/s5_myths/clips/01_a_hespress_nokia3310_nsLmsI5mMfU.mp4",
+   "from": 3,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.12,
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s5_13_made_settings",
+   "start": 81.89,
+   "end": 93.49,
+   "why": "the settings recreated in code, labelled as a recreation",
+   "src": ".cache/full/settings.mp4",
+   "from": 0,
+   "finish": {
+    "preset": "none"
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s5_14_bd_shelter",
+   "start": 93.49,
+   "end": 102.13,
+   "why": "",
+   "src": ".cache/research/s6_s7_disasters/clips/04_a_bangladesh_reuters_xzxjvp.mp4",
+   "from": 42,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.12,
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sound": {
+    "mute": true
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "LE360",
+   "mono": true,
+   "at": 23.59,
+   "out": 31.69,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "MEDI1 TV",
+   "mono": true,
+   "at": 32.09,
+   "out": 38.89,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "OURIKA · PHOTO FATHZER · CC BY-SA 2.0",
+   "mono": true,
+   "at": 54.790000000000006,
+   "out": 58.589999999999996,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "HESPRESS",
+   "mono": true,
+   "at": 64.99000000000001,
+   "out": 68.89,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "HESPRESS",
+   "mono": true,
+   "at": 78.19,
+   "out": 81.69,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "REUTERS",
+   "mono": true,
+   "at": 93.69,
+   "out": 101.92999999999999,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  }
+ ],
+ "counters": [],
+ "final": {
+  "preset": "graphic",
+  "set": {
+   "grain": {
+    "amount": 0.045,
+    "size": 1.3,
+    "chroma": 0.15
+   },
+   "vignette": {
+    "amount": 0.38,
+    "inner": 0.5,
+    "outer": 1.2
+   },
+   "halation": {
+    "amount": 0.12,
+    "threshold": 0.72,
+    "radius": 0.015,
+    "tint": [
+     1.0,
+     0.5,
+     0.22
+    ]
+   }
+  }
+ },
+ "alerts": [],
+ "room": [
+  {
+   "start": 0,
+   "end": 102.13,
+   "gain_db": -42
+  }
+ ],
+ "sfx": [],
+ "lufs": -15,
+ "end_fade": 0.0,
+ "fonts": [
+  [
+   "Alexandria",
+   "fonts/Alexandria[wght].ttf",
+   "100 900"
+  ],
+  [
+   "Noto Kufi Arabic",
+   "fonts/NotoKufiArabic[wght].ttf",
+   "100 900"
+  ]
+ ]
+}

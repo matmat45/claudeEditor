@@ -1,0 +1,98 @@
+{
+ "desk_title": "Ma-Indar Video Desk",
+ "round": {
+  "title": "Round 14: the whole video, first draft (no music yet)",
+  "asks": [
+   "The whole video, 0:00 to 11:21, as one draft: watch it through once like a viewer. Where does it drag, rush or lose you? Mark the spots.",
+   "Anything that looks cheap, off or wrong for the story, even vaguely: a shot, a map, a label, the explainer in scene 4 (Casablanca: one by one against all at once), the calendar in scene 2, the zones over each disaster in scene 7.",
+   "No music on purpose: the score comes back once the picture is liked. You hear the voice, the clips' own sound under it, and quiet room tone."
+  ],
+  "locked": [
+   [
+    "Opening minute",
+    "Round 9's picture (Nassif by SHARP, your pick), unchanged; its score left out like the rest."
+   ],
+   [
+    "Placeholder",
+    "One shot is still a marked placeholder (9:27, Canada's 2020 false alert): the clip found was a different story, so nothing stands in for it."
+   ],
+   [
+    "Known blemish",
+    "The Casablanca drone shot (1:22) carries its channel's watermark and an app icon: it gets replaced or cleaned before the final."
+   ],
+   [
+    "Sources",
+    "Real footage and photos from news channels, agencies and press (credited at the bottom left); the official clips are remastered (cropped and finished), never shown as they are. Everything is reviewed with you before any upload."
+   ],
+   [
+    "Size",
+    "960x540 on purpose (a fast draft). 1080p once you approve."
+   ]
+  ]
+ },
+ "tracks": [
+  {
+   "id": "full_r14",
+   "label": "The whole video, draft 1",
+   "short": "r14",
+   "video": ".cache/full_draft/ma_indar_full_r14.mp4",
+   "height": 540,
+   "crf": 26,
+   "made": "Built 2026-12-04 from one shot table (picture/full_table.py): the opening minute as round 9, then scenes 2b-10, each built on a Colab GPU and joined; the explainer, calendar, disaster zones and settings screen made in code (picture/full_shots.py); 960x540 draft, no score."
+  }
+ ],
+ "shots": "rounds/video/shots_full.json",
+ "words": "rounds/video/words_full.json",
+ "scenes": [
+  {
+   "n": 1,
+   "name": "The hook",
+   "t": 0.0
+  },
+  {
+   "n": 2,
+   "name": "Always too late",
+   "t": 20.31
+  },
+  {
+   "n": 3,
+   "name": "War or disasters?",
+   "t": 133.54
+  },
+  {
+   "n": 4,
+   "name": "Why not a normal SMS?",
+   "t": 174.83
+  },
+  {
+   "n": 5,
+   "name": "Myths and questions",
+   "t": 257.31
+  },
+  {
+   "n": 6,
+   "name": "The lives at stake",
+   "t": 359.44
+  },
+  {
+   "n": 7,
+   "name": "Morocco's disasters, one by one",
+   "t": 398.04
+  },
+  {
+   "n": 8,
+   "name": "Hawaii",
+   "t": 528.75
+  },
+  {
+   "n": 9,
+   "name": "Valencia, and our transparency",
+   "t": 581.09
+  },
+  {
+   "n": 10,
+   "name": "Conclusion",
+   "t": 664.57
+  }
+ ]
+}

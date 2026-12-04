@@ -38,6 +38,18 @@ its files and commands.
 | 9 Valencia and transparency (9:41.1–11:04.6) | 29 Oct 2024: ES-Alert existed, warnings since morning, the button pressed at 20:11, 220 dead, the regional president resigned; Morocco: the tests in six prefectures announced 23 Nov without the company; Intersec said on 27 Nov it built it; price and dates unknown; who holds the button? | anger, then open questions | Valencia DANA footage (cars piled in streets); the late ES-Alert on a phone; Mazón's resignation (news excerpt); Intersec's own statement and the Barlamane article remastered as documents with their dates; the button question over the alert card |
 | 10 Conclusion (11:04.6–11:21.2) | not a wartime coincidence, a civil system for our slowness; tell me in the comments; a good step for the margins, though late | friendly | the alert card over the atlas Morocco (the opening's image returns), then the villages that need it most |
 
+## Progress
+- **2026-12-04: steps 1–6 done.** Desk round 14 holds the whole video (one placeholder: Canada 2020, the clip found was
+  another story). How it is made now, one command each:
+  - the shot table: `picture/full_table.py` (times on the voice, a key per source, crops, labels);
+  - the specs and the desk's shot list: `python projects/ma-indar/picture/full_spec.py` (marked placeholders for keys
+    with no file; depth maps made once for photos);
+  - made shots: `python projects/ma-indar/picture/full_shots.py [shot]`;
+  - a scene: `python -m editor.plates projects/ma-indar/picture/full_s7.json --draft --gpu`;
+  - the whole: `python -m editor.join .cache/full_draft/ma_indar_full_rN.mp4 <minute_r14> <full_s2b … full_s10>`.
+  - Footage: 1280-wide proxies under `.cache/research/<job>/` (not in git); originals on the Studio
+    (`~/work/mi/full/`), for the 1080p final. Research reports were lost to a Studio stall (lesson 65).
+
 ## The steps, in order
 1. **Footage and sources** (about 1 hour, mostly waiting): first read the earlier research log in Drive
    (`YouTube Research/ma-indar/asset_log.csv`) and `research/r3/morocco_footage.md`. Then one Hydrogen job per scene for

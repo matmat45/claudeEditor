@@ -1,0 +1,687 @@
+{
+ "about": "Ma-Indar whole video, scene s9 (581.09-664.57 s on the voice): picture/full_spec.py, plan_full_video.md",
+ "t0": 581.09,
+ "duration": 83.48,
+ "fps": 25,
+ "voice": ".cache/voice/voice_v9.wav",
+ "gpu_policy": "draft",
+ "plates": [
+  {
+   "id": "s9_00_valencia_aerial",
+   "start": 0.0,
+   "end": 3.31,
+   "why": "",
+   "src": ".cache/research/s8_s9_hawaii_valencia/clips/test_rtve_paiporta.mp4",
+   "from": 70,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.25,
+    "x": 0.5,
+    "y": 0.0
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s9_01_valencia_cars",
+   "start": 3.31,
+   "end": 8.81,
+   "why": "",
+   "src": ".cache/research/s8_s9_hawaii_valencia/clips/test_rtve_paiporta.mp4",
+   "from": 26,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.25,
+    "x": 0.5,
+    "y": 0.0
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s9_02_valencia_aerial",
+   "start": 8.81,
+   "end": 14.61,
+   "why": "",
+   "src": ".cache/research/s8_s9_hawaii_valencia/clips/test_rtve_paiporta.mp4",
+   "from": 36,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.25,
+    "x": 0.5,
+    "y": 0.0
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s9_03_valencia_cars",
+   "start": 14.61,
+   "end": 20.81,
+   "why": "",
+   "src": ".cache/research/s8_s9_hawaii_valencia/clips/test_rtve_paiporta.mp4",
+   "from": 16,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.25,
+    "x": 0.5,
+    "y": 0.0
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s9_04_valencia_cars",
+   "start": 20.81,
+   "end": 27.41,
+   "why": "",
+   "src": ".cache/research/s8_s9_hawaii_valencia/clips/test_rtve_paiporta.mp4",
+   "from": 5,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.25,
+    "x": 0.5,
+    "y": 0.0
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s9_05_mazon",
+   "start": 27.41,
+   "end": 33.31,
+   "why": "",
+   "photo": ".cache/research/s8_s9_hawaii_valencia/images/08_carlos_mazon_portrait.png",
+   "depth": ".cache/research/s8_s9_hawaii_valencia/images/08_carlos_mazon_portrait_depth.png",
+   "parallax": {
+    "zoom": [
+     1.03,
+     1.09
+    ],
+    "shift": [
+     -6,
+     2
+    ],
+    "focus": 0.6,
+    "dof": 4,
+    "center": [
+     0.5,
+     0.55
+    ],
+    "zc": [
+     0.5,
+     0.55
+    ]
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   }
+  },
+  {
+   "id": "s9_06_made_alert",
+   "start": 33.31,
+   "end": 37.81,
+   "why": "",
+   "src": ".cache/r8/alert.mp4",
+   "from": 1.5,
+   "finish": {
+    "preset": "none"
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s9_07_medi1",
+   "start": 37.81,
+   "end": 43.11,
+   "why": "",
+   "src": ".cache/research/yt/07_d_maindar_announce_medi1_kHxYLWby_bY.mp4",
+   "from": 26,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.3,
+    "x": 0.5,
+    "y": 0.0
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s9_08_communique",
+   "start": 43.11,
+   "end": 49.81,
+   "why": "",
+   "photo": ".cache/assets/A054.png",
+   "depth": ".cache/assets/A054_depth.png",
+   "parallax": {
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "shift": [
+     6,
+     2
+    ],
+    "focus": 0.6,
+    "dof": 4,
+    "center": [
+     0.5,
+     0.55
+    ],
+    "zc": [
+     0.5,
+     0.55
+    ]
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   }
+  },
+  {
+   "id": "s9_09_intersec",
+   "start": 49.81,
+   "end": 57.81,
+   "why": "",
+   "photo": ".cache/research/s8_s9_hawaii_valencia/images/03_intersec_maindar_arabic.jpg",
+   "depth": ".cache/research/s8_s9_hawaii_valencia/images/03_intersec_maindar_arabic_depth.png",
+   "parallax": {
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "shift": [
+     -6,
+     2
+    ],
+    "focus": 0.6,
+    "dof": 4,
+    "center": [
+     0.5,
+     0.55
+    ],
+    "zc": [
+     0.5,
+     0.55
+    ]
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   }
+  },
+  {
+   "id": "s9_10_barlamane",
+   "start": 57.81,
+   "end": 66.01,
+   "why": "",
+   "photo": ".cache/research/s8_s9_hawaii_valencia/images/06_barlamane_maindar.png",
+   "depth": ".cache/research/s8_s9_hawaii_valencia/images/06_barlamane_maindar_depth.png",
+   "parallax": {
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "shift": [
+     6,
+     2
+    ],
+    "focus": 0.6,
+    "dof": 4,
+    "center": [
+     0.5,
+     0.55
+    ],
+    "zc": [
+     0.5,
+     0.55
+    ]
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   }
+  },
+  {
+   "id": "s9_11_medi1_test",
+   "start": 66.01,
+   "end": 71.41,
+   "why": "",
+   "src": ".cache/research/yt/08_d_maindar_test_medi1_sqCQgdWls0E.mp4",
+   "from": 14,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.3,
+    "x": 0.5,
+    "y": 0.0
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s9_12_made_explainer",
+   "start": 71.41,
+   "end": 76.11,
+   "why": "the zone being drawn: who holds the button",
+   "src": ".cache/full/explainer.mp4",
+   "from": 27.6,
+   "finish": {
+    "preset": "none"
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s9_13_valencia_cars",
+   "start": 76.11,
+   "end": 83.48,
+   "why": "",
+   "src": ".cache/research/s8_s9_hawaii_valencia/clips/test_rtve_paiporta.mp4",
+   "from": 60,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.25,
+    "x": 0.5,
+    "y": 0.0
+   },
+   "sound": {
+    "mute": true
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "RTVE",
+   "mono": true,
+   "at": 0.2,
+   "out": 3.11,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "RTVE",
+   "mono": true,
+   "at": 3.5100000000000002,
+   "out": 8.610000000000001,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "فالنسيا · 29 أكتوبر 2024",
+   "at": 3.71,
+   "out": 8.51,
+   "size": 56,
+   "weight": 700,
+   "right": 120,
+   "bottom": 118,
+   "align": "right",
+   "shadow": "strong",
+   "scrim": true
+  },
+  {
+   "text": "RTVE",
+   "mono": true,
+   "at": 9.01,
+   "out": 14.41,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "RTVE",
+   "mono": true,
+   "at": 14.809999999999999,
+   "out": 20.61,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "RTVE",
+   "mono": true,
+   "at": 21.009999999999998,
+   "out": 27.21,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "MEDI1 TV",
+   "mono": true,
+   "at": 38.010000000000005,
+   "out": 42.91,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "MAROC.MA",
+   "mono": true,
+   "at": 43.31,
+   "out": 49.61,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "وزارة الداخلية · 23 نونبر 2026",
+   "at": 43.51,
+   "out": 49.510000000000005,
+   "size": 56,
+   "weight": 700,
+   "right": 120,
+   "bottom": 118,
+   "align": "right",
+   "shadow": "strong",
+   "scrim": true
+  },
+  {
+   "text": "INTERSEC",
+   "mono": true,
+   "at": 50.010000000000005,
+   "out": 57.61,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "إنترسيك · 27 نونبر 2026",
+   "at": 50.21,
+   "out": 57.510000000000005,
+   "size": 56,
+   "weight": 700,
+   "right": 120,
+   "bottom": 118,
+   "align": "right",
+   "shadow": "strong",
+   "scrim": true
+  },
+  {
+   "text": "BARLAMANE",
+   "mono": true,
+   "at": 58.010000000000005,
+   "out": 65.81,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "MEDI1 TV",
+   "mono": true,
+   "at": 66.21000000000001,
+   "out": 71.21,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "RTVE",
+   "mono": true,
+   "at": 76.31,
+   "out": 83.28,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  }
+ ],
+ "counters": [],
+ "final": {
+  "preset": "graphic",
+  "set": {
+   "grain": {
+    "amount": 0.045,
+    "size": 1.3,
+    "chroma": 0.15
+   },
+   "vignette": {
+    "amount": 0.38,
+    "inner": 0.5,
+    "outer": 1.2
+   },
+   "halation": {
+    "amount": 0.12,
+    "threshold": 0.72,
+    "radius": 0.015,
+    "tint": [
+     1.0,
+     0.5,
+     0.22
+    ]
+   }
+  }
+ },
+ "alerts": [],
+ "room": [
+  {
+   "start": 0,
+   "end": 83.48,
+   "gain_db": -42
+  }
+ ],
+ "sfx": [],
+ "lufs": -15,
+ "end_fade": 0.0,
+ "fonts": [
+  [
+   "Alexandria",
+   "fonts/Alexandria[wght].ttf",
+   "100 900"
+  ],
+  [
+   "Noto Kufi Arabic",
+   "fonts/NotoKufiArabic[wght].ttf",
+   "100 900"
+  ]
+ ]
+}

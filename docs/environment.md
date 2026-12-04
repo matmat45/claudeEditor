@@ -299,7 +299,8 @@ When the session *is* Antigravity, do the same work directly; nothing in this re
   sound per request), made for fast agentic execution and as a sub-agent. It watches and listens to a local mp4 when
   told to open it with its file viewer and not to run shell commands (headless mode soft-denies commands).
 - Headless: `agy --model gemini-4-hydrogen-high -p "<prompt>" --output-format json --json-schema '<schema>'` → the
-  envelope's `structured_output`. Separate `agy -p` processes run in parallel (6 at a time tested).
+  envelope's `structured_output`. Separate `agy -p` processes run in parallel: at most the cores minus one (6 on the
+  Studio's 4 cores stalled it: lesson 65).
 - Cost of a look: a 40 s 480p clip ≈ 27k input tokens, ~90 s wall time. 5-minute pieces stay far below the context.
 - Use: `editor/hydro_refs.py` (reference shot logs + moments to study), copied to the Studio's `~/work/`.
 

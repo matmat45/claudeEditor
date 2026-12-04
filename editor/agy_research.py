@@ -1,6 +1,6 @@
 """Run research jobs on Antigravity (Gemini 4 Hydrogen) in parallel on the Studio, one `agy -p` per job.
 
-    python3 agy_research.py JOBS.json --out research [--model gemini-4-hydrogen-high] [--parallel 4]
+    python3 agy_research.py JOBS.json --out research [--model gemini-4-hydrogen-high] [--parallel 3]
 
 JOBS.json: [{"name": "...", "prompt": "...", "allow": ["command(yt-dlp)", ...] (optional), "cwd": "..." (optional)}]
 Each job writes research/<name>.md (the answer) and research/<name>.json (envelope: usage, time). Jobs already answered
@@ -37,10 +37,15 @@ def run(job, out, model):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('jobs'); ap.add_argument('--out', default='research'); ap.add_argument('--model', default='gemini-4-hydrogen-high')
-    ap.add_argument('--parallel', type=int, default=4)
+    ap.add_argument("--parallel", type=int, default=3)
+    # never more jobs than the machine's cores minus one: six on the Studio's four cores stalled its bridge for 35 min and
+    # the restart lost every report (Ma-Indar whole video, 2026-12-04; docs/lessons.md 65)
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     jobs = json.load(open(a.jobs))
-    with ThreadPoolExecutor(a.parallel) as ex:
+    n = max(1, min(a.parallel, (os.cpu_count() or 2) - 1))
+    if n < a.parallel:
+        print(f"--parallel {a.parallel} capped at {n} (cores - 1)", flush=True)
+    with ThreadPoolExecutor(n) as ex:
         for name, st in ex.map(lambda j: run(j, os.path.abspath(a.out), a.model), jobs):
             print(st, name, flush=True)
     print('RESEARCH_DONE', flush=True)

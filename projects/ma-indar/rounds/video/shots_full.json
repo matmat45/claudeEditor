@@ -1,0 +1,1142 @@
+[
+ {
+  "id": "s01",
+  "n": 1,
+  "t": 0,
+  "t2": 2.9,
+  "label": "Polisario mobilisation",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s02",
+  "n": 2,
+  "t": 2.9,
+  "t2": 5.55,
+  "label": "Anti-aircraft technical",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s03",
+  "n": 3,
+  "t": 5.55,
+  "t2": 14.2,
+  "label": "The alert drawn by light over Morocco, held, tipped onto Rabat; the signal spreads as the camera pulls back to Africa",
+  "kind": "plate",
+  "source": "",
+  "why": "round 5: 'just fading transitions' + the map 'too dark and not clear'; round 6: atlas look (blind pick), no notification, no tone"
+ },
+ {
+  "id": "s04",
+  "n": 4,
+  "t": 14.2,
+  "t2": 19.5,
+  "label": "Tanks in the dust; a short breath",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s05",
+  "n": 5,
+  "t": 19.8,
+  "t2": 23.0,
+  "label": "Guelmim floods, 2014",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s06",
+  "n": 6,
+  "t": 23.0,
+  "t2": 26.0,
+  "label": "Tata flood bus, 2024",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s07",
+  "n": 7,
+  "t": 26.0,
+  "t2": 28.55,
+  "label": "Disaster strikes: witness phone footage",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s08",
+  "n": 8,
+  "t": 28.55,
+  "t2": 30.5,
+  "label": "Relief comes after: Red Crescent at night",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s09",
+  "n": 9,
+  "t": 30.5,
+  "t2": 34.5,
+  "label": "The warning stays on the TV bulletin",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s10",
+  "n": 10,
+  "t": 34.5,
+  "t2": 37.6,
+  "label": "...never reaches the douars",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s11",
+  "n": 11,
+  "t": 37.6,
+  "t2": 41.73,
+  "label": "Al Haouz: street CCTV",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s12",
+  "n": 12,
+  "t": 41.73,
+  "t2": 45.57,
+  "label": "Talat N'Yaaqoub",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s13",
+  "n": 13,
+  "t": 45.57,
+  "t2": 48.82,
+  "label": "Rescue in the rubble",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s14",
+  "n": 14,
+  "t": 48.82,
+  "t2": 52.6,
+  "label": "The flattened village",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s15",
+  "n": 15,
+  "t": 52.6,
+  "t2": 60.3,
+  "label": "Abdellah Nassif: role, then name (three versions, blind)",
+  "kind": "plate",
+  "source": "",
+  "why": "round 5: 'a viewer would likely want to see [who] said the quote'; round 6: not a 'boring stock pic'; round 8: 'double hands and double head ... utilize better models ... dont default to 2.5D' -> three treatments, blind"
+ },
+ {
+  "id": "s16",
+  "n": 16,
+  "t": 60.3,
+  "t2": 64.85,
+  "label": "Real planning begins: relief tents",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s17",
+  "n": 17,
+  "t": 64.85,
+  "t2": 69.4,
+  "label": "Morocco: one light per region on '12 منصة إغاثة جهوية'",
+  "kind": "plate",
+  "source": "",
+  "why": "round 5: 'indicate on map neatly the locations'; round 6: same look as the first map"
+ },
+ {
+  "id": "s18",
+  "n": 18,
+  "t": 69.4,
+  "t2": 73.75,
+  "label": "Safi, December 2025: the wrecked souk",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s19",
+  "n": 19,
+  "t": 73.75,
+  "t2": 78.3,
+  "label": "Ksar El Kebir, January 2026, from the air",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s20",
+  "n": 20,
+  "t": 78.3,
+  "t2": 81.72,
+  "label": "The alert drawn again over Morocco: 'how does it reach every citizen in seconds?'",
+  "kind": "plate",
+  "source": "",
+  "why": "one map language (round 6)"
+ },
+ {
+  "id": "s021",
+  "n": 21,
+  "t": 81.72,
+  "t2": 88.3,
+  "label": "الدار البيضاء · 26 يونيو 2026",
+  "kind": "plate",
+  "source": "AXUL VIEWS MOROCCO",
+  "why": ""
+ },
+ {
+  "id": "s022",
+  "n": 22,
+  "t": 88.3,
+  "t2": 92.7,
+  "label": "Casablanca street life, phones",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s023",
+  "n": 23,
+  "t": 92.7,
+  "t2": 100.8,
+  "label": "نزار بركة · وزير التجهيز والماء",
+  "kind": "plate",
+  "source": "LESITEINFO",
+  "why": ""
+ },
+ {
+  "id": "s024",
+  "n": 24,
+  "t": 100.8,
+  "t2": 104.3,
+  "label": "Nizar Baraka",
+  "kind": "plate",
+  "source": "LESITEINFO",
+  "why": ""
+ },
+ {
+  "id": "s025",
+  "n": 25,
+  "t": 104.3,
+  "t2": 107.0,
+  "label": "hespress wide",
+  "kind": "plate",
+  "source": "HESPRESS",
+  "why": ""
+ },
+ {
+  "id": "s026",
+  "n": 26,
+  "t": 107.0,
+  "t2": 112.2,
+  "label": "hespress room",
+  "kind": "plate",
+  "source": "HESPRESS",
+  "why": "the 24 November phone photo is not shown here: its screen says 24 November"
+ },
+ {
+  "id": "s027",
+  "n": 27,
+  "t": 112.2,
+  "t2": 117.8,
+  "label": "Hespress photo of a July 2026 test",
+  "kind": "plate",
+  "source": "HESPRESS",
+  "why": ""
+ },
+ {
+  "id": "s028",
+  "n": 28,
+  "t": 117.8,
+  "t2": 127.0,
+  "label": "made: calendar",
+  "kind": "made",
+  "source": "",
+  "why": "the calendar as a light line over the atlas Morocco (no slide)"
+ },
+ {
+  "id": "s029",
+  "n": 29,
+  "t": 127.0,
+  "t2": 130.6,
+  "label": "UN Security Council vote on MINURSO, October 2026",
+  "kind": "plate",
+  "source": "UN WEB TV",
+  "why": ""
+ },
+ {
+  "id": "s030",
+  "n": 30,
+  "t": 130.6,
+  "t2": 133.54,
+  "label": "polisario",
+  "kind": "plate",
+  "source": "AL24 NEWS",
+  "why": ""
+ },
+ {
+  "id": "s031",
+  "n": 31,
+  "t": 133.54,
+  "t2": 136.5,
+  "label": "polisario",
+  "kind": "plate",
+  "source": "AL24 NEWS",
+  "why": ""
+ },
+ {
+  "id": "s032",
+  "n": 32,
+  "t": 136.5,
+  "t2": 141.1,
+  "label": "Israel: phones and sirens, a missile alert",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s033",
+  "n": 33,
+  "t": 141.1,
+  "t2": 148.8,
+  "label": "Ukraine: air-raid alert, sirens over Kyiv",
+  "kind": "plate",
+  "source": "VOA",
+  "why": ""
+ },
+ {
+  "id": "s034",
+  "n": 34,
+  "t": 148.8,
+  "t2": 150.4,
+  "label": "Israel: interceptions in the sky",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s035",
+  "n": 35,
+  "t": 150.4,
+  "t2": 151.9,
+  "label": "Ukraine: shelter in the metro",
+  "kind": "plate",
+  "source": "VOA",
+  "why": ""
+ },
+ {
+  "id": "s036",
+  "n": 36,
+  "t": 151.9,
+  "t2": 153.9,
+  "label": "Taiwan: Wan An drill, phones going off",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s037",
+  "n": 37,
+  "t": 153.9,
+  "t2": 157.9,
+  "label": "military air-defence radar turning",
+  "kind": "plate",
+  "source": "DVIDS",
+  "why": ""
+ },
+ {
+  "id": "s038",
+  "n": 38,
+  "t": 157.9,
+  "t2": 161.4,
+  "label": "a civil shelter",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s039",
+  "n": 39,
+  "t": 161.4,
+  "t2": 164.4,
+  "label": "safi",
+  "kind": "plate",
+  "source": "SNRT NEWS",
+  "why": ""
+ },
+ {
+  "id": "s040",
+  "n": 40,
+  "t": 164.4,
+  "t2": 167.7,
+  "label": "ksar",
+  "kind": "plate",
+  "source": "2M",
+  "why": ""
+ },
+ {
+  "id": "s041",
+  "n": 41,
+  "t": 167.7,
+  "t2": 174.83,
+  "label": "a hand holding a phone, the screen visible",
+  "kind": "plate",
+  "source": "HESPRESS",
+  "why": ""
+ },
+ {
+  "id": "s042",
+  "n": 42,
+  "t": 174.83,
+  "t2": 177.2,
+  "label": "Moroccan crowd on Eid night, phones",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s043",
+  "n": 43,
+  "t": 177.2,
+  "t2": 179.5,
+  "label": "Marrakech streets, the night of the earthquake",
+  "kind": "plate",
+  "source": "LE PARISIEN",
+  "why": ""
+ },
+ {
+  "id": "s044",
+  "n": 44,
+  "t": 179.5,
+  "t2": 229.6,
+  "label": "made: explainer",
+  "kind": "made",
+  "source": "",
+  "why": "the one designed explainer: one by one against all at once (full_shots.py)"
+ },
+ {
+  "id": "s045",
+  "n": 45,
+  "t": 229.6,
+  "t2": 247.9,
+  "label": "a hand holding a phone (the alert card appears over it)",
+  "kind": "plate",
+  "source": "HESPRESS",
+  "why": ""
+ },
+ {
+  "id": "s046",
+  "n": 46,
+  "t": 247.9,
+  "t2": 257.31,
+  "label": "people reacting as their phones sound together",
+  "kind": "plate",
+  "source": "THE INDEPENDENT",
+  "why": ""
+ },
+ {
+  "id": "s047",
+  "n": 47,
+  "t": 257.31,
+  "t2": 261.3,
+  "label": "an old Nokia phone",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s048",
+  "n": 48,
+  "t": 261.3,
+  "t2": 267.4,
+  "label": "social media about Ma-Indar",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s049",
+  "n": 49,
+  "t": 267.4,
+  "t2": 274.0,
+  "label": "made: explainer",
+  "kind": "made",
+  "source": "",
+  "why": "a callback: all at once"
+ },
+ {
+  "id": "s050",
+  "n": 50,
+  "t": 274.0,
+  "t2": 280.7,
+  "label": "made: explainer",
+  "kind": "made",
+  "source": "",
+  "why": "a callback: one by one"
+ },
+ {
+  "id": "s051",
+  "n": 51,
+  "t": 280.7,
+  "t2": 289.2,
+  "label": "the fake NARSA SMS (screenshot)",
+  "kind": "plate",
+  "source": "LE360",
+  "why": ""
+ },
+ {
+  "id": "s052",
+  "n": 52,
+  "t": 289.2,
+  "t2": 296.4,
+  "label": "the fake NARSA SMS, news report",
+  "kind": "plate",
+  "source": "MEDI1 TV",
+  "why": ""
+ },
+ {
+  "id": "s053",
+  "n": 53,
+  "t": 296.4,
+  "t2": 307.1,
+  "label": "a phone switched off",
+  "kind": "plate",
+  "source": "",
+  "why": "the rumour itself is not shown: its original was not found"
+ },
+ {
+  "id": "s054",
+  "n": 54,
+  "t": 307.1,
+  "t2": 311.9,
+  "label": "a phone switched to airplane mode",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s055",
+  "n": 55,
+  "t": 311.9,
+  "t2": 316.1,
+  "label": "ourika",
+  "kind": "plate",
+  "source": "OURIKA · PHOTO FATHZER · CC BY-SA 2.0",
+  "why": ""
+ },
+ {
+  "id": "s056",
+  "n": 56,
+  "t": 316.1,
+  "t2": 322.1,
+  "label": "a High Atlas village, weak signal",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s057",
+  "n": 57,
+  "t": 322.1,
+  "t2": 326.4,
+  "label": "a hand holding a phone",
+  "kind": "plate",
+  "source": "HESPRESS",
+  "why": ""
+ },
+ {
+  "id": "s058",
+  "n": 58,
+  "t": 326.4,
+  "t2": 335.3,
+  "label": "a modern smartphone in hand",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s059",
+  "n": 59,
+  "t": 335.3,
+  "t2": 339.2,
+  "label": "an old Nokia phone",
+  "kind": "plate",
+  "source": "HESPRESS",
+  "why": ""
+ },
+ {
+  "id": "s060",
+  "n": 60,
+  "t": 339.2,
+  "t2": 350.8,
+  "label": "made: settings",
+  "kind": "made",
+  "source": "",
+  "why": "the settings recreated in code, labelled as a recreation"
+ },
+ {
+  "id": "s061",
+  "n": 61,
+  "t": 350.8,
+  "t2": 359.44,
+  "label": "Bangladesh cyclone shelter",
+  "kind": "plate",
+  "source": "REUTERS",
+  "why": ""
+ },
+ {
+  "id": "s062",
+  "n": 62,
+  "t": 359.44,
+  "t2": 364.1,
+  "label": "the UN Early Warnings for All report",
+  "kind": "plate",
+  "source": "UNDRR · WMO",
+  "why": ""
+ },
+ {
+  "id": "s063",
+  "n": 63,
+  "t": 364.1,
+  "t2": 372.3,
+  "label": "Bangladesh volunteers with megaphones",
+  "kind": "plate",
+  "source": "WMO",
+  "why": ""
+ },
+ {
+  "id": "s064",
+  "n": 64,
+  "t": 372.3,
+  "t2": 377.8,
+  "label": "a cyclone approaching Bangladesh",
+  "kind": "plate",
+  "source": "REUTERS",
+  "why": ""
+ },
+ {
+  "id": "s065",
+  "n": 65,
+  "t": 377.8,
+  "t2": 386.4,
+  "label": "early-warning sirens, Japan or the launch",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s066",
+  "n": 66,
+  "t": 386.4,
+  "t2": 391.2,
+  "label": "haouz",
+  "kind": "plate",
+  "source": "FRANCE 24",
+  "why": ""
+ },
+ {
+  "id": "s067",
+  "n": 67,
+  "t": 391.2,
+  "t2": 398.04,
+  "label": "rescue",
+  "kind": "plate",
+  "source": "AL JAZEERA",
+  "why": ""
+ },
+ {
+  "id": "s068",
+  "n": 68,
+  "t": 398.04,
+  "t2": 404.3,
+  "label": "القصر الكبير · 2026",
+  "kind": "plate",
+  "source": "2M",
+  "why": ""
+ },
+ {
+  "id": "s069",
+  "n": 69,
+  "t": 404.3,
+  "t2": 408.9,
+  "label": "ksar",
+  "kind": "plate",
+  "source": "2M",
+  "why": ""
+ },
+ {
+  "id": "s070",
+  "n": 70,
+  "t": 408.9,
+  "t2": 418.4,
+  "label": "made: zone ksar",
+  "kind": "made",
+  "source": "",
+  "why": "scene 4's zone over the real place"
+ },
+ {
+  "id": "s071",
+  "n": 71,
+  "t": 418.4,
+  "t2": 423.7,
+  "label": "ksar",
+  "kind": "plate",
+  "source": "2M",
+  "why": ""
+ },
+ {
+  "id": "s072",
+  "n": 72,
+  "t": 423.7,
+  "t2": 432.2,
+  "label": "العرائش · 2022",
+  "kind": "plate",
+  "source": "AFP",
+  "why": ""
+ },
+ {
+  "id": "s073",
+  "n": 73,
+  "t": 432.2,
+  "t2": 438.4,
+  "label": "made: zone larache",
+  "kind": "made",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s074",
+  "n": 74,
+  "t": 438.4,
+  "t2": 441.8,
+  "label": "Larache fire, villages",
+  "kind": "plate",
+  "source": "AFP",
+  "why": ""
+ },
+ {
+  "id": "s075",
+  "n": 75,
+  "t": 441.8,
+  "t2": 446.8,
+  "label": "tata",
+  "kind": "plate",
+  "source": "HESPRESS",
+  "why": ""
+ },
+ {
+  "id": "s076",
+  "n": 76,
+  "t": 446.8,
+  "t2": 453.3,
+  "label": "كلميم · 2014",
+  "kind": "plate",
+  "source": "HESPRESS",
+  "why": ""
+ },
+ {
+  "id": "s077",
+  "n": 77,
+  "t": 453.3,
+  "t2": 458.4,
+  "label": "طاطا · 2024",
+  "kind": "plate",
+  "source": "AFP",
+  "why": ""
+ },
+ {
+  "id": "s078",
+  "n": 78,
+  "t": 458.4,
+  "t2": 461.8,
+  "label": "bulletin",
+  "kind": "plate",
+  "source": "2M",
+  "why": ""
+ },
+ {
+  "id": "s079",
+  "n": 79,
+  "t": 461.8,
+  "t2": 466.8,
+  "label": "made: zone tata",
+  "kind": "made",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s080",
+  "n": 80,
+  "t": 466.8,
+  "t2": 471.5,
+  "label": "آسفي · 14 دجنبر 2025",
+  "kind": "plate",
+  "source": "SNRT NEWS",
+  "why": ""
+ },
+ {
+  "id": "s081",
+  "n": 81,
+  "t": 471.5,
+  "t2": 477.3,
+  "label": "safi",
+  "kind": "plate",
+  "source": "SNRT NEWS",
+  "why": ""
+ },
+ {
+  "id": "s082",
+  "n": 82,
+  "t": 477.3,
+  "t2": 483.8,
+  "label": "made: zone safi",
+  "kind": "made",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s083",
+  "n": 83,
+  "t": 483.8,
+  "t2": 486.6,
+  "label": "safi",
+  "kind": "plate",
+  "source": "SNRT NEWS",
+  "why": ""
+ },
+ {
+  "id": "s084",
+  "n": 84,
+  "t": 486.6,
+  "t2": 492.0,
+  "label": "cctv",
+  "kind": "plate",
+  "source": "CCTV · VIA BBC NEWS ARABIC",
+  "why": ""
+ },
+ {
+  "id": "s085",
+  "n": 85,
+  "t": 492.0,
+  "t2": 498.2,
+  "label": "Japan earthquake early warning on phones and TV",
+  "kind": "plate",
+  "source": "NHK",
+  "why": ""
+ },
+ {
+  "id": "s086",
+  "n": 86,
+  "t": 498.2,
+  "t2": 501.9,
+  "label": "haouz",
+  "kind": "plate",
+  "source": "FRANCE 24",
+  "why": ""
+ },
+ {
+  "id": "s087",
+  "n": 87,
+  "t": 501.9,
+  "t2": 508.6,
+  "label": "camp",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s088",
+  "n": 88,
+  "t": 508.6,
+  "t2": 514.6,
+  "label": "safi",
+  "kind": "plate",
+  "source": "SNRT NEWS",
+  "why": ""
+ },
+ {
+  "id": "s089",
+  "n": 89,
+  "t": 514.6,
+  "t2": 518.6,
+  "label": "a hand holding a phone",
+  "kind": "plate",
+  "source": "HESPRESS",
+  "why": ""
+ },
+ {
+  "id": "s090",
+  "n": 90,
+  "t": 518.6,
+  "t2": 528.75,
+  "label": "the Hawaii alert screenshot, 2018",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s091",
+  "n": 91,
+  "t": 528.75,
+  "t2": 536.9,
+  "label": "هاواي · 13 يناير 2018",
+  "kind": "plate",
+  "source": "KGMB · INTERNET ARCHIVE",
+  "why": ""
+ },
+ {
+  "id": "s092",
+  "n": 92,
+  "t": 536.9,
+  "t2": 546.2,
+  "label": "the Hawaii alert screenshot",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s093",
+  "n": 93,
+  "t": 546.2,
+  "t2": 553.6,
+  "label": "Hawaii: people sheltering, cars abandoned",
+  "kind": "plate",
+  "source": "KGMB · INTERNET ARCHIVE",
+  "why": ""
+ },
+ {
+  "id": "s094",
+  "n": 94,
+  "t": 553.6,
+  "t2": 558.9,
+  "label": "the Hawaii alert screenshot (held)",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s095",
+  "n": 95,
+  "t": 558.9,
+  "t2": 567.0,
+  "label": "Hawaii: the official explanation",
+  "kind": "plate",
+  "source": "KGMB · INTERNET ARCHIVE",
+  "why": ""
+ },
+ {
+  "id": "s096",
+  "n": 96,
+  "t": 567.0,
+  "t2": 573.5,
+  "label": "كندا · 2020",
+  "kind": "placeholder",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s097",
+  "n": 97,
+  "t": 573.5,
+  "t2": 581.09,
+  "label": "بريطانيا · 2023",
+  "kind": "plate",
+  "source": "INEWS",
+  "why": ""
+ },
+ {
+  "id": "s098",
+  "n": 98,
+  "t": 581.09,
+  "t2": 584.4,
+  "label": "Valencia DANA floods, aerial",
+  "kind": "plate",
+  "source": "RTVE",
+  "why": ""
+ },
+ {
+  "id": "s099",
+  "n": 99,
+  "t": 584.4,
+  "t2": 589.9,
+  "label": "فالنسيا · 29 أكتوبر 2024",
+  "kind": "plate",
+  "source": "RTVE",
+  "why": ""
+ },
+ {
+  "id": "s100",
+  "n": 100,
+  "t": 589.9,
+  "t2": 595.7,
+  "label": "Valencia: flood in the streets",
+  "kind": "plate",
+  "source": "RTVE",
+  "why": ""
+ },
+ {
+  "id": "s101",
+  "n": 101,
+  "t": 595.7,
+  "t2": 601.9,
+  "label": "Valencia: the flood at night",
+  "kind": "plate",
+  "source": "RTVE",
+  "why": ""
+ },
+ {
+  "id": "s102",
+  "n": 102,
+  "t": 601.9,
+  "t2": 608.5,
+  "label": "Valencia: the aftermath",
+  "kind": "plate",
+  "source": "RTVE",
+  "why": ""
+ },
+ {
+  "id": "s103",
+  "n": 103,
+  "t": 608.5,
+  "t2": 614.4,
+  "label": "Carlos Mazón resigns",
+  "kind": "plate",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s104",
+  "n": 104,
+  "t": 614.4,
+  "t2": 618.9,
+  "label": "made: alert",
+  "kind": "made",
+  "source": "",
+  "why": ""
+ },
+ {
+  "id": "s105",
+  "n": 105,
+  "t": 618.9,
+  "t2": 624.2,
+  "label": "MEDI1 TV: the Ma-Indar announcement",
+  "kind": "plate",
+  "source": "MEDI1 TV",
+  "why": ""
+ },
+ {
+  "id": "s106",
+  "n": 106,
+  "t": 624.2,
+  "t2": 630.9,
+  "label": "وزارة الداخلية · 23 نونبر 2026",
+  "kind": "plate",
+  "source": "MAROC.MA",
+  "why": ""
+ },
+ {
+  "id": "s107",
+  "n": 107,
+  "t": 630.9,
+  "t2": 638.9,
+  "label": "إنترسيك · 27 نونبر 2026",
+  "kind": "plate",
+  "source": "INTERSEC",
+  "why": ""
+ },
+ {
+  "id": "s108",
+  "n": 108,
+  "t": 638.9,
+  "t2": 647.1,
+  "label": "the Barlamane article",
+  "kind": "plate",
+  "source": "BARLAMANE",
+  "why": ""
+ },
+ {
+  "id": "s109",
+  "n": 109,
+  "t": 647.1,
+  "t2": 652.5,
+  "label": "MEDI1 TV: the November tests",
+  "kind": "plate",
+  "source": "MEDI1 TV",
+  "why": ""
+ },
+ {
+  "id": "s110",
+  "n": 110,
+  "t": 652.5,
+  "t2": 657.2,
+  "label": "made: explainer",
+  "kind": "made",
+  "source": "",
+  "why": "the zone being drawn: who holds the button"
+ },
+ {
+  "id": "s111",
+  "n": 111,
+  "t": 657.2,
+  "t2": 664.57,
+  "label": "Valencia: the aftermath",
+  "kind": "plate",
+  "source": "RTVE",
+  "why": ""
+ },
+ {
+  "id": "s112",
+  "n": 112,
+  "t": 664.57,
+  "t2": 673.2,
+  "label": "made: alert",
+  "kind": "made",
+  "source": "",
+  "why": "the opening's image returns"
+ },
+ {
+  "id": "s113",
+  "n": 113,
+  "t": 673.2,
+  "t2": 677.0,
+  "label": "ourika",
+  "kind": "plate",
+  "source": "OURIKA · PHOTO FATHZER · CC BY-SA 2.0",
+  "why": ""
+ },
+ {
+  "id": "s114",
+  "n": 114,
+  "t": 677.0,
+  "t2": 681.51,
+  "label": "talat",
+  "kind": "plate",
+  "source": "TALAT N'YAAQOUB · PHOTO LUCYIN · CC BY-SA 4.0",
+  "why": ""
+ }
+]

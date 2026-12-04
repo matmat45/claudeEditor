@@ -1,0 +1,530 @@
+{
+ "about": "Ma-Indar whole video, scene s3 (133.54-174.83 s on the voice): picture/full_spec.py, plan_full_video.md",
+ "t0": 133.54,
+ "duration": 41.29,
+ "fps": 25,
+ "voice": ".cache/voice/voice_v9.wav",
+ "gpu_policy": "draft",
+ "plates": [
+  {
+   "id": "s3_00_polisario",
+   "start": 0.0,
+   "end": 2.96,
+   "why": "",
+   "src": ".cache/clips/09_e_polisario_al24_AmU7ULVMPSY.mp4",
+   "from": 38.0,
+   "finish": {
+    "preset": "archive",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "weave": {
+      "amp": 0
+     },
+     "tone": {
+      "sat": 0.82
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.25,
+    "x": 1.0,
+    "y": 1.0
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s3_01_israel_phones",
+   "start": 2.96,
+   "end": 7.56,
+   "why": "",
+   "src": ".cache/research/s3_war/clips/01_a_israel_phone_6yv4H2YE5gU.mp4",
+   "from": 36,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.12,
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s3_02_ukraine",
+   "start": 7.56,
+   "end": 15.26,
+   "why": "",
+   "src": ".cache/research/s3_war/clips/06_b_ukraine_kyiv_voa_20220225.mp4",
+   "from": 15,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.12,
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s3_03_israel_sky",
+   "start": 15.26,
+   "end": 16.86,
+   "why": "",
+   "src": ".cache/research/s3_war/clips/01_a_israel_phone_6yv4H2YE5gU.mp4",
+   "from": 58,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.12,
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s3_04_ukraine_metro",
+   "start": 16.86,
+   "end": 18.36,
+   "why": "",
+   "src": ".cache/research/s3_war/clips/06_b_ukraine_kyiv_voa_20220225.mp4",
+   "from": 22,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.12,
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s3_05_taiwan",
+   "start": 18.36,
+   "end": 20.36,
+   "why": "",
+   "photo": ".cache/research/s3_war/images/c_taiwan_wanan46_20230724.png",
+   "depth": ".cache/research/s3_war/images/c_taiwan_wanan46_20230724_depth.png",
+   "parallax": {
+    "zoom": [
+     1.03,
+     1.09
+    ],
+    "shift": [
+     -6,
+     2
+    ],
+    "focus": 0.6,
+    "dof": 4,
+    "center": [
+     0.5,
+     0.55
+    ],
+    "zc": [
+     0.5,
+     0.55
+    ]
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   }
+  },
+  {
+   "id": "s3_06_radar",
+   "start": 20.36,
+   "end": 24.36,
+   "why": "",
+   "src": ".cache/research/s3_war/clips/10_d_radar_patriot_dvids876843.mp4",
+   "from": 5,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.12,
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s3_07_shelter",
+   "start": 24.36,
+   "end": 27.86,
+   "why": "",
+   "photo": ".cache/research/s3_war/images/d_shelter_swiss_bunker.jpg",
+   "depth": ".cache/research/s3_war/images/d_shelter_swiss_bunker_depth.png",
+   "parallax": {
+    "zoom": [
+     1.03,
+     1.09
+    ],
+    "shift": [
+     -6,
+     2
+    ],
+    "focus": 0.6,
+    "dof": 4,
+    "center": [
+     0.5,
+     0.55
+    ],
+    "zc": [
+     0.5,
+     0.55
+    ]
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   }
+  },
+  {
+   "id": "s3_08_safi",
+   "start": 27.86,
+   "end": 30.86,
+   "why": "",
+   "src": ".cache/clips/05_c_safi_floods_snrt_18vaUneWHbc.mp4",
+   "from": 40.0,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.3,
+    "x": 0.3,
+    "y": 0.6
+   },
+   "sound": {
+    "gain_db": -20,
+    "lead": 0.2,
+    "tail": 0.4
+   }
+  },
+  {
+   "id": "s3_09_ksar",
+   "start": 30.86,
+   "end": 34.16,
+   "why": "",
+   "src": ".cache/clips/06_c_ksar_el_kebir_2m_2zgSFNfB_sU.mp4",
+   "from": 87.0,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.25,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s3_10_phone_hand",
+   "start": 34.16,
+   "end": 41.29,
+   "why": "",
+   "photo": ".cache/research/s2b_evidence/images/08_c_hespress_el_hajeb_test.jpg",
+   "depth": ".cache/research/s2b_evidence/images/08_c_hespress_el_hajeb_test_depth.png",
+   "parallax": {
+    "zoom": [
+     1.03,
+     1.09
+    ],
+    "shift": [
+     6,
+     2
+    ],
+    "focus": 0.6,
+    "dof": 4,
+    "center": [
+     0.5,
+     0.55
+    ],
+    "zc": [
+     0.5,
+     0.55
+    ]
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "AL24 NEWS",
+   "mono": true,
+   "at": 0.2,
+   "out": 2.76,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "VOA",
+   "mono": true,
+   "at": 7.76,
+   "out": 15.06,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "VOA",
+   "mono": true,
+   "at": 17.06,
+   "out": 18.16,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "DVIDS",
+   "mono": true,
+   "at": 20.56,
+   "out": 24.16,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "SNRT NEWS",
+   "mono": true,
+   "at": 28.06,
+   "out": 30.66,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "2M",
+   "mono": true,
+   "at": 31.06,
+   "out": 33.959999999999994,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "HESPRESS",
+   "mono": true,
+   "at": 34.36,
+   "out": 41.089999999999996,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  }
+ ],
+ "counters": [],
+ "final": {
+  "preset": "graphic",
+  "set": {
+   "grain": {
+    "amount": 0.045,
+    "size": 1.3,
+    "chroma": 0.15
+   },
+   "vignette": {
+    "amount": 0.38,
+    "inner": 0.5,
+    "outer": 1.2
+   },
+   "halation": {
+    "amount": 0.12,
+    "threshold": 0.72,
+    "radius": 0.015,
+    "tint": [
+     1.0,
+     0.5,
+     0.22
+    ]
+   }
+  }
+ },
+ "alerts": [],
+ "room": [
+  {
+   "start": 0,
+   "end": 41.29,
+   "gain_db": -42
+  }
+ ],
+ "sfx": [],
+ "lufs": -15,
+ "end_fade": 0.0,
+ "fonts": [
+  [
+   "Alexandria",
+   "fonts/Alexandria[wght].ttf",
+   "100 900"
+  ],
+  [
+   "Noto Kufi Arabic",
+   "fonts/NotoKufiArabic[wght].ttf",
+   "100 900"
+  ]
+ ]
+}

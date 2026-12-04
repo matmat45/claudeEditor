@@ -1,0 +1,347 @@
+{
+ "about": "Ma-Indar whole video, scene s6 (359.44-398.04 s on the voice): picture/full_spec.py, plan_full_video.md",
+ "t0": 359.44,
+ "duration": 38.6,
+ "fps": 25,
+ "voice": ".cache/voice/voice_v9.wav",
+ "gpu_policy": "draft",
+ "plates": [
+  {
+   "id": "s6_00_un_report",
+   "start": 0.0,
+   "end": 4.66,
+   "why": "",
+   "photo": ".cache/research/s6_s7_disasters/images/01_a_ew4all_2026_report_cover.png",
+   "depth": ".cache/research/s6_s7_disasters/images/01_a_ew4all_2026_report_cover_depth.png",
+   "parallax": {
+    "zoom": [
+     1.0,
+     1.05
+    ],
+    "shift": [
+     6,
+     2
+    ],
+    "focus": 0.6,
+    "dof": 4,
+    "center": [
+     0.5,
+     0.55
+    ],
+    "zc": [
+     0.5,
+     0.55
+    ]
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   }
+  },
+  {
+   "id": "s6_01_bd_volunteer",
+   "start": 4.66,
+   "end": 12.86,
+   "why": "",
+   "photo": ".cache/research/s6_s7_disasters/images/02_a_wmo_megaphone_volunteer.jpg",
+   "depth": ".cache/research/s6_s7_disasters/images/02_a_wmo_megaphone_volunteer_depth.png",
+   "parallax": {
+    "zoom": [
+     1.03,
+     1.09
+    ],
+    "shift": [
+     -6,
+     2
+    ],
+    "focus": 0.6,
+    "dof": 4,
+    "center": [
+     0.5,
+     0.55
+    ],
+    "zc": [
+     0.5,
+     0.55
+    ]
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   }
+  },
+  {
+   "id": "s6_02_bd_cyclone",
+   "start": 12.86,
+   "end": 18.36,
+   "why": "",
+   "src": ".cache/research/s6_s7_disasters/clips/04_a_bangladesh_reuters_xzxjvp.mp4",
+   "from": 9,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.12,
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s6_03_ew_launch",
+   "start": 18.36,
+   "end": 26.96,
+   "why": "",
+   "photo": ".cache/research/s6_s7_disasters/images/04_a_japan_bosai_siren.jpg",
+   "depth": ".cache/research/s6_s7_disasters/images/04_a_japan_bosai_siren_depth.png",
+   "parallax": {
+    "zoom": [
+     1.03,
+     1.09
+    ],
+    "shift": [
+     -6,
+     2
+    ],
+    "focus": 0.6,
+    "dof": 4,
+    "center": [
+     0.5,
+     0.55
+    ],
+    "zc": [
+     0.5,
+     0.55
+    ]
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   }
+  },
+  {
+   "id": "s6_04_haouz",
+   "start": 26.96,
+   "end": 31.76,
+   "why": "",
+   "src": ".cache/clips/10_b_moulay_brahim_f24_xmarTgk-8XM.mp4",
+   "from": 50.0,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.36,
+    "x": 0.8,
+    "y": 0.15
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s6_05_rescue",
+   "start": 31.76,
+   "end": 38.6,
+   "why": "",
+   "src": ".cache/clips/04_b_haouz_rubble_rescue_2w5bpQJpawM.mp4",
+   "from": 2.0,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.36,
+    "x": 0.55,
+    "y": 0.5
+   },
+   "sound": {
+    "mute": true
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "UNDRR · WMO",
+   "mono": true,
+   "at": 0.2,
+   "out": 4.46,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "WMO",
+   "mono": true,
+   "at": 4.86,
+   "out": 12.66,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "REUTERS",
+   "mono": true,
+   "at": 13.059999999999999,
+   "out": 18.16,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "FRANCE 24",
+   "mono": true,
+   "at": 27.16,
+   "out": 31.560000000000002,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "AL JAZEERA",
+   "mono": true,
+   "at": 31.96,
+   "out": 38.4,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  }
+ ],
+ "counters": [],
+ "final": {
+  "preset": "graphic",
+  "set": {
+   "grain": {
+    "amount": 0.045,
+    "size": 1.3,
+    "chroma": 0.15
+   },
+   "vignette": {
+    "amount": 0.38,
+    "inner": 0.5,
+    "outer": 1.2
+   },
+   "halation": {
+    "amount": 0.12,
+    "threshold": 0.72,
+    "radius": 0.015,
+    "tint": [
+     1.0,
+     0.5,
+     0.22
+    ]
+   }
+  }
+ },
+ "alerts": [],
+ "room": [
+  {
+   "start": 0,
+   "end": 38.6,
+   "gain_db": -42
+  }
+ ],
+ "sfx": [],
+ "lufs": -15,
+ "end_fade": 0.0,
+ "fonts": [
+  [
+   "Alexandria",
+   "fonts/Alexandria[wght].ttf",
+   "100 900"
+  ],
+  [
+   "Noto Kufi Arabic",
+   "fonts/NotoKufiArabic[wght].ttf",
+   "100 900"
+  ]
+ ]
+}

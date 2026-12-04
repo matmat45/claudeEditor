@@ -12,8 +12,8 @@ Video Review Desk: https://claude.ai/artifact/GMdftcNEwT1hqabwQDzHHv · Audio Re
 https://claude.ai/artifact/4gdXJD8e6a27nzUsp7vqHm (both private to the user). Drive: see `project.json`.
 
 
-**Next:** the whole video, by `plan_full_video.md` (written 2026-12-03): footage, shot list, made shots, per-scene
-builds, one full draft on the desk; the score after the picture.
+**Next:** read the notes on desk round 14 (the whole video) and rebuild only the scenes with notes
+(`plan_full_video.md` step 7); the score after the picture.
 ## Files
 | path | what |
 |---|---|
@@ -49,6 +49,7 @@ builds, one full draft on the desk; the score after the picture.
 | r11 | v9 + score sketch 3 | one continuous composed score (7 overlapping sections, theme, plan-set dynamics, thinning under key lines); A vs B blind | rejected, both: "that drone becomes annoying ... does not feel premium at all ... maybe you approaching this incorrectly" → research, change of approach proposed |
 | r12 | a new score, the investigative pulse (desk round 12) | the genre the user picked: a plucked clock (VCSL kalimba, mbira), VSCO pizzicato bass, a muted frame drum heartbeat, shaker, toms, concert bass drum hits, reversed piano swells, piano for the grief (`score/ma_indar_r12.py`, story sheet in its docstring). The clock stops only at the quake and restarts on "no longer enough". Rendered 4.5 dB under r7, mixed at −14.5 dB (r7: −19) | rejected (chat): "try something else, this clock one is annoying, and does not feel premium" (lesson 64) |
 | r13 | a new score, atmospheric (desk round 13) | the user's pick after r12: bowed vibraphone, bowed psaltery, wine glasses (VCSL), low strings very soft, close quiet piano, hits (bass drum, gong −5, low piano, sub), reversed swells, an ocean-drum wash under the quake; a beat only in the build and the planning; new motif A-D-E (`score/ma_indar_r13.py`). −17.8 LUFS rendered, mixed at −17.6 dB | parked by the user before listening: "we will comeback to score later" |
+| r14 | the whole video, draft 1 (desk round 14) | 0:00–11:21 as one draft, no score: the opening minute as r9 (its score left out), then scenes 2b–10 from one shot table (`picture/full_table.py` → `full_spec.py` → `full_s*.json`), footage found by six Hydrogen jobs and picked on contact sheets, made shots in code (`picture/full_shots.py`: the Casablanca broadcast explainer on OpenStreetMap, the calendar, four disaster zones, the settings screen), each scene built on Colab and joined (`editor.join`). One placeholder (Canada 2020); the Casablanca drone shot carries a watermark | (awaiting notes) |
 | r12 | v9 + score sketch 4 | real tracks (Scott Buckley, CC BY) retargeted to the story: thinking/feeling map, beat splice, fader rider, 20 dB under voice | "other than this orchestra stuff, it feels too classic for me" |
 | r13 | v9 + score sketch 5 | modern beats and electronic ambient (Broke For Free, Zabriskie, Kai Engel; CC BY) retargeted | one note: hook "too distracting" |
 | r14 | v9 + score sketch 6 | calmer hook, blind A/B (Tumult vs Zabriskie) | no pick: score moved to the editing phase; voice-only session v9 delivered |
