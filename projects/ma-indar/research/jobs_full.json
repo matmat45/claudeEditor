@@ -1,0 +1,104 @@
+[
+ {
+  "name": "s2b_evidence",
+  "prompt": "You are a footage researcher for a premium documentary in Moroccan Darija about Morocco's MA-INDAR phone emergency alert system (cell broadcast; announced 23 November 2026, tests 24-26 November 2026). Find the best available footage and images for the beats below, WATCH the video candidates (and look at image candidates), and for each give: URL, channel or site, date, duration or resolution, and 1-3 precise time ranges with a description of the shot (what is seen, camera, quality, burned-in logos/text). Prefer high resolution, original sources (official channels, news agencies, witnesses) over re-uploads; avoid stock-documentary clichés and generic stock footage. Then save the best clips to ./clips (create it) as mp4 at up to 1080p, named NN_<beat>_<short>_<id>.mp4, and images to ./images at full resolution (curl -L -o), using only normal, legitimate means: no browser cookies, account sign-in, proof-of-origin tokens or bot-check workarounds; if a download is refused, skip it and say so. Keep downloads under 1.5 GB in total (trim long videos with yt-dlp --download-sections when only a part is needed). End with a table: file, source URL, beat, the best time range. Answer in Markdown.\nBeats (scene 'the evidence'):\n(a) Casablanca: premium aerial/drone and street footage of the city (Casablanca skyline, Hassan II mosque, the corniche, dense neighbourhoods), daylight; and any news report on the Casablanca risk/alert plan of 26 June 2026 (about 2 billion dirhams);\n(b) Nizar Baraka, Morocco's Minister of Equipment and Water, speaking in parliament (House of Representatives / Councillors) in 2026 about weather alert bulletins reaching 1,503 communes 36 hours ahead; any parliament footage of him;\n(c) Hespress (hespress.com) photos or articles of the secret/discreet MA-INDAR or alert-siren tests in July 2026 (around 16 and 23 July 2026): download the article photos;\n(d) the UN Security Council vote renewing MINURSO (Western Sahara mission) in late October 2026: UN Web TV or news footage of the vote.\nTools: use search_web / read_url_content to find candidates and view_file to watch downloaded clips and look at images. Only these shell commands are permitted, each run on its own (no '&&', pipes, 'cd' or scripts; others are refused): yt-dlp, ffmpeg, ffprobe, curl, mkdir, ls, du, file, mv.",
+  "allow": [
+   "command(yt-dlp)",
+   "command(ffmpeg)",
+   "command(ffprobe)",
+   "command(curl)",
+   "command(mkdir)",
+   "command(ls)",
+   "command(du)",
+   "command(file)",
+   "command(mv)"
+  ],
+  "cwd": "~/work/mi/full/s2b_evidence",
+  "timeout": "50m"
+ },
+ {
+  "name": "s3_war",
+  "prompt": "You are a footage researcher for a premium documentary in Moroccan Darija about Morocco's MA-INDAR phone emergency alert system (cell broadcast; announced 23 November 2026, tests 24-26 November 2026). Find the best available footage and images for the beats below, WATCH the video candidates (and look at image candidates), and for each give: URL, channel or site, date, duration or resolution, and 1-3 precise time ranges with a description of the shot (what is seen, camera, quality, burned-in logos/text). Prefer high resolution, original sources (official channels, news agencies, witnesses) over re-uploads; avoid stock-documentary clichés and generic stock footage. Then save the best clips to ./clips (create it) as mp4 at up to 1080p, named NN_<beat>_<short>_<id>.mp4, and images to ./images at full resolution (curl -L -o), using only normal, legitimate means: no browser cookies, account sign-in, proof-of-origin tokens or bot-check workarounds; if a download is refused, skip it and say so. Keep downloads under 1.5 GB in total (trim long videos with yt-dlp --download-sections when only a part is needed). End with a table: file, source URL, beat, the best time range. Answer in Markdown.\nBeats (scene 'war or disasters?'):\n(a) Israel: phones receiving a missile alert (Red Alert / Home Front Command), sirens, people running to shelters, interceptions in the sky;\n(b) Ukraine: air-raid alerts on phones (Povitryana Tryvoha app), sirens over Kyiv, people sheltering in metro stations;\n(c) Taiwan: the presidential alert / Wan An air-raid drill, phones going off together, empty streets during the drill;\n(d) military air-defence radar footage (rotating radar antennas), and civil shelters.\nTools: use search_web / read_url_content to find candidates and view_file to watch downloaded clips and look at images. Only these shell commands are permitted, each run on its own (no '&&', pipes, 'cd' or scripts; others are refused): yt-dlp, ffmpeg, ffprobe, curl, mkdir, ls, du, file, mv.",
+  "allow": [
+   "command(yt-dlp)",
+   "command(ffmpeg)",
+   "command(ffprobe)",
+   "command(curl)",
+   "command(mkdir)",
+   "command(ls)",
+   "command(du)",
+   "command(file)",
+   "command(mv)"
+  ],
+  "cwd": "~/work/mi/full/s3_war",
+  "timeout": "50m"
+ },
+ {
+  "name": "s4_sms",
+  "prompt": "You are a footage researcher for a premium documentary in Moroccan Darija about Morocco's MA-INDAR phone emergency alert system (cell broadcast; announced 23 November 2026, tests 24-26 November 2026). Find the best available footage and images for the beats below, WATCH the video candidates (and look at image candidates), and for each give: URL, channel or site, date, duration or resolution, and 1-3 precise time ranges with a description of the shot (what is seen, camera, quality, burned-in logos/text). Prefer high resolution, original sources (official channels, news agencies, witnesses) over re-uploads; avoid stock-documentary clichés and generic stock footage. Then save the best clips to ./clips (create it) as mp4 at up to 1080p, named NN_<beat>_<short>_<id>.mp4, and images to ./images at full resolution (curl -L -o), using only normal, legitimate means: no browser cookies, account sign-in, proof-of-origin tokens or bot-check workarounds; if a download is refused, skip it and say so. Keep downloads under 1.5 GB in total (trim long videos with yt-dlp --download-sections when only a part is needed). End with a table: file, source URL, beat, the best time range. Answer in Markdown.\nBeats (scene 'why not a normal SMS?'):\n(a) Morocco: crowds on their phones on Eid night or New Year's night, people calling at once; Moroccans in the streets on the night of the Al Haouz earthquake (8 September 2023) trying to call;\n(b) mobile network congestion explained (news footage), and real cell towers/antennas in Morocco (rooftop masts, mountain towers);\n(c) close-up real footage of a hand holding a smartphone receiving an emergency alert (wireless emergency alert / cell broadcast), in any country: the screen visible, ideally steady, so a new card can be composited over it; also people around reacting to their phones ringing together (e.g. the UK 23 April 2023 test, Japan, the Netherlands NL-Alert).\nTools: use search_web / read_url_content to find candidates and view_file to watch downloaded clips and look at images. Only these shell commands are permitted, each run on its own (no '&&', pipes, 'cd' or scripts; others are refused): yt-dlp, ffmpeg, ffprobe, curl, mkdir, ls, du, file, mv.",
+  "allow": [
+   "command(yt-dlp)",
+   "command(ffmpeg)",
+   "command(ffprobe)",
+   "command(curl)",
+   "command(mkdir)",
+   "command(ls)",
+   "command(du)",
+   "command(file)",
+   "command(mv)"
+  ],
+  "cwd": "~/work/mi/full/s4_sms",
+  "timeout": "50m"
+ },
+ {
+  "name": "s5_myths",
+  "prompt": "You are a footage researcher for a premium documentary in Moroccan Darija about Morocco's MA-INDAR phone emergency alert system (cell broadcast; announced 23 November 2026, tests 24-26 November 2026). Find the best available footage and images for the beats below, WATCH the video candidates (and look at image candidates), and for each give: URL, channel or site, date, duration or resolution, and 1-3 precise time ranges with a description of the shot (what is seen, camera, quality, burned-in logos/text). Prefer high resolution, original sources (official channels, news agencies, witnesses) over re-uploads; avoid stock-documentary clichés and generic stock footage. Then save the best clips to ./clips (create it) as mp4 at up to 1080p, named NN_<beat>_<short>_<id>.mp4, and images to ./images at full resolution (curl -L -o), using only normal, legitimate means: no browser cookies, account sign-in, proof-of-origin tokens or bot-check workarounds; if a download is refused, skip it and say so. Keep downloads under 1.5 GB in total (trim long videos with yt-dlp --download-sections when only a part is needed). End with a table: file, source URL, beat, the best time range. Answer in Markdown.\nBeats (scene 'myths and questions'):\n(a) old Nokia feature phones (e.g. Nokia 3310) and modern smartphones: good real footage or photos, especially in Moroccan hands or shops;\n(b) the fake 'NARSA' SMS scam in Morocco (phishing SMS impersonating the road safety agency, fines to pay): news reports and screenshots of the message;\n(c) a viral video or post (TikTok, YouTube, Facebook, around November 2026, ~half a million views) claiming MA-INDAR makes your phone ring even when switched off: find the original and the views count;\n(d) a remote Moroccan mountain village (High Atlas, Amazigh) with weak phone signal, people climbing to find signal;\n(e) real footage of a phone being switched to airplane mode or switched off.\nTools: use search_web / read_url_content to find candidates and view_file to watch downloaded clips and look at images. Only these shell commands are permitted, each run on its own (no '&&', pipes, 'cd' or scripts; others are refused): yt-dlp, ffmpeg, ffprobe, curl, mkdir, ls, du, file, mv.",
+  "allow": [
+   "command(yt-dlp)",
+   "command(ffmpeg)",
+   "command(ffprobe)",
+   "command(curl)",
+   "command(mkdir)",
+   "command(ls)",
+   "command(du)",
+   "command(file)",
+   "command(mv)"
+  ],
+  "cwd": "~/work/mi/full/s5_myths",
+  "timeout": "50m"
+ },
+ {
+  "name": "s6_s7_disasters",
+  "prompt": "You are a footage researcher for a premium documentary in Moroccan Darija about Morocco's MA-INDAR phone emergency alert system (cell broadcast; announced 23 November 2026, tests 24-26 November 2026). Find the best available footage and images for the beats below, WATCH the video candidates (and look at image candidates), and for each give: URL, channel or site, date, duration or resolution, and 1-3 precise time ranges with a description of the shot (what is seen, camera, quality, burned-in logos/text). Prefer high resolution, original sources (official channels, news agencies, witnesses) over re-uploads; avoid stock-documentary clichés and generic stock footage. Then save the best clips to ./clips (create it) as mp4 at up to 1080p, named NN_<beat>_<short>_<id>.mp4, and images to ./images at full resolution (curl -L -o), using only normal, legitimate means: no browser cookies, account sign-in, proof-of-origin tokens or bot-check workarounds; if a download is refused, skip it and say so. Keep downloads under 1.5 GB in total (trim long videos with yt-dlp --download-sections when only a part is needed). End with a table: file, source URL, beat, the best time range. Answer in Markdown.\nBeats (scenes 'the lives at stake' and 'Morocco's disasters'):\n(a) early-warning systems saving lives: Bangladesh cyclone shelters and volunteers with megaphones, Japan's J-Alert sirens; the UN/WMO 'Early Warnings for All' report (2026 edition if any) cover or launch footage;\n(b) Japan earthquake early warning: footage of phones and TV alerts (NHK) sounding seconds before shaking;\n(c) Larache, Morocco: the Bouhachem forest fires of July 2022 (9,000 ha, villages evacuated): footage;\n(d) Guelmim floods of November 2014 and Tata floods of September 2024 (Morocco): footage of the floods, the bus swept away in Tata;\n(e) Ksar El Kebir, early 2026: storms Marta and Leonardo, the Oued El Makhazine dam releasing water, evacuations (about 143,000 people): footage beyond 2M's report.\nTools: use search_web / read_url_content to find candidates and view_file to watch downloaded clips and look at images. Only these shell commands are permitted, each run on its own (no '&&', pipes, 'cd' or scripts; others are refused): yt-dlp, ffmpeg, ffprobe, curl, mkdir, ls, du, file, mv.",
+  "allow": [
+   "command(yt-dlp)",
+   "command(ffmpeg)",
+   "command(ffprobe)",
+   "command(curl)",
+   "command(mkdir)",
+   "command(ls)",
+   "command(du)",
+   "command(file)",
+   "command(mv)"
+  ],
+  "cwd": "~/work/mi/full/s6_s7_disasters",
+  "timeout": "50m"
+ },
+ {
+  "name": "s8_s9_hawaii_valencia",
+  "prompt": "You are a footage researcher for a premium documentary in Moroccan Darija about Morocco's MA-INDAR phone emergency alert system (cell broadcast; announced 23 November 2026, tests 24-26 November 2026). Find the best available footage and images for the beats below, WATCH the video candidates (and look at image candidates), and for each give: URL, channel or site, date, duration or resolution, and 1-3 precise time ranges with a description of the shot (what is seen, camera, quality, burned-in logos/text). Prefer high resolution, original sources (official channels, news agencies, witnesses) over re-uploads; avoid stock-documentary clichés and generic stock footage. Then save the best clips to ./clips (create it) as mp4 at up to 1080p, named NN_<beat>_<short>_<id>.mp4, and images to ./images at full resolution (curl -L -o), using only normal, legitimate means: no browser cookies, account sign-in, proof-of-origin tokens or bot-check workarounds; if a download is refused, skip it and say so. Keep downloads under 1.5 GB in total (trim long videos with yt-dlp --download-sections when only a part is needed). End with a table: file, source URL, beat, the best time range. Answer in Markdown.\nBeats (scenes 'Hawaii' and 'Valencia'):\n(a) Hawaii false missile alert, 13 January 2018 at 8:07: the alert screenshot ('BALLISTIC MISSILE THREAT INBOUND TO HAWAII. SEEK IMMEDIATE SHELTER. THIS IS NOT A DRILL.'), archive news footage of that morning, people hiding (storm drains, cars abandoned), witness phone videos, the official correction;\n(b) Canada (Ontario, Pickering nuclear false alert, 12 January 2020) and the UK national emergency alert test (23 April 2023) news footage;\n(c) Valencia DANA floods of 29 October 2024: cars piled up in streets (Paiporta, Sedaví), aerials, the ES-Alert received at 20:11 on phones;\n(d) Carlos Mazón (president of the Valencian Generalitat) resignation announcement (November 2025): news footage;\n(e) Intersec (French company) statement of 27 November 2026 saying it built Morocco's MA-INDAR, and the Barlamane article about it: download the pages' images and screenshot-worthy text (save the article HTML too with curl).\nTools: use search_web / read_url_content to find candidates and view_file to watch downloaded clips and look at images. Only these shell commands are permitted, each run on its own (no '&&', pipes, 'cd' or scripts; others are refused): yt-dlp, ffmpeg, ffprobe, curl, mkdir, ls, du, file, mv.",
+  "allow": [
+   "command(yt-dlp)",
+   "command(ffmpeg)",
+   "command(ffprobe)",
+   "command(curl)",
+   "command(mkdir)",
+   "command(ls)",
+   "command(du)",
+   "command(file)",
+   "command(mv)"
+  ],
+  "cwd": "~/work/mi/full/s8_s9_hawaii_valencia",
+  "timeout": "50m"
+ }
+]

@@ -393,3 +393,9 @@ music work. 28 onwards: picture, desks and tooling.
     shipped anyway. The user: "this clock one is annoying, and does not feel premium". → When a genre's core goes
     against a recorded rejection, say so at the fork, with the user's words, before they pick; a pick does not cancel
     the rejection.
+65. **Six research agents on a four-core Studio, and the reports kept only to the end** (found 2026-12-04, the whole
+    video's footage research). Six `agy` jobs plus their downloads and ffmpeg saturated the Studio; its bridge stopped
+    answering for 35 minutes, and the restart that brought it back lost all six written reports (the downloads
+    survived on disk). The shots were then picked from contact sheets. → `editor/agy_research.py` caps the jobs at the
+    machine's cores minus one (default 3); give a job 25 minutes, not 50, and poll the bridge sparingly (Drive's
+    per-minute quota also ran out from polling).

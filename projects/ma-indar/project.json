@@ -80,9 +80,9 @@
   }
  },
  "status": {
-  "stage": "picture: the opening minute built (r9a); the score parked after round 13 (atmospheric, no verdict yet); the plan for the whole video is written (plan_full_video.md)",
-  "next": "First `python -m editor ready ma-indar`. Follow projects/ma-indar/plan_full_video.md from step 1 (footage and sources), through the shot list, made shots and per-scene builds, to desk round 14: the whole 11:21 video as one draft, no score.",
-  "updated": "2026-12-03"
+  "stage": "picture: the whole video (0:00-11:21) on desk round 14 as one draft, no score; the opening minute as r9a; the score parked after round 13",
+  "next": "First `python -m editor ready ma-indar`. Read the round 14 notes (skill video-review-round) and follow plan_full_video.md step 7: edit picture/full_table.py, `python projects/ma-indar/picture/full_spec.py`, rebuild only the scenes with notes, `python -m editor.join`, then the next round.",
+  "updated": "2026-12-04"
  },
  "archive": {
   "score_sketches": "six score sketches (r9–r14), rejected or set aside; engine and plans were left in the re-pacer repo, which the user chose to delete (2026-12-03); lessons in docs/sound/score-attempts-2026.md, sketch audio in the Drive folders below",

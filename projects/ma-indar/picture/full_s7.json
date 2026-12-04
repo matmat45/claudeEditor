@@ -1,0 +1,1049 @@
+{
+ "about": "Ma-Indar whole video, scene s7 (398.04-528.75 s on the voice): picture/full_spec.py, plan_full_video.md",
+ "t0": 398.04,
+ "duration": 130.71,
+ "fps": 25,
+ "voice": ".cache/voice/voice_v9.wav",
+ "gpu_policy": "draft",
+ "plates": [
+  {
+   "id": "s7_00_ksar",
+   "start": 0.0,
+   "end": 6.26,
+   "why": "",
+   "src": ".cache/clips/06_c_ksar_el_kebir_2m_2zgSFNfB_sU.mp4",
+   "from": 93.0,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.25,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s7_01_ksar",
+   "start": 6.26,
+   "end": 10.86,
+   "why": "",
+   "src": ".cache/clips/06_c_ksar_el_kebir_2m_2zgSFNfB_sU.mp4",
+   "from": 16.0,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.25,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s7_02_made_zone_ksar",
+   "start": 10.86,
+   "end": 20.36,
+   "why": "scene 4's zone over the real place",
+   "src": ".cache/full/zone_ksar.mp4",
+   "from": 0,
+   "finish": {
+    "preset": "none"
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s7_03_ksar",
+   "start": 20.36,
+   "end": 25.66,
+   "why": "",
+   "src": ".cache/clips/06_c_ksar_el_kebir_2m_2zgSFNfB_sU.mp4",
+   "from": 120.0,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.25,
+    "x": 0.0,
+    "y": 0.0
+   },
+   "sound": {
+    "gain_db": -22,
+    "lead": 0.2,
+    "tail": 0.4
+   }
+  },
+  {
+   "id": "s7_04_larache_fire",
+   "start": 25.66,
+   "end": 34.16,
+   "why": "",
+   "src": ".cache/research/s6_s7_disasters/clips/11_c_larache_fire_afp_x8cidh9.mp4",
+   "from": 3,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.25,
+    "x": 0.0,
+    "y": 1.0
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s7_05_made_zone_larache",
+   "start": 34.16,
+   "end": 40.36,
+   "why": "",
+   "src": ".cache/full/zone_larache.mp4",
+   "from": 0,
+   "finish": {
+    "preset": "none"
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s7_06_larache_fire2",
+   "start": 40.36,
+   "end": 43.76,
+   "why": "",
+   "src": ".cache/research/s6_s7_disasters/clips/10_c_larache_fire_afp_x8chmd1.mp4",
+   "from": 15,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.25,
+    "x": 0.0,
+    "y": 1.0
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s7_07_tata",
+   "start": 43.76,
+   "end": 48.76,
+   "why": "",
+   "photo": ".cache/photos/tata.jpg",
+   "depth": ".cache/photos/tata_depth.png",
+   "parallax": {
+    "zoom": [
+     1.02,
+     1.08
+    ],
+    "shift": [
+     -6,
+     2
+    ],
+    "focus": 0.6,
+    "dof": 4,
+    "center": [
+     0.5,
+     0.55
+    ],
+    "zc": [
+     0.5,
+     0.55
+    ]
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   }
+  },
+  {
+   "id": "s7_08_guelmim",
+   "start": 48.76,
+   "end": 55.26,
+   "why": "",
+   "photo": ".cache/photos/guelmim.jpg",
+   "depth": ".cache/photos/guelmim_depth.png",
+   "parallax": {
+    "zoom": [
+     1.03,
+     1.09
+    ],
+    "shift": [
+     6,
+     2
+    ],
+    "focus": 0.6,
+    "dof": 4,
+    "center": [
+     0.5,
+     0.55
+    ],
+    "zc": [
+     0.5,
+     0.55
+    ]
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   }
+  },
+  {
+   "id": "s7_09_tata_flood",
+   "start": 55.26,
+   "end": 60.36,
+   "why": "",
+   "src": ".cache/research/s6_s7_disasters/clips/14_d_tata_afp_x95chem.mp4",
+   "from": 12,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.25,
+    "x": 1.0,
+    "y": 1.0
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s7_10_bulletin",
+   "start": 60.36,
+   "end": 63.76,
+   "why": "",
+   "src": ".cache/clips/02_a_2m_orange_warning_ljNLqOKqGU4.mp4",
+   "from": 7.0,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.5,
+    "x": 0.55,
+    "y": 0.3
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s7_11_made_zone_tata",
+   "start": 63.76,
+   "end": 68.76,
+   "why": "",
+   "src": ".cache/full/zone_tata.mp4",
+   "from": 0,
+   "finish": {
+    "preset": "none"
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s7_12_safi",
+   "start": 68.76,
+   "end": 73.46,
+   "why": "",
+   "src": ".cache/clips/05_c_safi_floods_snrt_18vaUneWHbc.mp4",
+   "from": 50.0,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.3,
+    "x": 0.3,
+    "y": 0.6
+   },
+   "sound": {
+    "gain_db": -20,
+    "lead": 0.2,
+    "tail": 0.4
+   }
+  },
+  {
+   "id": "s7_13_safi",
+   "start": 73.46,
+   "end": 79.26,
+   "why": "",
+   "src": ".cache/clips/05_c_safi_floods_snrt_18vaUneWHbc.mp4",
+   "from": 64.0,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.3,
+    "x": 0.3,
+    "y": 0.6
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s7_14_made_zone_safi",
+   "start": 79.26,
+   "end": 85.76,
+   "why": "",
+   "src": ".cache/full/zone_safi.mp4",
+   "from": 0,
+   "finish": {
+    "preset": "none"
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s7_15_safi",
+   "start": 85.76,
+   "end": 88.56,
+   "why": "",
+   "src": ".cache/clips/05_c_safi_floods_snrt_18vaUneWHbc.mp4",
+   "from": 294.85,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.3,
+    "x": 0.3,
+    "y": 0.6
+   },
+   "speed": 0.6,
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s7_16_cctv",
+   "start": 88.56,
+   "end": 93.96,
+   "why": "",
+   "src": ".cache/clips/03_b_haouz_cctv_bbc_XpFQLS99cFQ.mp4",
+   "from": 4.0,
+   "finish": {
+    "preset": "cctv",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.35,
+    "x": 0.45,
+    "y": 0.5
+   },
+   "sound": {
+    "gain_db": -8,
+    "lead": 0.2,
+    "tail": 0.4
+   }
+  },
+  {
+   "id": "s7_17_japan_eew",
+   "start": 93.96,
+   "end": 100.16,
+   "why": "",
+   "src": ".cache/research/s6_s7_disasters/clips/09_b_japan_eew_2021_x849hmf.mp4",
+   "from": 50,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.0,
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s7_18_haouz",
+   "start": 100.16,
+   "end": 103.86,
+   "why": "",
+   "src": ".cache/clips/10_b_moulay_brahim_f24_xmarTgk-8XM.mp4",
+   "from": 37.0,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.36,
+    "x": 0.8,
+    "y": 0.15
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s7_19_camp",
+   "start": 103.86,
+   "end": 110.56,
+   "why": "",
+   "photo": ".cache/assets/A021.jpg",
+   "depth": ".cache/assets/A021_depth.png",
+   "parallax": {
+    "zoom": [
+     1.03,
+     1.09
+    ],
+    "shift": [
+     -6,
+     2
+    ],
+    "focus": 0.6,
+    "dof": 4,
+    "center": [
+     0.5,
+     0.55
+    ],
+    "zc": [
+     0.5,
+     0.55
+    ]
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   }
+  },
+  {
+   "id": "s7_20_safi",
+   "start": 110.56,
+   "end": 116.56,
+   "why": "",
+   "src": ".cache/clips/05_c_safi_floods_snrt_18vaUneWHbc.mp4",
+   "from": 55.0,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.3,
+    "x": 0.3,
+    "y": 0.6
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s7_21_phone_hand",
+   "start": 116.56,
+   "end": 120.56,
+   "why": "",
+   "photo": ".cache/research/s2b_evidence/images/08_c_hespress_el_hajeb_test.jpg",
+   "depth": ".cache/research/s2b_evidence/images/08_c_hespress_el_hajeb_test_depth.png",
+   "parallax": {
+    "zoom": [
+     1.03,
+     1.09
+    ],
+    "shift": [
+     -6,
+     2
+    ],
+    "focus": 0.6,
+    "dof": 4,
+    "center": [
+     0.5,
+     0.55
+    ],
+    "zc": [
+     0.5,
+     0.55
+    ]
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   }
+  },
+  {
+   "id": "s7_22_hawaii_screen",
+   "start": 120.56,
+   "end": 130.71,
+   "why": "",
+   "photo": ".cache/full/hawaii_screen_framed.jpg",
+   "depth": ".cache/full/hawaii_screen_framed_depth.png",
+   "parallax": {
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "shift": [
+     6,
+     2
+    ],
+    "focus": 0.6,
+    "dof": 4,
+    "center": [
+     0.5,
+     0.55
+    ],
+    "zc": [
+     0.5,
+     0.55
+    ]
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "2M",
+   "mono": true,
+   "at": 0.2,
+   "out": 6.06,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "القصر الكبير · 2026",
+   "at": 0.4,
+   "out": 5.96,
+   "size": 56,
+   "weight": 700,
+   "right": 120,
+   "bottom": 118,
+   "align": "right",
+   "shadow": "strong",
+   "scrim": true
+  },
+  {
+   "text": "2M",
+   "mono": true,
+   "at": 6.46,
+   "out": 10.66,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "2M",
+   "mono": true,
+   "at": 20.56,
+   "out": 25.46,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "AFP",
+   "mono": true,
+   "at": 25.86,
+   "out": 33.959999999999994,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "العرائش · 2022",
+   "at": 26.06,
+   "out": 33.86,
+   "size": 56,
+   "weight": 700,
+   "right": 120,
+   "bottom": 118,
+   "align": "right",
+   "shadow": "strong",
+   "scrim": true
+  },
+  {
+   "text": "AFP",
+   "mono": true,
+   "at": 40.56,
+   "out": 43.559999999999995,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "HESPRESS",
+   "mono": true,
+   "at": 43.96,
+   "out": 48.559999999999995,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "HESPRESS",
+   "mono": true,
+   "at": 48.96,
+   "out": 55.059999999999995,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "كلميم · 2014",
+   "at": 49.16,
+   "out": 54.96,
+   "size": 56,
+   "weight": 700,
+   "right": 120,
+   "bottom": 118,
+   "align": "right",
+   "shadow": "strong",
+   "scrim": true
+  },
+  {
+   "text": "AFP",
+   "mono": true,
+   "at": 55.46,
+   "out": 60.16,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "طاطا · 2024",
+   "at": 55.66,
+   "out": 60.06,
+   "size": 56,
+   "weight": 700,
+   "right": 120,
+   "bottom": 118,
+   "align": "right",
+   "shadow": "strong",
+   "scrim": true
+  },
+  {
+   "text": "2M",
+   "mono": true,
+   "at": 60.56,
+   "out": 63.559999999999995,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "SNRT NEWS",
+   "mono": true,
+   "at": 68.96000000000001,
+   "out": 73.25999999999999,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "آسفي · 14 دجنبر 2025",
+   "at": 69.16000000000001,
+   "out": 73.16,
+   "size": 56,
+   "weight": 700,
+   "right": 120,
+   "bottom": 118,
+   "align": "right",
+   "shadow": "strong",
+   "scrim": true
+  },
+  {
+   "text": "SNRT NEWS",
+   "mono": true,
+   "at": 73.66,
+   "out": 79.06,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "SNRT NEWS",
+   "mono": true,
+   "at": 85.96000000000001,
+   "out": 88.36,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "CCTV · VIA BBC NEWS ARABIC",
+   "mono": true,
+   "at": 88.76,
+   "out": 93.75999999999999,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "NHK",
+   "mono": true,
+   "at": 94.16,
+   "out": 99.96,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "FRANCE 24",
+   "mono": true,
+   "at": 100.36,
+   "out": 103.66,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "SNRT NEWS",
+   "mono": true,
+   "at": 110.76,
+   "out": 116.36,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "HESPRESS",
+   "mono": true,
+   "at": 116.76,
+   "out": 120.36,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  }
+ ],
+ "counters": [],
+ "final": {
+  "preset": "graphic",
+  "set": {
+   "grain": {
+    "amount": 0.045,
+    "size": 1.3,
+    "chroma": 0.15
+   },
+   "vignette": {
+    "amount": 0.38,
+    "inner": 0.5,
+    "outer": 1.2
+   },
+   "halation": {
+    "amount": 0.12,
+    "threshold": 0.72,
+    "radius": 0.015,
+    "tint": [
+     1.0,
+     0.5,
+     0.22
+    ]
+   }
+  }
+ },
+ "alerts": [],
+ "room": [
+  {
+   "start": 0,
+   "end": 130.71,
+   "gain_db": -42
+  }
+ ],
+ "sfx": [],
+ "lufs": -15,
+ "end_fade": 0.0,
+ "fonts": [
+  [
+   "Alexandria",
+   "fonts/Alexandria[wght].ttf",
+   "100 900"
+  ],
+  [
+   "Noto Kufi Arabic",
+   "fonts/NotoKufiArabic[wght].ttf",
+   "100 900"
+  ]
+ ]
+}

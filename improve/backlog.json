@@ -729,5 +729,30 @@
   "test": "compare its picks with the user's round 10 pick",
   "result": "dropped before the user's verdict (2026-12-03): the user, after round 10: \"relying on a model for hearing is a bad approach. the hearing verdict is me.\" Round 10 took about 50 min from 'continue' to the desk; about 23 of them were three listening passes, the rework they drove and onset/transient scripts to check their claims. A score round now: compose with craft in one pass, objective checks only, publish (lesson 61)",
   "created": "2026-12-03"
+ },
+ {
+  "id": "research.proxies-on-the-studio",
+  "kind": "speed",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "whole-video draft (2026-12-04)",
+   "what": "1.9 GB of research footage: 1280-wide proxies made on the Studio at about one clip a minute while a research job shared the CPU, then moved through Drive in tars (260 + 430 + 330 MB); the contact sheets were made only after the transfer"
+  },
+  "idea": "make the proxies and the contact sheets on the Studio as each clip lands (the research job's own last step), fetch the sheets first (a few MB) and only the clips that get picked",
+  "gain": "research done to shot table filled: about 60 min of transfers down to about 10 (only sheets, then picked clips)",
+  "impact": 3,
+  "freq": 3,
+  "cost": "S",
+  "try_when": [
+   "research",
+   "footage",
+   "proxy",
+   "contact sheet",
+   "studio"
+  ],
+  "test": "ledger: minutes from the research jobs' end to the shot table filled, next video",
+  "result": "",
+  "created": "2026-12-04"
  }
 ]

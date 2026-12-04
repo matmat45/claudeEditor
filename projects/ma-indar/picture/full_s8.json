@@ -1,0 +1,371 @@
+{
+ "about": "Ma-Indar whole video, scene s8 (528.75-581.09 s on the voice): picture/full_spec.py, plan_full_video.md",
+ "t0": 528.75,
+ "duration": 52.34,
+ "fps": 25,
+ "voice": ".cache/voice/voice_v9.wav",
+ "gpu_policy": "draft",
+ "plates": [
+  {
+   "id": "s8_00_hawaii_news",
+   "start": 0.0,
+   "end": 8.15,
+   "why": "",
+   "src": ".cache/research/s8_s9_hawaii_valencia/clips/01_a_hawaii_eas_kgmb_archive.mp4",
+   "from": 2,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.9,
+    "x": 0.5,
+    "y": 0.0
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s8_01_hawaii_screen",
+   "start": 8.15,
+   "end": 17.45,
+   "why": "",
+   "photo": ".cache/full/hawaii_screen_framed.jpg",
+   "depth": ".cache/full/hawaii_screen_framed_depth.png",
+   "parallax": {
+    "zoom": [
+     1.0,
+     1.08
+    ],
+    "shift": [
+     -6,
+     2
+    ],
+    "focus": 0.6,
+    "dof": 4,
+    "center": [
+     0.5,
+     0.55
+    ],
+    "zc": [
+     0.5,
+     0.55
+    ]
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   }
+  },
+  {
+   "id": "s8_02_hawaii_news",
+   "start": 17.45,
+   "end": 24.85,
+   "why": "",
+   "src": ".cache/research/s8_s9_hawaii_valencia/clips/01_a_hawaii_eas_kgmb_archive.mp4",
+   "from": 30,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.9,
+    "x": 0.5,
+    "y": 0.0
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s8_03_hawaii_screen",
+   "start": 24.85,
+   "end": 30.15,
+   "why": "",
+   "photo": ".cache/full/hawaii_screen_framed.jpg",
+   "depth": ".cache/full/hawaii_screen_framed_depth.png",
+   "parallax": {
+    "zoom": [
+     1.06,
+     1.06
+    ],
+    "shift": [
+     -6,
+     2
+    ],
+    "focus": 0.6,
+    "dof": 4,
+    "center": [
+     0.5,
+     0.55
+    ],
+    "zc": [
+     0.5,
+     0.55
+    ]
+   },
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   }
+  },
+  {
+   "id": "s8_04_hawaii_news",
+   "start": 30.15,
+   "end": 38.25,
+   "why": "",
+   "src": ".cache/research/s8_s9_hawaii_valencia/clips/01_a_hawaii_eas_kgmb_archive.mp4",
+   "from": 20,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.9,
+    "x": 0.5,
+    "y": 0.0
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s8_05_canada",
+   "start": 38.25,
+   "end": 44.75,
+   "why": "",
+   "src": ".cache/full/ph_canada.mp4",
+   "from": 0,
+   "finish": {
+    "preset": "none"
+   },
+   "sound": {
+    "mute": true
+   }
+  },
+  {
+   "id": "s8_06_uk_alert",
+   "start": 44.75,
+   "end": 52.34,
+   "why": "",
+   "src": ".cache/research/s4_sms/clips/14_c_uk_alert_inews_x8kcxxl.mp4",
+   "from": 20,
+   "finish": {
+    "preset": "photo",
+    "set": {
+     "grain": {
+      "amount": 0
+     },
+     "vignette": {
+      "amount": 0
+     },
+     "tone": {
+      "sat": 0.85
+     }
+    }
+   },
+   "crop": {
+    "scale": 1.12,
+    "x": 0.5,
+    "y": 0.5
+   },
+   "sound": {
+    "mute": true
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "KGMB · INTERNET ARCHIVE",
+   "mono": true,
+   "at": 0.2,
+   "out": 7.95,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "هاواي · 13 يناير 2018",
+   "at": 0.4,
+   "out": 7.8500000000000005,
+   "size": 56,
+   "weight": 700,
+   "right": 120,
+   "bottom": 118,
+   "align": "right",
+   "shadow": "strong",
+   "scrim": true
+  },
+  {
+   "text": "KGMB · INTERNET ARCHIVE",
+   "mono": true,
+   "at": 17.65,
+   "out": 24.650000000000002,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "KGMB · INTERNET ARCHIVE",
+   "mono": true,
+   "at": 30.349999999999998,
+   "out": 38.05,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "كندا · 2020",
+   "at": 38.65,
+   "out": 44.45,
+   "size": 56,
+   "weight": 700,
+   "right": 120,
+   "bottom": 118,
+   "align": "right",
+   "shadow": "strong",
+   "scrim": true
+  },
+  {
+   "text": "INEWS",
+   "mono": true,
+   "at": 44.95,
+   "out": 52.14,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "بريطانيا · 2023",
+   "at": 45.15,
+   "out": 52.040000000000006,
+   "size": 56,
+   "weight": 700,
+   "right": 120,
+   "bottom": 118,
+   "align": "right",
+   "shadow": "strong",
+   "scrim": true
+  }
+ ],
+ "counters": [],
+ "final": {
+  "preset": "graphic",
+  "set": {
+   "grain": {
+    "amount": 0.045,
+    "size": 1.3,
+    "chroma": 0.15
+   },
+   "vignette": {
+    "amount": 0.38,
+    "inner": 0.5,
+    "outer": 1.2
+   },
+   "halation": {
+    "amount": 0.12,
+    "threshold": 0.72,
+    "radius": 0.015,
+    "tint": [
+     1.0,
+     0.5,
+     0.22
+    ]
+   }
+  }
+ },
+ "alerts": [],
+ "room": [
+  {
+   "start": 0,
+   "end": 52.34,
+   "gain_db": -42
+  }
+ ],
+ "sfx": [],
+ "lufs": -15,
+ "end_fade": 0.0,
+ "fonts": [
+  [
+   "Alexandria",
+   "fonts/Alexandria[wght].ttf",
+   "100 900"
+  ],
+  [
+   "Noto Kufi Arabic",
+   "fonts/NotoKufiArabic[wght].ttf",
+   "100 900"
+  ]
+ ]
+}

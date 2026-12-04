@@ -433,6 +433,475 @@
    "licence": "ours; made from Natural Earth relief (public domain), our type (SIL OFL)",
    "use": "minute_r8 plate (round 8)",
    "drive_id": "10H9kBaPEmZAPIjNSKVaIjQIYloKzenYh"
+  },
+  {
+   "id": "F_casa_aerial",
+   "file": ".cache/research/s2b_evidence/clips/01_a_casablanca_drone_x8q8g4i.mp4",
+   "what": "casa_aerial: 01_a_casablanca_drone_x8q8g4i.mp4",
+   "source": "https://www.dailymotion.com/video/x8q8g4i",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": "AXUL VIEWS MOROCCO",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_casa_street",
+   "file": ".cache/research/s2b_evidence/clips/03_a_casablanca_street_x8f8uic.mp4",
+   "what": "casa_street: 03_a_casablanca_street_x8f8uic.mp4",
+   "source": "https://www.dailymotion.com/video/x8f8uic",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": null,
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_baraka",
+   "file": ".cache/research/s2b_evidence/clips/05_b_baraka_lesiteinfo_x8j5kkf.mp4",
+   "what": "baraka: 05_b_baraka_lesiteinfo_x8j5kkf.mp4",
+   "source": "https://www.dailymotion.com/video/x8j5kkf",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": "LESITEINFO",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_hespress_room",
+   "file": ".cache/research/s2b_evidence/images/03_c_hespress_ma_indar_office2.jpeg",
+   "what": "hespress_room: 03_c_hespress_ma_indar_office2.jpeg",
+   "source": "web; see Studio ~/work/mi/full/<job>/ (research job, picture/full_table.py)",
+   "licence": "third-party image: press photo or screenshot, transformed and credited; reviewed before upload",
+   "credit": "HESPRESS",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_hespress_wide",
+   "file": ".cache/research/s2b_evidence/images/02_c_hespress_ma_indar_office.jpeg",
+   "what": "hespress_wide: 02_c_hespress_ma_indar_office.jpeg",
+   "source": "web; see Studio ~/work/mi/full/<job>/ (research job, picture/full_table.py)",
+   "licence": "third-party image: press photo or screenshot, transformed and credited; reviewed before upload",
+   "credit": "HESPRESS",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_hespress_test2",
+   "file": ".cache/research/s2b_evidence/images/07_c_hespress_ma_indar_8.jpg",
+   "what": "hespress_test2: 07_c_hespress_ma_indar_8.jpg",
+   "source": "web; see Studio ~/work/mi/full/<job>/ (research job, picture/full_table.py)",
+   "licence": "third-party image: press photo or screenshot, transformed and credited; reviewed before upload",
+   "credit": "HESPRESS",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_unsc",
+   "file": ".cache/research/s2b_evidence/clips/12_d_minurso_worldwire_xbsu1t2.mp4",
+   "what": "unsc: 12_d_minurso_worldwire_xbsu1t2.mp4",
+   "source": "https://www.dailymotion.com/video/xbsu1t2",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": "UN WEB TV",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_israel_phones",
+   "file": ".cache/research/s3_war/clips/01_a_israel_phone_6yv4H2YE5gU.mp4",
+   "what": "israel_phones: 01_a_israel_phone_6yv4H2YE5gU.mp4",
+   "source": "https://www.youtube.com/watch?v=6yv4H2YE5gU",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": null,
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_israel_sky",
+   "file": ".cache/research/s3_war/clips/01_a_israel_phone_6yv4H2YE5gU.mp4",
+   "what": "israel_sky: 01_a_israel_phone_6yv4H2YE5gU.mp4",
+   "source": "https://www.youtube.com/watch?v=6yv4H2YE5gU",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": null,
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_ukraine",
+   "file": ".cache/research/s3_war/clips/06_b_ukraine_kyiv_voa_20220225.mp4",
+   "what": "ukraine: 06_b_ukraine_kyiv_voa_20220225.mp4",
+   "source": "web; see Studio ~/work/mi/full/<job>/ (research job, picture/full_table.py)",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": "VOA",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_ukraine_metro",
+   "file": ".cache/research/s3_war/clips/06_b_ukraine_kyiv_voa_20220225.mp4",
+   "what": "ukraine_metro: 06_b_ukraine_kyiv_voa_20220225.mp4",
+   "source": "web; see Studio ~/work/mi/full/<job>/ (research job, picture/full_table.py)",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": "VOA",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_taiwan",
+   "file": ".cache/research/s3_war/images/c_taiwan_wanan46_20230724.png",
+   "what": "taiwan: c_taiwan_wanan46_20230724.png",
+   "source": "web; see Studio ~/work/mi/full/<job>/ (research job, picture/full_table.py)",
+   "licence": "third-party image: press photo or screenshot, transformed and credited; reviewed before upload",
+   "credit": null,
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_radar",
+   "file": ".cache/research/s3_war/clips/10_d_radar_patriot_dvids876843.mp4",
+   "what": "radar: 10_d_radar_patriot_dvids876843.mp4",
+   "source": "https://www.youtube.com/watch?v=dvids876843",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": "DVIDS",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_shelter",
+   "file": ".cache/research/s3_war/images/d_shelter_swiss_bunker.jpg",
+   "what": "shelter: d_shelter_swiss_bunker.jpg",
+   "source": "web; see Studio ~/work/mi/full/<job>/ (research job, picture/full_table.py)",
+   "licence": "third-party image: press photo or screenshot, transformed and credited; reviewed before upload",
+   "credit": null,
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_phone_hand",
+   "file": ".cache/research/s2b_evidence/images/08_c_hespress_el_hajeb_test.jpg",
+   "what": "phone_hand: 08_c_hespress_el_hajeb_test.jpg",
+   "source": "web; see Studio ~/work/mi/full/<job>/ (research job, picture/full_table.py)",
+   "licence": "third-party image: press photo or screenshot, transformed and credited; reviewed before upload",
+   "credit": "HESPRESS",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_eid_crowd",
+   "file": ".cache/research/s4_sms/clips/01_a_morocco_crowd_night_x8g4q9g.mp4",
+   "what": "eid_crowd: 01_a_morocco_crowd_night_x8g4q9g.mp4",
+   "source": "https://www.dailymotion.com/video/x8g4q9g",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": null,
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_haouz_night",
+   "file": ".cache/research/s4_sms/clips/04_a_alhaouz_marrakech_night_x8nz1nn.mp4",
+   "what": "haouz_night: 04_a_alhaouz_marrakech_night_x8nz1nn.mp4",
+   "source": "https://www.dailymotion.com/video/x8nz1nn",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": "LE PARISIEN",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_uk_test",
+   "file": ".cache/research/s4_sms/clips/16_c_uk_marathon_crowd_x8kcckl.mp4",
+   "what": "uk_test: 16_c_uk_marathon_crowd_x8kcckl.mp4",
+   "source": "https://www.dailymotion.com/video/x8kcckl",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": "THE INDEPENDENT",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_uk_alert",
+   "file": ".cache/research/s4_sms/clips/14_c_uk_alert_inews_x8kcxxl.mp4",
+   "what": "uk_alert: 14_c_uk_alert_inews_x8kcxxl.mp4",
+   "source": "https://www.dailymotion.com/video/x8kcxxl",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": "INEWS",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_bd_shelter",
+   "file": ".cache/research/s6_s7_disasters/clips/04_a_bangladesh_reuters_xzxjvp.mp4",
+   "what": "bd_shelter: 04_a_bangladesh_reuters_xzxjvp.mp4",
+   "source": "https://www.dailymotion.com/video/xzxjvp",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": "REUTERS",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_un_report",
+   "file": ".cache/research/s6_s7_disasters/images/01_a_ew4all_2026_report_cover.png",
+   "what": "un_report: 01_a_ew4all_2026_report_cover.png",
+   "source": "web; see Studio ~/work/mi/full/<job>/ (research job, picture/full_table.py)",
+   "licence": "third-party image: press photo or screenshot, transformed and credited; reviewed before upload",
+   "credit": "UNDRR · WMO",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_bd_volunteer",
+   "file": ".cache/research/s6_s7_disasters/images/02_a_wmo_megaphone_volunteer.jpg",
+   "what": "bd_volunteer: 02_a_wmo_megaphone_volunteer.jpg",
+   "source": "web; see Studio ~/work/mi/full/<job>/ (research job, picture/full_table.py)",
+   "licence": "third-party image: press photo or screenshot, transformed and credited; reviewed before upload",
+   "credit": "WMO",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_bd_cyclone",
+   "file": ".cache/research/s6_s7_disasters/clips/04_a_bangladesh_reuters_xzxjvp.mp4",
+   "what": "bd_cyclone: 04_a_bangladesh_reuters_xzxjvp.mp4",
+   "source": "https://www.dailymotion.com/video/xzxjvp",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": "REUTERS",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_ew_launch",
+   "file": ".cache/research/s6_s7_disasters/images/04_a_japan_bosai_siren.jpg",
+   "what": "ew_launch: 04_a_japan_bosai_siren.jpg",
+   "source": "web; see Studio ~/work/mi/full/<job>/ (research job, picture/full_table.py)",
+   "licence": "third-party image: press photo or screenshot, transformed and credited; reviewed before upload",
+   "credit": null,
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_larache_fire",
+   "file": ".cache/research/s6_s7_disasters/clips/11_c_larache_fire_afp_x8cidh9.mp4",
+   "what": "larache_fire: 11_c_larache_fire_afp_x8cidh9.mp4",
+   "source": "https://www.dailymotion.com/video/x8cidh9",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": "AFP",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_larache_fire2",
+   "file": ".cache/research/s6_s7_disasters/clips/10_c_larache_fire_afp_x8chmd1.mp4",
+   "what": "larache_fire2: 10_c_larache_fire_afp_x8chmd1.mp4",
+   "source": "https://www.dailymotion.com/video/x8chmd1",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": "AFP",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_tata_flood",
+   "file": ".cache/research/s6_s7_disasters/clips/14_d_tata_afp_x95chem.mp4",
+   "what": "tata_flood: 14_d_tata_afp_x95chem.mp4",
+   "source": "https://www.dailymotion.com/video/x95chem",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": "AFP",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_japan_eew",
+   "file": ".cache/research/s6_s7_disasters/clips/09_b_japan_eew_2021_x849hmf.mp4",
+   "what": "japan_eew: 09_b_japan_eew_2021_x849hmf.mp4",
+   "source": "https://www.dailymotion.com/video/x849hmf",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": "NHK",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_hawaii_news",
+   "file": ".cache/research/s8_s9_hawaii_valencia/clips/01_a_hawaii_eas_kgmb_archive.mp4",
+   "what": "hawaii_news: 01_a_hawaii_eas_kgmb_archive.mp4",
+   "source": "web; see Studio ~/work/mi/full/<job>/ (research job, picture/full_table.py)",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": "KGMB · INTERNET ARCHIVE",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_hawaii_screen",
+   "file": ".cache/full/hawaii_screen_framed.jpg",
+   "what": "hawaii_screen: hawaii_screen_framed.jpg",
+   "source": "web; see Studio ~/work/mi/full/<job>/ (research job, picture/full_table.py)",
+   "licence": "third-party image: press photo or screenshot, transformed and credited; reviewed before upload",
+   "credit": null,
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_valencia_aerial",
+   "file": ".cache/research/s8_s9_hawaii_valencia/clips/test_rtve_paiporta.mp4",
+   "what": "valencia_aerial: test_rtve_paiporta.mp4",
+   "source": "web; see Studio ~/work/mi/full/<job>/ (research job, picture/full_table.py)",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": "RTVE",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_valencia_cars",
+   "file": ".cache/research/s8_s9_hawaii_valencia/clips/test_rtve_paiporta.mp4",
+   "what": "valencia_cars: test_rtve_paiporta.mp4",
+   "source": "web; see Studio ~/work/mi/full/<job>/ (research job, picture/full_table.py)",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": "RTVE",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_medi1",
+   "file": ".cache/research/yt/07_d_maindar_announce_medi1_kHxYLWby_bY.mp4",
+   "what": "medi1: 07_d_maindar_announce_medi1_kHxYLWby_bY.mp4",
+   "source": "https://www.youtube.com/watch?v=kHxYLWby_bY",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": "MEDI1 TV",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_medi1_test",
+   "file": ".cache/research/yt/08_d_maindar_test_medi1_sqCQgdWls0E.mp4",
+   "what": "medi1_test: 08_d_maindar_test_medi1_sqCQgdWls0E.mp4",
+   "source": "https://www.youtube.com/watch?v=sqCQgdWls0E",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": "MEDI1 TV",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_mazon",
+   "file": ".cache/research/s8_s9_hawaii_valencia/images/08_carlos_mazon_portrait.png",
+   "what": "mazon: 08_carlos_mazon_portrait.png",
+   "source": "web; see Studio ~/work/mi/full/<job>/ (research job, picture/full_table.py)",
+   "licence": "third-party image: press photo or screenshot, transformed and credited; reviewed before upload",
+   "credit": null,
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_intersec",
+   "file": ".cache/research/s8_s9_hawaii_valencia/images/03_intersec_maindar_arabic.jpg",
+   "what": "intersec: 03_intersec_maindar_arabic.jpg",
+   "source": "web; see Studio ~/work/mi/full/<job>/ (research job, picture/full_table.py)",
+   "licence": "third-party image: press photo or screenshot, transformed and credited; reviewed before upload",
+   "credit": "INTERSEC",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_barlamane",
+   "file": ".cache/research/s8_s9_hawaii_valencia/images/06_barlamane_maindar.png",
+   "what": "barlamane: 06_barlamane_maindar.png",
+   "source": "web; see Studio ~/work/mi/full/<job>/ (research job, picture/full_table.py)",
+   "licence": "third-party image: press photo or screenshot, transformed and credited; reviewed before upload",
+   "credit": "BARLAMANE",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_nokia",
+   "file": ".cache/research/s5_myths/clips/01_a_saharaphone_Vh_H4LwRB4Q.mp4",
+   "what": "nokia: 01_a_saharaphone_Vh_H4LwRB4Q.mp4",
+   "source": "https://www.youtube.com/watch?v=Vh_H4LwRB4Q",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": null,
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_nokia2",
+   "file": ".cache/research/s5_myths/clips/01_a_hespress_nokia3310_nsLmsI5mMfU.mp4",
+   "what": "nokia2: 01_a_hespress_nokia3310_nsLmsI5mMfU.mp4",
+   "source": "https://www.youtube.com/watch?v=nsLmsI5mMfU",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": "HESPRESS",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_social",
+   "file": ".cache/research/s5_myths/clips/03_c_aziznawfal_NO2Oqbr2kLI.mp4",
+   "what": "social: 03_c_aziznawfal_NO2Oqbr2kLI.mp4",
+   "source": "https://www.youtube.com/watch?v=NO2Oqbr2kLI",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": null,
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_narsa",
+   "file": ".cache/research/s5_myths/images/02_b_le360_phishing_sms.jpeg",
+   "what": "narsa: 02_b_le360_phishing_sms.jpeg",
+   "source": "web; see Studio ~/work/mi/full/<job>/ (research job, picture/full_table.py)",
+   "licence": "third-party image: press photo or screenshot, transformed and credited; reviewed before upload",
+   "credit": "LE360",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_narsa2",
+   "file": ".cache/research/s5_myths/clips/02_b_medi1_ar_4yYDbwKUYNY.mp4",
+   "what": "narsa2: 02_b_medi1_ar_4yYDbwKUYNY.mp4",
+   "source": "https://www.youtube.com/watch?v=4yYDbwKUYNY",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": "MEDI1 TV",
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_poweroff",
+   "file": ".cache/research/s5_myths/clips/05_e_poweroff_8FNRRNuVPjs.mp4",
+   "what": "poweroff: 05_e_poweroff_8FNRRNuVPjs.mp4",
+   "source": "https://www.youtube.com/watch?v=8FNRRNuVPjs",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": null,
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_airplane",
+   "file": ".cache/research/s5_myths/clips/05_e_android_w1jsqkMxoKM.mp4",
+   "what": "airplane: 05_e_android_w1jsqkMxoKM.mp4",
+   "source": "https://www.youtube.com/watch?v=w1jsqkMxoKM",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": null,
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_village",
+   "file": ".cache/research/s5_myths/clips/04_d_aitbouguemez_intro_cCOkS_d9t_M.mp4",
+   "what": "village: 04_d_aitbouguemez_intro_cCOkS_d9t_M.mp4",
+   "source": "https://www.youtube.com/watch?v=cCOkS_d9t_M",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": null,
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_smartphone",
+   "file": ".cache/research/s5_myths/clips/05_e_iphone_j_Ol6o639do.mp4",
+   "what": "smartphone: 05_e_iphone_j_Ol6o639do.mp4",
+   "source": "https://www.youtube.com/watch?v=j_Ol6o639do",
+   "licence": "news or third-party excerpt: short, transformed (crop, finish), credited; reviewed with the user before upload (publish_checklist)",
+   "credit": null,
+   "use": "whole-video draft (picture/full_table.py), desk round 14",
+   "original": "Studio ~/work/mi/full/ (full resolution); here a 1280-wide proxy under .cache/research/"
+  },
+  {
+   "id": "F_osm_casa",
+   "file": ".cache/osm/casa.json",
+   "what": "Casablanca streets, coast, land use (the explainer and settings maps)",
+   "source": "OpenStreetMap via the Overpass API",
+   "licence": "ODbL 1.0",
+   "credit": "© OpenStreetMap contributors",
+   "use": "picture/full_shots.py explainer, settings"
   }
  ],
  "publish_checklist": "Before the public upload: every CC BY / CC BY-SA credit and each library credit in the description; the news excerpts reviewed with the user (fair use is a judgement, not a licence: keep each excerpt short, transformed and credited)."

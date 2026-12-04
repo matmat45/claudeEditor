@@ -52,6 +52,11 @@ Before a build, `editor.plates` checks that every file the spec names exists and
 (`python -m editor kit <p>`), before any machine starts. A plate already finished elsewhere (`picture/r8_shots.py`)
 takes `"finish": {"preset": "none"}`: the spec's `final` grain and vignette then apply once, over the whole minute.
 
+### A whole video (since Ma-Indar round 14, 2026-12-04)
+One shot table per video (`picture/full_table.py`) writes a spec per scene and the desk's shot list (`full_spec.py`;
+keys with no file become marked placeholders); scenes build alone, `python -m editor.join OUT PARTS…` joins them, sound
+levelled once. City maps: OpenStreetMap in the atlas palette (`projects/ma-indar/picture/full_shots.py`).
+
 ## History
 Records of what was tried. Not instructions: paths and commands here may no longer exist.
 

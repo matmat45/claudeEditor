@@ -160,7 +160,7 @@ it is out of date.
 | path | what |
 |---|---|
 | `pacer/` | voice stage (`python -m pacer <cmd> <p>`): fetch, transcript, analyze, align, prepare, inventory, render, chain, check, round (audio desk), session |
-| `editor/` | picture stage, desks, environment (`python -m editor <cmd>`). Build commands: `python -m editor.plates` (the picture build, `--draft --gpu`), `still_motion` (stills into motion on Colab: SHARP, layers; batch a video's stills), `toolcache` (heavy GPU setups kept in Drive), `round` (video desk), `desk serve` (the desks for agents without Claude's artifacts). Checks and status: `marks`, `frame`, `doctor`, `status`, `selftest`, `checkpoint` (before every merge), `improve`. Drills: `practice`. |
+| `editor/` | picture stage, desks, environment (`python -m editor <cmd>`). Build commands: `python -m editor.plates` (the picture build, `--draft --gpu`), `still_motion` (stills into motion on Colab: SHARP, layers; batch a video's stills), `toolcache` (heavy GPU setups kept in Drive), `round` (video desk), `join` (parts into one video), `desk serve` (the desks for agents without Claude's artifacts). Checks and status: `marks`, `frame`, `doctor`, `status`, `selftest`, `checkpoint` (before every merge), `improve`. Drills: `practice`. |
 | `motion/` | Remotion: the type layer of plates builds (`src/plates.tsx`: labels, credits, alert card) |
 | `score/` | scores composed in code to the picture: tempo map, recorded samples (VSCO 2 CE, Salamander), performance, mix (`docs/sound/scoring-in-code.md`); libraries via `python -m score.libs` |
 | `colab/` | the jobs that run on Colab machines: `render_job.py` (plates on a GPU), `depth_job.py` (depth maps), `drive_io.py` |
@@ -210,7 +210,7 @@ Review Desks are published with Claude's Artifact tools. An agent without them (
 serves the same desk from its own machine: `python -m editor desk serve <p>` (the user opens the printed link; notes,
 marks and replies are kept in a local file). Read and reply with `python -m editor desk notes|reply` (`docs/desks.md`).
 
-## Current state (2026-12-03)
+## Current state (2026-12-04)
 `python -m editor status` is the live checkpoint; this section is the overview, and `selftest` flags it when it falls
 behind the projects.
 - **One repo** since 2026-12-01: the re-pacer (`matmat45/Tarik-re-pacer-and-audio-composer`) was merged in; the user
@@ -220,7 +220,7 @@ behind the projects.
   - **Voice:** done (v9 session).
   - **Picture:** the opening minute (0:00–1:21.7) is built with the plates pipeline: real footage and photos, finish in
     code, a remastered alert card, relief maps (atlas look), and an original score.
-  - **Score parked** after round 13. **Next:** the whole video as one draft (`projects/ma-indar/plan_full_video.md`).
+  - **Whole video** on desk round 14 as one draft (no score; `projects/ma-indar/plan_full_video.md`). **Next:** its notes.
 - **Builds:** 960×540 drafts (`python -m editor.plates <spec> --draft --gpu`): Colab asked for a T4 or L4 from the first
   second while this machine's CPU races it, about 2½ min a minute of picture; 1080p once a direction is approved.
 - **Where things run:** Claude cloud sessions use the user's Lightning Studio through a Drive bridge; a persistent
