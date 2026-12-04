@@ -46,9 +46,11 @@ MEDIA = re.compile(r'\.(mp4|mov|mkv|webm|wav|mp3|flac|m4a|aif+|png|jpe?g|webp|gi
 
 
 def tracked():
+    """the files the repo holds, and the new ones not yet added (not ignored): a file written in this change is checked
+    before it is committed, not first by GitHub (2026-12-04: editor/moves.py's docstring slipped past the local gate)"""
     try:
-        out = subprocess.run(['git', '-C', REPO, 'ls-files'], capture_output=True, text=True, check=True).stdout
-        return [l for l in out.splitlines() if l]
+        out = subprocess.run(['git', '-C', REPO, 'ls-files', '-co', '--exclude-standard'], capture_output=True, text=True, check=True).stdout
+        return [l for l in out.splitlines() if l and os.path.exists(os.path.join(REPO, l))]
     except Exception:
         return []
 
