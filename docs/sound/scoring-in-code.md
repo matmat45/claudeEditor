@@ -59,6 +59,8 @@ brief (`AGENTS.md` rule 8) names its palette per scene and why it serves that sc
 - `score/ma_indar_r13.py`: atmospheric (round 13); its docstring holds the story sheet, the model for every cue.
   `sampler.folder`: VCSL's folders of named one-shots (pitched by note name, round robins); `held()` in the cue chains
   a recorded sustain past its length.
+- `score/ma_indar_full.py`: the whole video (round 16): r13's minute as written, then the story sheet for 1:22–11:21;
+  rendered once on the Studio, sliced per part and mixed with `--reuse-picture` (`projects/ma-indar/picture/r16_*.json`).
 - `score/modern.py`, `score/ma_indar_r10.py`: processing tools (grain freeze, reversed blooms, tape wobble) and the
   rejected round 10 cue; tools for a scene that calls for them, not a palette.
 - `score/fader.py`: rides a score to a reference's section contour and loudness (fair blind tests).
