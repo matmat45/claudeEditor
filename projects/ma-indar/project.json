@@ -76,13 +76,13 @@
   },
   "video": {
    "url": "https://claude.ai/artifact/GMdftcNEwT1hqabwQDzHHv",
-   "rounds": 17
+   "rounds": 18
   }
  },
  "status": {
-  "stage": "desk round 17: 0:00-2:55 rebuilt on the round 16 notes (full-frame footage, a clean stage, no grain); 2:55-11:21 still round 16's picture, cleaned; the first whole-video score",
-  "next": "First `python -m editor ready ma-indar`. Read the round 17 notes. The treatment reel's verdict (practice/2026-12-04_treatment-map-to-footage): the user picked B blind, \"better, not perfect\" (push-throughs, an eased glide with motion blur, lights igniting), and said Ma-Indar was only their example of a broad problem. Then write projects/ma-indar/direction.md (docs/direction.md → each video's direction: the atlas world kept, the moves palette from the picked treatment, the signature moments). Round 17's own screen shows 17 stock tells in 0:00-2:55 (lesson 83): redo them with editor/moves.py (the reel's reel.py is the model, not r17_beats.py), then carry the same moves through 2:55-11:21 with a still sweep first. Designing new moves is high or max work; at medium follow the reel's moves and say \"this needs a new move\".",
-  "updated": "2026-12-04"
+  "stage": "desk round 18: 0:00-2:55 polished (every join a cut, whip or push-through, 0:19-0:48 re-cut on the voice, designed sound under each move, the platforms as the blind pick B); 2:55-11:21 waits for this round's verdict",
+  "next": "Read the round 18 notes (the desk). If the direction holds: carry the same joins and sound design through 2:55-11:21 (r18_beats.py pattern: JOINS in the beats, hard edges on joined elements; sfx in each spec), scene by scene on the desk. If the music itself is what sounds bad, the score is the next fork (blind A/B). Remaining tells in 0:00-2:55 are justified (sources' own pans, moves read as cuts) except the dissolves inside the r8 alert plates (0:06, 1:18) and the 1:21.7 handover: redo when the alert plates are rebuilt.",
+  "updated": "2026-12-05"
  },
  "archive": {
   "score_sketches": "six score sketches (r9–r14), rejected or set aside; engine and plans were left in the re-pacer repo, which the user chose to delete (2026-12-03); lessons in docs/sound/score-attempts-2026.md, sketch audio in the Drive folders below",

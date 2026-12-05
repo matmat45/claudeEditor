@@ -1,0 +1,608 @@
+{
+ "about": "Ma-Indar round 18, 0:00-1:21.72: every join chosen (picture/r18_opening.py), a designed sound under each move (editor/sfx.py)",
+ "t0": 0.0,
+ "duration": 81.72,
+ "fps": 25,
+ "voice": ".cache/voice/voice_v9.wav",
+ "gpu_policy": "draft",
+ "plates": [
+  {
+   "id": "opening_r18",
+   "src": ".cache/r18/opening.mp4",
+   "from": 0,
+   "start": 0,
+   "end": 81.72,
+   "finish": {
+    "preset": "none"
+   },
+   "why": "picture/r18_opening.py: round 17 shots, every join chosen (no dissolves), the platforms as the blind pick B"
+  }
+ ],
+ "texts": [
+  {
+   "text": "AL24 NEWS",
+   "mono": true,
+   "at": 0.3,
+   "out": 5.3,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "AL24 NEWS",
+   "mono": true,
+   "at": 14.4,
+   "out": 17.6,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "كلميم · 2014",
+   "at": 20.4,
+   "out": 25.9,
+   "size": 56,
+   "weight": 700,
+   "bottom": 120,
+   "align": "right",
+   "shadow": "strong",
+   "scrim": true,
+   "right": 120
+  },
+  {
+   "text": "HESPRESS",
+   "mono": true,
+   "at": 20.4,
+   "out": 26.1,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "HESPRESS",
+   "at": 27.55,
+   "out": 28.5,
+   "size": 56,
+   "weight": 700,
+   "bottom": 120,
+   "align": "right",
+   "shadow": "strong",
+   "scrim": true,
+   "right": 120
+  },
+  {
+   "text": "SNRT NEWS",
+   "mono": true,
+   "at": 26.35,
+   "out": 27.4,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "2M",
+   "mono": true,
+   "at": 30.8,
+   "out": 34.35,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "OURIKA · PHOTO FATHZER · CC BY-SA 2.0",
+   "mono": true,
+   "at": 34.7,
+   "out": 37.4,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "CCTV · VIA BBC NEWS ARABIC",
+   "mono": true,
+   "at": 37.8,
+   "out": 42.6,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "TALAT N'YAAQOUB · PHOTO LUCYIN · CC BY-SA 4.0",
+   "mono": true,
+   "at": 42.9,
+   "out": 45.3,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "AL JAZEERA",
+   "mono": true,
+   "at": 45.7,
+   "out": 48.55,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "FRANCE 24",
+   "mono": true,
+   "at": 48.95,
+   "out": 52.2,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "2M",
+   "mono": true,
+   "at": 60.5,
+   "out": 64.6,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "آسفي · دجنبر 2025",
+   "at": 70.9,
+   "out": 73.5,
+   "size": 56,
+   "weight": 700,
+   "bottom": 120,
+   "align": "right",
+   "shadow": "strong",
+   "scrim": true,
+   "right": 120
+  },
+  {
+   "text": "SNRT NEWS",
+   "mono": true,
+   "at": 69.6,
+   "out": 73.6,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "القصر الكبير · يناير 2026",
+   "at": 74.1,
+   "out": 77.9,
+   "size": 56,
+   "weight": 700,
+   "bottom": 120,
+   "align": "right",
+   "shadow": "strong",
+   "scrim": true,
+   "right": 120
+  },
+  {
+   "text": "2M",
+   "mono": true,
+   "at": 73.9,
+   "out": 78.1,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  },
+  {
+   "text": "08 · 09 · 2023",
+   "at": 39.35,
+   "out": 41.35,
+   "size": 44,
+   "weight": 600,
+   "color": "#ffc21a",
+   "right": 124,
+   "bottom": 352,
+   "align": "right",
+   "dir": "ltr",
+   "tracking": 0.08,
+   "shadow": "strong",
+   "rise": 8
+  },
+  {
+   "text": "زلزال الحوز",
+   "at": 38.95,
+   "out": 41.35,
+   "size": 150,
+   "weight": 800,
+   "right": 120,
+   "bottom": 150,
+   "align": "right",
+   "shadow": "strong",
+   "scrim": true
+  },
+  {
+   "text": "ماي 2025",
+   "at": 62.9,
+   "out": 64.6,
+   "size": 56,
+   "weight": 700,
+   "right": 120,
+   "bottom": 118,
+   "align": "right",
+   "shadow": "strong",
+   "scrim": true
+  },
+  {
+   "text": "البوليساريو · 10 نونبر 2026",
+   "at": 1.0,
+   "out": 5.2,
+   "size": 56,
+   "weight": 700,
+   "right": 120,
+   "bottom": 118,
+   "align": "right",
+   "shadow": "strong",
+   "scrim": true,
+   "why": "round 4: the counter read as PowerPoint; the date stays as a quiet place label like the others"
+  },
+  {
+   "text": "SNRT NEWS",
+   "mono": true,
+   "at": 28.65,
+   "out": 30.4,
+   "size": 22,
+   "color": "rgba(244,240,232,0.86)",
+   "tracking": 0.12,
+   "rise": 0,
+   "shadow": true,
+   "left": 64,
+   "bottom": 50,
+   "align": "left"
+  }
+ ],
+ "counters": [],
+ "final": {
+  "preset": "clean"
+ },
+ "room": [
+  {
+   "kind": "wind",
+   "start": 0.0,
+   "end": 5.6,
+   "gain_db": -37
+  },
+  {
+   "start": 5.55,
+   "end": 14.3,
+   "gain_db": -41
+  },
+  {
+   "kind": "wind",
+   "start": 14.2,
+   "end": 20.2,
+   "gain_db": -36
+  },
+  {
+   "start": 19.8,
+   "end": 26.1,
+   "gain_db": -43
+  },
+  {
+   "start": 30.4,
+   "end": 37.7,
+   "gain_db": -41
+  },
+  {
+   "start": 41.6,
+   "end": 45.8,
+   "gain_db": -39
+  },
+  {
+   "kind": "wind",
+   "start": 48.3,
+   "end": 52.6,
+   "gain_db": -35
+  },
+  {
+   "start": 52.5,
+   "end": 69.5,
+   "gain_db": -41
+  },
+  {
+   "kind": "wind",
+   "start": 73.6,
+   "end": 78.4,
+   "gain_db": -37
+  },
+  {
+   "start": 78.2,
+   "end": 81.72,
+   "gain_db": -43
+  }
+ ],
+ "sfx": [
+  {
+   "kind": "rise",
+   "at": 5.55,
+   "gain_db": -12,
+   "dur": 1.2
+  },
+  {
+   "kind": "hit",
+   "at": 14.2,
+   "gain_db": -15,
+   "seed": 3
+  },
+  {
+   "kind": "air",
+   "at": 19.65,
+   "gain_db": -6,
+   "direction": "up",
+   "seed": 1
+  },
+  {
+   "kind": "air",
+   "at": 30.59,
+   "gain_db": -8,
+   "direction": "down",
+   "seed": 2
+  },
+  {
+   "kind": "air",
+   "at": 34.55,
+   "gain_db": -8,
+   "direction": "up",
+   "seed": 7
+  },
+  {
+   "kind": "rise",
+   "at": 37.6,
+   "gain_db": -11,
+   "dur": 1.4
+  },
+  {
+   "kind": "hit",
+   "at": 37.6,
+   "gain_db": -11,
+   "seed": 5
+  },
+  {
+   "kind": "air",
+   "at": 48.82,
+   "gain_db": -7,
+   "direction": "up",
+   "seed": 9
+  },
+  {
+   "kind": "air",
+   "at": 64.95,
+   "gain_db": -8,
+   "direction": "down",
+   "seed": 11
+  },
+  {
+   "kind": "air",
+   "at": 69.625,
+   "gain_db": -8,
+   "direction": "down",
+   "seed": 12
+  },
+  {
+   "kind": "rise",
+   "at": 78.3,
+   "gain_db": -12,
+   "dur": 1.0
+  },
+  {
+   "kind": "air",
+   "at": 78.3,
+   "gain_db": -9,
+   "direction": "down",
+   "seed": 13
+  },
+  {
+   "kind": "glint",
+   "at": 65.8,
+   "gain_db": -25,
+   "base": 1320,
+   "seed": 20
+  },
+  {
+   "kind": "glint",
+   "at": 65.99,
+   "gain_db": -25,
+   "base": 1480,
+   "seed": 21
+  },
+  {
+   "kind": "glint",
+   "at": 66.18,
+   "gain_db": -25,
+   "base": 1760,
+   "seed": 22
+  },
+  {
+   "kind": "glint",
+   "at": 66.37,
+   "gain_db": -25,
+   "base": 1976,
+   "seed": 23
+  },
+  {
+   "kind": "glint",
+   "at": 66.56,
+   "gain_db": -25,
+   "base": 2217,
+   "seed": 24
+  },
+  {
+   "kind": "glint",
+   "at": 66.75,
+   "gain_db": -25,
+   "base": 2637,
+   "seed": 25
+  },
+  {
+   "kind": "glint",
+   "at": 66.94,
+   "gain_db": -25,
+   "base": 1320,
+   "seed": 26
+  },
+  {
+   "kind": "glint",
+   "at": 67.13,
+   "gain_db": -25,
+   "base": 1480,
+   "seed": 27
+  },
+  {
+   "kind": "glint",
+   "at": 67.32,
+   "gain_db": -25,
+   "base": 1760,
+   "seed": 28
+  },
+  {
+   "kind": "glint",
+   "at": 67.51,
+   "gain_db": -25,
+   "base": 1976,
+   "seed": 29
+  },
+  {
+   "kind": "glint",
+   "at": 67.7,
+   "gain_db": -25,
+   "base": 2217,
+   "seed": 30
+  },
+  {
+   "kind": "glint",
+   "at": 67.89,
+   "gain_db": -25,
+   "base": 2637,
+   "seed": 31
+  },
+  {
+   "kind": "hit",
+   "at": 26.3,
+   "gain_db": -20,
+   "seed": 41
+  }
+ ],
+ "lufs": -15,
+ "end_fade": 0.6,
+ "alerts": [],
+ "fonts": [
+  [
+   "Alexandria",
+   "fonts/Alexandria[wght].ttf",
+   "100 900"
+  ],
+  [
+   "Noto Kufi Arabic",
+   "fonts/NotoKufiArabic[wght].ttf",
+   "100 900"
+  ]
+ ],
+ "score": {
+  "file": ".cache/score/full_minute_r14.wav",
+  "gain_db": -16.5,
+  "why": "the round 16 score, unchanged"
+ },
+ "sounds": [
+  {
+   "start": 26.3,
+   "end": 27.48,
+   "gain_db": -18,
+   "lead": 0.25,
+   "tail": 0.3,
+   "src": ".cache/clips/05_c_safi_floods_snrt_18vaUneWHbc.mp4",
+   "from": 50.0
+  },
+  {
+   "start": 28.57,
+   "end": 30.59,
+   "gain_db": -20,
+   "lead": 0.0,
+   "tail": 0.05,
+   "src": ".cache/clips/05_c_safi_floods_snrt_18vaUneWHbc.mp4",
+   "from": 64.2
+  },
+  {
+   "start": 37.6,
+   "end": 42.77,
+   "gain_db": -4,
+   "lead": 0.0,
+   "tail": 0.8,
+   "src": ".cache/clips/03_b_haouz_cctv_bbc_XpFQLS99cFQ.mp4",
+   "from": 4.0
+  },
+  {
+   "start": 45.57,
+   "end": 48.82,
+   "gain_db": -20,
+   "lead": 0.45,
+   "tail": 0.7,
+   "src": ".cache/clips/rescue_13_voices.wav",
+   "from": 1.0
+  }
+ ]
+}
