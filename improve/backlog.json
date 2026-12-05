@@ -1061,5 +1061,77 @@
   "test": "every ~/work path a reference card names is also a Drive id in that card; selftest's reference-studies check passes with the rules back to auto",
   "result": "",
   "created": "2026-12-04"
+ },
+ {
+  "id": "tells.moves-not-frantic",
+  "kind": "engineer",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "2026-12-05",
+   "what": "round 18: four 'frantic' tells were whips and push-throughs, their blurred frames counted as cuts"
+  },
+  "idea": "tells reads the spec's JOINS (or a moves sidecar the engine writes) and counts a whip or push-through window as one join, not several cuts",
+  "gain": "the screen stops crying wolf on chosen moves, so a real frantic burst stands out",
+  "impact": 2,
+  "freq": 3,
+  "cost": "S",
+  "try_when": [
+   "tells",
+   "qc",
+   "transitions",
+   "joins"
+  ],
+  "test": "round 18's 0:00-2:55 shows no frantic tell at 0:30, 0:45, 1:44, 1:58",
+  "result": "",
+  "created": "2026-12-05"
+ },
+ {
+  "id": "sound.sfx-level-check",
+  "kind": "engineer",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "2026-12-05",
+   "what": "round 18: the move sounds were 20-25 dB under the voice (inaudible after the duck); found by a hand-written check, fixed by +10 dB"
+  },
+  "idea": "qc measures each sfx entry's level near its peak against the voice's rms and flags any more than 14 dB under or less than 4 dB under",
+  "gain": "designed sound is heard, never buried or shouting, without a hand check",
+  "impact": 2,
+  "freq": 3,
+  "cost": "S",
+  "try_when": [
+   "sound",
+   "sfx",
+   "mix",
+   "qc"
+  ],
+  "test": "qc on round 18 before the +10 dB flags 10 airs/rises; after, none",
+  "result": "",
+  "created": "2026-12-05"
+ },
+ {
+  "id": "desk.renders-survive-the-container",
+  "kind": "engineer",
+  "status": "idea",
+  "seen": {
+   "project": "ma-indar",
+   "when": "2026-12-05",
+   "what": "round 17's render existed only in a reclaimed cloud container; scores and research only on the Studio: a fresh session could not watch the last round"
+  },
+  "idea": "editor round uploads the joined render (it does for kept versions), and kit fetches the latest round's render and the score files the newest specs name from Drive or the Studio",
+  "gain": "a new session can watch and measure the last round at once",
+  "impact": 3,
+  "freq": 2,
+  "cost": "M",
+  "try_when": [
+   "kit",
+   "ready",
+   "round",
+   "score"
+  ],
+  "test": "a fresh container after ready has the newest round's video and every score file its specs name",
+  "result": "",
+  "created": "2026-12-05"
  }
 ]

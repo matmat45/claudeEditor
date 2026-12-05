@@ -1,12 +1,10 @@
 # Picture: the pipeline and what each round decided
 
-Taste rules live in `docs/picture-craft.md` (craft, every video) and the channel bible (style, per channel). This file
-is the machinery and the record of what each look was.
+Taste: `docs/picture-craft.md` (craft) and the channel bible (style). This file: the machinery and what each look was.
 
 ## The pipeline: plates (since the r4 test, 2026-12-01)
-Real footage and photographs carry the film. Every plate is finished in code: tone, halation, bloom, chromatic
-aberration, vignette, weave, flicker, grain (`editor/finish.py`, and its GPU port `editor/gpu_finish.py`). A type layer
-goes on top, then a final finish over everything. The sound is mixed alongside. One command:
+Real footage and photographs carry the film, each plate finished in code (`editor/finish.py`, GPU `editor/gpu_finish.py`);
+a type layer on top, a final finish over everything, the sound mixed alongside. One command:
 `python -m editor.plates projects/<p>/picture/<name>.json --draft --gpu` (`docs/workflow.md` → 2. Picture; timings in
 `docs/environment.md` → Colab). A spec that changes only sound (score, room, sfx, levels): `--reuse-picture <spec>`
 mixes it under that spec's finished picture in seconds, and refuses when any picture key differs.
@@ -26,16 +24,18 @@ mixes it under that spec's finished picture in seconds, and refuses when any pic
   - **Camera on the finished plate**: `push [z0, z1]` (an eased zoom), with `push_center [x, y]` (a fixed point) or
     `push_track [[x0, y0], [x1, y1]]` (the frame centre travels: a seamless pull-back); `fade_in` / `fade_out` in
     seconds, each with its reason (a real move: an engine with `editor/moves.py`, `docs/direction.md`).
+  - **Joins**: a fade between plates is a dissolve; shots whose joins matter go through an engine with a JOINS table
+    (cut, whip, push; a reason each): `projects/ma-indar/picture/r18_opening.py`, world beats `r18_beats.py`.
 - **`texts`** (`motion/src/plates.tsx`): `text, at, out, size, weight, align, right/left/top/bottom, shadow
   (true | 'strong'), scrim, mono, dir`. Text only for what the picture cannot say: place and date, a name and role, a
   source credit (`docs/picture-craft.md` → round 4).
-- **`alerts`**: the remastered official alert card (`title, kind, date, time, body[], source, at, out, x, y, width`).
-- **`counters`**: exists in the code, but **not used for this channel** (round 4: "PowerPoint ... cliche").
+- **`alerts`**: the remastered official alert card (`title, kind, date, time, body[], source, at, out, x, y, width`);
+  `counters` exist in the code but are **not used for this channel** (round 4: "PowerPoint ... cliche").
 - **Sound**:
   - `room [{start, end, gain_db, lowpass}]` (quiet air, made in code);
-  - `sfx [{kind, start, dur, gain_db}]` (for example the coded alert tone, 853 + 960 Hz);
-  - `score {file, gain_db}` (the cue from `score/`, on the music bus);
-  - `music [...]` (licensed tracks: retired for this channel).
+  - `sfx [{kind, start, dur, gain_db}]`: the alert tone, or a move's designed sound `{kind: air|rise|hit|glint, at}`
+    placed by its peak at the cut, about 10 dB under the voice (`editor/sfx.py`; round 18: 20-25 dB under was inaudible);
+  - `score {file, gain_db}` (the cue from `score/`, on the music bus; licensed `music [...]`: retired for this channel).
 
 ### Parts
 | part | where |

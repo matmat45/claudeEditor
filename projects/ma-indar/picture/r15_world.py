@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
 import stills_r8 as S  # noqa: E402
-from editor import reliefmap, finish  # noqa: E402
+from editor import reliefmap, finish, moves as MV  # noqa: E402
 
 FPS = 25; P = S.P; C = S.C; OUT = C / 'r15'; OUT.mkdir(parents=True, exist_ok=True)
 PLATE = {'grain': {'amount': 0}, 'vignette': {'amount': 0}}
@@ -894,18 +894,36 @@ def beats():
     if not _BEATS:
         import importlib, os
         B = importlib.import_module(os.environ.get('WORLD_BEATS', 'r15_beats'))
-        _BEATS.update(keys=B.CAMERA, els=B.ELEMENTS, made=B.MADE)
+        _BEATS.update(keys=B.CAMERA, els=B.ELEMENTS, made=B.MADE, joins=getattr(B, 'JOINS', []))
     return _BEATS
 
 
 def frame(T, Wd=960):
-    B = beats(); Hd = Wd * 9 // 16; s = Wd / 1920
+    """a frame; inside a join (the beats' JOINS: time, kind, length, outgoing ids, incoming ids, params) the outgoing and
+    incoming elements are drawn apart and joined by a move (editor/moves.py), never cross-faded (round 18)"""
+    B = beats(); Hd = Wd * 9 // 16
     if any(m[0] <= T < m[1] for m in B['made']):
         return np.zeros((Hd, Wd, 3), np.uint8)            # a made plate covers this time
+    for tc, kind, d, outs, ins, prm in B.get('joins', []):
+        if abs(T - tc) < d / 2:
+            a = _compose(T, Wd, skip=set(ins)).astype(np.float32) / 255
+            b = _compose(T, Wd, skip=set(outs)).astype(np.float32) / 255
+            u = (T - (tc - d / 2)) / d
+            if kind == 'whip':
+                img = MV.whip(a, b, u, angle=prm.get('angle', 0), frames=max(6, int(d * FPS)))
+            else:
+                pa, pb = prm.get('pa', (0.5, 0.5)), prm.get('pb', (0.5, 0.5))
+                img = MV.push_through(a, b, u, pa=(pa[0] * Wd, pa[1] * Hd), pb=(pb[0] * Wd, pb[1] * Hd), zoom=prm.get('zoom', 3.0))
+            return MV.to_u8(img)
+    return _compose(T, Wd)
+
+
+def _compose(T, Wd=960, skip=()):
+    B = beats(); Hd = Wd * 9 // 16; s = Wd / 1920
     cam = cam_at(T, B['keys'])
     a = basemap(cam, Wd, Hd)
     a = a * (1 - 0.16 * clip01((cam[2] - 5000) / 9000))    # close up the pale land steps back, so lights and names read
-    active = [e for e in B['els'] if e['t0'] <= T < e['t1']]
+    active = [e for e in B['els'] if e['t0'] <= T < e['t1'] and e.get('id') not in skip]
     labs = []
     for el in active:
         if el['kind'] in GEO_KINDS:
@@ -1010,7 +1028,7 @@ def inputs(t0, t1):
         elif isinstance(v, (list, tuple)):
             [walk(x) for x in v]
     walk(els)
-    return {'els': els, 'cam': keys[i0:i1 + 1], 'made': [m for m in B['made'] if m[1] > t0 and m[0] < t1], 'media': sorted(media)}
+    return {'joins': [j for j in B.get('joins', []) if t0 - 1 < j[0] < t1 + 1], 'els': els, 'cam': keys[i0:i1 + 1], 'made': [m for m in B['made'] if m[1] > t0 and m[0] < t1], 'media': sorted(media)}
 
 
 def data_modules():

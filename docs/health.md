@@ -261,6 +261,8 @@ Any mix: Claude and Antigravity, two of each. The rules, each with its guard:
 
 ## For the next deep review
 (one line each: date, what was noticed, where)
+- 2026-12-05: round 18 ran at Opus medium (the user chose it to test medium) and extended engines: `editor/sfx.py`, sfx kinds in
+  `editor/plates.py`'s mix, JOINS in `projects/ma-indar/picture/r15_world.py`. Review them and the user's verdict on round 18.
 - 2026-12-04: a new Studio needs Google's Antigravity installer (antigravity.google/docs/cli/install: the page may move);
   the handbook names the page, no copy of the script is kept. Check it still matches when a Studio is next made.
 - 2026-12-04: the hooks' brief (`editor/brain.py`): too much or too little? Ask the user after a week; tune the quotas and the floor.

@@ -31,6 +31,7 @@ import numpy as np
 import cv2
 from . import finish as F
 from . import parallax as PX
+from . import sfx as SFX
 
 REPO = Path(__file__).resolve().parents[1]
 MOTION = REPO / 'motion'
@@ -520,9 +521,12 @@ def mix_and_mux(spec, pdir, out, name, dur, finished):
         filt.append(f"[{k}:a]lowpass=f={rm.get('lowpass', 3500)},volume={rm.get('gain_db', -40)}dB,adelay={delay}|{delay}[a{k}]"); labels.append(f'[a{k}]'); k += 1
     for j, fx in enumerate(spec.get('sfx', [])):          # sound made in code at a moment of the picture
         import soundfile as sf
-        gen = {'alert': alert_tone}[fx['kind']]
-        f = out / f'sfx_{j}.wav'; sf.write(str(f), gen(fx['dur'], sr), sr)
-        inputs += ['-i', str(f)]; delay = int(fx['start'] * 1000)
+        f = out / f'sfx_{j}.wav'
+        if fx['kind'] in SFX.KINDS:        # a move's designed sound (editor/sfx.py), placed by its peak: `at` is the cut
+            sf.write(str(f), SFX.make(sr=sr, **fx), sr); start = fx['at'] - SFX.peak_of(**fx)
+        else:
+            sf.write(str(f), {'alert': alert_tone}[fx['kind']](fx['dur'], sr), sr); start = fx['start']
+        inputs += ['-i', str(f)]; delay = int(max(0.0, start) * 1000)
         filt.append(f"[{k}:a]volume={fx.get('gain_db', -24)}dB,adelay={delay}|{delay}[a{k}]"); labels.append(f'[a{k}]'); k += 1
     # music: CC-licensed score cut to the picture (start offset in the track, fades), on its own bus with a gentler duck
     mlabels = []

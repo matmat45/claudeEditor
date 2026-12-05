@@ -1,0 +1,172 @@
+{
+ "about": "Ma-Indar round 18, scene s3: r18_beats.py (joins), a designed sound under each move (editor/sfx.py)",
+ "t0": 133.54,
+ "duration": 41.29,
+ "fps": 25,
+ "voice": ".cache/voice/voice_v9.wav",
+ "gpu_policy": "draft",
+ "plates": [
+  {
+   "id": "s3_world",
+   "src": ".cache/r15/world_s3.mp4",
+   "from": 0,
+   "start": 0,
+   "end": 41.29,
+   "finish": {
+    "preset": "none"
+   },
+   "why": "the world (r15_world.py, WORLD_BEATS=r18_beats: joins instead of cross-fades)"
+  }
+ ],
+ "texts": [],
+ "counters": [],
+ "alerts": [],
+ "final": {
+  "preset": "clean"
+ },
+ "sounds": [
+  {
+   "src": ".cache/research/s3_war/clips/06_b_ukraine_kyiv_voa_20220225.mp4",
+   "from": 15.0,
+   "start": 7.56,
+   "end": 10.86,
+   "gain_db": -26
+  },
+  {
+   "src": ".cache/research/s3_war/clips/06_b_ukraine_kyiv_voa_20220225.mp4",
+   "from": 22.0,
+   "start": 10.86,
+   "end": 14.76,
+   "gain_db": -26
+  },
+  {
+   "src": ".cache/research/s4_sms/clips/08_b_sms_congestion_xge25q.mp4",
+   "from": 61.8,
+   "start": 34.16,
+   "end": 37.76,
+   "gain_db": -24
+  },
+  {
+   "src": ".cache/research/s4_sms/clips/08_b_sms_congestion_xge25q.mp4",
+   "from": 68.5,
+   "start": 37.76,
+   "end": 41.29,
+   "gain_db": -24
+  }
+ ],
+ "room": [
+  {
+   "start": 0,
+   "end": 41.29,
+   "gain_db": -42
+  }
+ ],
+ "sfx": [
+  {
+   "kind": "hit",
+   "at": 0.02,
+   "gain_db": -14,
+   "seed": 31
+  },
+  {
+   "kind": "air",
+   "at": 3.11,
+   "gain_db": -6,
+   "direction": "up",
+   "seed": 32
+  },
+  {
+   "kind": "hit",
+   "at": 7.71,
+   "gain_db": -18,
+   "seed": 33
+  },
+  {
+   "kind": "air",
+   "at": 20.41,
+   "gain_db": -8,
+   "direction": "down",
+   "seed": 34
+  },
+  {
+   "kind": "hit",
+   "at": 23.76,
+   "gain_db": -21,
+   "seed": 35
+  },
+  {
+   "kind": "air",
+   "at": 27.81,
+   "gain_db": -7,
+   "direction": "down",
+   "seed": 36
+  },
+  {
+   "kind": "hit",
+   "at": 34.16,
+   "gain_db": -14,
+   "seed": 37
+  },
+  {
+   "kind": "glint",
+   "at": 28.46,
+   "gain_db": -25,
+   "base": 880,
+   "seed": 40
+  },
+  {
+   "kind": "glint",
+   "at": 29.06,
+   "gain_db": -25,
+   "base": 990,
+   "seed": 41
+  },
+  {
+   "kind": "glint",
+   "at": 29.96,
+   "gain_db": -25,
+   "base": 1100,
+   "seed": 42
+  },
+  {
+   "kind": "glint",
+   "at": 30.76,
+   "gain_db": -25,
+   "base": 1210,
+   "seed": 43
+  },
+  {
+   "kind": "glint",
+   "at": 31.56,
+   "gain_db": -25,
+   "base": 1320,
+   "seed": 44
+  },
+  {
+   "kind": "glint",
+   "at": 32.26,
+   "gain_db": -25,
+   "base": 1430,
+   "seed": 45
+  }
+ ],
+ "lufs": -15,
+ "end_fade": 0.0,
+ "fonts": [
+  [
+   "Alexandria",
+   "fonts/Alexandria[wght].ttf",
+   "100 900"
+  ],
+  [
+   "Noto Kufi Arabic",
+   "fonts/NotoKufiArabic[wght].ttf",
+   "100 900"
+  ]
+ ],
+ "score": {
+  "file": ".cache/score/full_r15_s3.wav",
+  "gain_db": -16.5,
+  "why": "the round 16 score, unchanged"
+ }
+}
